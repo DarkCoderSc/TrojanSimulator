@@ -2,6 +2,8 @@ import {el} from '/shared/dom.js';
 import {graph,meter} from './graphs.js';
 import {RAM_KB} from './model.js';
 import {showMessageBox} from '../message-box.js';
+import {createListTypeAhead} from '../list-typeahead.js';
+import {focusSimulatedControl} from '../desktop-menu.js';
 
 const id='shared-task-manager',icon='/shared/windows-xp/png/task-manager-32.png',number=value=>Math.round(value).toLocaleString('en-US');
 const kb=value=>number(value)+' K';
@@ -9,8 +11,42 @@ const action=(text,onclick)=>el('button',{class:'xp-button',text,onclick});
 
 function table(headers,label){
  const cols=headers.map(([,width])=>el('col',{style:{width:width+'px'}})),head=el('tr');
- const body=el('tbody'),node=el('table',{class:'taskmgr-table','aria-label':label},el('colgroup',{},...cols,el('col')),el('thead',{},head),body);
- const scroll=el('div',{class:'taskmgr-list xp-scrollable'},node),rows=new Map();
+ const body=el('tbody'),node=el('table',{class:'taskmgr-table',role:'grid',tabIndex:0,'aria-label':label},el('colgroup',{},...cols,el('col')),el('thead',{},head),body);
+ const scroll=el('div',{class:'taskmgr-list xp-scrollable',tabIndex:-1},node),rows=new Map();
+ const search=createListTypeAhead();
+ const rowIdPrefix='taskmgr-'+label.replaceAll(' ','-').toLowerCase()+'-';
+ let items=[],selected=null,onSelect,onOpen,nextRowId=0;
+ const focus=()=>node.focus({preventScroll:true});
+ const navigate=event=>{
+  if(event.defaultPrevented||event.isComposing||event.metaKey||((event.altKey||event.ctrlKey)&&!event.getModifierState?.('AltGraph')))return;
+  const index=items.findIndex(item=>item.id===selected),last=items.length-1;
+  let next;
+  switch(event.key){
+   case 'Enter':
+    if(event.target===node&&index>=0&&onOpen){event.preventDefault();onOpen(selected);}
+    return;
+   case 'ArrowDown': next=Math.min(last,index+1);break;
+   case 'ArrowUp': next=index<0?last:Math.max(0,index-1);break;
+   case 'Home': next=0;break;
+   case 'End': next=last;break;
+   case 'PageDown': case 'PageUp': {
+    const page=Math.max(1,Math.floor((scroll.clientHeight-head.offsetHeight)/(body.firstElementChild?.offsetHeight||1)));
+    next=Math.min(last,Math.max(0,index+(event.key==='PageDown'?page:-page)));break;
+   }
+   default:
+    next=search.match(event,items.map(item=>item.cells[0]),index);
+    if(next===null)return;
+  }
+  if([...event.key].length!==1)search.reset();
+  event.preventDefault();
+  if(!items[next])return;
+  focus();onSelect(items[next].id);
+  rows.get(items[next].id)?.scrollIntoView({block:'nearest',inline:'nearest'});
+ };
+ node.addEventListener('keydown',event=>{if(event.target===node)navigate(event);});
+ node.addEventListener('blur',()=>search.reset());
+ scroll.addEventListener('pointerdown',()=>search.reset());
+ scroll.addEventListener('click',event=>{if(event.target===scroll)focus();});
  const sizeTable=()=>{node.style.width=cols.reduce((sum,col)=>sum+parseFloat(col.style.width),0)+'px';};
  sizeTable();
  for(const [index,[text,width]] of headers.entries()){
@@ -26,21 +62,20 @@ function table(headers,label){
   head.append(el('th',{scope:'col'},text,handle));
  }
  head.append(el('th',{class:'taskmgr-header-space','aria-hidden':'true'}));
- const update=(items,selected,onSelect,onOpen)=>{
+ const update=(entries,selection,select,open)=>{
+  items=entries;selected=selection;onSelect=select;onOpen=open;
   const keys=new Set(items.map(item=>item.id));for(const [key,row] of rows)if(!keys.has(key)){row.remove();rows.delete(key);}
   items.forEach((item,index)=>{
    let row=rows.get(item.id);
-   if(!row){row=el('tr',{tabIndex:0,'data-id':item.id,onclick:()=>onSelect(item.id),ondblclick:()=>onOpen?.(item.id),onkeydown:e=>{
-    if(e.key==='Enter'){e.preventDefault();onSelect(item.id);onOpen?.(item.id);}
-    if(['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();const next=e.key==='ArrowDown'?row.nextElementSibling:row.previousElementSibling;next?.focus();if(next)onSelect(next.dataset.id);}
-   }},...headers.map(()=>el('td')),el('td',{'aria-hidden':'true'}));rows.set(item.id,row);}
+   if(!row){row=el('tr',{id:rowIdPrefix+(++nextRowId),'data-id':item.id,onclick:()=>{focus();onSelect(item.id);},ondblclick:()=>onOpen?.(item.id)},...headers.map(()=>el('td')),el('td',{'aria-hidden':'true'}));rows.set(item.id,row);}
    item.cells.forEach((value,i)=>{const cell=row.children[i];if(cell.textContent!==String(value))cell.textContent=value;});
    if(item.icon){const cell=row.children[0];let image=cell.querySelector('img');if(!image){image=el('img',{alt:'',draggable:false});cell.prepend(image);}image.src=item.icon;}
    row.classList.toggle('selected',item.id===selected);row.setAttribute('aria-selected',String(item.id===selected));
    if(body.children[index]!==row)body.insertBefore(row,body.children[index]||null);
   });
+  if(rows.has(selected))node.setAttribute('aria-activedescendant',rows.get(selected).id);else node.removeAttribute('aria-activedescendant');
  };
- return {node:scroll,update,snapshot:()=>cols.map(col=>parseFloat(col.style.width)),restore(widths){if(!Array.isArray(widths))return;cols.forEach((col,i)=>{if(Number.isFinite(widths[i]))col.style.width=Math.max(40,Math.min(3000,widths[i]))+'px';});sizeTable();}};
+ return {node:scroll,grid:node,update,navigate,resetSearch:search.reset,snapshot:()=>cols.map(col=>parseFloat(col.style.width)),restore(widths){if(!Array.isArray(widths))return;cols.forEach((col,i)=>{if(Number.isFinite(widths[i]))col.style.width=Math.max(40,Math.min(3000,widths[i]))+'px';});sizeTable();}};
 }
 export function createTaskManager({wm,processes,programs,launchProgram,startup,canOpen=()=>true,onBlocked=()=>{}}){
  const entry={id,name:'Task Manager',file:'taskmgr.exe',icon,desktopCell:{column:0,row:2}};
@@ -51,9 +86,9 @@ export function createTaskManager({wm,processes,programs,launchProgram,startup,c
    minWidth:410,minHeight:380,className:'xp-dialog task-manager',icon,captionIcon:'/shared/windows-xp/png/task-manager-16.png',processName:'taskmgr.exe',processMemory:4856,resizable:true,maximize:true});
   let tab='Applications',selectedApp=null,selectedProcess=null,selectedStartup=null,showAll=true;
   const panels={},tabs=el('div',{class:'taskmgr-tabs',role:'tablist'}),status=el('footer',{class:'taskmgr-status'},el('span'),el('span'),el('span'),el('span',{'aria-hidden':'true'}));
-  const selectTab=name=>{tab=name;Object.entries(panels).forEach(([key,panel])=>panel.hidden=key!==name);[...tabs.children].forEach(b=>{b.setAttribute('aria-selected',String(b.textContent===name));b.tabIndex=b.textContent===name?0:-1;});refresh();};
+  const selectTab=name=>{if(tab!==name)lists[tab]?.resetSearch();tab=name;Object.entries(panels).forEach(([key,panel])=>panel.hidden=key!==name);[...tabs.children].forEach(b=>{b.setAttribute('aria-selected',String(b.textContent===name));b.tabIndex=b.textContent===name?0:-1;});refresh();};
   ['Applications','Processes','Performance','Startup'].forEach(name=>{
-   const button=el('button',{role:'tab',text:name,'aria-controls':id+'-'+name,onclick:()=>selectTab(name),onkeydown:e=>{
+   const button=el('button',{role:'tab',text:name,'aria-controls':id+'-'+name,onclick:()=>{selectTab(name);button.focus({preventScroll:true});},onkeydown:e=>{
     if(!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();const all=[...tabs.children],index=all.indexOf(button),next=all[(index+(e.key==='ArrowRight'?1:all.length-1))%all.length];next.click();next.focus();
    }});tabs.append(button);panels[name]=el('section',{class:'taskmgr-panel',role:'tabpanel',id:id+'-'+name,'aria-label':name});
   });
@@ -65,8 +100,10 @@ export function createTaskManager({wm,processes,programs,launchProgram,startup,c
   const newTask=()=>{
    const dialog=wm.open({id:id+'-run',title:'Create New Task',width:360,height:180,parent:id,className:'xp-dialog taskmgr-run',minimize:false});
    if(dialog.content.childElementCount)return;
-   const input=el('select',{'aria-label':'Open'},...programs().map(p=>el('option',{value:p.id,text:p.name+(p.file?.endsWith('.exe')?' ('+p.file+')':'')})));
-   dialog.content.append(el('p',{text:'Select a program or folder to open.'}),el('label',{},'Open: ',input),el('div',{},action('OK',()=>{wm.close(dialog.id);launchProgram(input.value);}),action('Cancel',()=>wm.close(dialog.id))));input.focus();
+   const choices=[...programs()];
+   if(!processes.explorerRunning)choices.unshift({id:'explorer',name:'Windows Explorer',file:'explorer.exe'});
+   const input=el('select',{'aria-label':'Open'},...choices.map(p=>el('option',{value:p.id,text:p.name+(p.file?.endsWith('.exe')?' ('+p.file+')':'')})));
+   dialog.content.append(el('p',{text:'Select a program or folder to open.'}),el('label',{},'Open: ',input),el('div',{},action('OK',()=>{wm.close(dialog.id);if(input.value==='explorer')processes.launchExplorer();else launchProgram(input.value);}),action('Cancel',()=>wm.close(dialog.id))));input.focus();
   };
   panels.Applications.append(applications.node,el('div',{class:'taskmgr-actions'},endTask,switchTo,action('New Task…',newTask)));
   const processTable=table([['Image Name',155],['User Name',130],['CPU',45],['Mem Usage',92]],'Running processes');
@@ -92,6 +129,10 @@ export function createTaskManager({wm,processes,programs,launchProgram,startup,c
    event.preventDefault();event.stopPropagation();endProcess.click();
   });
   const startupTable=table([['Name',150],['Mode',210],['Status',72],['Location',240]],'Startup applications');
+  const lists={Applications:applications,Processes:processTable,Startup:startupTable};
+  w.node.addEventListener('keydown',event=>{
+   if(event.target===w.node||event.target===w.content||event.target===panels[tab]||event.target.getAttribute('role')==='tab')lists[tab]?.navigate(event);
+  });
   const enableStartup=action('Enable',()=>startup?.setEnabled(selectedStartup,true));
   const disableStartup=action('Disable',()=>startup?.setEnabled(selectedStartup,false));
   const deleteStartup=action('Delete',()=>{startup?.remove(selectedStartup);selectedStartup=null;refresh();});
@@ -138,6 +179,7 @@ export function createTaskManager({wm,processes,programs,launchProgram,startup,c
    }
   };
   w.content.append(tabs,...Object.values(panels),status);processes.sample();selectTab(tab);
+  focusSimulatedControl(applications.grid,wm.stage);
   const timer=setInterval(()=>{processes.sample();refresh();},1000);w.disposers=[()=>clearInterval(timer),...(startup?[startup.subscribe(refresh)]:[])];w.onResize=refresh;
   w.sessionCapture=()=>({tab,selectedApp,selectedProcess,selectedStartup,showAll,columns:{apps:applications.snapshot(),processes:processTable.snapshot(),startup:startupTable.snapshot()}});
   w.sessionRestore=s=>{showAll=s.showAll!==false;selectedApp=typeof s.selectedApp==='string'?s.selectedApp:null;selectedProcess=typeof s.selectedProcess==='string'?s.selectedProcess:null;selectedStartup=typeof s.selectedStartup==='string'?s.selectedStartup:null;startupTable.restore(s.columns?.startup);applications.restore(s.columns?.apps);processTable.restore(s.columns?.processes);processes.sample();selectTab(['Applications','Processes','Performance','Startup'].includes(s.tab)?s.tab:'Applications');};

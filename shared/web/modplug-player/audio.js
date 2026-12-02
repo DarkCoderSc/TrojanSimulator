@@ -22,8 +22,11 @@ export function catalogueEntries(tracks,origin){
 export async function readTrack(response,expectedBytes,signal){
  if(!Number.isSafeInteger(expectedBytes)||expectedBytes<32||expectedBytes>MAX_BYTES)throw Error('Invalid music catalogue size.');
  if(!response.ok)throw Error('The bundled music file could not be loaded.');
- const declared=Number(response.headers.get('content-length'));
- if(declared&&declared!==expectedBytes)throw Error('Music file size does not match its catalogue.');
+ // A CDN can compress tracker modules. Content-Length describes the encoded
+ // response, while fetch streams the decoded bytes that the catalogue hashes.
+ const encoding=response.headers.get('content-encoding')?.toLowerCase();
+ const declared=response.headers.get('content-length');
+ if((!encoding||encoding==='identity')&&declared!==null&&Number(declared)!==expectedBytes)throw Error('Music file size does not match its catalogue.');
  const reader=response.body?.getReader();
  if(!reader)throw Error('This browser cannot stream the bundled music file.');
  const output=new Uint8Array(expectedBytes);let length=0;
@@ -55,6 +58,51 @@ export class ModPlugAudio {
  }
  fail(error){if(error?.name==='AbortError'||this.disposed)return;this.wantPlaying=false;this.clearStart();this.node?.port.postMessage({type:'pause'});this.emit({status:'error',audioStarted:false,renderCPU:0,error:String(error?.message||error).slice(0,300)});}
  clearStart(){clearTimeout(this.startTimer);this.startTimer=null;this.current.audioStarted=false;}
+ clearOutputCheck(){clearTimeout(this.outputCheck);this.outputCheck=null;this.restartOnGesture=false;}
+ suspendOutput(){
+  const context=this.context;
+  if(context&&context.state!=='closed')void context.suspend().catch(()=>{});
+ }
+ wakeOutput(gesture=false){
+  const context=this.context;
+  if(!context||context.state==='running'||context.state==='closed')return;
+  // An autoplay-blocked resume can remain pending indefinitely. A real user
+  // activation gets its own attempt, even if a foreground attempt is pending.
+  if(this.wakeRequest&&(!gesture||this.wakeRequest.gesture))return;
+  const request={gesture};this.wakeRequest=request;
+  context.resume().then(()=>{
+   if(context===this.context&&!this.wantPlaying)this.suspendOutput();
+  },()=>{}).finally(()=>{if(this.wakeRequest===request)this.wakeRequest=null;});
+ }
+ restartOutput(){
+  const {trackId,position}=this.current;
+  this.releaseAudio();
+  // Reuse verified module bytes and seek before publishing any PCM.
+  return this.loadTrack(trackId,true,position);
+ }
+ recoverAudio(reason){
+  if(this.disposed||globalThis.document?.hidden)return;
+  if(reason==='foreground'){
+   for(const [request,pending] of this.pending)this.armDecoderTimeout(request,pending);
+  }
+  const context=this.context;
+  if(!context||!this.wantPlaying)return;
+  const gesture=reason==='gesture';
+  if(context.state==='closed'||(gesture&&this.restartOnGesture&&context.state!=='running')){
+   void this.restartOutput().catch(()=>{});return;
+  }
+  this.wakeOutput(gesture);
+  if(gesture||this.outputCheck!=null)return;
+  const position=this.current.position,clock=context.currentTime,generation=this.generation;
+  // Once per foreground transition, check that the renderer actually advanced.
+  // WebKit can report "running" while its output clock or worklet is frozen.
+  this.outputCheck=setTimeout(()=>{
+   this.outputCheck=null;
+   if(context!==this.context||generation!==this.generation||!this.wantPlaying||globalThis.document?.hidden)return;
+   if(context.state!=='running'){this.restartOnGesture=true;return;}
+   if(this.loaded&&(context.currentTime===clock||this.current.position===position))void this.restartOutput().catch(()=>{});
+  },1200);
+ }
  freshAnalysers(){
   this.analysers?.forEach(analyser=>{this.splitter.disconnect(analyser);analyser.disconnect();});
   this.analysers=[0,1].map(channel=>{const analyser=this.context.createAnalyser();analyser.fftSize=2048;analyser.smoothingTimeConstant=.7;analyser.minDecibels=-90;analyser.maxDecibels=-15;this.splitter.connect(analyser,channel);return analyser;});
@@ -79,6 +127,15 @@ export class ModPlugAudio {
    const Audio=globalThis.AudioContext||globalThis.webkitAudioContext;
    if(!Audio||!globalThis.Worker||!globalThis.AudioWorkletNode)throw Error('This browser does not support local tracker playback.');
    const context=this.context=new Audio({latencyHint:'interactive'});
+   context.onstatechange=()=>{
+    if(context!==this.context||!this.wantPlaying)return;
+    if(context.state!=='running'){
+     this.clearStart();this.outputInterrupted=true;
+    }else if(this.outputInterrupted){
+     this.outputInterrupted=false;
+     if(this.loaded)this.node.port.postMessage({type:'resume'});
+    }
+   };
    this.initializing=(async()=>{
     if(!context.audioWorklet)throw Error('AudioWorklet requires a secure local or HTTPS page.');
     await context.audioWorklet.addModule(new URL('./audio-worklet.js',import.meta.url));
@@ -89,10 +146,11 @@ export class ModPlugAudio {
     this.freshAnalysers();
     this.frequencyData=[new Uint8Array(1024),new Uint8Array(1024)];this.waveformData=[new Float32Array(2048),new Float32Array(2048)];
     this.worker=new Worker(new URL('./audio-decoder-worker.js',import.meta.url),{type:'module',name:'ModPlug tracker decoder'});
-    this.worker.onmessage=({data})=>this.workerMessage(data);
-    this.worker.onerror=event=>{event.preventDefault();this.fail(Error('The tracker decoder could not start.'));this.releaseAudio();};
-    this.node.onprocessorerror=()=>{this.fail(Error('The audio renderer stopped unexpectedly.'));this.releaseAudio();};
+    this.worker.onmessage=({data})=>{if(context===this.context)this.workerMessage(data);};
+    this.worker.onerror=event=>{event.preventDefault();if(context!==this.context)return;this.fail(Error('The tracker decoder could not start.'));this.releaseAudio();};
+    this.node.onprocessorerror=()=>{if(context!==this.context)return;this.fail(Error('The audio renderer stopped unexpectedly.'));this.releaseAudio();};
     this.node.port.onmessage=({data})=>{
+     if(context!==this.context)return;
      if(data.generation===this.generation&&data.type==='started'){this.confirmAudioStart(data.renderTime,data.generation);return;}
      if(data.generation!==this.generation||!this.loaded||!['progress','ended'].includes(data.type))return;
      const update={position:clamp(data.position,0,this.current.duration),order:data.order||0,pattern:data.pattern||0,row:data.row||0,bpm:data.bpm||0,activeChannels:clamp(data.activeChannels,0,4096),renderCPU:this.wantPlaying?clamp(data.renderCPU,0,100):0};
@@ -103,17 +161,29 @@ export class ModPlugAudio {
     await this.request('init',{sampleRate:context.sampleRate,port:channel.port2},[channel.port2],false);
    })().catch(error=>{if(this.context===context){this.fail(error);this.releaseAudio();}throw error;});
   }
-  // Both promises acquire rejection handlers immediately; resume still occurs
-  // synchronously inside the click before any fetching/compilation is awaited.
-  const ready=this.initializing,context=this.context;
-  await Promise.all([ready,resume&&context.state!=='running'?context.resume():Promise.resolve()]);
+  // Prime the worker and queue independently of hardware permission. Safari
+  // may leave resume() pending until the next trusted interaction.
+  if(resume)this.wakeOutput();
+  await this.initializing;
  }
  request(type,data={},transfer=[],tagged=true){
   const request=++this.serial,generation=tagged?this.generation:undefined;
   return new Promise((resolve,reject)=>{
-   const timer=setTimeout(()=>{this.pending.delete(request);reject(Error('The tracker decoder did not respond.'));},15000);
-   this.pending.set(request,{resolve,reject,timer,generation});this.worker.postMessage({type,request,generation,...data},transfer);
+   const pending={resolve,reject,generation,timer:null};
+   this.pending.set(request,pending);this.armDecoderTimeout(request,pending);
+   this.worker.postMessage({type,request,generation,...data},transfer);
   });
+ }
+ armDecoderTimeout(request,pending){
+  clearTimeout(pending.timer);
+  const deadline=performance.now()+15000;
+  pending.timer=setTimeout(()=>{
+   // The page and its worker can both be frozen. Allow the worker its normal
+   // response interval after wake, even if this timer runs before pageshow.
+   if(globalThis.document?.hidden){pending.timer=null;return;}
+   if(performance.now()-deadline>1000){this.armDecoderTimeout(request,pending);return;}
+   this.pending.delete(request);pending.reject(Error('The tracker decoder did not respond.'));
+  },15000);
  }
  workerMessage(data){
   const pending=this.pending.get(data.request);
@@ -121,10 +191,10 @@ export class ModPlugAudio {
   else if(data.type==='error'&&data.generation===this.generation){this.fail(Error(data.error));this.releaseAudio();}
  }
  rejectRequests(all=true){for(const [id,pending]of this.pending){if(!all&&pending.generation===undefined)continue;clearTimeout(pending.timer);pending.reject(cancelled());this.pending.delete(id);}}
- replace(keepAudio=false){this.generation++;this.clearStart();this.abort?.abort();this.rejectRequests(false);if(!keepAudio)this.node?.port.postMessage({type:'reset',generation:this.generation,position:0,playing:false});return this.generation;}
+ replace(keepAudio=false){this.generation++;this.clearStart();this.clearOutputCheck();this.abort?.abort();this.rejectRequests(false);if(!keepAudio)this.node?.port.postMessage({type:'reset',generation:this.generation,position:0,playing:false});return this.generation;}
  track(value){const id=typeof value==='string'?value:value?.id;const track=this.catalogue.get(id);if(!track)throw Error('Select a song from the bundled collection.');return track;}
  async download(track,signal){
-  const response=await fetch(track.url,{mode:'same-origin',credentials:'omit',redirect:'error',cache:'force-cache',signal});
+  const response=await fetch(track.url,{mode:'same-origin',credentials:'same-origin',redirect:'error',cache:'force-cache',signal});
   const buffer=await readTrack(response,track.bytes,signal);
   const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',buffer)),n=>n.toString(16).padStart(2,'0')).join('');
   if(signal.aborted||this.disposed)throw cancelled();
@@ -171,7 +241,7 @@ export class ModPlugAudio {
   return this.download(track,this.abort.signal);
  }
  async load(value){return this.loadTrack(value,false);}
- async loadTrack(value,autoplay){
+ async loadTrack(value,autoplay,startPosition=0){
   let token;
   try{
    const track=this.track(value);token=this.replace(this.wantPlaying);this.loaded=false;this.wantPlaying=autoplay;this.abort=new AbortController();
@@ -180,21 +250,27 @@ export class ModPlugAudio {
    const verifiedData=this.bufferFor(track);
    // A loading/error view must never combine this track's title with credits or
    // playback counters left over from the previously decoded module.
-   this.emit({status:'loading',trackId:track.id,title:track.title||track.name,format:track.format||'',channels:track.channels||0,position:0,duration:0,error:null,
+   this.emit({status:'loading',trackId:track.id,title:track.title||track.name,format:track.format||'',channels:track.channels||0,position:startPosition,duration:0,error:null,
     infoText:'',artist:'',tracker:'',message:'',type:'',type_long:'',decoder:'',samples:0,instruments:0,orders:0,patterns:0,
     order:0,pattern:0,row:0,bpm:0,speed:0,renderCPU:0,activeChannels:0,audioStarted:false});
    const [,verified]=await Promise.all([this.initialize(autoplay),verifiedData]);
    if(token!==this.generation||this.disposed)throw cancelled();
    const buffer=verified.slice(0);
    const result=await this.request('load',{trackId:track.id,buffer},[buffer]);if(token!==this.generation||this.disposed)throw cancelled();
+   let position=0;
+   if(startPosition>0){
+    const seek=await this.request('seek',{position:clamp(startPosition,0,result.metadata.duration)});
+    if(token!==this.generation||this.disposed)throw cancelled();
+    position=seek.position;
+   }
    this.preparedId=null;
    this.loaded=true;const playing=this.wantPlaying;
-   const initialChunks=result.initialChunks||[],transfer=initialChunks.flatMap(chunk=>[chunk.left.buffer,chunk.right.buffer]);
+   const initialChunks=startPosition>0?[]:result.initialChunks||[],transfer=initialChunks.flatMap(chunk=>[chunk.left.buffer,chunk.right.buffer]);
    // Commit a fully primed song in one render-thread message. The old stream
    // keeps playing until this point, including while an uncached file loads.
-   this.node.port.postMessage({type:'reset',generation:token,position:0,playing,initialChunks,initialEnded:result.initialEnded===true},transfer);
-   this.emit({...result.metadata,title:result.metadata.title||track.name,status:playing?'playing':autoplay?'paused':'ready',position:0,error:null,sampleRate:this.context.sampleRate,outputBits:32,renderCPU:0});
-   if(!playing)void this.context.suspend();return this.state;
+   this.node.port.postMessage({type:'reset',generation:token,position,playing,initialChunks,initialEnded:startPosition===0&&result.initialEnded===true},transfer);
+   this.emit({...result.metadata,title:result.metadata.title||track.name,status:playing?'playing':autoplay?'paused':'ready',position,error:null,sampleRate:this.context.sampleRate,outputBits:32,renderCPU:0});
+   if(!playing)this.suspendOutput();return this.state;
   }catch(error){if(token===undefined||token===this.generation){this.abort?.abort();this.fail(error);this.releaseAudio();}throw error;}
  }
  async play(value){
@@ -205,13 +281,15 @@ export class ModPlugAudio {
  }
  async resume(){
   if(!this.loaded)return this.play(this.current.trackId);this.wantPlaying=true;
-  try{await this.initialize(true);if(this.disposed||!this.wantPlaying)return this.state;this.clearStart();this.node.port.postMessage({type:'resume'});this.emit({status:'playing',audioStarted:false,error:null});return this.state;}catch(error){this.fail(error);throw error;}
+  if(this.context?.state==='closed')return this.restartOutput();
+  const generation=this.generation;
+  try{await this.initialize(true);if(this.disposed||generation!==this.generation||!this.wantPlaying)return this.state;this.clearStart();this.node.port.postMessage({type:'resume'});this.emit({status:'playing',audioStarted:false,error:null});return this.state;}catch(error){if(generation===this.generation)this.fail(error);throw error;}
  }
- pause(){this.wantPlaying=false;this.clearStart();this.node?.port.postMessage({type:'pause'});if(this.loaded)this.emit({status:'paused',audioStarted:false,renderCPU:0});if(this.context)void this.context.suspend();}
+ pause(){this.wantPlaying=false;this.wakeRequest=null;this.clearOutputCheck();this.clearStart();this.node?.port.postMessage({type:'pause'});if(this.loaded)this.emit({status:'paused',audioStarted:false,renderCPU:0});this.suspendOutput();}
  stop(){
   this.wantPlaying=false;this.replace();this.loaded=false;this.prefetch(null);
   if(this.worker)this.worker.postMessage({type:'stop',generation:this.generation});
-  if(this.context)void this.context.suspend();this.emit({status:'stopped',position:0,order:0,pattern:0,row:0,error:null,renderCPU:0,activeChannels:0});
+  this.wakeRequest=null;this.suspendOutput();this.emit({status:'stopped',position:0,order:0,pattern:0,row:0,error:null,renderCPU:0,activeChannels:0});
  }
  async seek(seconds){
   if(!this.loaded)return this.state;const token=this.replace();this.emit({audioStarted:false,renderCPU:0});
@@ -241,9 +319,10 @@ export class ModPlugAudio {
   }return {left,right};
  }
  releaseAudio(){
+  this.clearOutputCheck();this.wakeRequest=null;this.outputInterrupted=false;
   this.clearStart();this.loaded=false;this.preparing=null;this.preparedId=null;this.rejectRequests();this.worker?.terminate();this.node?.disconnect();this.mixer?.dispose();this.mixer=null;this.gain?.disconnect();this.splitter?.disconnect();this.analysers?.forEach(a=>a.disconnect());
   const context=this.context;this.context=this.worker=this.node=this.gain=this.splitter=this.analysers=this.initializing=null;
-  if(context&&context.state!=='closed')void context.close().catch(()=>{});
+  if(context){context.onstatechange=null;if(context.state!=='closed')void context.close().catch(()=>{});}
  }
  dispose(){
   if(this.disposed)return;this.stop();this.prefetch(null);this.buffers.clear();this.disposed=true;this.releaseAudio();

@@ -18,9 +18,13 @@ Click the account picture to enter the desktop. Start with **Start → All Progr
 
 Open **My Documents** and double-click one of the fictional text files. Then open **Task Manager** from the desktop to see the program that opened it. Switch away and back with the taskbar. The desktop applications and the historical clients see the same simulated machine within that project.
 
+Use the arrow keys to select items in a folder or rows in Task Manager. Type the beginning of a name to jump to it, such as `exp` for `explorer.exe` on the **Processes** tab. Press the same initial repeatedly to cycle through matching names.
+
 ## End a scenario or start over
 
 Use **Stop Infection** at the bottom right during a Bonus scenario. **Revert Action** appears for supported disruptive actions in a project. These controls sit outside the affected desktop, so you can still reach them during effects such as a mouse swap or a simulated disk failure.
+
+If you end `explorer.exe` in Task Manager, the desktop icons, folder windows and taskbar disappear. Other programs keep running. Click **Launch Explorer** at the bottom right to bring the desktop and taskbar back.
 
 To start a project from a clean environment, use **Power → Reset Environment** and confirm. This discards changes to that project’s virtual environment. For a temporary visit, use a separate browser profile or private window. A normal page reload restores the saved session. Camera and microphone access are optional.
 

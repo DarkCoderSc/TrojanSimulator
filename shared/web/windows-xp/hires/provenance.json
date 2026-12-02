@@ -241,6 +241,14 @@
       "height": 1024,
       "sha256": "e175c29f71b4567b56275dadd0fbb42b473792338647b1248e4bdb44aed9d347",
       "bytes": 256284
+    },
+    {
+      "source": "Power.png",
+      "asset": "power.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "b90458527866822665fde91256f2b2256a14518aae25b69d2321c97040ed7244",
+      "bytes": 159328
     }
   ]
 }

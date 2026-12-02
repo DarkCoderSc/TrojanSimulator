@@ -8,7 +8,7 @@ export function pluginFilePicker(wm,fileSystem,plugins,accept,parent='editor',re
  const w=wm.open({id:'virtual-plugin-picker',title:'Open',width:508,height:346,parent,minimize:false,className:'xp-dialog'});
  let selected=null;
  const installed=new Set(plugins.filter((_,index)=>index!==replaceIndex).map(file=>file.name.toLowerCase()));
- const location=place(el('input',{'aria-label':'Look in',readOnly:true,value:'SubSeven 2.2\\plugins',title:PLUGINS_PATH}),70,32,423,22);
+ const location=place(el('input',{'aria-label':'Look in',readOnly:true,value:'SubSeven 2.2\\plugins','data-hint':PLUGINS_PATH}),70,32,423,22);
  const list=place(el('div',{class:'xp-files details',role:'listbox','aria-label':'SubSeven plugins'}),6,63,487,178);
  const name=place(el('input',{'aria-label':'File name',readOnly:true}),95,253,300,21);
  const error=place(el('div',{role:'alert',class:'server-save-error'}),10,311,482,28);

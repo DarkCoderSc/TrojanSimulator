@@ -27,6 +27,7 @@ export function createSessionStore(project,{storage=()=>localStorage,onError=()=
     failed=false;return true;
    }catch{problem('The browser could not save this session. Your current desktop is still available; free some site storage before refreshing.');return false;}
   },
+  checkCurrent(){try{if(!foreign&&storage().getItem(key)!==last)conflict();}catch{}},
   changedElsewhere(event){if(event.key===null||(event.key===key&&event.newValue!==last))conflict();},
   get writable(){return !foreign;}
  };

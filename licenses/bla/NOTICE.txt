@@ -1,0 +1,31 @@
+BLA.HTM — SOURCE AND ARTWORK
+
+The supplied bla.zip contains a French prank page signed “gegeweb60”.
+The simulation retains the French text, the original looping hamster GIF
+and WAV, and supplies an English translation. No license was included in
+the archive. The simulator does not claim ownership of the original page,
+animation or recording.
+
+Source archive (SHA-256):
+df1ef9c7e248f8b1a732023da72924747493c8550edb5b4fc45a2be385fe18c0  bla.zip
+
+Reference documents (SHA-256):
+8acd7d1ad56ec57a1a74ea12bc01ccfabb28ed8cc967c0e20f41afb9b21773d7  bla/index.html
+eacae5bd22f3fe9f26d175db9087e47f6aed988db2d779e650d128017857fd6b  bla/assets/stylef.css
+
+Unmodified presentation assets in shared/web/bonus/bla/ (SHA-256):
+f8332a30222093f772faced419a5c6eb7727fe924b65ef41c581ce2ffd8361a9  hamster.gif
+bea5088a9e748cdde53427e947f29ce3fc12152a3af315e60b94e9f10aa50387  hamster.wav
+
+The animation appeared twice in the source, as hamster62.gif and
+hamster62(1).gif. Both copies have identical bytes. The recording came
+from bla/assets/hamster.wav.
+
+The bla.png launch icon pairs the supplied high-resolution Windows XP
+HTML.png document icon with one hamster from the animation's first frame.
+The XP design is attributed to Microsoft. See the accompanying
+licenses/microsoft-windows-xp/NOTICE.txt. No additional artwork license
+was supplied.
+
+a7b8d5f2bba9a818eec3826a7f014c1e4cec3cfc82f38b9c72f497e2aaf69a13  HTML.png (source)
+4feca3c7378167915635f6e8875987300a3bce014972a135dbeb5687e408ed83  bla.png (composite)

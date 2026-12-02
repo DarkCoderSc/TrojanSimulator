@@ -37,7 +37,7 @@ export class FormatSimulation{
   move(false);lane.append(cancel);
   w.content.append(el('img',{class:'format-animation',src:'/shared/bonus/format/assets/delete.gif',alt:'Files being deleted',draggable:false}),path,progress,lane);
   this.timeline=new FormatTimeline({plan:formatPlan(session.entries()),icons:session.iconIds(),erase:entry=>session.erase(entry),eraseFolders:entries=>session.eraseFolders(entries),eraseIcon:id=>session.eraseIcon(id),
-   onFile:(entry,index,total)=>{const current=entry.kind==='shell'?entry.name:entry.path,contentWidth=path.clientWidth||Math.min(272,width-30);path.textContent=abbreviateFormatPath(current,Math.max(16,Math.floor(contentWidth/6)));path.title=current;const percent=index===total?100:Math.min(99,Math.floor(index/Math.max(1,total)*100));bar.style.width=percent+'%';progress.setAttribute('aria-valuenow',percent);},
+   onFile:(entry,index,total)=>{const current=entry.kind==='shell'?entry.name:entry.path,contentWidth=path.clientWidth||Math.min(272,width-30);path.textContent=abbreviateFormatPath(current,Math.max(16,Math.floor(contentWidth/6)));path.dataset.hint=current;const percent=index===total?100:Math.min(99,Math.floor(index/Math.max(1,total)*100));bar.style.width=percent+'%';progress.setAttribute('aria-valuenow',percent);},
    onPhase:phase=>{w.node.dataset.phase=phase;
     if(phase==='taskbar'){session.closeApplications();session.removeTaskbar();}
     if(phase==='wallpaper')session.removeWallpaper();

@@ -1,3 +1,4 @@
+import {focusSimulatedControl} from '/shared/desktop-menu.js';
 import {el} from '/shared/dom.js';
 import {Notepad} from '/shared/notepad.js';
 import {WordPad} from '/shared/wordpad.js';
@@ -9,7 +10,7 @@ import {createCaptureStore} from './capture-store.js';
 import {DOCUMENTS_PATH,DESKTOP_PATH} from '../filesystem/model.js';
 
 const base='/shared/windows-xp/hires/',id='shared-documents';
-export function createDocuments({wm,captureScope='default',isWritable=()=>true,captureStore=createCaptureStore({scope:captureScope,isWritable}),openWave=null}){
+export function createDocuments({wm,onExplore=()=>{},captureScope='default',isWritable=()=>true,captureStore=createCaptureStore({scope:captureScope,isWritable}),openWave=null}){
  const model=createDocumentLibrary(),entry={id,name:'My Documents',file:'Personal documents',directory:true,desktopPath:'C:\\Documents and Settings\\Administrator\\My Documents',icon:base+'my-documents.png',desktopCell:{column:0,row:0}};
  const initialFiles=model.snapshot();
  let legacyFolder='root',onLocked=()=>{},fileSystem,nextWindow=1;
@@ -82,6 +83,7 @@ export function createDocuments({wm,captureScope='default',isWritable=()=>true,c
   w.disposers??=[];w.disposers.push(unsubscribe);
  };
  const launch=({restoring=false,target='root',windowId}={})=>{
+  onExplore();
   void loadCaptures().catch(()=>{});
   const instanceId=explorerId(windowId)?windowId:allocateId();
   if(wm.windows.has(instanceId)){wm.restore(instanceId);return wm.windows.get(instanceId);}
@@ -101,8 +103,7 @@ export function createDocuments({wm,captureScope='default',isWritable=()=>true,c
    wm.setTitle(w.id,current.name);
    address.textContent=current.path?.slice((data.folders.find(f=>f.id==='root')?.path||'').length)?'My Documents'+current.path.slice(data.folders.find(f=>f.id==='root').path.length):'My Documents'+(folder==='root'?'':'\\'+current.name);
    list.replaceChildren(...folders.map(f=>item(f.name,base+'folder.png','File Folder',()=>navigation.visit(f.id),f.id)),...files.map(f=>item(data.displayName(f),icon(f),f.locked?'WNCRY File':f.image?(/\.gif$/i.test(f.name)?'GIF image':/\.png$/i.test(f.name)?'PNG image':'JPEG image'):Math.max(1,Math.ceil(f.size/1024))+' KB',()=>openFile(f),f.id)));
-   selection.reconcile(folder);
-   if(focus)[...list.children].find(n=>n.dataset.file===focus)?.focus();
+   selection.reconcile(folder,focus);
    status.textContent=(folders.length+files.length)+' objects'+(model.lockedCount?' · '+model.lockedCount+' files renamed by WannaCry':'');
   };
   w.content.append(navigation.node,el('div',{class:'bonus-address'},el('span',{text:'Address'}),el('div',{},el('img',{src:base+'my-documents.png',alt:''}),address)),
@@ -117,7 +118,8 @@ export function createDocuments({wm,captureScope='default',isWritable=()=>true,c
   const bind=()=>{unsubscribe();unsubscribe=(fileSystem||model).subscribe(render);render();};
   explorers.set(instanceId,{navigation,bind});
   w.disposers=[()=>unsubscribe(),navigation.dispose,selection.dispose,()=>explorers.delete(instanceId)];
-  bind();if(destination!=='root')navigation.visit(destination);return w;
+  bind();if(destination!=='root')navigation.visit(destination);
+  if(!restoring)focusSimulatedControl(list,wm.stage);return w;
  };
  return {entry,model,launch,ready,openPictures:()=>launch({target:'pictures'}),
   openDownloads:()=>{const target=library().folders.find(f=>f.parent==='root'&&f.name.toLowerCase()==='downloads');return target?launch({target:target.id}):launch();},

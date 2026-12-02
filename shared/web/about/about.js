@@ -74,5 +74,5 @@ export function createAbout({wm}){
   w.node.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();wm.close(id);}});
   ok.focus();
  };
- return {entry,launch,pauseMusic:()=>{if(activeMusic){activeMusic.pause();wm.changed();}},reset:()=>wm.close(id)};
+ return {entry,launch,recoverAudio:()=>activeMusic?.recover(),pauseMusic:()=>{if(activeMusic){activeMusic.pause();wm.changed();}},reset:()=>wm.close(id)};
 }

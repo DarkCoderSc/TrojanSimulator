@@ -49,11 +49,6 @@
  --control-glyph:var(--chrome-control-glyph-inactive);--close-glyph:var(--chrome-close-glyph-inactive);
 }
 [data-desktop-theme] .xp-dialog .window-content{inset:0 4px 4px}
-/* Rolled-up windows hide the content node that normally paints this edge. */
-[data-desktop-theme]:not([data-desktop-theme=classic]) .xp-dialog.rolled-up:after{
- content:'';position:absolute;left:0;right:0;bottom:0;height:4px;
- background:var(--frame-bottom);pointer-events:none;z-index:12;
-}
 /* Meet the side rails at 45 degrees, instead of stacking three gradients at
    the bottom corners. Content is inset four pixels, so this paint stays on
    the frame. Keeping it here leaves the window's modal-blocking overlay free. */

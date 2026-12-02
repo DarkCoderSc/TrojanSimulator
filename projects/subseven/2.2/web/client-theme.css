@@ -114,9 +114,6 @@
 .vcl-flat-combo-popup{background:var(--sub7-input,#000);color:var(--sub7-input-text,#fff);border-color:var(--sub7-border,#808080);scrollbar-color:var(--sub7-border,#808080) var(--sub7-input,#000)}
 .vcl-flat-combo-popup .vcl-flat-combo-option.active{background:var(--sub7-focus,#004080);color:var(--sub7-input-text,#fff)}
 .vcl-flat-combo-popup .vcl-flat-combo-option[aria-disabled=true]{color:var(--sub7-disabled,#808080)}
-.sub7-hint{background:var(--sub7-menu,#000);color:var(--sub7-menu-text,#fff);border-color:var(--sub7-border,#808080)}
-.sub7-hint-pointer{background:var(--sub7-title,#8080ff)}
-.sub7-hint-pointer:before{background:var(--sub7-title-text,#fff)}
 
 /* DFM panels whose original resting fill is blue. */
 .sub7-window[data-form=es] :is(.vcl-panel,[data-control=Label2]){background:var(--sub7-panel,#004080)}
@@ -172,7 +169,7 @@
  background:var(--sub7-chrome,#004080);color:var(--sub7-chrome-text,#fff);
 }
 .sub7-window :is([data-sub7-surface=chrome],.capture-toolbar,.capture-settings,.webcam-toolbar) :is(.vcl-label,.vcl-check) {color:var(--sub7-chrome-text,#fff)}
-.retro-window.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal):not(.client-matrix-chat)) :is([data-sub7-surface=results],.webcam-pane,.webcam-video) {
+.retro-window.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal):not(.client-matrix-chat)) :is([data-sub7-surface=results],.webcam-pane) {
  background:var(--sub7-list,#004080);color:var(--sub7-list-text,#fff);
 }
 .retro-window.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal):not(.client-matrix-chat)) :is([data-sub7-surface=status],.client-status>span) {

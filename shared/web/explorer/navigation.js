@@ -27,8 +27,8 @@ export function createExplorerNavigation({initialFolder,getFolder,onNavigate}){
   if(visits.length!==history.visits.length){const before=history.visits.slice(0,history.index+1).filter(folder=>getFolder(folder)).length;history.visits=visits.length?visits:[initialFolder];history.index=Math.max(0,before-1);if(current&&getFolder(current))history.index=Math.max(0,history.visits.lastIndexOf(current,history.index));}
   back.button.disabled=back.menu.disabled=!history.canBack;
   forward.button.disabled=forward.menu.disabled=!history.canForward;
-  back.button.title=history.canBack?'Back to '+getFolder(history.visits[history.index-1]).name:'Back';
-  forward.button.title=history.canForward?'Forward to '+getFolder(history.visits[history.index+1]).name:'Forward';
+  back.button.dataset.hint=history.canBack?'Back to '+getFolder(history.visits[history.index-1]).name:'Back';
+  forward.button.dataset.hint=history.canForward?'Forward to '+getFolder(history.visits[history.index+1]).name:'Forward';
  };
  const keydown=event=>{
   if(!event.altKey||event.ctrlKey||event.metaKey)return;

@@ -14,7 +14,7 @@ export class ClientWeb {
  attach(view){
   if(view.name!=='WebDownload')return;
   for(const [key,value,label]of [['wd_url',WEB_DEMO.url,'Download URL'],['wd_file',WEB_DEMO.destination,'Destination file']]){
-   const field=view.values.get(key);field.value=value;field.readOnly=true;field.setAttribute('aria-label',label);field.title=value;
+   const field=view.values.get(key);field.value=value;field.readOnly=true;field.setAttribute('aria-label',label);field.dataset.hint=value;
   }
  }
  run(action){

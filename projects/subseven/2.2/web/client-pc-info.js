@@ -42,7 +42,7 @@ export class ClientPCInfo {
    // Preserve the simulated traffic without recording the real coordinates in
    // the sniffer, console, or saved session. Only the visible status uses them.
    client.wireReply(status);client.log(status,false);
-   if(location&&client.shortStatus){client.shortStatus.textContent=location;client.shortStatus.title=location;}
+   if(location&&client.shortStatus){client.shortStatus.textContent=location;client.shortStatus.dataset.hint=location;}
    client.wm.changed();
   };
   if(client.wireCommand('GetHomeInfo')===false)return;client.log('requesting browser location...',false);
@@ -54,7 +54,7 @@ export class ClientPCInfo {
    },error=>finish(homeLocationError(error)),{enableHighAccuracy:false,timeout:10000,maximumAge:0});
   }catch(error){finish(homeLocationError({code:error?.name==='SecurityError'?1:2}));}
  }
- cancelHome(){this.homeRequest=null;if(this.client.shortStatus)this.client.shortStatus.title='';}
+ cancelHome(){this.homeRequest=null;if(this.client.shortStatus)this.client.shortStatus.dataset.hint='';}
  snapshot(){return {uptime:Math.max(0,Math.min(365*86400000,this.realNow()-this.startedAt))};}
  restore(saved){this.cancelHome();const uptime=saved?.uptime;this.startedAt=this.realNow()-(Number.isFinite(uptime)?Math.max(0,Math.min(365*86400000,uptime)):0);}
 }

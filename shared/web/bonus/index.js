@@ -1,5 +1,7 @@
 import {el} from '/shared/dom.js';
 import {BlasterSimulation} from './blaster.js';
+import {createBlaBonus,blaChooserId} from './bla/bonus.js';
+import {BLA_ICON} from './bla/content.js';
 import {TwitchBoosterSimulation} from './twitch-booster/twitch-booster.js';
 import {WannaCrySimulation} from './wannacry/wannacry.js';
 import {FormatSimulation} from './format/format.js';
@@ -12,10 +14,11 @@ const simulations=[{id:'format',name:'Format 1.0',file:'Format.exe',processName:
  {id:'blaster',name:'Blaster Worm',file:'msblast.exe',processName:'msblast.exe',memory:2048,
  icon:'/shared/bonus/assets/blaster.svg',create:context=>new BlasterSimulation(context)},
  {id:'wannacry',name:'WannaCry',file:'Wana Decrypt0r 2.0',processName:'WanaDecryptor.exe',memory:18600,icon:'/shared/bonus/assets/wannacry-exe.svg',create:context=>new WannaCrySimulation(context)},
- {id:'twitch-booster',name:'Twitch Booster',file:'Twitch Booster.exe',processName:'Twitch Booster.exe',memory:14560,icon:'/shared/bonus/assets/twitch-booster-exe.svg',create:context=>new TwitchBoosterSimulation(context)}];
+ {id:'twitch-booster',name:'Twitch Booster',file:'Twitch Booster.exe',processName:'Twitch Booster.exe',memory:14560,icon:'/shared/bonus/assets/twitch-booster-exe.svg',create:context=>new TwitchBoosterSimulation(context)},
+ {id:'bla',name:'bla.htm',file:'bla.htm',description:'Dancing hamster hoax',icon:BLA_ICON,create:createBlaBonus}];
 const folderId='shared-bonus-folder';
 
-export function createBonus({wm,tray,prepareSound,onShutdown,onRestart,onMusicStart,documents,addProgram,removeProgram,getFormatSession=()=>null,onProcessChange=()=>{},recovery={}}) {
+export function createBonus({wm,browser,tray,prepareSound,onShutdown,onRestart,onMusicStart,documents,onExplore=()=>{},addProgram,removeProgram,getFormatSession=()=>null,onProcessChange=()=>{},recovery={}}) {
  const entry={id:'shared-bonus',name:'Bonus',file:'Shared simulations',directory:true,icon:'/shared/windows-xp/hires/folder.png',desktopCell:{column:0,row:3}};
  const statuses=new Map();let nextWindow=1,controls=null,stopButton=null,stopping=false,stopPromise=null,optionsMenu=null,optionsSignature='';
  const host=wm.stage.closest('.desktop-shell')||wm.stage;
@@ -58,8 +61,11 @@ export function createBonus({wm,tray,prepareSound,onShutdown,onRestart,onMusicSt
  const syncStop=()=>{
   const infected=[...apps.values()].some(app=>app.running)||getFormatSession()?.active;
   const active=infected||recovery.active?.();
-  if(active||stopping){
-   if(!stopButton){controls=createEffectControls({onStop:stopAll,onOptions:openOptions});stopButton=controls.stop;host.append(controls.node);}
+  const explorerStopped=recovery.explorerStopped?.()===true;
+  if(active||stopping||explorerStopped){
+   if(!stopButton){controls=createEffectControls({onStop:stopAll,onOptions:openOptions,onLaunchExplorer:recovery.launchExplorer});stopButton=controls.stop;host.append(controls.node);}
+   controls.explorer.hidden=!explorerStopped;controls.explorer.disabled=!!optionsBlocked();
+   stopButton.hidden=!active&&!stopping;
    stopButton.setLabel(infected?'Stop Infection':'Revert Action');
    stopButton.setBusy(stopping||apps.get('format').restoring===true);
    syncOptions();
@@ -92,17 +98,18 @@ export function createBonus({wm,tray,prepareSound,onShutdown,onRestart,onMusicSt
   syncStop();
   onProcessChange();
  };
- const apps=new Map(simulations.map(item=>[item.id,item.create({wm,tray,prepareSound,onShutdown,onRestart,onMusicStart,onChange,documents,addProgram,removeProgram,getFormatSession})]));
+ const apps=new Map(simulations.map(item=>[item.id,item.create({wm,browser,tray,prepareSound,onShutdown,onRestart,onMusicStart,onChange,documents,addProgram,removeProgram,getFormatSession})]));
  const launch=({windowId}={})=>{
+  onExplore();
   const instanceId=explorerId(windowId)?windowId:allocateId();
   if(wm.windows.has(instanceId)){wm.restore(instanceId);return wm.windows.get(instanceId);}
   const w=wm.open({id:instanceId,title:'Bonus',width:420,height:270,minWidth:300,minHeight:180,
    className:'xp-dialog bonus-folder',processId:'explorer',processName:'explorer.exe',icon:entry.icon,captionIcon:'/shared/windows-xp/hires/folder.png',resizable:true,maximize:true,
    onClose:()=>statuses.delete(instanceId)});
   const items=el('div',{class:'bonus-items','aria-label':'Shared simulations'},...simulations.map(item=>el('button',{
-   class:'bonus-item','data-file':item.id,'aria-label':item.processName+' ('+item.name+')',ondblclick:()=>apps.get(item.id).launch(),
+   class:'bonus-item','data-file':item.id,'aria-label':(item.processName||item.file)+' ('+(item.description||item.name)+')',ondblclick:()=>apps.get(item.id).launch(),
    onkeydown:event=>{if(event.key==='Enter'&&!event.repeat){event.preventDefault();apps.get(item.id).launch();}}},
-   el('img',{src:item.icon,alt:'',draggable:false}),el('span',{},el('strong',{text:item.processName}),el('small',{text:item.name})))));
+   el('img',{src:item.icon,alt:'',draggable:false}),el('span',{},el('strong',{text:item.processName||item.file}),el('small',{text:item.description||item.name})))));
   const selection=createExplorerSelection(items);selection.reconcile(folderId);
   const status=el('div',{class:'bonus-status',role:'status'});statuses.set(instanceId,status);
   (w.disposers??=[]).push(()=>statuses.delete(instanceId),selection.dispose);
@@ -111,12 +118,13 @@ export function createBonus({wm,tray,prepareSound,onShutdown,onRestart,onMusicSt
   w.node.addEventListener('keydown',event=>{if(event.ctrlKey&&!event.altKey&&!event.metaKey&&event.key.toLowerCase()==='n'){event.preventDefault();event.stopPropagation();if(!event.repeat)launch();}});
   onChange();items.querySelector('button')?.focus();return w;
  };
- return {entry,launch,menuItems:simulations.map(item=>({...item,launch:()=>apps.get(item.id).launch()})),files:simulations.map(item=>({name:item.processName,icon:item.icon})),processes:()=>simulations.filter(item=>apps.get(item.id).running).map(item=>({id:'shared-bonus-'+item.id,
+ return {entry,launch,launchFile:id=>apps.get(id)?.launch(),menuItems:simulations.map(item=>({...item,launch:()=>apps.get(item.id).launch()})),files:simulations.map(item=>({name:item.processName||item.file,bonusId:item.id,executable:!!item.processName,icon:item.icon})),processes:()=>simulations.filter(item=>item.processName&&apps.get(item.id).running).map(item=>({id:'shared-bonus-'+item.id,
   name:item.processName,memory:item.memory,user:item.user,protected:item.protected,stop:()=>apps.get(item.id).reset()})),
-  snapshot:()=>Object.fromEntries([...apps].map(([id,app])=>[id,app.snapshot()])),
-  restore(saved={}){for(const [id,app]of apps)if(saved[id]&&typeof saved[id]==='object')app.restore(saved[id]);},
-  restoreWindow(saved){if(explorerId(saved.id))launch({windowId:saved.id});else if(saved.id.startsWith('shared-bonus-twitch-booster-'))apps.get('twitch-booster').restoreWindow(saved);else apps.get('wannacry').restoreWindow(saved);},
+  snapshot:()=>Object.fromEntries([...apps].filter(([,app])=>app.snapshot).map(([id,app])=>[id,app.snapshot()])),
+  restore(saved={}){for(const [id,app]of apps)if(saved[id]&&typeof saved[id]==='object')app.restore?.(saved[id]);},
+  restoreWindow(saved){if(explorerId(saved.id))launch({windowId:saved.id});else if(saved.id===blaChooserId)apps.get('bla').launch();else if(saved.id.startsWith('shared-bonus-twitch-booster-'))apps.get('twitch-booster').restoreWindow(saved);else apps.get('wannacry').restoreWindow(saved);},
   afterRestore(){for(const app of apps.values())app.afterRestore?.();syncStop();},
+  recoverAudio(reason){apps.get('twitch-booster').recoverAudio(reason);},
   suspend(){for(const app of apps.values())app.suspend?.();},
   resume(){for(const app of apps.values())app.resume?.();},
   cancelFormat:()=>apps.get('format').cancel(),stopAll,refreshRecovery:syncStop,

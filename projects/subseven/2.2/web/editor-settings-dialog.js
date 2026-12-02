@@ -7,7 +7,7 @@ export function editorSettingsDialog(editor,mode){
  const {wm,fileSystem:fs}=editor,save=mode==='save';
  const w=wm.open({id:'editor-settings-file',title:save?'Save Settings As':'Load Settings',width:508,height:330,parent:'editor',minimize:false,className:'xp-dialog'});
  w.sessionRecipe={type:'editor-settings-file',mode};
- const location=place(el('input',{value:'SubSeven 2.2',readOnly:true,title:SUBSEVEN_FOLDER_PATH,'aria-label':save?'Save in':'Look in'}),70,32,423,22);
+ const location=place(el('input',{value:'SubSeven 2.2',readOnly:true,'data-hint':SUBSEVEN_FOLDER_PATH,'aria-label':save?'Save in':'Look in'}),70,32,423,22);
  const list=place(el('div',{class:'xp-files details',role:'listbox','aria-label':'Saved settings'}),6,63,487,166);
  const name=place(el('input',{value:save?'my settings.s7p':'','aria-label':'File name'}),95,241,300,21);
  const error=place(el('div',{role:'alert',class:'server-save-error'}),10,297,482,28);

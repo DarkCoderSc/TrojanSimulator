@@ -92,13 +92,19 @@ export class TwitchBoosterSimulation{
   if(!restoring)this.activate();this.onChange();
  }
  activate(){
-  this.removeAudioGestures?.();
-  const resume=event=>{if(event.isTrusted){this.voice.resume();this.music.resume();this.error.prepare();this.prepareSound();}};
-  // Register before the lock: restored audio can also need a gesture while the
-  // greeting is still playing and the desktop is completely interactive.
-  for(const type of ['pointerdown','keydown'])window.addEventListener(type,resume,true);
-  this.removeAudioGestures=()=>{for(const type of ['pointerdown','keydown'])window.removeEventListener(type,resume,true);};
   clearInterval(this.timer);this.timer=setInterval(()=>this.tick(),50);
+ }
+ recoverAudio(reason){
+  if(this.suspended||this.pendingRestore||this.model.startedAt===null)return;
+  const {phase}=this.model,sound=phase==='voice'?this.voice:this.music;
+  // An OS interruption also affects the pending greeting and payload cues.
+  // Reuse the prepared context on return, even before either cue has started.
+  this.error.prepare();
+  if(phase!=='voice'&&phase!=='payload')return;
+  if(sound.snapshot().status==='unavailable'){
+   const offset=Math.max(0,(this.model.elapsed(Date.now())-(phase==='voice'?VOICE_MS:this.model.payloadAt))/1000);
+   sound.prepare();this.playTrack(sound,phase==='voice'?'boosterVoice':'boosterMusic',offset);
+  }else sound.resume(reason);
  }
  syncLock(){
   if(this.unlock)return;
@@ -200,7 +206,6 @@ export class TwitchBoosterSimulation{
   this.suspended=true;this.model.pause(Date.now());
   this.suspendedAudio=this.pendingRestore?.audio||{voice:this.voice.snapshot(),music:this.music.snapshot()};
   clearInterval(this.timer);clearInterval(this.spamTimer);++this.popupGeneration;
-  this.removeAudioGestures?.();this.removeAudioGestures=null;
   this.unlock?.();this.unlock=null;
   for(const sound of [...Object.values(this.voices),this.music,this.error])sound.stop();
  }
@@ -218,7 +223,6 @@ export class TwitchBoosterSimulation{
   clearInterval(this.timer);clearInterval(this.spamTimer);++this.popupGeneration;this.model.reset();this.requesting=false;this.pendingRestore=null;
   this.cascadeShown=0;this.legacyCascade=false;this.legacyCascadeCount=0;this.suspended=false;this.suspendedAudio=null;
   this.removeBanner?.();this.removeBanner=null;this.bannerDismissed=false;
-  this.removeAudioGestures?.();this.removeAudioGestures=null;
   for(const sound of [...Object.values(this.voices),this.music,this.error])sound.stop();
   this.stopMelter?.();this.stopMelter=null;this.removeTray?.();this.removeTray=null;
   this.wm.stage.classList.remove('twitch-melting');

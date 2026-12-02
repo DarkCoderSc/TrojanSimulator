@@ -18,7 +18,6 @@
 :root[data-desktop-theme] .icq-signin .system-button.close:after{transform:rotate(-45deg)}
 :root[data-desktop-theme] .icq-signin .system-button.minimize:before{content:'';position:absolute;left:3px;top:7px;bottom:auto;width:5px;height:1px;background:#567339;transform:none}
 :root[data-desktop-theme] .icq-signin .system-button.minimize:after{display:none}
-:root[data-desktop-theme] .icq-signin.rolled-up{height:39px!important}
 .icq-tabs{position:absolute;top:27px;left:8px;right:20px;height:25px;border-bottom:1px dotted #c5d9c8;display:flex;align-items:center;color:#24787e;font:10px/15px Arial,sans-serif;gap:0}
 .icq-tab-main{width:58px;padding-left:0}
 .icq-tab-contacts{padding-left:4px;border-left:1px solid #bfd8be;height:12px;line-height:12px}

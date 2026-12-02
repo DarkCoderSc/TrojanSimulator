@@ -72,13 +72,43 @@ export function setSimulatedPassword(input, enabled = true) {
   if (key === 'y' || event.shiftKey) history(redo, undo); else history(undo, redo);
  });
  for (const type of ['copy', 'cut']) listen(type, event => event.preventDefault());
- maskedFields.set(input, {release() {
+ maskedFields.set(input, {restoreDisplay() {
+  if (native.get.call(input) !== bullets(value.length)) paint();
+ }, release() {
   controller.abort();
   delete input.value;
   delete input.dataset.simulatedPassword;
   input.value = value;
   maskedFields.delete(input);
  }});
+}
+
+// WebKit can reset autocomplete-off controls just after pageshow, even though
+// the rest of the virtual desktop survived in the back/forward cache.
+export function retainDesktopInputs(doc) {
+ const repairs = [];
+ for (const input of doc.querySelectorAll('input[autocomplete="off"]')) {
+  const mask = maskedFields.get(input);
+  const type = input.type;
+  if (mask) {
+   repairs.push(() => { if (input.isConnected && maskedFields.get(input) === mask) mask.restoreDisplay(); });
+  } else if (type === 'checkbox' || type === 'radio') {
+   const checked = input.checked;
+   repairs.push(() => {
+    if (input.isConnected && input.type === type && input.checked === input.defaultChecked && input.checked !== checked) input.checked = checked;
+   });
+  } else if (['text', 'search', 'url', 'tel', 'email', 'number'].includes(type)) {
+   const value = input.value;
+   const selection = input.selectionStart != null
+    ? [input.selectionStart, input.selectionEnd, input.selectionDirection] : null;
+   repairs.push(() => {
+    if (!input.isConnected || input.type !== type || maskedFields.has(input) || input.value === value || (input.value !== input.defaultValue && input.value !== '')) return;
+    input.value = value;
+    if (selection) input.setSelectionRange(...selection);
+   });
+  }
+ }
+ return () => { for (const repair of repairs) repair(); };
 }
 
 export function el(tag,attrs={},...children){

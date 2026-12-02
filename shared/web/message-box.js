@@ -43,6 +43,7 @@ export function showMessageBox(wm,{id,title='',message='',kind='info',buttons=['
  // use the system symbol for their kind, including restored project dialogs.
  const symbol=MESSAGE_BOX_ICONS[kind];
  w.sessionRecipe={type:'message',title,message,kind,buttons:labels,footer,width:requestedWidth,icon:options.icon,captionIcon:options.captionIcon,
+  processId:options.processId==='explorer'?'explorer':undefined,
   contentTheme:options.contentTheme==='classic'?'classic':undefined,modalScope:options.modalScope==='application'?'application':undefined};
  const body=el('div',{class:'shared-message-body'});
  if(symbol)body.append(el('img',{src:symbol,alt:kind,draggable:false}));

@@ -55,6 +55,7 @@ import {createFormatSession} from './format-session.js';
 import {createProjectSwitcher} from './project-switcher.js';
 import {installHostHelp} from './host-help.js';
 import {installFullscreenToolbar} from './fullscreen-toolbar.js';
+import {watchDesktopPage} from './desktop-lifecycle.js';
 
 const renderKey='trojan-simulator-render-mode-v1',themeKey='trojan-simulator-desktop-theme-v1';
 const sourceCodeUrl='https://github.com/DarkCoderSc/TrojanSimulator';
@@ -114,11 +115,11 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
  let refreshRecovery=()=>{};
  const effects=createDesktopEffects({shell,getTheme:()=>theme.value,setTheme:value=>{theme.value=value;applyTheme();},onChange:()=>refreshRecovery()});
  const store=createSessionStore(projectId,{onError:notify}),savedSession=store.read();
- let saving=false,disposed=false,saveTimer,soundRecorder;
+ let saving=false,disposed=false,historyCached=false,saveTimer,soundRecorder;
  const power=createDesktopPower({machine,viewport,taskbar,
   onRestart:()=>{mark.hidden=false;notifications.resume();bonus.resume();criticalShutdown.resume();session.resume?.();soundRecorder?.resume();balloons.prepareSound();launchStartupFiles(startup,{fileSystem,servers});flush();},
   onResume:()=>{notifications.resume();bonus.resume();criticalShutdown.resume();session.resume?.();soundRecorder?.resume();bonus.afterRestore();flush();},
-  onShutdown:()=>performPower('shutdown'),onChange:()=>{syncMachine();if(saving&&!disposed)flush();}});
+  onShutdown:()=>performPower('shutdown'),onChange:()=>{syncMachine();refreshRecovery();if(saving&&!disposed)flush();}});
  const environment=createDesktopDisplay({machine,surface,icons,start,taskbar,clock:tray.node.querySelector('time'),sharedRecovery:true,onChange:state=>{
   if(!state.taskManagerEnabled)for(const id of ['shared-task-manager-run','shared-task-manager-confirm','shared-task-manager'])wm.close(id);
   syncMachine();resize();schedule();refreshRecovery();
@@ -128,10 +129,12 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
  const desktopServices={audio:desktopAudio,clock:desktopClock,display:environment,browser:offlineBrowser,resolution,startup,notifications,recovery:{refresh:()=>refreshRecovery()}};
  const syncMachine=()=>{const blocked=power.active||!environment.snapshot().monitorOn;viewport.inert=blocked;taskbar.inert=blocked;};
  const volumeControl=createDesktopVolume({wm,tray});
- const documents=createDocuments({wm,captureScope:projectId,isWritable:()=>store.writable&&!disposed,openWave:path=>soundRecorder.openFile(path)});
+ const launchExplorer=()=>processes?.launchExplorer();
+ const documents=createDocuments({wm,onExplore:launchExplorer,captureScope:projectId,isWritable:()=>store.writable&&!disposed,openWave:path=>soundRecorder.openFile(path)});
  desktopServices.documents=documents;
- const myComputer=createMyComputer({wm,getFileSystem:()=>fileSystem,openWave:path=>soundRecorder.openFile(path),openProgram:path=>{
+ const myComputer=createMyComputer({wm,onExplore:launchExplorer,explorerRunning:()=>processes.explorerRunning,getFileSystem:()=>fileSystem,openWave:path=>soundRecorder.openFile(path),openProgram:path=>{
   const file=fileSystem.stat(path);
+  if(file?.bonusId)return bonus.launchFile(file.bonusId);
   try{return sharedApps.has(file?.programId)?desktopServices.launchApplication(path):session?.openFile?.(path);}
   catch(error){return showMessageBox(wm,{id:'shared-application-error',title:'Windows',message:error.message,kind:'error'});}
  }});
@@ -141,7 +144,7 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
  const performPower=action=>{
   if(formatSession?.active)return;
   if(power.active)return;
-  power.prepareSound();balloons.reset();notifications.suspend();const menu=document.querySelector('.desktop-menu');if(menu&&!desktopHostControl(menu,shell))menu.dismiss();volumeControl.closePopup();
+  power.prepareSound(action);balloons.reset();notifications.suspend();const menu=document.querySelector('.desktop-menu');if(menu&&!desktopHostControl(menu,shell))menu.dismiss();volumeControl.closePopup();
   about.pauseMusic();modplug.pausePlayback();
   // Only hibernation preserves live applications. Logoff ends the user session;
   // selecting the account starts enabled startup files in a fresh session.
@@ -156,8 +159,8 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
  };
  const powerActions=Object.fromEntries(['shutdown','poweroff','hibernate','reboot','logoff'].map(action=>[action,()=>performPower(action)]));
  const shutdown=(restart=false)=>performPower(restart?'reboot':'shutdown');
- const bonus=createBonus({wm,tray,documents,getFormatSession:()=>formatSession,addProgram:p=>addProgram(p),removeProgram:id=>removeProgram(id),prepareSound:power.prepareSound,onShutdown:()=>shutdown(),onRestart:()=>shutdown(true),onMusicStart:()=>{about.pauseMusic();modplug.pausePlayback();},onProcessChange:()=>processes?.sync(),
-  recovery:{active:()=>{
+ const bonus=createBonus({wm,browser:offlineBrowser,tray,documents,onExplore:launchExplorer,getFormatSession:()=>formatSession,addProgram:p=>addProgram(p),removeProgram:id=>removeProgram(id),prepareSound:power.prepareSound,onShutdown:()=>shutdown(),onRestart:()=>shutdown(true),onMusicStart:()=>{about.pauseMusic();modplug.pausePlayback();},onProcessChange:()=>processes?.sync(),
+  recovery:{explorerStopped:()=>processes?.explorerRunning===false&&!power.active,launchExplorer,active:()=>{
    const state=environment.snapshot();
    return effects.active()||state.flipHorizontal||state.flipVertical||['icons','start','clock','taskbar','monitorOn','taskManagerEnabled'].some(key=>state[key]===false)||session?.hasDisruptiveEffects?.()===true;
   },reset:async()=>{try{await session?.recoverEffects?.();}finally{effects.reset();environment.reset();wm.changed();}}}
@@ -165,7 +168,17 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
  refreshRecovery=()=>bonus.refreshRecovery();
  const unsubscribeRecovery=wm.subscribe(refreshRecovery);
  const criticalShutdown=createCriticalShutdown({wm,prepareSound:power.prepareSound,onShutdown:()=>shutdown(true)});
- processes=new ProcessModel({windows:()=>wm.windows.values(),backgrounds:()=>[...bonus.processes(),...(servers?.processes()||[]),...(session?.processes?.()||[])],closeWindow:id=>wm.close(id),onCriticalExit:criticalShutdown.start});
+ processes=new ProcessModel({windows:()=>wm.windows.values(),backgrounds:()=>[...bonus.processes(),...(servers?.processes()||[]),...(session?.processes?.()||[])],closeWindow:id=>wm.close(id),requestClose:id=>wm.requestClose(id),onCriticalExit:criticalShutdown.start,
+  onExplorerChange:running=>{
+   machine.classList.toggle('explorer-stopped',!running);
+   start.disabled=!running;
+   if(!running){
+    const menu=document.querySelector('.desktop-menu');
+    if(menu?.menuAnchor&&(taskbar.contains(menu.menuAnchor)||icons.contains(menu.menuAnchor)||!menu.menuAnchor.isConnected))menu.dismiss();
+    volumeControl.closePopup();balloons.reset();selection?.restore([]);
+   }
+   resize();refreshRecovery();schedule();
+  }});
  const about=createAbout({wm});
  const license=createLicense({wm});
  const changelog=createChangelog({wm});
@@ -231,7 +244,7 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
   try{const result=materializeBoundFiles({fileSystem,serverPath:path,bound:record.settings.bound,openFile:desktopServices.openFile});if(result.errors.length)throw Error(result.errors.join('\n'));}
   catch(error){showMessageBox(wm,{id:'server-binder-error',title:record.name,message:error.message,kind:'error',buttons:['OK']});}
  }});
- fileSystem=connectFileSystem({documents:documents.model,programs:()=>desktopPrograms,servers,extraFiles:()=>[...SHARED_APPLICATION_FILES,...projectFiles,...bonus.files.map(file=>({...file,path:DESKTOP_PATH+'\\Bonus\\'+file.name,kind:'file',source:'bonus',executable:true}))]});
+ fileSystem=connectFileSystem({documents:documents.model,programs:()=>desktopPrograms,servers,extraFiles:()=>[...SHARED_APPLICATION_FILES,...projectFiles,...bonus.files.map(file=>({...file,path:DESKTOP_PATH+'\\Bonus\\'+file.name,kind:'file',source:'bonus'}))]});
  documents.bindFileSystem(fileSystem);
  const recordings=createAudioRecordings({fileSystem,scope:projectId,isWritable:()=>store.writable,onChange:()=>wm.changed()});
  desktopServices.recordings=recordings;
@@ -278,16 +291,16 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
  };
  const deleteSelected=ids=>{
   const paths=ids.map(id=>visiblePrograms.get(id)?.desktopPath).filter(Boolean);
-  let entries;try{entries=desktopDeletionPlan(fileSystem,paths,servers);}catch(error){showMessageBox(wm,{id:'desktop-delete-error',title:'Error Deleting File or Folder',message:error.message,kind:'error',buttons:['OK']});return;}
+  let entries;try{entries=desktopDeletionPlan(fileSystem,paths,servers);}catch(error){showMessageBox(wm,{id:'desktop-delete-error',processId:'explorer',title:'Error Deleting File or Folder',message:error.message,kind:'error',buttons:['OK']});return;}
   if(!entries.length)return;
-  showMessageBox(wm,{id:'desktop-delete-confirm',title:'Confirm File Delete',kind:'question',buttons:['Yes','No'],
+  showMessageBox(wm,{id:'desktop-delete-confirm',processId:'explorer',title:'Confirm File Delete',kind:'question',buttons:['Yes','No'],
    message:entries.length===1?'Are you sure you want to delete "'+entries[0].name+'"?':'Are you sure you want to delete these '+entries.length+' items?',
-   onChoice:choice=>{if(choice!=='Yes')return;try{const removed=deleteDesktopFiles(fileSystem,paths,servers);for(const file of removed)if(file.programId&&!servers.model.records.has(file.programId))removeProgram(file.programId);}catch(error){showMessageBox(wm,{id:'desktop-delete-error',title:'Error Deleting File or Folder',message:error.message,kind:'error',buttons:['OK']});}}
+   onChoice:choice=>{if(choice!=='Yes')return;try{const removed=deleteDesktopFiles(fileSystem,paths,servers);for(const file of removed)if(file.programId&&!servers.model.records.has(file.programId))removeProgram(file.programId);}catch(error){showMessageBox(wm,{id:'desktop-delete-error',processId:'explorer',title:'Error Deleting File or Folder',message:error.message,kind:'error',buttons:['OK']});}}
   });
  };
  refreshDesktopIcons();
  const unsubscribeDesktopFiles=fileSystem.subscribe(()=>{refreshDesktopIcons();startup.sync();});
- selection=installDesktopSelection(stage,icons,launch,{onLayoutChange:()=>schedule(),onDelete:deleteSelected,onContextMenu:({item,ids,event})=>{
+ selection=installDesktopSelection(stage,icons,launch,{enabled:()=>processes.explorerRunning,onLayoutChange:()=>schedule(),onDelete:deleteSelected,onContextMenu:({item,ids,event})=>{
   document.querySelector('.desktop-menu')?.dismiss();
   const paths=ids.map(id=>visiblePrograms.get(id)?.desktopPath);
   if(paths.some(path=>!path))return;
@@ -357,7 +370,7 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
    notepad.entry,wordpad.entry,calculator.entry,soundRecorder.entry,commandPrompt.entry,offlineBrowser.entry],
   pinnedPrograms:[...programs.filter(p=>p.startPinned!==false),...desktopPrograms.filter(p=>p.startPinned),documents.entry,about.entry,bonus.entry],
   launch,projectTitle:title,reset:requestReset,
-  closeAll:()=>{session.cancelLaunches?.();for(const w of [...wm.windows.values()])if(w.closable!==false)wm.close(w.id);},
+  closeAll:()=>{session.cancelLaunches?.();for(const w of [...wm.windows.values()])if(w.closable!==false&&!wm.ownerOf(w)?.blockUserClose)wm.requestClose(w.id);},
   switchProject:()=>{
    const wasHidden=header.inert;
    fullscreenToolbar.show();
@@ -388,8 +401,8 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
   project:session.snapshot?.(),browser:offlineBrowser.snapshot(),soundRecorder:soundRecorder.snapshot(),notifications:notifications.snapshot(),windows:captureWindows(wm),active:wm.active,documents:documents.snapshot(),fileSystem:fileSystem.snapshot(),servers:servers.snapshot(),serverSequence:servers.model.sequence,ftp:ftp.snapshot(),telnet:telnet.snapshot(),socks:socks.snapshot(),network:ftp.network.snapshot(),bonus:bonus.snapshot(),critical:criticalShutdown.snapshot(),power:power.snapshot(),processes:processes.snapshot?.(),modplug:modplug.snapshot(),audio:desktopAudio.snapshot(),clock:desktopClock.snapshot(),display:environment.snapshot()});
  let captureFailed=false;
  const hostPreferences=()=>({render:render.value,zoom:zoom.value,theme:theme.value});
- const flush=()=>{clearTimeout(saveTimer);if(!saving||disposed)return false;try{const recovery=formatSession?.recoverySnapshot,result=store.write(recovery?{...recovery,desktop:{...recovery.desktop,...hostPreferences()}}:capture());captureFailed=false;return result===true;}catch{if(!captureFailed)notify('This desktop is too large to save. Close some windows before refreshing. The previous save is still available.');captureFailed=true;return false;}};
- const schedule=()=>{if(saving&&!disposed){clearTimeout(saveTimer);saveTimer=setTimeout(flush,200);}};
+ const flush=()=>{clearTimeout(saveTimer);if(!saving||disposed||historyCached||!store.writable)return false;try{const recovery=formatSession?.recoverySnapshot,result=store.write(recovery?{...recovery,desktop:{...recovery.desktop,...hostPreferences()}}:capture());captureFailed=false;return result===true;}catch{if(!captureFailed)notify('This desktop is too large to save. Close some windows before refreshing. The previous save is still available.');captureFailed=true;return false;}};
+ const schedule=()=>{if(saving&&!disposed&&!historyCached){clearTimeout(saveTimer);saveTimer=setTimeout(flush,200);}};
  const open=async saved=>{
   let projectHandled=false;
   if(saved.id.startsWith('shared-task-manager')&&!environment.snapshot().taskManagerEnabled)return;
@@ -408,7 +421,7 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
   else if(saved.id.startsWith('shared-bonus-'))bonus.restoreWindow(saved);
   else projectHandled=await session.restoreWindow?.(saved)===true;
   if(!projectHandled&&!wm.windows.has(saved.id)&&saved.recipe?.type==='message'){
-   const r=record(saved.recipe);showMessageBox(wm,{id:saved.id,parent:wm.windows.has(saved.parent)?saved.parent:null,title:text(r.title,200),message:text(r.message,12000),kind:choice(r.kind,['info','error','warning','question','[none]']),buttons:list(r.buttons,3).map(v=>text(v,32)),footer:text(r.footer,2000),icon:localIcon(r.icon),captionIcon:localCaptionIcon(r.captionIcon),contentTheme:r.contentTheme==='classic'?'classic':undefined,modalScope:r.modalScope==='application'?'application':undefined});
+   const r=record(saved.recipe);showMessageBox(wm,{id:saved.id,processId:r.processId==='explorer'?'explorer':false,parent:wm.windows.has(saved.parent)?saved.parent:null,title:text(r.title,200),message:text(r.message,12000),kind:choice(r.kind,['info','error','warning','question','[none]']),buttons:list(r.buttons,3).map(v=>text(v,32)),footer:text(r.footer,2000),icon:localIcon(r.icon),captionIcon:localCaptionIcon(r.captionIcon),contentTheme:r.contentTheme==='classic'?'classic':undefined,modalScope:r.modalScope==='application'?'application':undefined});
   }
  };
  const applySnapshot=async input=>{
@@ -448,8 +461,30 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
  wm.subscribe(schedule);const unsubscribeStartup=startup.subscribe(schedule);for(const type of ['input','change','click','pointerup','keyup'])shell.addEventListener(type,schedule);
  const checkpoint=setInterval(flush,1000),foreign=e=>store.changedElsewhere(e);
  window.addEventListener('storage',foreign);
- document.addEventListener('visibilitychange',()=>{if(document.hidden)flush();});
- window.addEventListener('pagehide',()=>{flush();disposed=true;clearInterval(checkpoint);clearTimeout(saveTimer);watermarkObserver.disconnect();fullscreenToolbar.dispose();hostHelp.dispose();projectSwitcher.dispose();scenarioMenu?.dismiss();unsubscribeScenarios();balloons.dispose();notifications.dispose();formatSession.dispose();volumeControl.dispose();bonus.reset();criticalShutdown.reset();about.reset();modplug.dispose();power.reset();effects.dispose();soundRecorder.dispose();session.dispose?.();unsubscribeRecovery();refreshRecovery=()=>{};unsubscribeProcesses();unsubscribeServers();unsubscribeDesktopFiles();unsubscribeStartup();selection.dispose();fileSystem.dispose();document.removeEventListener('keydown',taskShortcut,true);window.removeEventListener('storage',foreign);});
- window.addEventListener('pageshow',event=>{if(event.persisted)location.reload();});
+ watchDesktopPage({
+  checkpoint:flush,
+  cache(){
+   historyCached=true;
+   session.endCapture?.();if(soundRecorder.recording)void soundRecorder.stop();
+   if(!power.active&&!formatSession.active){bonus.suspend();criticalShutdown.suspend();notifications.suspend();}
+  },
+  restore(){
+   historyCached=false;store.checkCurrent();
+   if(!power.active&&!formatSession.active){notifications.resume();criticalShutdown.resume();bonus.resume();}
+   resize();
+  },
+  recoverAudio(reason){
+   if(!saving||disposed||historyCached||power.active||formatSession.active)return;
+   desktopAudio.recoverAudio(reason);about.recoverAudio();modplug.recoverAudio(reason);bonus.recoverAudio(reason);
+  },
+  dispose(){
+   disposed=true;clearInterval(checkpoint);clearTimeout(saveTimer);watermarkObserver.disconnect();
+   fullscreenToolbar.dispose();hostHelp.dispose();projectSwitcher.dispose();scenarioMenu?.dismiss();unsubscribeScenarios();
+   balloons.dispose();notifications.dispose();formatSession.dispose();volumeControl.dispose();bonus.reset();criticalShutdown.reset();
+   about.reset();modplug.dispose();power.reset();effects.dispose();soundRecorder.dispose();session.dispose?.();
+   unsubscribeRecovery();refreshRecovery=()=>{};unsubscribeProcesses();unsubscribeServers();unsubscribeDesktopFiles();
+   unsubscribeStartup();selection.dispose();fileSystem.dispose();document.removeEventListener('keydown',taskShortcut,true);window.removeEventListener('storage',foreign);
+  }
+ });
  return {wm,launch,reset,fileSystem,processes,ready};
 }

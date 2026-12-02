@@ -37,6 +37,7 @@ async function start(){
     restoreWindow:saved=>runtime.restoreWindow?.(saved)||client.restoreWindow(saved),processes:()=>runtime.processes(),
     hasDisruptiveEffects:()=>client.features.hasDisruptiveEffects(),recoverEffects:()=>client.features.recoverEffects(),
     cancelRecordings(){client.features.waveRecording.cancel();},
+    endCapture(){void client.features.waveRecording.stop();},
     reset(){runtime.reset();patchConfig={...runtime.config};patchFirewall=runtime.firewallRule;patchInstalled=runtime.installed;},
     suspend(){client.suspend();client.features.suspend();},resume(){client.resume();client.features.resume();},
     dispose(){client.dispose();client.features.dispose();runtime.dispose();},

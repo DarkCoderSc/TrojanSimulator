@@ -10,7 +10,7 @@ export function intersects(a,b) {
 }
 
 // Shared desktop behavior; program identities and launchers belong to each project.
-export function installDesktopSelection(stage,icons,launch,{onContextMenu,onDelete,onLayoutChange=()=>{}}={}) {
+export function installDesktopSelection(stage,icons,launch,{onContextMenu,onDelete,onLayoutChange=()=>{},enabled=()=>true}={}) {
  let items=[...icons.querySelectorAll('[data-program]')];
  const selected=new Set();let anchor=0,cancelGesture,suppressClickUntil=0;
  const layout=installIconLayout(stage,icons,()=>items);
@@ -27,7 +27,7 @@ export function installDesktopSelection(stage,icons,launch,{onContextMenu,onDele
  };
  stage.tabIndex=0;stage.setAttribute('aria-label','Desktop');
  const pointerdown=event=>{
-  if(event.button!==0||event.target.closest('.retro-window'))return;
+  if(!enabled()||event.button!==0||event.target.closest('.retro-window'))return;
   cancelGesture?.();
   const item=event.target.closest('.desktop-icon');
   if(item){
@@ -92,7 +92,7 @@ export function installDesktopSelection(stage,icons,launch,{onContextMenu,onDele
  };
  stage.addEventListener('pointerdown',pointerdown);
  const keydown=event=>{
-  if(event.target!==stage&&!event.target.closest('.desktop-icon'))return;
+  if(!enabled()||event.target!==stage&&!event.target.closest('.desktop-icon'))return;
   const key=event.key;
   if(key==='Enter'){
    event.preventDefault();event.stopPropagation();if(event.repeat)return;
@@ -112,7 +112,7 @@ export function installDesktopSelection(stage,icons,launch,{onContextMenu,onDele
  };
  stage.addEventListener('keydown',keydown);
  const contextmenu=event=>{
-  const item=event.target.closest('.desktop-icon');if(!item||!onContextMenu)return;
+  const item=event.target.closest('.desktop-icon');if(!enabled()||!item||!onContextMenu)return;
   event.preventDefault();event.stopPropagation();
   if(!selected.has(item.dataset.program))selectOne(item);
   onContextMenu({item,ids:[...selected],event});

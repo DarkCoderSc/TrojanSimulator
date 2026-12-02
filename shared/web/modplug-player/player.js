@@ -5,7 +5,7 @@ import {drawStereoSpectrum,drawOutputMeter} from './spectrum.js';
 
 const PLAYER='modplug-player',PLAYLIST='modplug-playlist',ABOUT='modplug-about',SETUP='modplug-setup';
 const DEFAULT_ICON='/shared/modplug-player/assets/original-icon-1-32.png';
-const btn=(text,label,action,extra={})=>el('button',{type:'button',class:'modplug-button',text,title:label,'aria-label':label,onclick:action,...extra});
+const btn=(text,label,action,extra={})=>el('button',{type:'button',class:'modplug-button',text,'data-hint':label,'aria-label':label,onclick:action,...extra});
 const disabled=(text,label=text)=>btn(text,label+' (not available)',null,{disabled:true});
 const desktopButton=(text,label,action)=>btn(text,label,action,{class:'xp-button'});
 const boundedTracks=data=>(Array.isArray(data)?data:data?.tracks||[]).slice(0,10000).filter(track=>
@@ -26,7 +26,7 @@ export function createModPlugPlayer({wm,tray,tracks:providedTracks,manifestUrl='
    const source=providedTracks??await fetch(manifestUrl,{credentials:'same-origin'}).then(response=>{if(!response.ok)throw Error('The music library could not be opened.');return response.json();});
    tracks=boundedTracks(source);if(!tracks.length)throw Error('The music library is empty.');
    state=normalizePlayerState(pendingRestore||state,tracks);pendingRestore=null;
-  })().catch(error=>{engineState={...engineState,status:'error',error:String(error.message||error)};paint();throw error;});
+  })().catch(error=>{loadPromise=null;engineState={...engineState,status:'error',error:String(error.message||error)};paint();throw error;});
   await loadPromise;return tracks;
  };
  const alive=(epoch,intent)=>!disposed&&view&&epoch===lifecycle&&(intent===undefined||intent===playIntent);
@@ -163,7 +163,7 @@ export function createModPlugPlayer({wm,tray,tracks:providedTracks,manifestUrl='
   const miniTools=el('div',{class:'modplug-mini-tools'},miniTime);
   for(const [kind,label,action] of [['stop','Stop (compact)',stop],['play','Play (compact)',()=>engineState.status==='playing'?pause():play()],['previous','Previous track (compact)',()=>advance(-1)],['next','Next track (compact)',()=>advance(1)]]){miniButtons[kind]=btn('',label,action,{class:'modplug-mini-button','data-mini':kind});miniTools.append(miniButtons[kind]);}
   w.chrome.append(miniTools);dragBody(w);
-  const body=el('div',{class:'modplug-body',tabIndex:0,oncontextmenu:spectrumMenu}),lcd=el('div',{class:'modplug-lcd',role:'button',tabIndex:0,'aria-label':'Song information','aria-pressed':String(state.showInfo),title:'Double-click to scroll song information',ondblclick:()=>{if(!(performance.now()<w.draggedUntil))toggleInformation();}});
+  const body=el('div',{class:'modplug-body',tabIndex:0,oncontextmenu:spectrumMenu}),lcd=el('div',{class:'modplug-lcd',role:'button',tabIndex:0,'aria-label':'Song information','aria-pressed':String(state.showInfo),'data-hint':'Double-click to scroll song information',ondblclick:()=>{if(!(performance.now()<w.draggedUntil))toggleInformation();}});
   const songCount=el('span'),order=el('span',{class:'modplug-order'}),elapsed=el('span',{class:'modplug-time',text:'00:00'}),title=el('span',{class:'modplug-song-title',text:'ModPlug Player'}),length=el('span',{text:'00:00'}),details=el('span'),format=el('span',{class:'modplug-format'});
   const seekbar=el('input',{type:'range',min:0,max:1,step:.1,value:0,class:'modplug-seek','aria-label':'Track position',disabled:true});
   seekbar.addEventListener('input',()=>seek(Number(seekbar.value)));
@@ -197,12 +197,12 @@ export function createModPlugPlayer({wm,tray,tracks:providedTracks,manifestUrl='
   view.order.textContent=String(Math.max(0,engineState.order||0)).padStart(3,'0')+'/'+String(engineState.orders||0).padStart(3,'0');
   view.elapsed.textContent=clockText(state.position);view.length.textContent='-'+clockText(Math.max(0,(engineState.duration||0)-state.position));
   view.title.textContent=engineState.status==='error'?'Unable to play this song':engineState.status==='loading'?'Loading…':engineState.title||track?.title||track?.name||'ModPlug Player';
-  view.title.title=engineState.error||view.title.textContent;
+  view.title.dataset.hint=engineState.error||view.title.textContent;
   view.lcd.setAttribute('aria-pressed',String(state.showInfo));
   const information=songInformation(track,engineState),lcdInformation=bitmapText((engineState.title||track?.title||track?.name||'')+'\n'+(engineState.infoText||information));if(lcdInformation!==infoText){infoText=lcdInformation;infoLines=songInformationLines(track,engineState);infoStarted=performance.now();}
-  view.lcd.title=state.showInfo?information:'Double-click to scroll song information';drawLcd(performance.now());
+  view.lcd.dataset.hint=state.showInfo?information:'Double-click to scroll song information';drawLcd(performance.now());
   view.details.textContent=((engineState.sampleRate||48000)/1000).toFixed(1).replace(/\.0$/,'')+'kHz '+(engineState.outputBits||32)+'Bit Stereo CPU:'+Math.round(engineState.renderCPU||0)+'%';
-  view.details.title='Audio output configuration and tracker decoder CPU load';
+  view.details.dataset.hint='Audio output configuration and tracker decoder CPU load';
   view.format.textContent=String(engineState.activeChannels||0).padStart(2,'0')+'/'+String(engineState.channels||track?.channels||0).padStart(2,'0')+'Chn '+(engineState.format||track?.format||'');
   for(const name of ['play','pause'])view.buttons[name].disabled=!tracks.length||busy;
   for(const name of ['stop','previous','next'])view.buttons[name].disabled=!tracks.length;
@@ -213,7 +213,7 @@ export function createModPlugPlayer({wm,tray,tracks:providedTracks,manifestUrl='
   for(const name of ['rewind','forward'])view.buttons[name].disabled=!canSeek;
   view.seekbar.disabled=!canSeek;view.seekbar.max=engineState.duration||1;if(!view.seekbar.matches(':active'))view.seekbar.value=state.position;
   if(document.activeElement!==view.volume)view.volume.value=state.volume;
-  view.miniTime.textContent=clockText(state.position);view.miniButtons.play.dataset.playing=String(engineState.status==='playing');view.miniButtons.play.title=(engineState.status==='playing'?'Pause':'Play')+' (compact)';view.miniButtons.play.setAttribute('aria-label',view.miniButtons.play.title);
+  view.miniTime.textContent=clockText(state.position);view.miniButtons.play.dataset.playing=String(engineState.status==='playing');view.miniButtons.play.dataset.hint=(engineState.status==='playing'?'Pause':'Play')+' (compact)';view.miniButtons.play.setAttribute('aria-label',view.miniButtons.play.dataset.hint);
   for(const key of ['play','stop'])view.miniButtons[key].setAttribute('aria-pressed',String(key==='play'?engineState.status==='playing':engineState.status==='stopped'));
   for(const button of Object.values(view.miniButtons))button.disabled=!tracks.length;
   view.miniButtons.play.disabled=!tracks.length||busy;
@@ -259,7 +259,7 @@ export function createModPlugPlayer({wm,tray,tracks:providedTracks,manifestUrl='
   if(!listView)return;const page=visibleTracks(tracks,state.query,state.page);state.page=page.page;
   if(document.activeElement!==listView.search)listView.search.value=state.query;
   listView.rows.replaceChildren(...page.tracks.map(track=>{
-   const row=el('div',{class:'modplug-track',role:'option','data-track-id':track.id,'aria-selected':String(track.id===state.selectionId)},el('span',{text:track.name,title:track.name}),el('span',{text:track.format}),el('span',{text:Math.ceil(track.bytes/1024)+' KB'}));
+   const row=el('div',{class:'modplug-track',role:'option','data-track-id':track.id,'aria-selected':String(track.id===state.selectionId)},el('span',{text:track.name,'data-hint':track.name}),el('span',{text:track.format}),el('span',{text:Math.ceil(track.bytes/1024)+' KB'}));
    row.addEventListener('click',()=>{state.selectionId=track.id;listView.rows.focus({preventScroll:true});paintPlaylistSelection();changed();});row.addEventListener('dblclick',()=>playTrack(track.id));return row;
   }));
   listView.count.textContent=page.count?`${page.offset+1}–${page.offset+page.tracks.length} of ${page.count} songs`:'No songs found';listView.previous.disabled=page.page===0;listView.next.disabled=page.page===page.pages-1;
@@ -307,5 +307,6 @@ export function createModPlugPlayer({wm,tray,tracks:providedTracks,manifestUrl='
  function restoreWindow(saved){const id=typeof saved==='string'?saved:saved?.id||saved?.recipe?.type,options={restoring:true};if(id===PLAYLIST)return playlist(options);if(id===ABOUT)return about(options);if(id===SETUP)return setup(options);return launch(options);}
  function reset(){for(const id of [ABOUT,PLAYLIST,SETUP,PLAYER])if(wm.windows.has(id))wm.close(id);removeTrayControls();engine?.dispose();engine=null;state=normalizePlayerState({},tracks);pendingRestore=null;restorePositionPending=false;changed();}
  function dispose(){reset();disposed=true;engine?.dispose();cancelAnimationFrame(frame);closeMenu();removeTrayControls();}
- return {entry:{id:PLAYER,name:'ModPlug Player',label:'ModPlug Player',file:'ModPlug.exe',icon,launch,desktopCell:{column:0,row:1}},launch,playlist,about,setup,pausePlayback,resumePlayback:play,snapshot,restore,restoreWindow,reset,dispose,get state(){return {...state,...engineState};}};
+ return {entry:{id:PLAYER,name:'ModPlug Player',label:'ModPlug Player',file:'ModPlug.exe',icon,launch,desktopCell:{column:0,row:1}},launch,playlist,about,setup,pausePlayback,resumePlayback:play,
+  recoverAudio:reason=>engine?.recoverAudio(reason),snapshot,restore,restoreWindow,reset,dispose,get state(){return {...state,...engineState};}};
 }

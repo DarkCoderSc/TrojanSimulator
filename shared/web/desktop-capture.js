@@ -71,6 +71,19 @@ export async function captureSimulatedDesktop(stage,{signal,exclude=()=>false}={
  // bar and recovery/power controls are outside this surface.
  const surface=stage.closest('.desktop-resolution-surface')||machine;
  const width=surface.clientWidth,height=surface.clientHeight,size=desktopCaptureSize(width,height),capturedAt=Date.now();
+ const image=await renderDesktopSurface(surface,{width,height,size,signal,exclude});check(signal);
+ const canvas=doc.createElement('canvas');canvas.width=size.width;canvas.height=size.height;
+ const context=canvas.getContext('2d');if(!context)throw Error('The browser cannot create a desktop capture.');
+ context.drawImage(image,0,0,size.width,size.height);
+ // Verify origin-clean now, before exposing an image the user cannot save.
+ context.getImageData(0,0,1,1);return {canvas,...size,capturedAt};
+}
+
+// Render either the bounded picture for saving or the local display surface
+// used by visual effects. Snapshot layout before any resource finishes loading.
+export async function renderDesktopSurface(surface,{width,height,size,signal,exclude=()=>false,transparent=()=>false}){
+ check(signal);
+ const doc=surface.ownerDocument,view=doc.defaultView;
  let count=0,total=0;const resources=new Map(),jobs=[],families=new Set(),filters=new Map();
  const resource=(value,base=doc.baseURI)=>{
   const url=captureResourceURL(value,base);if(!url)return Promise.resolve('');
@@ -96,9 +109,10 @@ export async function captureSimulatedDesktop(stage,{signal,exclude=()=>false}={
   }
   return result;
  };
- const copyStyle=(target,style)=>{
+ const copyStyle=(target,style,omitBackground=false)=>{
   for(const property of properties){const value=style.getPropertyValue(property);if(value)target.style.setProperty(property,value);}
   target.style.setProperty('animation','none');target.style.setProperty('transition','none');target.style.setProperty('caret-color','transparent');
+  if(omitBackground)target.style.background='transparent';
   families.add(style.fontFamily);
   for(const property of ['background-image','filter','clip-path'])if(target.style.getPropertyValue(property).includes('url(')){
    const value=target.style.getPropertyValue(property);jobs.push(inline(value,doc.baseURI).then(inlined=>target.style.setProperty(property,inlined)));
@@ -130,7 +144,7 @@ export async function captureSimulatedDesktop(stage,{signal,exclude=()=>false}={
   }else if(name==='option'){
    if(source.selected)target.setAttribute('selected','');else target.removeAttribute('selected');
   }
-  copyStyle(target,style);
+  copyStyle(target,style,transparent(source));
   if(name!=='textarea'&&name!=='canvas')for(const child of source.childNodes){const copy=cloneNode(child);if(copy)target.append(copy);}
   if(choice||!['input','img','canvas','select','option'].includes(name)){pseudo(source,target,'::before');pseudo(source,target,'::after');}
   if((source.scrollTop||source.scrollLeft)&&!['input','select'].includes(name)){
@@ -150,13 +164,9 @@ export async function captureSimulatedDesktop(stage,{signal,exclude=()=>false}={
  const css=fontCSS.join('').replace(/</g,'\\3c ');
  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${size.width}" height="${size.height}" viewBox="0 0 ${width} ${height}"><defs>${definitions}</defs><style>${css}</style><foreignObject width="100%" height="100%">${markup}</foreignObject></svg>`;
  if(svg.length>48*1024*1024)throw Error('The desktop capture is too large.');
- const image=await loadImage('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg),signal,view);check(signal);
- const canvas=doc.createElement('canvas');canvas.width=size.width;canvas.height=size.height;
- const context=canvas.getContext('2d');if(!context)throw Error('The browser cannot create a desktop capture.');
- context.drawImage(image,0,0,size.width,size.height);
- // Verify origin-clean now, before exposing an image the user cannot save.
- context.getImageData(0,0,1,1);return {canvas,...size,capturedAt};
+ return loadImage('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg),signal,view);
 }
+
 
 export function capturePNG(canvas,{signal}={}){
  return new Promise((resolve,reject)=>{

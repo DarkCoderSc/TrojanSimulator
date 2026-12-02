@@ -8,7 +8,6 @@ import {Sin} from './sin.js';
 import {Client} from './client.js';
 import {RegistryModel} from './registry-model.js';
 import {installOriginalTypography} from './original-typography.js';
-import {installHints} from './hints.js';
 import {projectSession} from './session.js';
 import {openVirtualFile} from './file-manager.js';
 import {SUBSEVEN_FOLDER_PATH,packageEntries} from './project-package.js';
@@ -54,6 +53,7 @@ const desktop=createDesktop({root:document.querySelector('#app'),title:'SubSeven
     if(file.kind==='directory')return client.windows.open('FileM')?.visitPath(file.path);
     return openVirtualFile(client,file);
    },cancelLaunches(){client.splash.cancel();},
+   endCapture(){client.pcInfo.cancelHome();void client.microphone.stop();},
    suspend(){client.pcInfo.cancelHome();client.fileSearch.cancel();client.scanners.suspend();client.web.stop();client.ipTool.cancel();client.splash.cancel();client.speech.stop();client.microphone.suspend();client.screenCapture.suspend();client.webcam.suspend();client.sendKeys.suspend();client.sniffer.suspend();client.realisticMatrix.suspend();client.transfers.suspend();client.registry.suspend();},
    resume(){client.sendKeys.resume();client.sniffer.resume();client.screenCapture.resume();client.realisticMatrix.resume();client.transfers.resume();client.registry.resume();},
    dispose(){notificationDelivery.dispose();client.pcInfo.cancelHome();client.fileSearch.cancel();client.scanners.dispose();client.web.dispose();client.ipTool.dispose();client.splash.dispose();sin.dispose();client.unsubscribeRedirects();client.registry.dispose();client.transfers.dispose();client.sniffer.dispose();client.microphone.dispose();client.screenCapture.dispose();client.webcam.dispose();client.keyboard.dispose();client.speech.stop();client.sendKeys.dispose();client.matrix.dispose();client.realisticMatrix.dispose();client.tictactoe.dispose();},reset(){registryModel.reset();state=freshState();persist(state);},scenarios:[
@@ -62,7 +62,6 @@ const desktop=createDesktop({root:document.querySelector('#app'),title:'SubSeven
  }
 });
 await desktop.ready;
-installHints(document.querySelector('.workspace'));
 }
 
 try{await start();}catch(error){

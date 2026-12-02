@@ -1,14 +1,16 @@
 .effect-stop{position:fixed;right:12px;bottom:43px;z-index:2147483646}
-:is(.effect-stop,.effect-options){box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:7px;height:30px;min-height:30px;margin:0;padding:4px 10px;border:1px solid #3d3d46;border-radius:6px;background:#242427;box-shadow:none;color:#d4d3df;font:12px/20px Arial,sans-serif;white-space:nowrap;cursor:pointer;pointer-events:auto}
-:is(.effect-stop,.effect-options):hover:not(:disabled){background:#303036}
-:is(.effect-stop,.effect-options):active:not(:disabled),:is(.effect-stop,.effect-options)[aria-expanded=true]{background:#353440;border-color:#77789c}
-:is(.effect-stop,.effect-options):focus-visible{outline:2px solid #8988de;outline-offset:2px}
-:is(.effect-stop,.effect-options):disabled{color:#777580;cursor:default}.effect-stop:disabled{cursor:wait}
+:is(.effect-stop,.effect-options,.effect-explorer){box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:7px;height:30px;min-height:30px;margin:0;padding:4px 10px;border:1px solid #3d3d46;border-radius:6px;background:#242427;box-shadow:none;color:#d4d3df;font:12px/20px Arial,sans-serif;white-space:nowrap;cursor:pointer;pointer-events:auto}
+:is(.effect-stop,.effect-options,.effect-explorer):hover:not(:disabled){background:#303036}
+:is(.effect-stop,.effect-options,.effect-explorer):active:not(:disabled),:is(.effect-stop,.effect-options,.effect-explorer)[aria-expanded=true]{background:#353440;border-color:#77789c}
+:is(.effect-stop,.effect-options,.effect-explorer):focus-visible{outline:2px solid #8988de;outline-offset:2px}
+:is(.effect-stop,.effect-options,.effect-explorer):disabled{color:#777580;cursor:default}.effect-stop:disabled{cursor:wait}
 .effect-control-icon{display:block;flex:none;width:16px;height:16px;object-fit:contain;filter:brightness(0) invert(1);opacity:.82}
-:is(.effect-stop,.effect-options):disabled .effect-control-icon{opacity:.42}
+:is(.effect-stop,.effect-options,.effect-explorer):disabled .effect-control-icon{opacity:.42}
 .effect-controls{position:fixed;right:12px;bottom:43px;z-index:2147483646;display:flex;align-items:stretch;gap:7px;pointer-events:auto}
 .effect-controls>.effect-stop{position:static}
+.effect-controls>button[hidden]{display:none}
 .effect-options{width:30px;padding:6px}.effect-options[hidden]{display:none}
 .effect-options-menu{z-index:2147483645;min-width:245px;max-width:calc(100vw - 16px)}
 .effect-options-heading{padding:4px 11px 2px;color:#a8a6ba;font-size:11px;font-weight:bold}
 .effect-options-menu.simulator-menu button:disabled,.effect-options-menu.simulator-menu button:disabled:hover{color:#777580;background:transparent;cursor:default;translate:none}
+.effect-explorer img{width:16px;height:16px;object-fit:contain}

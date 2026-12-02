@@ -22,7 +22,7 @@ export class WindowManager extends DesktopWindowManager {
  open(options){
   const xp=options.className?.includes('xp-dialog');
   const app=options.id.startsWith('sin')?'sin':options.id.startsWith('client')?'client':'editor';
-  const w=super.open({...options,
+  const w=super.open({...options,captionRollup:!xp,
    ...(!xp&&options.taskGroup===undefined?{taskGroup:{id:'subseven-'+app,label:{sin:'S.I.N',client:'SubSeven',editor:'Edit Server'}[app],icon:options.icon}}:{}),
    ...(!xp?{processId:options.processId||(options.id.startsWith('sin')?'subseven-sin':options.id.startsWith('client')?'subseven-client':'subseven-editor'),
     processName:options.processName||(options.id.startsWith('sin')?'sin.exe':options.id.startsWith('client')?'sub7.exe':'EditServer.exe')}:{}),

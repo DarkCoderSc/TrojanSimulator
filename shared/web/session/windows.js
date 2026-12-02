@@ -75,7 +75,7 @@ export async function restoreWindows(wm,saved,open,active){
  for(const [w,s]of restored.sort((a,b)=>number(a[1].z)-number(b[1].z))){
   const interaction=record(s.interaction);
   if(typeof interaction.caption==='string'){w.captionOverride=text(interaction.caption,256);wm.setTitle(w.id,w.captionOverride);}
-  wm.focus(w.id);if(s.rolledUp===true&&!w.rolledUp)wm.toggleRollup(w.id);if(s.minimized===true)wm.minimize(w.id);
+  wm.focus(w.id);if(w.captionRollup&&s.rolledUp===true&&!w.rolledUp)wm.toggleRollup(w.id);if(s.minimized===true)wm.minimize(w.id);
   if(interaction.closeDisabled===true)wm.setCloseEnabled(w.id,false);
   if(interaction.disabled===true)wm.setEnabled(w.id,false);
   if(interaction.hidden===true)wm.setHidden(w.id,true);

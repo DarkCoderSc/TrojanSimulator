@@ -7,6 +7,9 @@ import {focusSimulatedControl} from './desktop-menu.js';
 
 const ACTIONS=['shutdown','poweroff','hibernate','reboot','logoff'];
 const TRANSITION_MS=3000;
+// The longest bundled transition sound is 3.24 s. Allow for decoding, but a
+// lost audio device must never keep the entire simulated desktop locked.
+const SOUND_DEADLINE_MS=6500;
 const BIOS_MS=2400,LOADER_MS=3200;
 const BOOT_IMAGE_TIMEOUT_MS=2500;
 const prepareBootImage=(filename,alt)=>{
@@ -38,10 +41,10 @@ export function createDesktopPower({machine,viewport,taskbar,onRestart=()=>{},on
  const logoffSound=createSystemSound('/shared/assets/external/windows-xp/session-logoff.mp3');
  const logonSound=createSystemSound('/shared/assets/external/windows-xp/session-logon.mp3');
  const loaderImage=prepareBootImage('windows-xp-loader.png','Microsoft Windows XP');
- let overlay,timer,messageTimer,action=null,phase=null,animationEnds=0,previousInert,pendingBootRemaining=0,bootGeneration=0;
+ let overlay,timer,messageTimer,soundDeadline,action=null,phase=null,animationEnds=0,previousInert,pendingBootRemaining=0,bootGeneration=0;
  const reset=()=>{
   const wasActive=Boolean(overlay);
-  clearTimeout(timer);clearTimeout(messageTimer);timer=messageTimer=null;
+  clearTimeout(timer);clearTimeout(messageTimer);clearTimeout(soundDeadline);timer=messageTimer=soundDeadline=null;
   sound.stop();startupSound.stop();logoffSound.stop();logonSound.stop();delete machine.dataset.startupSoundState;overlay?.remove();overlay=null;action=phase=null;animationEnds=0;pendingBootRemaining=0;++bootGeneration;
   if(previousInert){viewport.inert=previousInert.viewport;taskbar.inert=previousInert.taskbar;previousInert=null;}
   if(wasActive)onChange();
@@ -106,7 +109,7 @@ export function createDesktopPower({machine,viewport,taskbar,onRestart=()=>{},on
    el('span',{class:'power-account-name',text:name}));
   const user=account(DESKTOP_ACCOUNT.name,DESKTOP_ACCOUNT.avatar);
   const shutdownButton=el('button',{class:'power-welcome-shutdown',onclick:()=>{if(!isCurrent())return;reset();onShutdown();}},
-   el('span',{class:'power-shutdown-icon','aria-hidden':'true'},el('span')),el('span',{text:'Shutdown'}));
+   el('img',{class:'power-shutdown-icon',src:'/shared/windows-xp/hires/power.png',alt:'',draggable:false}),el('span',{text:'Shutdown'}));
   overlay.replaceChildren(el('div',{class:'power-welcome-top','aria-hidden':'true'}),
    el('div',{class:'power-welcome-main'},
     el('div',{class:'power-welcome-intro'},brand(),el('p',{text:'To begin, click your user name'})),
@@ -141,11 +144,14 @@ export function createDesktopPower({machine,viewport,taskbar,onRestart=()=>{},on
   const audioFinished=restoring?Promise.resolve():transitionSound.play(state=>{if(overlay===screen)screen.dataset.soundState=state;});
   const animationFinished=new Promise(resolve=>{timer=setTimeout(resolve,remaining);});
   onChange();
-  Promise.all([audioFinished,animationFinished]).then(()=>{
-   if(overlay!==screen)return;
+  const complete=()=>{
+   if(overlay!==screen||phase!=='transition')return;
+   clearTimeout(soundDeadline);soundDeadline=null;
    if(action==='reboot'){showBoot();return;}
    if(action==='logoff')showWelcome();else showOff();
-  });
+  };
+  if(!restoring)soundDeadline=setTimeout(()=>{transitionSound.stop();complete();},SOUND_DEADLINE_MS);
+  Promise.all([audioFinished.catch(()=>{}),animationFinished]).then(complete);
   return true;
  };
  // Retain the original Blaster/Twitch Booster shutdown entry point.
@@ -166,5 +172,5 @@ export function createDesktopPower({machine,viewport,taskbar,onRestart=()=>{},on
   const phaseDuration=savedPhase==='bios'?BIOS_MS:savedPhase==='loader'?LOADER_MS:TRANSITION_MS;
   transition(savedAction,{phase:savedPhase,remaining:number(s.remaining,0,phaseDuration,phaseDuration),restoring:true});
  };
- return {transition,shutdown,boot,reset,snapshot,restore,prepareSound:()=>{sound.prepare();startupSound.prepare();logoffSound.prepare();logonSound.prepare();},get active(){return Boolean(overlay);}};
+ return {transition,shutdown,boot,reset,snapshot,restore,prepareSound:(action='shutdown')=>{(action==='logoff'?logoffSound:sound).prepare();},get active(){return Boolean(overlay);}};
 }

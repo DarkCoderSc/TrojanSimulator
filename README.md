@@ -2,7 +2,7 @@
 
 Open the Start menu, put a tracker tune on ModPlug Player and double-click the SubSeven icon. The machine on the other end of the connection lives in the same browser tab. Open a message box in the client and it appears on the desktop. Launch a program and you can find it in Task Manager.
 
-**Trojan Simulator** is DarkCoderSc’s interactive reconstruction of the Windows utilities, pranks and remote-access trojans people remember from the dial-up era. It is for anyone curious about computer history, anyone teaching it, and anyone who remembers what an unexpected Windows shutdown countdown felt like. The beta includes **SubSeven 2.2**, **NetBus 1.70** and **four bonus simulations**.
+**Trojan Simulator** is DarkCoderSc’s interactive reconstruction of the Windows utilities, pranks and remote-access trojans people remember from the dial-up era. It is for anyone curious about computer history, anyone teaching it, and anyone who remembers what an unexpected Windows shutdown countdown felt like. The beta includes **SubSeven 2.2**, **NetBus 1.70** and **five bonus simulations**.
 
 ![A connected SubSeven client and ModPlug Player playing a tracker tune on the simulated Windows desktop](guide/images/trojan-simulator.jpg)
 
@@ -26,7 +26,7 @@ If the simulator is already open in your browser, begin at step 2. A local copy 
 | --- | --- |
 | [SubSeven 2.2](guide/subseven.md) | Create a simulated server in Edit Server, connect the client and read the virtual PC’s system information. Explore plugins and S.I.N. notifications. |
 | [NetBus 1.70](guide/netbus.md) | Launch the virtual Patch server, connect the classic client, and send a message box that reports which button you pressed. Read the bundled manual in WordPad. |
-| [Bonus programs](guide/bonuses.md) | See Blaster’s shutdown timer, the Format 1.0 prank, WannaCry’s decryptor and Twitch Booster’s cascading dialogs. A recovery button stays within reach. |
+| [Bonus programs](guide/bonuses.md) | See Blaster’s shutdown timer, the Format 1.0 prank, WannaCry’s decryptor, Twitch Booster’s cascading dialogs and the dancing hamster in bla.htm. A recovery button stays within reach. |
 | [Desktop applications](guide/apps.md) | Play tracker music, edit a document, record a WAV, inspect running programs or browse the virtual services in Internet Explorer. |
 | [How it works](guide/how-it-works.md) | Follow a virtual file from one application to another, learn where saves live and build the static site locally. |
 

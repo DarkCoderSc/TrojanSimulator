@@ -70,7 +70,7 @@ export class TaskbarGroups{
    entry.button.hidden=!group.visible.length;entry.button.classList.toggle('task-grouped',multiple);entry.button.classList.toggle('active',group.active);
    entry.button.setAttribute('aria-label',multiple?`${label} (${group.visible.length} windows)`:label);
    entry.button.setAttribute('aria-haspopup',multiple?'menu':'false');
-   entry.button.title=multiple?`${label} — ${group.visible.length} windows`:label;
+   entry.button.dataset.hint=multiple?`${label} — ${group.visible.length} windows`:label;
    for(const w of group.members)w.task=entry.button;
    if(this.menu?.group===entry){
     if(!group.visible.length)this.menu.node.dismiss();else if(previous!==entry.signature)this.renderMenu(entry,this.menu.node);

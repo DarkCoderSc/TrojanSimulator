@@ -4,7 +4,6 @@
 /* Only the main player owns a frame; Playlist, About and Setup use the desktop theme. */
 :root[data-desktop-theme] .xp-dialog.modplug-main{border:2px solid;border-color:#eee #404040 #404040 #eee;border-radius:0;background:#787878;box-shadow:inset 1px 1px #aaa,inset -1px -1px #505050;color:#000}
 :root[data-desktop-theme] .xp-dialog.modplug-main:before,
-:root[data-desktop-theme] .xp-dialog.modplug-main.rolled-up:after,
 :root[data-desktop-theme] .xp-dialog.modplug-main>.window-content:after,
 :root[data-desktop-theme] .xp-dialog.modplug-main>.window-titlebar:before{display:none}
 :root[data-desktop-theme] .xp-dialog.modplug-main>.window-content{inset:0}
@@ -21,7 +20,6 @@
 :root[data-desktop-theme] .xp-dialog.modplug-main .system-button.minimize{--caption-x:-416px;--caption-pressed-x:-430px}
 :root[data-desktop-theme] .xp-dialog.modplug-main .system-button.close{--caption-x:-444px;--caption-pressed-x:-458px}
 :root[data-desktop-theme] .xp-dialog.modplug-main .system-button.compact-toggle{--caption-x:-472px;--caption-pressed-x:-486px}
-:root[data-desktop-theme] .xp-dialog.modplug-main.rolled-up{height:22px!important}
 .modplug-mini-tools{display:none;position:absolute;right:46px;top:1px;height:14px;align-items:center;gap:2px}
 .modplug-main.compact-mode .modplug-mini-tools{display:flex}
 :root[data-desktop-theme] .xp-dialog.modplug-main.compact-mode .window-title{margin-right:146px}

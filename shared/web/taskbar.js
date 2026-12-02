@@ -11,7 +11,7 @@ export function createTaskClock(){
   const now=desktopClock.now(),time=timeFormat.format(now),date=dateFormat.format(now);
   clock.textContent=time;
   clock.dateTime=now.toISOString();
-  clock.title=date;
+  clock.dataset.hint=date;
   clock.setAttribute('aria-label',`${time} — ${date}`);
   // Align the next update to the local clock's next minute, including midnight.
   timer=setTimeout(refresh,60000-((now.getTime()%60000+60000)%60000));
@@ -19,7 +19,7 @@ export function createTaskClock(){
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
  window.addEventListener('pageshow',refresh);
  const unsubscribe=desktopClock.subscribe(refresh);
- window.addEventListener('pagehide',()=>{clearTimeout(timer);unsubscribe();});
+ window.addEventListener('pagehide',event=>{clearTimeout(timer);if(!event.persisted)unsubscribe();});
  refresh();
  return clock;
 }

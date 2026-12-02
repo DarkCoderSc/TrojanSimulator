@@ -1,0 +1,25 @@
+.offline-browser-page:has(> .bla-page) { padding: 8px; }
+.bla-page {
+  background: #fff;
+  color: #000;
+  text-align: center;
+  font: 16px/normal "Times New Roman", serif;
+}
+.offline-browser-page .bla-page p { margin: 1em 0; max-width: none; }
+.bla-page .bla-h1, .bla-page .bla-h2, .bla-page .bla-h4 {
+  font: bold 20px/normal Helvetica, Arial, sans-serif;
+}
+.bla-page .bla-h1 { font-size: 30px; color: #00f; }
+.bla-page .bla-h2 { font-size: 24px; color: #00f; }
+.bla-page img { width: 126px; height: 60px; vertical-align: baseline; }
+.bla-page .bla-chant { font: bold 24px Arial, Helvetica, sans-serif; color: #00f; }
+.bla-page .bla-chant-again { font-size: 18px; color: #00f; }
+.bla-page .bla-refrain { font-size: 16px; color: #00f; }
+.bla-page .bla-finale { font-size: 13px; color: #00f; }
+.bla-page .bla-signature { font-size: 18px; color: #093; }
+.offline-browser-page .bla-page .bla-return {
+  all: unset;
+  display: inline-block;
+  cursor: pointer;
+}
+.bla-page .bla-return:focus-visible { outline: 1px dotted #000; }

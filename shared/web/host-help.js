@@ -3,15 +3,17 @@ import {desktopPopupHost} from './desktop-menu.js';
 let nextHelpId=0;
 const MARGIN=8,GAP=9;
 
-// Host help is a presentation layer, not a simulated window. Delegate to the
-// supplied shell so controls can be replaced without retaining their nodes.
+// One presenter follows replaced controls throughout the shell. Desktop hints
+// and host help retain their own presentation and hover timings.
 export function installHostHelp(root,{delay=1500}={}){
  const doc=root.ownerDocument,win=doc.defaultView,id='host-help-'+(++nextHelpId);
  const listeners=[];
  let timer=null,pending=null,active=null,hover=null,focus=null,focusTarget=null;
  let nativeSelect=null,suppressed=null,keyboard=true,point=null,disposed=false;
- const target=node=>{const anchor=node?.closest?.('[data-help]');return anchor&&root.contains(anchor)?anchor:null;};
- const eligible=anchor=>anchor?.isConnected&&root.contains(anchor)&&!anchor.disabled&&!anchor.closest('[hidden],[inert]')&&anchor.getClientRects().length&&anchor.getAttribute('data-help')?.trim();
+ const target=node=>{const anchor=node?.closest?.('[data-hint],[data-help]');return anchor&&root.contains(anchor)?anchor:null;};
+ const hintText=anchor=>(anchor.getAttribute('data-hint')??anchor.getAttribute('data-help')??'').trim();
+ const desktopHint=anchor=>anchor.getAttribute('data-hint')!==null||anchor.getAttribute('data-help-style')==='file'||anchor.closest('.desktop-machine');
+ const eligible=anchor=>anchor?.isConnected&&root.contains(anchor)&&(!anchor.disabled||desktopHint(anchor))&&!anchor.closest('[hidden],[inert],.blocked')&&anchor.getClientRects().length&&hintText(anchor);
  const blocked=anchor=>!!nativeSelect||anchor?.getAttribute('aria-expanded')==='true'||[...doc.querySelectorAll('[role="menu"]')].some(menu=>menu.getClientRects().length);
  const forgetDescription=()=>{
   if(!active)return;
@@ -25,7 +27,7 @@ export function installHostHelp(root,{delay=1500}={}){
  const dismiss=()=>{suppressed=active?.anchor||pending?.anchor||hover||focus;clear();};
  const observe=anchor=>{
   observer?.observe(doc.body,{childList:true,subtree:true});
-  observer?.observe(anchor,{attributes:true,attributeFilter:['hidden','disabled','aria-expanded','data-help']});
+  observer?.observe(anchor,{attributes:true,attributeFilter:['hidden','disabled','aria-expanded','data-hint','data-help']});
  };
  const position=(node,anchor,pointer)=>{
   const viewport=win.visualViewport,left=viewport?.offsetLeft||0,top=viewport?.offsetTop||0;
@@ -41,15 +43,15 @@ export function installHostHelp(root,{delay=1500}={}){
   if(disposed||pending!==entry)return;
   timer=null;pending=null;
   if(!eligible(entry.anchor)||blocked(entry.anchor)||suppressed===entry.anchor){clear();return;}
-  const fileHint=entry.anchor.getAttribute('data-help-style')==='file';
-  const node=doc.createElement('div');node.className=fileHint?'host-help-bubble xp-file-hint':'host-help-bubble';node.id=id;node.setAttribute('role','tooltip');node.textContent=entry.anchor.getAttribute('data-help').trim();
+  const xp=desktopHint(entry.anchor);
+  const node=doc.createElement('div');node.className=xp?'host-help-bubble xp-file-hint':'host-help-bubble';node.id=id;node.setAttribute('role','tooltip');node.textContent=hintText(entry.anchor);
   const described=focus===entry.anchor&&focusTarget?focusTarget:entry.anchor;
-  active={...entry,node,described};desktopPopupHost(entry.anchor,doc).append(node);position(node,entry.anchor,fileHint&&entry.source==='pointer'?point:null);
+  active={...entry,node,described};desktopPopupHost(entry.anchor,doc).append(node);position(node,entry.anchor,xp&&entry.source==='pointer'?point:null);
   const ids=new Set((described.getAttribute('aria-describedby')||'').split(/\s+/).filter(Boolean));ids.add(id);described.setAttribute('aria-describedby',[...ids].join(' '));
  };
  const arm=(anchor,source)=>{
   clear();if(disposed||!eligible(anchor)||blocked(anchor)||suppressed===anchor)return;
-  const entry={anchor,source};pending=entry;observe(anchor);timer=win.setTimeout(()=>show(entry),delay);
+  const entry={anchor,source};pending=entry;observe(anchor);timer=win.setTimeout(()=>show(entry),anchor.getAttribute('data-hint')!==null?500:delay);
  };
  const pointerOver=event=>{
   if(event.pointerType&&event.pointerType!=='mouse')return;
@@ -63,7 +65,8 @@ export function installHostHelp(root,{delay=1500}={}){
   const anchor=target(event.target);if(anchor!==hover){pointerOver(event);return;}
   if(!anchor||active?.anchor===anchor)return;
   if(point?.x===event.clientX&&point?.y===event.clientY)return;
-  point={x:event.clientX,y:event.clientY};arm(anchor,'pointer');
+  point={x:event.clientX,y:event.clientY};
+  if(pending?.anchor!==anchor||anchor.getAttribute('data-hint')===null)arm(anchor,'pointer');
  };
  const pointerOut=event=>{
   if(!hover||hover.contains(event.relatedTarget))return;
@@ -95,13 +98,23 @@ export function installHostHelp(root,{delay=1500}={}){
   dismiss();
  };
  const observer=typeof win.MutationObserver==='function'?new win.MutationObserver(()=>{
-  const entry=active||pending;if(entry&&(!eligible(entry.anchor)||blocked(entry.anchor)||active&&active.node.textContent!==entry.anchor.getAttribute('data-help')?.trim()))dismiss();
+  const entry=active||pending;if(!entry)return;
+  if(!eligible(entry.anchor)||blocked(entry.anchor)){dismiss();return;}
+  if(active&&active.node.textContent!==hintText(entry.anchor)){
+   if(!desktopHint(entry.anchor)){dismiss();return;}
+   active.node.textContent=hintText(entry.anchor);position(active.node,entry.anchor,entry.source==='pointer'?point:null);
+  }
  }):null;
  const listen=(node,type,callback,capture=false)=>{if(!node)return;node.addEventListener(type,callback,capture);listeners.push(()=>node.removeEventListener(type,callback,capture));};
  for(const[type,callback]of [['pointerover',pointerOver],['pointermove',pointerMove],['pointerout',pointerOut],['pointerleave',pointerLeave],['focusin',focusIn],['focusout',focusOut]])listen(root,type,callback);
  // Install with the host shell, before effect locks. Window capture still sees
  // Escape/click when a simulated application's lock stops document events.
- listen(win,'pointerdown',pointerDown,true);listen(win,'click',click,true);listen(win,'keydown',keyDown,true);listen(doc,'scroll',dismiss,true);listen(doc,'fullscreenchange',dismiss);
+ listen(win,'pointerdown',pointerDown,true);listen(win,'click',click,true);listen(win,'keydown',keyDown,true);
+ listen(doc,'scroll',event=>{
+  const anchor=(active||pending)?.anchor;
+  if(!anchor||!desktopHint(anchor)||event.target?.contains?.(anchor))dismiss();
+ },true);
+ listen(doc,'fullscreenchange',dismiss);
  listen(win,'resize',dismiss);listen(win,'blur',dismiss);listen(win.visualViewport,'resize',dismiss);listen(win.visualViewport,'scroll',dismiss);
  return {dismiss,dispose(){if(disposed)return;disposed=true;clear();for(const remove of listeners)remove();hover=focus=focusTarget=nativeSelect=suppressed=null;}};
 }

@@ -44,7 +44,7 @@ export function createTrayBalloon({host,tray,soundUrl=SOUND}){
    icon:'/shared/assets/werewolf/windows-xp-msgbox/Information.png',activate:()=>dismiss(),
    actions:[{label:'Close notification',run:()=>dismiss()}]});
   tray.update(TRAY_ID,{label:'System notification: '+entry.title});
-  const close=el('button',{class:'xp-tray-balloon-close',type:'button','aria-label':'Close notification',title:'Close',
+  const close=el('button',{class:'xp-tray-balloon-close',type:'button','aria-label':'Close notification','data-hint':'Close',
    onclick:event=>{event.stopPropagation();if(active?.node===node)dismiss();}});
   const node=el('section',{class:'xp-tray-balloon',role:'status','aria-live':'polite','aria-atomic':'true',
    onpointerdown:event=>event.stopPropagation()},

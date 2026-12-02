@@ -13,6 +13,7 @@
 @import url('./calculator/calculator.css');
 @import url('./sound-recorder/sound-recorder.css');
 @import url('./bonus/bonus.css');
+@import url('./bonus/bla/page.css');
 @import url('./bonus/effect-stop.css');
 @import url('./bonus/format/format.css');
 @import url('./bonus/wannacry/wannacry.css');
@@ -53,13 +54,7 @@ input[data-simulated-password="true"]{-webkit-text-security:disc}
 .resize-ne{top:0;right:0;cursor:nesw-resize}.resize-nw{top:0;left:0;cursor:nwse-resize}
 .resize-se{bottom:0;right:0;cursor:nwse-resize}.resize-sw{bottom:0;left:0;cursor:nesw-resize}
 .retro-window.maximized>.window-resizer,.retro-window.blocked>.window-resizer{display:none}
-.retro-window.rolled-up{height:21px!important}
-.retro-window.rolled-up>.window-resizer{display:none}
 .start-footer:empty{height:14px;padding:0}
-:root[data-desktop-theme] .xp-dialog.rolled-up{height:33px!important}
-:root[data-desktop-theme] .xp-dialog.rolled-up.maximized{height:29px!important}
-:root[data-desktop-theme=classic] .xp-dialog.rolled-up{height:24px!important}
-:root[data-desktop-theme=classic] .xp-dialog.rolled-up.maximized{height:21px!important}
 /* Common window mechanics; application skins may replace their chrome. */
 .retro-window{position:absolute;overflow:hidden;user-select:none;background:#ece9d8;color:#000;font:11px/13px 'XP Tahoma',Tahoma,sans-serif}
 .window-content{position:absolute;inset:0}

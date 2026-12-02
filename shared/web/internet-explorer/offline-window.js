@@ -1,7 +1,9 @@
 import {el} from '../dom.js';
+import {createBlaPage} from './bla-page.js';
 
 const ID='shared-offline-browser',AUTH=ID+'-auth';
 const HOME='about:home';
+const BLA='file:///C:/Documents%20and%20Settings/Administrator/Desktop/Bonus/bla.htm';
 const assets='/shared/internet-explorer/assets/external/';
 const icon='/shared/windows-xp/hires/internet-explorer-6.png';
 const title='Page unavailable offline - Microsoft Internet Explorer';
@@ -41,6 +43,8 @@ function navigationAddress(value){
 // in-memory demonstration; they never become navigation or resource URLs.
 export function createOfflineBrowser({wm,socks=()=>null,http=()=>null,ftp=()=>null,serviceLabel='',notify=()=>{},schedule=(callback,delay)=>setTimeout(callback,delay),unschedule=timer=>clearTimeout(timer)}){
  let remembered=null,ftpLogin=null,history=[];const sites=new Map();
+ let blaPage;
+ const bla=()=>blaPage??=createBlaPage(wm);
  const proxy=()=>typeof socks==='function'?socks():socks;
  const fileService=()=>typeof ftp==='function'?ftp():ftp;
  const webService=()=>typeof http==='function'?http():http;
@@ -131,7 +135,7 @@ export function createOfflineBrowser({wm,socks=()=>null,http=()=>null,ftp=()=>nu
  function refreshFavorites(w){
   const bar=w?.refs.get('favorites');if(!bar)return;
   const bookmarks=[{label:'Home',address:HOME},...serviceEntries().filter(entry=>entry.favorite)].map(({label,address})=>
-   el('button',{type:'button',class:'offline-browser-bookmark',title:address,onclick:()=>open(address,{editable:true})},picture(address===HOME?'home':'ie6',16),el('span',{text:label})));
+   el('button',{type:'button',class:'offline-browser-bookmark','data-hint':address,onclick:()=>open(address,{editable:true})},picture(address===HOME?'home':'ie6',16),el('span',{text:label})));
   bar.hidden=false;
   bar.replaceChildren(el('span',{class:'offline-browser-favorites-label',text:'Favorites'}),...bookmarks);
  }
@@ -238,14 +242,22 @@ export function createOfflineBrowser({wm,socks=()=>null,http=()=>null,ftp=()=>nu
    el('div',{class:'offline-browser-auth-actions'},el('button',{type:'button',class:'xp-button',text:'OK',onclick:submit}),el('button',{type:'button',class:'xp-button',text:'Cancel',onclick:cancel})));
   username.focus?.();
  }
- function navigate(w,value,{restoring=false,refresh=false}={}){
+ function navigate(w,value,{restoring=false,refresh=false,blaRecipe}={}){
+  if(w.blockUserClose){wm.restore(ID);return;}
+  const previousBla=w.sessionRecipe.bla;
+  blaPage?.detach(w);
   cancelNavigation(w);const navigation=w.navigationGeneration;
-  const address=navigationAddress(value);w.refs.get('address').value=address;w.sessionRecipe.address=address;
+  const address=navigationAddress(value);w.refs.get('address').value=address;w.sessionRecipe={...w.sessionRecipe,address};
   w.closeAddressHistory?.();if(!restoring||!history.length)rememberAddress(address);
   if(wm.windows.has(AUTH))wm.close(AUTH);
   const render=()=>{
    if(wm.windows.get(ID)!==w||w.navigationGeneration!==navigation)return;
    w.navigationTimer=null;
+   if(address===BLA){
+    setTitle(w,'bla.htm - Microsoft Internet Explorer');
+    bla().open(w,blaRecipe||{language:previousBla?.language},()=>wm.close(w.id),restoring);
+    wm.changed();return;
+   }
    if(address===HOME){home(w);wm.changed();return;}
    if(/^ftp:/i.test(address)){
     const ftp=fileService(),endpoint=ftp?.browserEndpoint(address);
@@ -283,29 +295,30 @@ export function createOfflineBrowser({wm,socks=()=>null,http=()=>null,ftp=()=>nu
    w.navigationTimer=schedule(render,180);wm.changed();
   }else render();
  }
- function open(value='',{editable=false,restoring=false}={}){
+ function open(value='',{editable=false,restoring=false,blaRecipe}={}){
   const address=navigationAddress(value);
   let w=wm.windows.get(ID);
   if(w){
-   w.sessionRecipe={type:'offline-browser',address,editable};w.refs.get('address').readOnly=!editable;w.refs.get('go').hidden=!editable;
+   if(w.blockUserClose){wm.restore(ID);return w;}
+   w.sessionRecipe={...w.sessionRecipe,editable};w.refs.get('address').readOnly=!editable;w.refs.get('go').hidden=!editable;
    w.refs.get('address').setAttribute('aria-label',editable?'Address':'Displayed address');
-   wm.restore(ID);navigate(w,address,{restoring});return w;
+   wm.restore(ID);navigate(w,address,{restoring,blaRecipe});return w;
   }
   const width=Math.min(680,Math.max(320,wm.stage.clientWidth-24)),height=Math.min(480,Math.max(200,wm.stage.clientHeight-24));
   w=wm.open({id:ID,title,width,height,minWidth:Math.min(440,width),minHeight:Math.min(300,height),
    resizable:true,maximize:true,className:'xp-dialog offline-browser',icon,captionIcon:icon,
-   processId:ID,processName:'iexplore.exe',processMemory:16400,onClose:()=>{remembered=null;ftpLogin=null;w.disposeServices?.();w.disposeAddressHistory?.();cancelNavigation(w);}});
+   processId:ID,processName:'iexplore.exe',processMemory:16400,onClose:()=>{blaPage?.detach(w);remembered=null;ftpLogin=null;w.disposeServices?.();w.disposeAddressHistory?.();cancelNavigation(w);}});
   w.sessionRecipe={type:'offline-browser',address,editable};
-  const tool=(name,label,showLabel=false)=>el('span',{class:'offline-browser-tool',title:label,'aria-hidden':'true'},picture(name),showLabel?label:null);
+  const tool=(name,label,showLabel=false)=>el('span',{class:'offline-browser-tool','data-hint':label,'aria-hidden':'true'},picture(name),showLabel?label:null);
   const reload=()=>navigate(w,w.sessionRecipe.address,{refresh:true});
   w.node.addEventListener('keydown',event=>{if(event.key==='F5'){event.preventDefault();event.stopPropagation();reload();}});
   const toolbar=el('div',{class:'offline-browser-tools'},
-   el('button',{class:'explorer-nav-button',disabled:true,tabIndex:-1,'aria-label':'Back',title:'Back'},el('span',{class:'explorer-nav-orb'}),'Back'),
-   el('button',{class:'explorer-nav-button',disabled:true,tabIndex:-1,'aria-label':'Forward',title:'Forward'},el('span',{class:'explorer-nav-orb forward'})),
-   tool('stop','Stop'),el('button',{type:'button',class:'offline-browser-refresh','aria-label':'Refresh',title:'Refresh',onclick:reload},picture('refresh')),el('button',{type:'button',class:'offline-browser-refresh','aria-label':'Home',title:'Home',onclick:()=>open(HOME,{editable:true})},picture('home')),
+   el('button',{class:'explorer-nav-button',disabled:true,tabIndex:-1,'aria-label':'Back','data-hint':'Back'},el('span',{class:'explorer-nav-orb'}),'Back'),
+   el('button',{class:'explorer-nav-button',disabled:true,tabIndex:-1,'aria-label':'Forward','data-hint':'Forward'},el('span',{class:'explorer-nav-orb forward'})),
+   tool('stop','Stop'),el('button',{type:'button',class:'offline-browser-refresh','aria-label':'Refresh','data-hint':'Refresh',onclick:reload},picture('refresh')),el('button',{type:'button',class:'offline-browser-refresh','aria-label':'Home','data-hint':'Home',onclick:()=>open(HOME,{editable:true})},picture('home')),
    el('span',{class:'offline-browser-separator'}),tool('search','Search',true),tool('favorites','Favorites',true),tool('history','History'));
   const addressField=el('input',{type:'text',value:address,maxLength:2048,readOnly:!editable,'aria-label':editable?'Address':'Displayed address',role:'combobox','aria-autocomplete':'none','aria-haspopup':'listbox','aria-controls':ID+'-history','aria-expanded':'false'});
-  const go=el('button',{type:'button',class:'offline-browser-go','aria-label':'Go',title:'Go',hidden:!editable,onclick:()=>navigate(w,addressField.value,{refresh:true})},el('img',{class:'offline-browser-go-icon',src:'/shared/windows-xp/hires/go.png',alt:'',draggable:false}));
+  const go=el('button',{type:'button',class:'offline-browser-go','aria-label':'Go','data-hint':'Go',hidden:!editable,onclick:()=>navigate(w,addressField.value,{refresh:true})},el('img',{class:'offline-browser-go-icon',src:'/shared/windows-xp/hires/go.png',alt:'',draggable:false}));
   w.refs.set('address',addressField);w.refs.set('go',go);
   const addressBox=el('div',{class:'offline-browser-address-box'},picture('ie6',16),addressField,...addressHistory(w,addressField));w.refs.set('addressBox',addressBox);
   const addressBar=el('div',{class:'offline-browser-address'},el('span',{text:'Address'}),addressBox,go);
@@ -321,13 +334,20 @@ export function createOfflineBrowser({wm,socks=()=>null,http=()=>null,ftp=()=>nu
   };
   const subscriptions=[proxy(),webService(),fileService()].map(service=>service?.subscribe?.(w.servicesChanged));
   w.disposeServices=()=>subscriptions.forEach(dispose=>dispose?.());
-  navigate(w,address,{restoring});return w;
+  navigate(w,address,{restoring,blaRecipe});return w;
  }
  const launch=()=>open(HOME,{editable:true});
  return {entry:{id:ID,name:'Internet Explorer',label:'Internet Explorer',file:'iexplore.exe',icon,desktop:false,launch},open,launch,
+  openBla(language){
+   if(blaPage?.running){wm.restore(ID);return wm.windows.get(ID);}
+   return open(BLA,{editable:true,blaRecipe:{language}});
+  },
+  get blaRunning(){return blaPage?.running===true;},
+  subscribeBla:listener=>bla().subscribe(listener),stopBla:()=>blaPage?.stop(),
+  suspendBla:()=>bla().suspend(),resumeBla:()=>blaPage?.resume(),
   snapshot(){return {history:[...history]};},
-  restore(saved){remembered=null;ftpLogin=null;const w=wm.windows.get(ID);cancelNavigation(w);w?.closeAddressHistory?.();history=validatedHistory(saved?.history);},
-  reset(){remembered=null;ftpLogin=null;history=[];const w=wm.windows.get(ID);cancelNavigation(w);w?.closeAddressHistory?.();},
+  restore(saved){blaPage?.stop();remembered=null;ftpLogin=null;const w=wm.windows.get(ID);cancelNavigation(w);w?.closeAddressHistory?.();history=validatedHistory(saved?.history);},
+  reset(){blaPage?.stop();remembered=null;ftpLogin=null;history=[];const w=wm.windows.get(ID);cancelNavigation(w);w?.closeAddressHistory?.();},
   registerSite(site){sites.set(site.id,site);wm.windows.get(ID)?.servicesChanged();return()=>{if(sites.get(site.id)===site){sites.delete(site.id);wm.windows.get(ID)?.servicesChanged();}};},
-  restoreWindow(saved){if(saved?.id===ID)open(saved.recipe?.address,{editable:saved.recipe?.editable===true,restoring:true});}};
+  restoreWindow(saved){if(saved?.id===ID)open(saved.recipe?.address,{editable:saved.recipe?.editable===true,restoring:true,blaRecipe:saved.recipe?.bla});}};
 }

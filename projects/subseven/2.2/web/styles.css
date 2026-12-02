@@ -21,7 +21,6 @@
 @import url('./flat-controls.css');
 @import url('./credits.css');
 @import url('./server-save-dialog.css');
-@import url('./hints.css');
 @import url('./file-manager.css');
 @import url('./file-transfers.css');
 @font-face{font-family:'Sub7 Sans';src:local('Tahoma'),url('/shared/windows-xp/fonts/tahoma.ttf') format('truetype');font-weight:400;font-display:swap}
@@ -52,8 +51,8 @@
 @font-face{font-family:'Sub7 Pixel courier-19-bold';src:url('/projects/subseven/2.2/assets/fonts/courier-19-bold.woff') format('woff');font-weight:700;font-display:block}
 @font-face{font-family:'Sub7 Pixel arial-11';src:url('/projects/subseven/2.2/assets/fonts/arial-11.woff') format('woff');font-weight:400;font-display:block}
 @font-face{font-family:'Sub7 Pixel arial-12';src:url('/projects/subseven/2.2/assets/fonts/arial-12.woff') format('woff');font-weight:400;font-display:block}
-:root[data-render-mode="original"] :is(.sub7-window,.popup-menu,.sub7-hint){--font-sans-11:'Sub7 Pixel sans-11';--font-courier-12:'Sub7 Pixel courier-12';--font-courier-19-bold:'Sub7 Pixel courier-19-bold';--font-arial-11:'Sub7 Pixel arial-11';--font-arial-12:'Sub7 Pixel arial-12';--retro-letter-spacing:0px}
-[data-render-mode="original"] :is(.sub7-window,.sub7-window *,.popup-menu,.popup-menu *,.sub7-hint,.sub7-hint *){-webkit-font-smoothing:none;-webkit-text-stroke:0}
+:root[data-render-mode="original"] :is(.sub7-window,.popup-menu){--font-sans-11:'Sub7 Pixel sans-11';--font-courier-12:'Sub7 Pixel courier-12';--font-courier-19-bold:'Sub7 Pixel courier-19-bold';--font-arial-11:'Sub7 Pixel arial-11';--font-arial-12:'Sub7 Pixel arial-12';--retro-letter-spacing:0px}
+[data-render-mode="original"] :is(.sub7-window,.sub7-window *,.popup-menu,.popup-menu *){-webkit-font-smoothing:none;-webkit-text-stroke:0}
 [data-render-mode="original"] .sub7-window .window-titlebar{font-family:'Sub7 Pixel courier-13';font-size:13px;line-height:17px;letter-spacing:0}
 [data-render-mode="original"] .sub7-window .window-title{padding-left:7px}
 [data-render-mode="original"] .side-menu.chosen{font-synthesis:none}
@@ -96,6 +95,8 @@
 
 
 .retro-window.blocked:after{touch-action:none;-webkit-user-select:none;user-select:none}
+.sub7-window.rolled-up{height:21px!important}
+.sub7-window.rolled-up>.window-resizer{display:none}
 .side-menu.chosen{font-style:italic;font-synthesis:style;text-decoration:line-through;text-decoration-thickness:1px}
 
 .side-menu,.side-menu:hover,.side-menu:active{background:#000;box-shadow:none}

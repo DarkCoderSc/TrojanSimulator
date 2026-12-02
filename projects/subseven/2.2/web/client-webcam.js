@@ -15,12 +15,13 @@ export class ClientWebcam{
   this.toggleButton=setHint(el('button',{type:'button',class:'retro-button webcam-toggle','aria-label':'enable/disable webcam capture','data-control':'tbtn',onclick:()=>this.toggle()},this.glyph),'enable/disable webcam capture');
   const save=el('input',{type:'checkbox',checked:true,disabled:true});
   const saveLabel=el('label',{class:'webcam-save','data-control':'FlatCheckBox1'},save,el('span',{text:'save captures'}));
-  this.video=el('video',{class:'webcam-video',autoplay:true,muted:true,playsInline:true,hidden:true,'aria-label':'Local webcam preview'});
-  this.video.setAttribute('playsinline','');this.video.setAttribute('disablepictureinpicture','');
-  const pane=el('div',{class:'webcam-pane','data-control':'Panel2'},this.video);
+  const playback={muted:true,playsInline:true,disablePictureInPicture:true,hidden:true};
+  this.backdrop=el('video',{...playback,class:'webcam-backdrop','aria-hidden':'true'});
+  this.video=el('video',{...playback,class:'webcam-video','aria-label':'Local webcam preview'});
+  const pane=el('div',{class:'webcam-pane','data-control':'Panel2'},this.backdrop,this.video);
   const toolbar=el('div',{class:'webcam-toolbar','data-control':'Panel1'},this.toggleButton,saveLabel);
   this.root=el('div',{class:'webcam-view','data-font':'sans'},toolbar,pane);w.content.replaceChildren(this.root);
-  w.onClose=()=>{this.stop();this.root=null;this.video=null;this.toggleButton=null;this.glyph=null;this.window=null;};
+  w.onClose=()=>{this.stop();this.root=null;this.video=null;this.backdrop=null;this.toggleButton=null;this.glyph=null;this.window=null;};
   w.sessionRestore=()=>this.changed(this.capture.state);
   this.changed(this.capture.state);return w;
  }
@@ -45,14 +46,22 @@ export class ClientWebcam{
    this.toggleButton.setAttribute('aria-label',label);setHint(this.toggleButton,label);
    this.toggleButton.setAttribute('aria-pressed',String(active));this.toggleButton.setAttribute('aria-busy',String(pending));
    this.video.hidden=!active;
+   this.backdrop.hidden=!active||!this.backdrop.srcObject;
   }
   if(state==='active')this.client.log('webcam capture enabled.',false);
  }
  attachStream(stream){
   if(stream&&this.client.plugins?.canRun('WebcamCapture')===false){this.stop();return;}
-  const video=this.video;if(!video)return;
-  video.pause();video.srcObject=stream;
-  if(!stream){video.hidden=true;return;}
+  const {video,backdrop}=this;if(!video)return;
+  for(const layer of [video,backdrop]){
+   layer.pause();layer.srcObject=stream;
+   if(!stream)layer.hidden=true;
+  }
+  if(!stream)return;
+  // Both layers present the same granted stream. The decoration is optional.
+  Promise.resolve(backdrop.play()).catch(()=>{
+   if(backdrop.srcObject===stream){backdrop.srcObject=null;backdrop.hidden=true;}
+  });
   Promise.resolve(video.play()).catch(error=>{
    if(this.capture.stream!==stream||this.video!==video)return;
    this.stop();this.error(error);

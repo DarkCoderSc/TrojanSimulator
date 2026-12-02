@@ -6,7 +6,7 @@ const icon='/shared/notifications/assets/outlook-express.png',assets='/shared/wi
 const toolbarAssets={reply:'oe-reply.png','reply-all':'oe-reply-all.png',forward:'oe-forward.png',send:'oe-send.png',print:'printer.png',delete:'delete.png',previous:'back.png',next:'forward.png'};
 const modes=['reply','reply-all','forward'];
 const picture=name=>el('img',{src:assets+toolbarAssets[name],alt:'',draggable:false,width:20,height:20});
-const tool=(label,name,action,disabled=false)=>el('button',{type:'button',class:'oe-tool',disabled,title:label,'aria-label':label,onclick:action},picture(name),el('span',{text:label}));
+const tool=(label,name,action,disabled=false)=>el('button',{type:'button',class:'oe-tool',disabled,'data-hint':label,'aria-label':label,onclick:action},picture(name),el('span',{text:label}));
 const bar=children=>el('div',{class:'oe-toolbar'},children);
 const separator=()=>el('span',{class:'oe-separator','aria-hidden':'true'});
 export function createMailWindows({wm,model}){

@@ -77,7 +77,7 @@ export class Client {
   const w=this.wm.open({id:'client',title:'SubSeven',width:462,height:356,icon:this.data.icons['16'],className:'sub7-client',onClose:()=>{
    clearInterval(this.clock);this.unsubscribe?.();this.pcInfo.cancelHome();this.speech.stop();this.microphone.suspend();this.screenCapture.stop();this.webcam.stop();this.sendKeys.cancel();this.matrix.stop();this.realisticMatrix.stop();this.tictactoe.stop();this.sniffer.stop();this.messages?.spies?.stop();this.messages?.closeTakeover?.();this.passwords.cancelPrompt();this.ftp.network.close('sub7-client');this.connection=null;this.fileSearch?.cancel();this.scanners?.connectionChanged();this.transfers.connectionChanged();this.registry.connectionChanged();
    for(const other of [...this.wm.windows.values()])if(other.processId==='subseven-client')this.wm.close(other.id);
-   this.web.stop();this.scanners.suspend();this.console.reset();this.logs=[];this.shortStatus.textContent='SubSeven 2.2';this.shortStatus.title='';this.connectedAt=0;this.refreshStatus();
+   this.web.stop();this.scanners.suspend();this.console.reset();this.logs=[];this.shortStatus.textContent='SubSeven 2.2';this.shortStatus.dataset.hint='';this.connectedAt=0;this.refreshStatus();
   }});this.main=w;
   const stopSpeech=()=>{this.speech.stop();this.pcInfo.cancelHome();};window.addEventListener('pagehide',stopSpeech);
   w.disposers??=[];w.disposers.push(()=>window.removeEventListener('pagehide',stopSpeech));
@@ -359,7 +359,7 @@ export class Client {
   if(expanded)return this.wireCommand(expanded());
   else if(powerCommands.has(command.trim())||/^(GetPortRedirect|RemovePortRedirect|GetClipboardText|ClearClipboard|Text2Speech|DisableFTPServer|RestoreWindowsColors|ReverseMouseButtons|RestoreMouseButtons|SetMouseTrail 0|GetVolumeSettings|GetTimeAndDate|Set(?:Desktop|StartButton|Clock|TaskBar|Monitor|Speaker|CDROM|CtrlAltDel|NumLock|CapsLock|ScrollLock) [01])$/.test(command.trim()))return this.wireCommand(command.trim());
  }
- log(text,capture=true){if(capture&&!/^(sending |not available|> )/i.test(text))this.wireReply(text);this.logs.push(text);if(this.logs.length>256)this.logs.shift();this.console?.status?.(text);if(this.shortStatus){this.shortStatus.textContent=text;this.shortStatus.title='';}this.windows.refreshConsole();}
+ log(text,capture=true){if(capture&&!/^(sending |not available|> )/i.test(text))this.wireReply(text);this.logs.push(text);if(this.logs.length>256)this.logs.shift();this.console?.status?.(text);if(this.shortStatus){this.shortStatus.textContent=text;this.shortStatus.dataset.hint='';}this.windows.refreshConsole();}
  refreshStatus(){
   this.connectButton.textContent=this.connection?'disconnect':'connect';this.status.textContent=this.connection?'connected.':'ready.';
   this.compactConnect.setAttribute('aria-label',this.connection?'Disconnect':'Connect');

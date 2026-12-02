@@ -127,7 +127,7 @@ export class NetBusClient{
    controls.push([order,place(node,x,y,width,height)]);
   }
   for(const [name,caption,x,y,width,height,order,hint]of BUTTONS){
-   const button=el('button',{type:'button',class:'xp-button netbus-button',text:this.features?.mainCaption(name,caption)||caption,title:hint||undefined,'data-control':name,onclick:()=>this.action(name,caption)});
+   const button=el('button',{type:'button',class:'xp-button netbus-button',text:this.features?.mainCaption(name,caption)||caption,'data-hint':hint||undefined,'data-control':name,onclick:()=>this.action(name,caption)});
    w.refs.set(name,button);
    controls.push([order,place(button,x,y,width,height)]);
   }

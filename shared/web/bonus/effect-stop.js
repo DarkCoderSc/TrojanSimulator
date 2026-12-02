@@ -12,8 +12,10 @@ export function createEffectStopButton({label='Stop Infection',className='',onSt
  return button;
 }
 
-export function createEffectControls({onStop,onOptions}){
+export function createEffectControls({onStop,onOptions,onLaunchExplorer}){
  const stop=createEffectStopButton({onStop}),options=el('button',{class:'effect-options',type:'button','data-help':'Open extra actions and scenarios for the active infections.','aria-label':'Infection options','aria-haspopup':'menu','aria-expanded':'false',hidden:true,onclick:onOptions},
   effectControlIcon('gear','effect-options-symbol'));
- return {node:el('div',{class:'effect-controls'},options,stop),stop,options};
+ const explorer=el('button',{class:'effect-explorer',type:'button',hidden:true,'data-help':'Restart the simulated Windows desktop and taskbar.',onclick:onLaunchExplorer},
+  el('img',{src:'/shared/windows-xp/hires/folder.png',alt:'',width:16,height:16}),el('span',{text:'Launch Explorer'}));
+ return {node:el('div',{class:'effect-controls'},explorer,options,stop),explorer,stop,options};
 }

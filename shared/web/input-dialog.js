@@ -28,7 +28,7 @@ export function showInputDialog(wm,{id,parent=null,title='',prompt='',value='',m
  const submit=()=>{if(pending)return;if(!delay){accept();return;}if(onCountdownStart()===false)return;pending=true;remaining=delay;atZero=false;release();arm();wm.changed();};
  const ok=el('button',{class:'xp-button',text:'OK',onclick:submit});
  const cancel=el('button',{class:'xp-button',text:'Cancel',onclick:()=>wm.close(id)});
- const body=el('div',{class:'shared-input-layout'},el('label',{htmlFor:input.id,text:prompt,title:prompt}),input,
+ const body=el('div',{class:'shared-input-layout'},el('label',{htmlFor:input.id,text:prompt,'data-hint':prompt}),input,
   el('div',{class:'shared-input-actions'},ok,cancel));
  w.content.replaceChildren(body);w.refs.set('Value',input);w.refs.set('OKButton',ok);w.refs.set('CancelButton',cancel);
  if(delay){

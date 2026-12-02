@@ -9,6 +9,14 @@ const bounded=(value,min,max,fallback)=>typeof value==='number'&&Number.isFinite
 export function createDesktopAudio(environment={}){
  let state=defaults();const listeners=new Set();
  const outputs=new Map(),media=new Set(),mediaNodes=new WeakMap();let recording=null,mediaContext=null;
+ let pendingResume=null;
+ const resumeMedia=(gesture=false)=>{
+  if(!['suspended','interrupted'].includes(mediaContext?.state))return;
+  if(pendingResume&&(!gesture||pendingResume.gesture))return;
+  const attempt={gesture};pendingResume=attempt;
+  try{Promise.resolve(mediaContext.resume()).catch(()=>{}).finally(()=>{if(pendingResume===attempt)pendingResume=null;});}
+  catch{pendingResume=null;}
+ };
  const register=(node,context)=>{
   if(!node||!context)return ()=>{};
   let output=outputs.get(node);
@@ -20,7 +28,7 @@ export function createDesktopAudio(environment={}){
   const Context=environment.Context||globalThis.AudioContext||globalThis.webkitAudioContext;
   if(!Context)throw Error('Recording simulated audio is unavailable in this browser.');
   mediaContext??=new Context({latencyHint:'interactive'});
-  if(mediaContext.state==='suspended')Promise.resolve(mediaContext.resume()).catch(()=>{});
+  resumeMedia();
   let nodes=mediaNodes.get(entry.audio);
   if(!nodes){
    const source=mediaContext.createMediaElementSource(entry.audio),gain=mediaContext.createGain();
@@ -32,7 +40,7 @@ export function createDesktopAudio(environment={}){
   // Apply the mixer on its gain exactly once, in both playback and capture.
   entry.audio.volume=1;entry.audio.muted=false;
   entry.releaseOutput=register(nodes.gain,mediaContext);
-  entry.onPlay=()=>{if(!entry.disposed&&mediaContext.state==='suspended')Promise.resolve(mediaContext.resume()).catch(()=>{});};
+  entry.onPlay=()=>{if(!entry.disposed)resumeMedia(true);};
   entry.audio.addEventListener?.('play',entry.onPlay);
  };
  const snapshot=()=>({...state});
@@ -55,6 +63,7 @@ export function createDesktopAudio(environment={}){
   return {setVolume(value){local=bounded(value,0,1,local);update();},dispose(){disposed=true;unsubscribe();}};
  };
  return {snapshot,set,subscribe,level,
+  recoverAudio(reason){if(mediaContext&&[...media].some(entry=>entry.routed&&entry.audio.paused===false))resumeMedia(reason==='gesture');},
   recordMicrophone(options={}){return new MicrophoneRecording({...environment,...options});},
   restore(value){state=defaults();if(!set(value))publish();},reset(){state=defaults();publish();},
   recordOutput(options={}){

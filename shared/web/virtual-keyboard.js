@@ -29,7 +29,7 @@ export function deliverVirtualKey({wm,target,stroke,clipboard}){
  if(accepted){
   const {key,ctrlKey,altKey,metaKey,shiftKey}=stroke,win=target.closest('[data-window]');
   const field=target.matches('textarea,input')&&typeof target.selectionStart==='number';
-  if(altKey&&key==='F4'&&win){if(wm.windows.get(win.dataset.window)?.closable!==false)wm.close(win.dataset.window);}
+  if(altKey&&key==='F4'&&win){if(wm.windows.get(win.dataset.window)?.closable!==false)wm.requestClose(win.dataset.window);}
   else if(key==='Meta')document.querySelector('.start-button')?.click();
   else if(field){
    const a=target.selectionStart,b=target.selectionEnd,old=target.value,command=ctrlKey&&!altKey&&!metaKey?key.toLowerCase():'';

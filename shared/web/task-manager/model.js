@@ -16,12 +16,19 @@ const SYSTEM_PROCESSES=[
  ['vgauth','VGAuthService.exe','SYSTEM',9196,1612],['wuauclt','wuauclt.exe','SYSTEM',4856,1676]
 ];
 export class ProcessModel{
- constructor({windows=()=>[],backgrounds=()=>[],closeWindow=()=>{},onCriticalExit=()=>{},random=Math.random}={}){
-  Object.assign(this,{windows,backgrounds,closeWindow,onCriticalExit,random});this.reset();
+ constructor({windows=()=>[],backgrounds=()=>[],closeWindow=()=>{},requestClose=closeWindow,onCriticalExit=()=>{},onExplorerChange=()=>{},random=Math.random}={}){
+  Object.assign(this,{windows,backgrounds,closeWindow,requestClose,onCriticalExit,onExplorerChange,random});this.reset();
  }
- reset(){this.endedSystem=new Set();this.dynamic=new Map();this.nextPid=2000;this.tick=0;this.peak=0;this.cpuHistory=[Array(60).fill(0),Array(60).fill(0)];this.memoryHistory=Array(60).fill(0);this.sample();}
- snapshot(){return {lsassEnded:this.endedSystem.has('lsass'),dynamic:[...this.dynamic].map(([id,value])=>({id,...value})),nextPid:this.nextPid,tick:this.tick,peak:this.peak,cpuHistory:this.cpuHistory,memoryHistory:this.memoryHistory};}
+ reset(){const restoreExplorer=this.endedSystem?.has('explorer');this.endedSystem=new Set();this.explorerPid=1356;this.dynamic=new Map();this.nextPid=2000;this.tick=0;this.peak=0;this.cpuHistory=[Array(60).fill(0),Array(60).fill(0)];this.memoryHistory=Array(60).fill(0);this.sample();if(restoreExplorer)this.onExplorerChange(true);}
+ get explorerRunning(){return !this.endedSystem.has('explorer');}
+ launchExplorer(){
+  if(!this.endedSystem.delete('explorer'))return;
+  this.explorerPid=this.nextPid+=4;this.sample();this.onExplorerChange(true);
+ }
+ snapshot(){return {lsassEnded:this.endedSystem.has('lsass'),explorerEnded:!this.explorerRunning,explorerPid:this.explorerPid,dynamic:[...this.dynamic].map(([id,value])=>({id,...value})),nextPid:this.nextPid,tick:this.tick,peak:this.peak,cpuHistory:this.cpuHistory,memoryHistory:this.memoryHistory};}
  restore(value){const data=record(value);this.sync();if(data.lsassEnded===true)this.endedSystem.add('lsass');this.nextPid=Math.floor(number(data.nextPid,2000,1e7,2000));
+  if(data.explorerEnded===true)this.terminate('explorer');else if(this.endedSystem.delete('explorer'))this.onExplorerChange(true);
+  this.explorerPid=Number.isInteger(data.explorerPid)&&data.explorerPid>=2004&&data.explorerPid<=this.nextPid?data.explorerPid:1356;
   for(const r of list(data.dynamic,256))if(this.dynamic.has(r?.id))this.dynamic.set(r.id,{pid:Math.floor(number(r.pid,2000,1e7)),baseMemory:number(r.baseMemory,0,RAM_KB)});
   this.tick=Math.floor(number(data.tick));this.peak=number(data.peak,0,COMMIT_LIMIT_KB);
   const history=values=>{const out=list(values,60).map(v=>number(v,0,100));return [...Array(60-out.length).fill(0),...out];};
@@ -51,8 +58,8 @@ export class ProcessModel{
   const cores=[0,1].map((_,i)=>Math.round(Math.min(100,Math.max(0,load+(this.random()-.45)*8+(this.tick%13===i?12:0)))));
   this.cpu=Math.round((cores[0]+cores[1])/2);
   this.rows=SYSTEM_PROCESSES.filter(([id])=>!this.endedSystem.has(id)).map(([id,name,user,memory,pid])=>({
-   id,name,user,pid,memory,cpu:id==='idle'?100-this.cpu:0,
-   system:true,canTerminate:id==='lsass',critical:id==='lsass'
+   id,name,user,pid:id==='explorer'?this.explorerPid:pid,memory,cpu:id==='idle'?100-this.cpu:0,
+   system:true,canTerminate:id==='lsass'||id==='explorer',critical:id==='lsass'
   }));
   for(const [id,record] of this.dynamic){const group=this.currentGroups.get(id);this.rows.push({
    id,name:group.name,path:group.path,user:group.user||'Administrator',pid:record.pid,memory:record.baseMemory+Math.floor(this.random()*12)*4,
@@ -74,11 +81,16 @@ export class ProcessModel{
  applications(){this.sync();return [...this.currentGroups.values()].flatMap(group=>group.applications);}
  terminate(id){
   if(id==='lsass'&&!this.endedSystem.has(id)){this.endedSystem.add(id);this.onCriticalExit();this.sample();return true;}
+  if(id==='explorer'&&this.explorerRunning){
+   this.endedSystem.add(id);
+   for(const windowId of this.groups().get(id)?.windows||[])this.closeWindow(windowId);
+   this.sample();this.onExplorerChange(false);return true;
+  }
   if(SYSTEM_PROCESSES.some(row=>row[0]===id))return false;
   this.sync();const group=this.currentGroups.get(id);if(!group)return false;
   if(group.protected)return false;
   group.stop?.();for(const windowId of group.windows)this.closeWindow(windowId);
   this.sample();return true;
  }
- endTask(id){const app=this.applications().find(app=>app.id===id);if(!app||this.currentGroups.get(app.processId)?.protected)return false;this.closeWindow(id);this.sample();return true;}
+ endTask(id){const app=this.applications().find(app=>app.id===id);if(!app||this.currentGroups.get(app.processId)?.protected)return false;this.requestClose(id);this.sample();return true;}
 }

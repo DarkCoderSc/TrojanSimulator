@@ -16,7 +16,7 @@ export function createSystemTray() {
  };
  const update=(id,{label,badge}={})=>{
   const button=entries.get(id);if(!button)return;
-  if(label!==undefined){button.title=label;button.setAttribute('aria-label',label);}
+  if(label!==undefined){button.dataset.hint=label;button.setAttribute('aria-label',label);}
   if(badge!==undefined){
    const counter=button.querySelector('.tray-counter');counter.textContent=badge??'';counter.hidden=badge===null;
    button.classList.toggle('has-counter',badge!==null);
@@ -24,7 +24,7 @@ export function createSystemTray() {
  };
  const add=({id,label,icon,activate,actions=[],badge=null})=>{
   remove(id);
-  const button=el('button',{class:'tray-icon',title:label,'aria-label':label,'aria-haspopup':actions.length?'menu':null,
+  const button=el('button',{class:'tray-icon','data-hint':label,'aria-label':label,'aria-haspopup':actions.length?'menu':null,
    onclick:activate,oncontextmenu:event=>{event.preventDefault();event.stopPropagation();menu();},
    onkeydown:event=>{if(event.key==='ContextMenu'||(event.shiftKey&&event.key==='F10')){event.preventDefault();event.stopPropagation();menu();}}},
    el('img',{src:icon,alt:'',draggable:false}),el('span',{class:'tray-counter','aria-hidden':'true',hidden:true}));

@@ -13,7 +13,7 @@ import {focusSimulatedControl} from '../desktop-menu.js';
 const id='shared-my-computer',home='computer',icons='/shared/windows-xp/hires/';
 const noDiskId=id+'-no-disk',autoplayId=id+'-autoplay',networkId='shared-network-places',networkHome='network';
 const explorerId=value=>/^(?:shared-my-computer|shared-network-places)(?:-[2-9]\d*|-1\d+)?$/.test(value);
-export function createMyComputer({wm,getFileSystem,openProgram=()=>{},openWave=null}){
+export function createMyComputer({wm,getFileSystem,onExplore=()=>{},explorerRunning=()=>true,openProgram=()=>{},openWave=null}){
  const entry={id,name:'My Computer',file:'Local and removable drives',directory:true,startPinned:true,icon:icons+'my-computer.png',desktopCell:{column:0,row:0}};
  const networkEntry={id:networkId,name:'My Network Places',file:'Shared network folders',directory:true,startPinned:true,icon:icons+'network-places.png',desktopCell:{column:0,row:1}};
  const sequences=new Map();
@@ -27,8 +27,8 @@ export function createMyComputer({wm,getFileSystem,openProgram=()=>{},openWave=n
    return {...file,name:path==='C:\\'?'Local Disk (C:)':path==='D:\\'?'Backup (D:)':file.name,parent:parentPath(path)||(isNetwork(path)?networkHome:home)};
   }catch{return null;}
  };
- const error=message=>showMessageBox(wm,{id:id+'-error',title:'Windows Explorer',kind:'error',message});
- const noDisk=retry=>showMessageBox(wm,{id:noDiskId,title:'Windows - No Disk',kind:'error',width:410,
+ const error=message=>showMessageBox(wm,{id:id+'-error',processId:'explorer',title:'Windows Explorer',kind:'error',message});
+ const noDisk=retry=>showMessageBox(wm,{id:noDiskId,processId:'explorer',title:'Windows - No Disk',kind:'error',width:410,
   message:'There is no disk in the drive. Please insert a disk into drive D:.',buttons:['Cancel','Try Again','Continue'],
   onChoice:answer=>{if(answer==='Try Again')retry();}});
  const openFile=path=>{
@@ -43,7 +43,7 @@ export function createMyComputer({wm,getFileSystem,openProgram=()=>{},openWave=n
   if(file.kind==='directory')return launch({path:file.path});
   if(file.locked)return error('The file cannot be opened because it has been renamed by the WannaCry simulation.');
   if(openWave&&/\.wav$/i.test(file.name))return openWave(file.path);
-  if(file.executable||file.programId&&/\.exe$/i.test(file.name))return openProgram(file.path);
+  if(file.bonusId||file.executable||file.programId&&/\.exe$/i.test(file.name))return openProgram(file.path);
   const windowId=id+'-file-'+encodeURIComponent(file.path.toLowerCase());
   if(wm.windows.has(windowId)){wm.restore(windowId);return wm.windows.get(windowId);}
   let w;
@@ -62,6 +62,7 @@ export function createMyComputer({wm,getFileSystem,openProgram=()=>{},openWave=n
   (w.disposers??=[]).push(unsubscribe);return w;
  };
  const launch=({path=home,windowId,restoring=false}={})=>{
+  onExplore();
   if(![home,networkHome].includes(path)){try{path=normalizePath(path);if(fs().stat(path)?.kind!=='directory')return error('The specified folder does not exist.');}
    catch(e){if(e.code==='NO_DISK')return noDisk(()=>launch({path}));return error(e.message);}}
   const network=windowId?.startsWith(networkId)??isNetwork(path),origin=network?networkHome:home,appEntry=network?networkEntry:entry;
@@ -96,8 +97,7 @@ export function createMyComputer({wm,getFileSystem,openProgram=()=>{},openWave=n
     list.replaceChildren(...files.map(file=>item(file.name,fileIcon(file),file.kind==='directory'?'File Folder':file.shortcutTarget?'Shortcut':file.image?(/\.gif$/i.test(file.name)?'GIF image':/\.png$/i.test(file.name)?'PNG image':'JPEG image'):Math.max(1,Math.ceil((file.size||0)/1024))+' KB',()=>file.kind==='directory'?visit(file.path):openFile(file.path),file.path,!!file.shortcutTarget)));
     status.textContent=files.length+' objects'+(rootPath(folder)==='D:\\'?' · Backup — Read-only':'');
    }
-   selection.reconcile(folder);
-   if(focus)[...list.children].find(node=>node.dataset.file===focus)?.focus();
+   selection.reconcile(folder,focus);
   };
   // The shell follows filesystem events; only projects expose CD tray controls.
   list.addEventListener('contextmenu',event=>event.preventDefault());
@@ -105,11 +105,12 @@ export function createMyComputer({wm,getFileSystem,openProgram=()=>{},openWave=n
   w.node.addEventListener('keydown',event=>{if(event.ctrlKey&&!event.altKey&&!event.metaKey&&event.key.toLowerCase()==='n'){event.preventDefault();event.stopPropagation();if(!event.repeat)launch({path:folder});}else navigation.keydown(event);});
   w.sessionCapture=()=>({history:navigation.snapshot()});w.sessionRestore=saved=>navigation.restore(saved.history);
   w.disposers=[fs().subscribe(render),navigation.dispose,selection.dispose];
-  render();if(path!==origin)visit(path);return w;
+  render();if(!restoring)focusSimulatedControl(list,wm.stage);
+  if(path!==origin)visit(path);return w;
  };
  const autoplay=()=>{
-  if(!fs().opticalInserted)return;
-  const w=wm.open({id:autoplayId,title:'Backup (D:)',width:350,height:350,className:'xp-dialog computer-autoplay',icon:icons+'cd-r.png',minimize:false,taskbar:false});
+  if(!fs().opticalInserted||!explorerRunning())return;
+  const w=wm.open({id:autoplayId,processId:'explorer',title:'Backup (D:)',width:350,height:350,className:'xp-dialog computer-autoplay',icon:icons+'cd-r.png',minimize:false,taskbar:false});
   let selected='open';
   const actions=el('div',{class:'autoplay-actions',role:'listbox','aria-label':'Choose an action'});
   const choose=value=>{selected=value;for(const row of actions.children){const active=row.dataset.action===value;row.classList.toggle('selected',active);row.setAttribute('aria-selected',String(active));}};

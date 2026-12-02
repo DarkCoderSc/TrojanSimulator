@@ -105,7 +105,7 @@ export class WindowManager {
   const controls=el('div',{class:'window-controls'});
   if(minimize&&!parent)controls.append(el('button',{class:'system-button minimize','aria-label':'Minimize '+(title||id),onclick:()=>this.minimize(id)}));
   if(options.maximize&&!parent)controls.append(el('button',{class:'system-button maximize','aria-label':'Maximize '+title,disabled:Boolean(options.maximizeDisabled),onclick:()=>this.toggleMaximize(id)}));
-  controls.append(el('button',{class:'system-button close','aria-label':'Close '+(title||id),disabled:!closable,onclick:()=>this.close(id)}));
+  controls.append(el('button',{class:'system-button close','aria-label':'Close '+(title||id),disabled:!closable,onclick:()=>this.requestClose(id)}));
   chrome.append(controls);node.append(content,chrome);
   const owner=this.windows.get(parent||options.owner);
   const buttonFocus=options.buttonFocus==='classic'||(options.buttonFocus!==false&&owner?.buttonFocus==='classic')?'classic':undefined;
@@ -144,7 +144,7 @@ export class WindowManager {
    },true);
   }
   this.drag(chrome,w);
-  chrome.addEventListener('contextmenu',event=>{
+  if(w.captionRollup)chrome.addEventListener('contextmenu',event=>{
    event.preventDefault();event.stopPropagation();
    if(!event.target.closest('button'))this.toggleRollup(id);
   });
@@ -230,10 +230,9 @@ export class WindowManager {
   this.focus(id);
  }
 
- // Roll up the visible frame without changing the stored size or app state.
- // The same mechanism serves project skins, shared XP dialogs and modals.
+ // Rolled-up project frames keep their full geometry for restoration.
  toggleRollup(id) {
-  const w=this.windows.get(id);if(!w)return;
+  const w=this.windows.get(id);if(!w?.captionRollup)return;
   if(this.modalBlocker(w))return this.focus(id);
   w.rolledUp=!w.rolledUp;
   w.node.classList.toggle('rolled-up',w.rolledUp);
@@ -257,6 +256,10 @@ export class WindowManager {
   const owner=this.windows.get(this.applicationRoot(w))||w;
   owner.task?.classList.add('active');this.active=id;
   this.taskbarGroups?.sync();
+ }
+ requestClose(id){
+  if(this.windows.get(id)?.blockUserClose){this.restore(id);return;}
+  this.close(id);
  }
  close(id) {
   const w=this.windows.get(id);if(!w)return;
