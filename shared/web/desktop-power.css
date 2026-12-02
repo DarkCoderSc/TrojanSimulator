@@ -1,0 +1,61 @@
+.desktop-machine{position:relative;display:flex;flex-direction:column;flex:1;min-height:0;isolation:isolate;z-index:0}
+.desktop-power-overlay{position:absolute;inset:0;z-index:100010;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;background:#5b7dd9;font:15px 'XP Tahoma',Tahoma,sans-serif;outline:none;overflow:hidden}
+.desktop-power-overlay *{box-sizing:border-box}
+/* Keep the covering surface opaque when boot phases change. Fade only the
+   shutdown content; fading the overlay exposes the desktop before logon. */
+.power-transition>*{animation:desktop-power-fade .3s ease-out}
+.power-brand{position:relative;width:222px;height:140px;flex:none;color:#fff;text-align:left;user-select:none}
+.power-brand>img{position:absolute;top:0;right:25px;width:98px;height:87px;object-fit:contain}
+.power-wordmark{position:absolute;bottom:0;left:0}
+.power-wordmark small{display:block;margin-bottom:-3px;font:14px Arial,sans-serif;letter-spacing:1px}
+.power-wordmark strong{display:block;font:46px Arial,sans-serif;letter-spacing:-2px;white-space:nowrap}
+.power-wordmark sup{position:relative;top:-4px;margin-left:2px;color:#ff8c20;font:29px Arial,sans-serif;vertical-align:top;letter-spacing:-1px}
+.power-transition .power-brand{margin-top:-75px}
+.power-message{margin:30px 24px 0;text-align:center;font-size:23px}
+.desktop-power-overlay.powered-off{background:#000;color:#999;font:13px Arial,sans-serif;gap:12px}
+.powered-off p{margin:0}
+.powered-off .power-start-button{padding:8px 16px;color:#ddd;background:#242427;border:1px solid #555;border-radius:6px;font:13px Arial,sans-serif;cursor:pointer}
+.powered-off .power-start-button:hover,.powered-off .power-start-button:focus-visible{background:#34343a;color:#fff;outline:1px solid #aaa;outline-offset:3px}
+.desktop-power-overlay.power-welcome{display:grid;grid-template-rows:9.5% 1fr 12.5%;align-items:stretch;justify-content:stretch;min-height:0;background:#5b7dd9}
+.power-welcome-top{background:#003399;border-bottom:2px solid #a8bde9}
+.power-welcome-main{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:0;background:radial-gradient(ellipse at 0 0,#a1c1ed 0,transparent 35%)}
+.power-welcome-main::after{content:'';position:absolute;left:50%;top:5%;bottom:5%;width:1px;background:linear-gradient(transparent,rgba(211,227,255,.55) 18%,rgba(211,227,255,.55) 82%,transparent);pointer-events:none}
+.power-welcome-intro{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:22px;padding:25px 34px 25px 25px}
+.power-welcome-intro .power-brand{margin:0}
+.power-welcome-intro>p{max-width:330px;margin:0;text-align:right;font-size:24px;line-height:1.25;text-wrap:balance}
+.power-welcome-accounts{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px;padding:25px 30px;min-width:0}
+.power-account{display:flex;align-items:center;gap:15px;min-height:74px;width:min(100%,320px);padding:4px 8px 4px 4px;color:#fff;border:1px solid transparent;border-radius:7px;background:transparent;text-align:left;font:23px 'XP Tahoma',Tahoma,sans-serif;cursor:pointer}
+.power-account-frame{display:block;flex:none;padding:2px;border:1px solid #d6e3ff;border-radius:5px;background:#ebf2ff;box-shadow:1px 2px 3px #3555a7}
+.power-account-picture{display:block;width:60px;height:60px;border-radius:1px;object-fit:cover;background:#fff}
+.power-account-name{overflow-wrap:anywhere;text-shadow:1px 1px #4668ba}
+.power-account:hover,.power-account:focus-visible{border-color:#b7cdf3;background:linear-gradient(90deg,#2958b3bb,#5b7dd900);outline:none}
+.power-account:hover .power-account-frame,.power-account:focus-visible .power-account-frame{border-color:#ffdf59;background:#fff0a1}
+.power-welcome-footer{position:relative;display:flex;align-items:center;justify-content:space-between;gap:25px;padding:12px 22px;background:linear-gradient(100deg,#30339f,#003399);border-top:1px solid transparent}
+.power-welcome-footer::before{content:'';position:absolute;top:-1px;left:0;right:0;height:2px;background:linear-gradient(90deg,#7988cb,#ffbd50 24%,#ffbd50 50%,#7988cb)}
+.power-welcome-footer>p{max-width:360px;width:37%;margin:0;font-size:12px;line-height:1.22}
+.power-welcome-shutdown{display:flex;align-items:center;gap:9px;flex:none;padding:3px;color:#fff;border:1px solid transparent;background:transparent;font:22px 'XP Tahoma',Tahoma,sans-serif;cursor:pointer}
+.power-welcome-shutdown:hover,.power-welcome-shutdown:focus-visible{border-color:#acbfe9;outline:none;background:#5c7bd95c}
+.power-shutdown-icon{position:relative;display:block;width:29px;height:29px;flex:none;border:2px solid #fff;border-radius:5px;background:linear-gradient(135deg,#ff9d5a,#db391e 65%,#b32015);box-shadow:inset 0 0 0 1px #f8b194,1px 1px 2px #172c6e}
+.power-shutdown-icon>span{position:absolute;inset:5px;border:2px solid #fff;border-radius:50%}
+.power-shutdown-icon>span::after{content:'';position:absolute;left:3px;top:-4px;width:2px;height:8px;background:#fff;box-shadow:0 0 0 2px #e86635}
+@keyframes desktop-power-fade{from{opacity:0}to{opacity:1}}
+.desktop-power-overlay.power-boot{container-type:size;background:#000;animation:none}
+.power-boot-art{position:relative;width:min(100cqw,calc(100cqh * 2328 / 1302));aspect-ratio:2328/1302;flex:none;max-width:100%;user-select:none}
+.power-boot-art>img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.power-bios-content{position:relative;display:flex;flex-direction:column;width:min(96cqw,1120px);height:min(94cqh,640px);flex:none;color:#aaa;font:clamp(9px,min(1.75cqw,3.12cqh),22px)/1.22 'XP Console','Courier New',monospace;user-select:none}
+.power-bios-content pre{margin:0;font:inherit;white-space:pre}
+.power-bios-heading{display:flex;gap:.15em;margin-bottom:1.22em;padding-right:23%}
+.power-bios-heading pre{white-space:pre-wrap}
+.power-bios-energy{position:absolute;top:0;right:0;width:22%;height:auto;pointer-events:none}
+.power-bios-prompt{margin-top:auto!important;padding-top:1.22em}
+.power-bios-prompt strong{color:#eee;font-weight:400}
+.power-bios-award{position:relative;display:block;width:1.25em;height:2.44em;flex:none}
+.power-bios-award::before{content:'';position:absolute;top:0;left:.4em;width:.75em;height:.9em;background:#231aff;border-radius:50%}
+.power-bios-award::after{content:'';position:absolute;left:0;top:1em;width:1.25em;height:1.15em;background:#231aff;clip-path:polygon(28% 0,100% 0,78% 100%,55% 63%,18% 94%,33% 45%,0 45%)}
+.power-loader-track{position:absolute;left:42.6117%;top:74.3472%;width:14.3900%;height:2.3042%;overflow:hidden;background:#000}
+.power-loader-blocks{position:absolute;top:0;bottom:0;left:-21%;width:19%;display:flex;gap:6%;animation:power-loader-progress 1.45s linear infinite}
+.power-loader-blocks>i{display:block;flex:1;background:linear-gradient(#3636b6,#8d8df5 31%,#5454df 55%,#3232ce)}
+@keyframes power-loader-progress{from{left:-21%}to{left:102%}}
+@media(max-width:700px){.power-welcome-intro{padding:15px 20px 15px 12px}.power-welcome-intro .power-brand{transform:scale(.8);transform-origin:right bottom;width:190px}.power-welcome-intro>p{font-size:19px}.power-welcome-accounts{padding:15px;gap:10px}.power-account{gap:9px;font-size:19px}.power-account-picture{width:48px;height:48px}.power-welcome-footer{padding:8px 12px}.power-welcome-footer>p{width:43%;font-size:10px}.power-welcome-shutdown{font-size:18px}}
+@media(max-height:500px){.power-transition .power-brand{margin-top:-25px;transform:scale(.75);transform-origin:bottom center}.power-message{margin-top:16px;font-size:20px}.power-welcome-intro{gap:8px}.power-welcome-intro .power-brand{height:115px;transform:scale(.75);transform-origin:right bottom}.power-welcome-intro>p{font-size:18px}.power-welcome-accounts{gap:4px}.power-account{min-height:58px;font-size:18px}.power-account-picture{width:44px;height:44px}.power-welcome-footer>p{font-size:9px}.power-welcome-shutdown{font-size:17px}.power-shutdown-icon{width:25px;height:25px}.power-shutdown-icon>span{inset:4px}}
+@media(prefers-reduced-motion:reduce){.power-transition>*{animation:none}.power-loader-blocks{animation:none;left:35%}}

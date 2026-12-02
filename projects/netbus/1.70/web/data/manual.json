@@ -1,0 +1,1994 @@
+{
+  "text": "NetBus v.1.70\nCopyright 1998 © Carl-Fredrik Neikter\nAll Rights Reserved\n\n\n\n\nDescription\nThe program can be used as a nice remote administration tool, or just to have some fun with your friends on the net. The network must support TCP/IP.\n\nInstallation\nNetBus consists of a server and a client-part. The server-part is the program which must be running on the computer you wish to administrate. The client-part is the program you use to connect to another computer.\n\nTo install the NetBus server, you just run Patch.exe, on the target computer. By default it installs itself in the system, so it starts automatically every time Windows starts. In the NetBus-client you address the target with IP-numbers or host-names.\n\nNote that you don’t see Patch when it’s running – it’s hiding itself automatically at start-up.\n\nParameters\nThere are some command-line parameters you can use with Patch:\n\nPatch /noadd means that you don’t want Patch to start every Windows-session, probably most used for testing purposes.\nPatch /remove removes itself from memory and registry.\nPatch /pass:xxx installs the server with the given password.\nPatch /port:xxx installs the server to use TCP-port xxx, instead of the default 12345.\n\nWhat’s new?\nUltra-fast Port scanner.\nPort Redirect – redirects data to another host and port.\nServer setup – configures the server-exe with some options, like TCP-port and mail notification.\nApplication Redirect – redirects I/O from console applications to a specified TCP-port.\nPossibility to restrict access to only a few IP-numbers.\n\nAuthor’s comments\nThe well-known version 1.6 has been out for a while now. Many requests for new features has been asked since then. At last, at least some of them are now implemented.\n\nPlans for the future is of course an even more powerful tool. Unfortunately, the time I can spend on developing NetBus is limited.\n\nYou contact me by sending an e-mail to cf@trancometer.se. However, due to the high amount of incoming mails, I may be unable to answer you.\n\nFeatures\nOpen/close the CD-ROM once or in intervals (specified in seconds).\nShow optional image. If no full path of the image is given it will look for it in the Patch-directory. The supported image-formats is BMP and JPG.\nSwap mouse buttons – the right mouse button gets the left mouse button’s functions and vice versa.\nStart optional application.\nPlay optional sound-file. If no full path of the sound-file is given it will look for it in the Patch-directory. The supported sound-format is WAV.\nPoint the mouse to optional coordinates. You can even navigate the mouse on the target computer with your own. \nShow a message dialog on the screen. The answer is always sent back to you.\nShutdown the system, logoff the user etc.\nGo to an optional URL within the default web-browser.\nSend keystrokes to the active application on the target computer. The text in the field ”Message/text” will be inserted in the application that has focus. (”|” represents enter).\nListen for keystrokes and send them back to you.\nGet a screendump (should not be used over slow connections).\nReturn information about the target computer.\nUpload any file from you to the target computer. With this feature it will be possible to remotely update Patch with a new version.\nIncrease and decrease the sound-volume.\nRecord sounds that the microphone catch. The sound is sent back to you.\nMake click sounds every time a key is pressed.\nDownload and deletion of any file from the target. You choose which file you wish to download/delete in a view that represents the harddisks on the target.\nKeys (letters) on the keyboard can be disabled.\nPassword-protection management.\nShow, kill and focus windows on the system.\nFind NetBus servers with the ultra-fast Port scanner.\nRedirect data on a specified TCP-port to another host and port.\nRedirect console applications I/O to a specified TCP-port (telnet the host at the specified port to interact with the application).\nConfigure the server-exe with options like TCP-port and mail notification.\nPossibility to restrict access to only a few IP-numbers (but be prepared for IP-spoofing).\n\nThe functions above (there are some logical exceptions) can be delayed an optional number of seconds before they are executing.\n\nPassword protection\nIf you just want to have fun with your friend’s computer yourself, and don’t want someone else to connect to it you can password protect it. To accomplish this you start the server with the parameter /pass:thepassword, or use the administration functions in NetBus.\n\nNow everybody who hasn’t the correct password will fail when trying to connect or sending commands to that computer.\n\nHint\nYou should perhaps test the functions in NetBus against yourself before you start using it with your friends, so you know what’s happening (send text will, however, not work on yourself)! Your own machine can be addressed via ”localhost”.\n\nSystemdemands\nWindows 95, Windows NT or later versions of Windows.\n",
+  "credits": [
+    "The following people are prepared for the",
+    "Online Revolution!",
+    "(This list is of course not complete.. :-) )",
+    " ",
+    "Newk, Sweden",
+    "Wedge, Sweden",
+    "Highlander, Sweden",
+    "boomb, Brazil",
+    "Acer25, USA",
+    "Surf, USA",
+    "CY_90, Canada",
+    "cYBERcASE, Sweden",
+    "BINKY, Sweden",
+    "Marpun, Sweden",
+    "NoFX_girl, Sweden",
+    "KsFuNg, Malaysia",
+    "Veronica Frechette, Canada",
+    "FeLiA_MaN, Ultimate Hackers",
+    "PuNiShEr, Ultimate Hackers",
+    "dC, Indonesia ",
+    "Mac, Argentina",
+    "CyberTwins, Norway",
+    "Dr.Crasher, Germany",
+    "Escobar, Holland",
+    "Acid Blow, Sweden",
+    "PSi ENTiTY, South-Africa",
+    "DeadlyOne, USA",
+    "OneUglySOB,USA ",
+    "GiZzErD, USA",
+    "Flyspek, USA",
+    "Oblivion, Sweden",
+    "-={ COMEDY }=-, California",
+    ".. including ..",
+    "Cyph3r, x|vMaN|x",
+    "War Blade, Jon",
+    "Sunny T, Sgt Gibo",
+    "MaTaDoR"
+  ],
+  "richText": {
+    "version": 1,
+    "paragraphs": [
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 0,
+        "rightIndent": 0,
+        "firstIndent": 0,
+        "lineHeight": 12,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "",
+            "font": "Times New Roman",
+            "size": 10,
+            "bold": false,
+            "italic": false,
+            "underline": true,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 0,
+        "rightIndent": 0,
+        "firstIndent": 0,
+        "lineHeight": 12,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "",
+            "font": "Times New Roman",
+            "size": 10,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 0,
+        "rightIndent": 0,
+        "firstIndent": 0,
+        "lineHeight": 12,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "",
+            "font": "Times New Roman",
+            "size": 10,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 0,
+        "rightIndent": 0,
+        "firstIndent": 0,
+        "lineHeight": 12,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "",
+            "font": "Times New Roman",
+            "size": 10,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "center",
+        "before": 0,
+        "after": 0,
+        "indent": 0,
+        "rightIndent": 0,
+        "firstIndent": 0,
+        "lineHeight": 12,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "NetBus v.1.70",
+            "font": "Times New Roman",
+            "size": 14,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "center",
+        "before": 0,
+        "after": 0,
+        "indent": 0,
+        "rightIndent": 0,
+        "firstIndent": 0,
+        "lineHeight": 12,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "Copyright 1998 © Carl-Fredrik Neikter",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "center",
+        "before": 0,
+        "after": 0,
+        "indent": 0,
+        "rightIndent": 0,
+        "firstIndent": 0,
+        "lineHeight": 12,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "All Rights Reserved",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 0,
+        "rightIndent": 0,
+        "firstIndent": 0,
+        "lineHeight": 12,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "",
+            "font": "Times New Roman",
+            "size": 10,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 0,
+        "rightIndent": 0,
+        "firstIndent": 0,
+        "lineHeight": 12,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "",
+            "font": "Times New Roman",
+            "size": 10,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 0,
+        "rightIndent": 0,
+        "firstIndent": 0,
+        "lineHeight": 12,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "",
+            "font": "Times New Roman",
+            "size": 10,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 0,
+        "rightIndent": 0,
+        "firstIndent": 0,
+        "lineHeight": 12,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "",
+            "font": "Times New Roman",
+            "size": 10,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 0,
+        "rightIndent": 0,
+        "firstIndent": 0,
+        "lineHeight": 12,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "Description",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": true,
+            "italic": false,
+            "underline": true,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 0,
+        "rightIndent": 0,
+        "firstIndent": 0,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "The program can be used as a nice remote administration tool, or just to have some fun with your friends on the net. The network must support TCP/IP.",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 0,
+        "rightIndent": 0,
+        "firstIndent": 0,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 0,
+        "rightIndent": 0,
+        "firstIndent": 0,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "Installation",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": true,
+            "italic": false,
+            "underline": true,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 0,
+        "rightIndent": 0,
+        "firstIndent": 0,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "NetBus consists of a server and a client-part. The server-part is the program which must be running on the computer you wish to administrate. The client-part is the program you use to connect to another computer.",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 0,
+        "rightIndent": 0,
+        "firstIndent": 0,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 0,
+        "rightIndent": 0,
+        "firstIndent": 0,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "To install the NetBus server, you just run Patch.exe, on the target computer. By default it installs itself in the system, so it starts automatically every time Windows starts. In the NetBus-client you address the target with IP-numbers or host-names.",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 0,
+        "rightIndent": 0,
+        "firstIndent": 0,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 0,
+        "rightIndent": 0,
+        "firstIndent": 0,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "Note",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": true,
+            "underline": false,
+            "color": "#000000"
+          },
+          {
+            "text": " that you don’t see Patch when it’s running – it’s hiding itself automatically at start-up.",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 0,
+        "rightIndent": 0,
+        "firstIndent": 0,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": true,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 0,
+        "rightIndent": 0,
+        "firstIndent": 0,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "Parameters",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": true,
+            "italic": false,
+            "underline": true,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 0,
+        "rightIndent": 0,
+        "firstIndent": 0,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "There are some command-line parameters you can use with Patch:",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 0,
+        "rightIndent": 0,
+        "firstIndent": 0,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 18,
+        "rightIndent": 0,
+        "firstIndent": -18,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [
+          18
+        ],
+        "runs": [
+          {
+            "text": "•\tPatch /noadd means that you don’t want Patch to start every Windows-session, probably most used for testing purposes.",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 18,
+        "rightIndent": 0,
+        "firstIndent": -18,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [
+          18
+        ],
+        "runs": [
+          {
+            "text": "•\tPatch /remove removes itself from memory and registry.",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 18,
+        "rightIndent": 0,
+        "firstIndent": -18,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [
+          18
+        ],
+        "runs": [
+          {
+            "text": "•\tPatch /pass:xxx installs the server with the given password.",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 18,
+        "rightIndent": 0,
+        "firstIndent": -18,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [
+          18
+        ],
+        "runs": [
+          {
+            "text": "•\tPatch /port:xxx installs the server to use TCP-port xxx, instead of the default 12345.",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 0,
+        "rightIndent": 0,
+        "firstIndent": 0,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 0,
+        "rightIndent": 0,
+        "firstIndent": 0,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "What’s new?",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": true,
+            "italic": false,
+            "underline": true,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 18,
+        "rightIndent": 0,
+        "firstIndent": -18,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [
+          18
+        ],
+        "runs": [
+          {
+            "text": "•\tUltra-fast Port scanner.",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 18,
+        "rightIndent": 0,
+        "firstIndent": -18,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [
+          18
+        ],
+        "runs": [
+          {
+            "text": "•\tPort Redirect – redirects data to another host and port.",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 18,
+        "rightIndent": 0,
+        "firstIndent": -18,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [
+          18
+        ],
+        "runs": [
+          {
+            "text": "•\tServer setup – configures the server-exe with some options, like TCP-port and mail notification.",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 18,
+        "rightIndent": 0,
+        "firstIndent": -18,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [
+          18
+        ],
+        "runs": [
+          {
+            "text": "•\tApplication Redirect – redirects I/O from console applications to a specified TCP-port.",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 18,
+        "rightIndent": 0,
+        "firstIndent": -18,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [
+          18
+        ],
+        "runs": [
+          {
+            "text": "•\tPossibility to restrict access to only a few IP-numbers.",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 0,
+        "rightIndent": 0,
+        "firstIndent": 0,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 0,
+        "rightIndent": 0,
+        "firstIndent": 0,
+        "lineHeight": 12,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "Author’s comments",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": true,
+            "italic": false,
+            "underline": true,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 0,
+        "rightIndent": 0,
+        "firstIndent": 0,
+        "lineHeight": 12,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "The well-known version 1.6 has been out for a while now. Many requests for new features has been asked since then. At last, at least some of them are now implemented.",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 0,
+        "rightIndent": 0,
+        "firstIndent": 0,
+        "lineHeight": 12,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 0,
+        "rightIndent": 0,
+        "firstIndent": 0,
+        "lineHeight": 12,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "Plans for the future is of course an even more powerful tool. Unfortunately, the time I can spend on developing NetBus is limited.",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 0,
+        "rightIndent": 0,
+        "firstIndent": 0,
+        "lineHeight": 12,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 0,
+        "rightIndent": 0,
+        "firstIndent": 0,
+        "lineHeight": 12,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "You contact me by sending an e-mail to cf@trancometer.se. However, due to the high amount of incoming mails, I may be unable to answer you.",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 0,
+        "rightIndent": 0,
+        "firstIndent": 0,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 0,
+        "rightIndent": 0,
+        "firstIndent": 0,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "Features",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": true,
+            "italic": false,
+            "underline": true,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 14.15,
+        "rightIndent": 0,
+        "firstIndent": -14.15,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "•\tOpen/close the ",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          },
+          {
+            "text": "CD-ROM",
+            "font": "Times New Roman",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          },
+          {
+            "text": " once or in intervals (specified in seconds).",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 14.15,
+        "rightIndent": 0,
+        "firstIndent": -14.15,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "•\tShow optional image. If no full path of the image is given it will look for it in the Patch-directory. The supported image-formats is ",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          },
+          {
+            "text": "BMP",
+            "font": "Times New Roman",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          },
+          {
+            "text": " and ",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          },
+          {
+            "text": "JPG",
+            "font": "Times New Roman",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          },
+          {
+            "text": ".",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 14.15,
+        "rightIndent": 0,
+        "firstIndent": -14.15,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "•\tSwap mouse buttons – the right mouse button gets the left mouse button’s functions and vice versa.",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 14.15,
+        "rightIndent": 0,
+        "firstIndent": -14.15,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "•\tStart optional application.",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 14.15,
+        "rightIndent": 0,
+        "firstIndent": -14.15,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "•\tPlay optional sound-file. If no full path of the sound-file is given it will look for it in the Patch-directory. The supported sound-format is ",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          },
+          {
+            "text": "WAV",
+            "font": "Times New Roman",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          },
+          {
+            "text": ".",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 14.15,
+        "rightIndent": 0,
+        "firstIndent": -14.15,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "•\tPoint the mouse to optional coordinates. You can even navigate the mouse on the target computer with your own. ",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 14.15,
+        "rightIndent": 0,
+        "firstIndent": -14.15,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "•\tShow a message dialog on the screen. The answer is always sent back to you.",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 14.15,
+        "rightIndent": 0,
+        "firstIndent": -14.15,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "•\tShutdown the system, logoff the user etc.",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 14.15,
+        "rightIndent": 0,
+        "firstIndent": -14.15,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "•\tGo to an optional URL within the default web-browser.",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 14.15,
+        "rightIndent": 0,
+        "firstIndent": -14.15,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "•\tSend keystrokes to the active application on the target computer. The text in the field ”Message/text” will be inserted in the application that has focus. (”|” represents enter).",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 14.15,
+        "rightIndent": 0,
+        "firstIndent": -14.15,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "•\tListen for keystrokes and send them back to you.",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 14.15,
+        "rightIndent": 0,
+        "firstIndent": -14.15,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "•\tGet a screendump (should not be used over slow connections).",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 14.15,
+        "rightIndent": 0,
+        "firstIndent": -14.15,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "•\tReturn information about the target computer.",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 14.15,
+        "rightIndent": 0,
+        "firstIndent": -14.15,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "•\tUpload any file from you to the target computer. With this feature it will be possible to remotely update Patch with a new version.",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 14.15,
+        "rightIndent": 0,
+        "firstIndent": -14.15,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "•\tIncrease and decrease the sound-volume.",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 14.15,
+        "rightIndent": 0,
+        "firstIndent": -14.15,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "•\tRecord sounds that the microphone catch. The sound is sent back to you.",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 14.15,
+        "rightIndent": 0,
+        "firstIndent": -14.15,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "•\tMake click sounds every time a key is pressed.",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 14.15,
+        "rightIndent": 0,
+        "firstIndent": -14.15,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "•\tDownload and deletion of any file from the target. You choose which file you wish to download/delete in a view that represents the harddisks on the target.",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 14.15,
+        "rightIndent": 0,
+        "firstIndent": -14.15,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "•\tKeys (letters) on the keyboard can be disabled.",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 14.15,
+        "rightIndent": 0,
+        "firstIndent": -14.15,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "•\tPassword-protection management.",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 14.15,
+        "rightIndent": 0,
+        "firstIndent": -14.15,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "•\tShow, kill and focus windows on the system.",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 14.15,
+        "rightIndent": 0,
+        "firstIndent": -14.15,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "•\tFind NetBus servers with the ultra-fast Port scanner.",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 14.15,
+        "rightIndent": 0,
+        "firstIndent": -14.15,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "•\tRedirect data on a specified TCP-port to another host and port.",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 14.15,
+        "rightIndent": 0,
+        "firstIndent": -14.15,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "•\tRedirect console applications I/O to a specified TCP-port (telnet the host at the specified port to interact with the application).",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 14.15,
+        "rightIndent": 0,
+        "firstIndent": -14.15,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "•\tConfigure the server-exe with options like TCP-port and mail notification.",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 14.15,
+        "rightIndent": 0,
+        "firstIndent": -14.15,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "•\tPossibility to restrict access to only a few IP-numbers (but be prepared for IP-spoofing).",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 0,
+        "rightIndent": 0,
+        "firstIndent": 0,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 0,
+        "rightIndent": 0,
+        "firstIndent": 0,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "The functions above (there are some logical exceptions) can be delayed an optional number of seconds before they are executing.",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 0,
+        "rightIndent": 0,
+        "firstIndent": 0,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 0,
+        "rightIndent": 0,
+        "firstIndent": 0,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "Password protection",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": true,
+            "italic": false,
+            "underline": true,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 0,
+        "rightIndent": 0,
+        "firstIndent": 0,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "If you just want to have fun with your friend’s computer yourself, and don’t want someone else to connect to it you can password protect it. To accomplish this you start the server with the parameter /pass:thepassword, or use the administration functions in NetBus.",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 0,
+        "rightIndent": 0,
+        "firstIndent": 0,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 0,
+        "rightIndent": 0,
+        "firstIndent": 0,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "Now everybody who hasn’t the correct password will fail when trying to connect or sending commands to that computer.",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 0,
+        "rightIndent": 0,
+        "firstIndent": 0,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 0,
+        "rightIndent": 0,
+        "firstIndent": 0,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "Hint",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": true,
+            "italic": false,
+            "underline": true,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 0,
+        "rightIndent": 0,
+        "firstIndent": 0,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "You should perhaps test the functions in NetBus against yourself before you start using it with your friends, so you know what’s happening (send text will, however, not work on yourself)! Your own machine can be addressed via ”localhost”.",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 0,
+        "rightIndent": 0,
+        "firstIndent": 0,
+        "lineHeight": null,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 0,
+        "rightIndent": 0,
+        "firstIndent": 0,
+        "lineHeight": 12,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "Systemdemands",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": true,
+            "italic": false,
+            "underline": true,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 85.05,
+        "rightIndent": 0,
+        "firstIndent": -85.05,
+        "lineHeight": 12,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "Windows 95, Windows NT or later versions of Windows.",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      },
+      {
+        "align": "left",
+        "before": 0,
+        "after": 0,
+        "indent": 85.05,
+        "rightIndent": 0,
+        "firstIndent": -85.05,
+        "lineHeight": 12,
+        "lineHeightRule": "minimum",
+        "tabs": [],
+        "runs": [
+          {
+            "text": "",
+            "font": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#000000"
+          }
+        ]
+      }
+    ]
+  }
+}

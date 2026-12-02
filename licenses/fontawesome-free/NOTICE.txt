@@ -1,0 +1,28 @@
+Font Awesome Free 7.3.1 — Fonticons, Inc.
+
+Collections: Classic Solid (Free) and Brands
+Source: https://github.com/FortAwesome/Font-Awesome/tree/7.3.1
+Official license: https://fontawesome.com/license/free
+
+The selected gear, circle-stop, arrow-rotate-left, maximize, palette,
+magnifying-glass, wand-magic-sparkles, circle-radiation, power-off, thumbtack,
+thumbtack-slash and GitHub SVG icons are licensed under Creative
+Commons Attribution 4.0 International (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+LICENSE.txt is the unchanged upstream license notice. Its SIL OFL 1.1
+terms apply to font files and its MIT terms to non-font, non-icon code.
+This project bundles only the twelve selected Free SVG icons, not a webfont,
+JavaScript library, Pro icons, Kit, CDN loader or remote dependency.
+
+Original downloaded SVGs are in the solid and brands folders under
+source-assets/. Runtime SVGs use the corresponding folders below
+shared/web/assets/fontawesome-free/. GitHub is a trademark of GitHub, Inc.
+The gear, power-off, thumbtack and thumbtack-slash viewports include the
+full extents of the original paths.
+The original attribution comments remain in all runtime SVGs. The host UI
+colors and sizes the icons with CSS. No visible in-application credit is added.
+
+provenance.json records source URLs, modifications and SHA-256 hashes.
+Preserve the attribution comments, license and source records when reusing
+or redistributing these assets. This notice does not license other artwork.

@@ -1,0 +1,9 @@
+:root[data-desktop-theme] .shared-message-box>.window-content{font:11px/15px 'XP Tahoma',Tahoma,sans-serif}
+.shared-message-layout{display:flex;flex-direction:column;padding:41px 14px 12px;gap:12px}
+[data-desktop-theme=classic] .shared-message-layout{padding-top:33px}
+.shared-message-body{display:flex;align-items:flex-start;align-items:safe center;gap:14px;min-height:0;overflow:auto}
+.shared-message-body>img{width:32px;height:32px;flex:none;object-fit:contain}
+.shared-message-text{min-width:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.shared-message-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;flex:none}
+.shared-message-actions>.xp-button{min-width:75px;height:23px}
+.shared-message-footer{flex:none;border-top:1px solid #aca899;padding-top:7px;white-space:pre-line;font-size:10px;line-height:14px}

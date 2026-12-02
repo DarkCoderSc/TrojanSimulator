@@ -1,0 +1,102 @@
+/* Net Devil's gray control faces and blue dividers are a design variant, not
+   a change to the recovered Sub7 geometry. The design marker survives custom
+   palette edits; every other preset keeps the original component rendering. */
+
+/* Shared action-button skin across Client, S.I.N and Edit Server. Keep the
+   original 1px border and fixed dimensions; an inset shadow supplies the
+   second bevel pixel. Toolbar icons, Edit Server navigation, tabs, menus and
+   palette swatches remain their separate components. */
+:root[data-sub7-design=net-devil] .retro-window.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal)) .retro-button:where(:not(.client-tool):not(.glyph-button):not(.capture-tool):not(.webcam-toggle):not(.side-menu):not(.sin-help-button):not(.toolbar-dropdown):not(.color-preferences-swatch):not([role^=menuitem]):not([role=tab])) {
+  border-color:var(--sub7-native-button-edge,#fff) #404040 #404040 var(--sub7-native-button-edge,#fff);
+  background:var(--sub7-chrome,#d8d0c8);
+  color:var(--sub7-native-button-text,var(--sub7-chrome-text,#000));
+  box-shadow:inset 1px 1px 0 #f4f1ec,inset -1px -1px 0 #808080;
+}
+:root[data-sub7-design=net-devil] .retro-window.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal)) .retro-button:where(:not(.client-tool):not(.glyph-button):not(.capture-tool):not(.webcam-toggle):not(.side-menu):not(.sin-help-button):not(.toolbar-dropdown):not(.color-preferences-swatch):not([role^=menuitem]):not([role=tab])):hover:not(:disabled) {
+  background:var(--sub7-native-button-hover,var(--sub7-chrome,#d8d0c8));
+  color:var(--sub7-native-button-text,var(--sub7-chrome-text,#000));
+}
+:root[data-sub7-design=net-devil] .retro-window.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal)) .retro-button:where(:not(.client-tool):not(.glyph-button):not(.capture-tool):not(.webcam-toggle):not(.side-menu):not(.sin-help-button):not(.toolbar-dropdown):not(.color-preferences-swatch):not([role^=menuitem]):not([role=tab])):is(:active,.pressed,.modal-trigger):not(:disabled) {
+  border-color:#404040 var(--sub7-native-button-edge,#fff) var(--sub7-native-button-edge,#fff) #404040;
+  background:var(--sub7-native-button-pressed,var(--sub7-chrome,#d8d0c8));
+  color:var(--sub7-native-button-text,var(--sub7-chrome-text,#000));
+  box-shadow:inset 1px 1px 0 #808080,inset -1px -1px 0 #f4f1ec;
+}
+:root[data-sub7-design=net-devil] .retro-window.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal)) .retro-button:where(:not(.client-tool):not(.glyph-button):not(.capture-tool):not(.webcam-toggle):not(.side-menu):not(.sin-help-button):not(.toolbar-dropdown):not(.color-preferences-swatch):not([role^=menuitem]):not([role=tab])):disabled {
+  color:#808080;
+  text-shadow:1px 1px #fff;
+}
+
+/* Preferences is a gray native-style property sheet; the title bar still uses
+   the blue caption palette, while color swatches continue showing real values. */
+:root[data-sub7-design=net-devil] .retro-window.sub7-window.sub7-color-preferences,
+:root[data-sub7-design=net-devil] .sub7-color-preferences .color-preferences-tab {
+  background:var(--sub7-chrome,#d8d0c8);
+  color:var(--sub7-chrome-text,#000);
+}
+:root[data-sub7-design=net-devil] .sub7-color-preferences>.window-content {background:transparent}
+:root[data-sub7-design=net-devil] .sub7-color-preferences :is(.vcl-label,.vcl-check,.color-preferences-top,.color-preferences-settings,.color-preferences-actions,.color-preferences-settings legend) {
+  color:var(--sub7-chrome-text,#000);
+}
+:root[data-sub7-design=net-devil] .sub7-color-preferences :is(.color-preferences-tab,.color-preferences-swatch):focus-visible {
+  outline-color:var(--sub7-chrome-text,#000);
+}
+
+/* Native-style disabled captions retain the same geometry. */
+:root[data-sub7-design=net-devil] .capture-view :is(.capture-slider:focus-visible,.capture-check input:focus-visible) {outline-color:var(--sub7-chrome-text,#000)}
+:root[data-sub7-design=net-devil] .sub7-window :is(.capture-check-disabled,.webcam-save) {color:#646464}
+
+/* These original DFM forms place commands directly on the form, rather than
+   inside a TPanel. A backdrop preserves their exact positions and 2px gaps. */
+:root[data-sub7-design=net-devil] .sub7-window:is([data-form=Queue],[data-form=sinfrm])>.window-content:before {
+  content:'';position:absolute;left:var(--sub7-frame-edge);right:var(--sub7-frame-edge);top:var(--sub7-content-top);height:calc(27px - var(--sub7-inner-border-width,2px));
+  background:var(--sub7-chrome,#d8d0c8);pointer-events:none;
+}
+:root[data-sub7-design=net-devil] .sub7-window[data-form=sinfrm]>.window-content:before {height:calc(31px - var(--sub7-inner-border-width,2px))}
+:root[data-sub7-design=net-devil] .sub7-window:is([data-form=Queue],[data-form=sinfrm]) .vcl-check {
+  color:var(--sub7-chrome-text,#000);
+}
+:root[data-sub7-design=net-devil] .sub7-window .client-tab-strip button,
+:root[data-sub7-design=net-devil] .sub7-window .side-menu,
+:root[data-sub7-design=net-devil] .sub7-window[data-form=es] [data-control=Label2] {
+  background:var(--sub7-chrome,#d8d0c8);color:var(--sub7-chrome-text,#000);
+}
+:root[data-sub7-design=net-devil] .sub7-window .client-tab-strip button.selected {
+  box-shadow:inset 0 1px var(--sub7-chrome-text,#000);
+}
+:root[data-sub7-design=net-devil] .sub7-window .side-menu {
+  border-color:var(--sub7-border,#646464);
+}
+:root[data-sub7-design=net-devil] .sub7-window[data-form=es] .toolbar-dropdown:after {
+  border-top-color:var(--sub7-chrome-text,#000);
+}
+:root[data-sub7-design=net-devil] .sub7-window[data-form=MainNormal] :is([data-control=Panel1],[data-control=Panel2]),
+:root[data-sub7-design=net-devil] .sub7-window[data-form=WinM] [data-control=Panel1] {
+  background:var(--sub7-chrome,#d8d0c8)!important;
+}
+:root[data-sub7-design=net-devil] .sub7-window[data-form=MainNormal] [data-control=Panel1] .vcl-label,
+:root[data-sub7-design=net-devil] .sub7-window[data-form=MainNormal] .vcl-label.band {
+  background:var(--sub7-chrome,#d8d0c8);color:var(--sub7-chrome-text,#000);
+}
+
+/* The fullscreen snapshot's toolbar and body-mounted Sub7/S.I.N menus also
+   use chrome; the snapshot itself and shared Windows menus are unaffected. */
+:root[data-sub7-design=net-devil] .capture-fullscreen-view :is(.capture-fullscreen-toolbar,.capture-fullscreen-toolbar-inner) {
+  background:var(--sub7-chrome,#d8d0c8);
+}
+:root[data-sub7-design=net-devil] .capture-fullscreen-view .capture-fullscreen-toolbar-inner {
+  box-shadow:inset 1px 1px #fff,inset -1px -1px #808080;
+}
+:root[data-sub7-design=net-devil] .capture-fullscreen-view .capture-fullscreen-tool:is(:hover,:focus-visible,:active) {
+  border-color:var(--sub7-border,#646464);background:transparent;
+}
+:root[data-sub7-design=net-devil] .popup-menu.sub7-owned-menu:is(.menu-sub7,.menu-xp) {
+  background:var(--sub7-chrome,#d8d0c8);color:var(--sub7-chrome-text,#000);
+  border-color:#fff #404040 #404040 #fff;
+}
+:root[data-sub7-design=net-devil] .popup-menu.sub7-owned-menu:is(.menu-sub7,.menu-xp) button {color:var(--sub7-chrome-text,#000)}
+:root[data-sub7-design=net-devil] .popup-menu.sub7-owned-menu:is(.menu-sub7,.menu-xp) button.menu-active {
+  background:var(--sub7-selection,#004466);color:var(--sub7-selection-text,#fff);
+}
+:root[data-sub7-design=net-devil] .popup-menu.sub7-owned-menu:is(.menu-sub7,.menu-xp) button:disabled {color:#808080}
+:root[data-sub7-design=net-devil] .popup-menu.sub7-owned-menu:is(.menu-sub7,.menu-xp) hr {border-top-color:#808080}

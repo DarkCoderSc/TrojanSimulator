@@ -1,0 +1,9 @@
+.server-save-layout{display:flex;flex-direction:column;gap:12px;padding:41px 12px 12px;font:11px/15px 'XP Tahoma',Tahoma,sans-serif}
+[data-desktop-theme=classic] .server-save-layout{padding-top:33px}
+.server-save-fields{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:10px 12px}
+.server-save-location{display:flex;align-items:center;gap:5px;min-height:21px;padding:1px 4px;border:1px solid #7f9db9;background:#fff}
+.server-save-location img{width:16px;height:16px;flex:none}
+.server-save-fields input{width:100%;min-width:0;height:22px}
+.server-save-actions{display:flex;justify-content:flex-end;gap:7px}
+.server-save-actions .xp-button{min-width:75px;height:23px}
+.server-save-error{color:#a00000;overflow-wrap:anywhere}

@@ -1,0 +1,16 @@
+.sub7-address-book .list-row{min-height:16px;line-height:16px}
+.sub7-address-book .list-icon-cell{gap:1px}
+.sub7-address-book .list-icon-cell img{width:16px;height:16px;flex:none;image-rendering:pixelated}
+.sub7-address-book .list-body{background:var(--sub7-list,#004080)}
+.sub7-address-file-layout{position:absolute;inset:32px 9px 9px;display:flex;flex-direction:column;gap:8px;color:#000;font:11px/15px 'XP Tahoma',Tahoma,sans-serif}
+:root[data-desktop-theme=classic] .sub7-address-file-layout{top:25px}
+.sub7-address-file-toolbar{display:flex;align-items:center;gap:8px}
+.sub7-address-location{border:1px solid #7f9db9;background:#fff;flex:1;min-width:0;padding:2px 4px;white-space:nowrap;overflow:hidden}
+.sub7-address-files{border:1px solid #7f9db9;background:#fff;flex:1;min-height:0;overflow:auto}
+.sub7-address-file-row{display:flex;align-items:center;gap:6px;width:100%;height:23px;padding:2px 5px;text-align:left;color:#000;background:transparent;border:0;font:inherit}
+.sub7-address-file-row img{width:16px;height:16px}
+.sub7-address-file-row.selected{background:#316ac5;color:#fff}
+.sub7-address-file-footer{display:grid;grid-template-columns:auto minmax(0,1fr) 66px 66px;align-items:center;gap:6px}
+.sub7-address-file-footer input{width:100%;height:22px;min-width:0}
+.sub7-address-file .xp-button{height:23px;min-width:48px}
+.sub7-address-file-error{color:#a00000;overflow-wrap:anywhere}

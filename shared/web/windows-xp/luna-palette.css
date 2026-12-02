@@ -1,0 +1,61 @@
+/* Historical theme center-column colors; geometry, edges and states are CSS. */
+:root[data-desktop-theme=silver]{
+ --xp-face:#e0dfe3;
+ --xp-menubar:#e0e2eb;
+ --xp-shadow:#9d9da1;
+ --xp-selection:#b2b4bf;
+ --xp-selection-text:#000000;
+ --xp-menu-selection:#bbb7c7;
+ --xp-caption-text:#0e1010;
+ --xp-inactive-text:#a2a1a1;
+ --xp-caption:linear-gradient(#ffffff 0.0%,#d7d8e2 4.2%,#bcbccf 8.3%,#a8a7bf 12.5%,#a4a3be 16.7%,#acabc4 20.8%,#b9bccb 41.7%,#c4c8d4 54.2%,#d5d7e0 66.7%,#f7f7f9 87.5%,#fbfcfc 91.7%,#ffffff 95.8%,#e4e3e3 100.0%);
+ --xp-caption-inactive:linear-gradient(#ffffff 0.0%,#eceef5 4.2%,#e4e5ed 8.3%,#d7d7e3 12.5%,#d7d7e3 16.7%,#dbdde6 25.0%,#dee0e6 33.3%,#dedfea 37.5%,#e3e6e8 41.7%,#e8e9f1 54.2%,#eeeeee 58.3%,#edf0f3 62.5%,#f4f3f5 66.7%,#fafafb 79.2%,#ffffff 95.8%,#fdfffc 100.0%);
+ --xp-taskbar:linear-gradient(#7d7e99 0.0%,#dadce8 3.4%,#ffffff 6.9%,#dadce8 10.3%,#b3b6c5 13.8%,#9a99b1 17.2%,#9a99b1 20.7%,#9e9db6 24.1%,#a2a5b8 27.6%,#a3a5bc 31.0%,#a8abb8 34.5%,#a8a9bf 37.9%,#b1b7bb 41.4%,#b3b6c5 44.8%,#b8bcc5 48.3%,#bbbdcd 51.7%,#c6c6c7 55.2%,#c4cbd1 58.6%,#d2d1d5 62.1%,#dfdfe1 72.4%,#e6e4e6 82.8%,#ecebec 89.7%,#e4efe3 93.1%,#bfc4d4 96.6%,#83829d 100.0%);
+ --xp-tray:linear-gradient(#ffffff 0.0%,#fefefe 11.1%,#dadbe5 33.3%,#cccddb 44.4%,#cbccda 70.4%,#bcbfcf 85.2%,#b4b6cb 88.9%,#aaadc2 92.6%,#888ba3 96.3%,#61637c 100.0%);
+ --xp-menu-top:linear-gradient(#66667e 0.0%,#a8a7bf 1.6%,#ffffff 3.2%,#d7d8e2 4.8%,#bcbccf 6.5%,#a8a7bf 8.1%,#a8a7bf 9.7%,#b1b3c8 14.5%,#b2b4ca 24.2%,#b6b9cc 29.0%,#c6c6d6 43.5%,#f1f1f4 79.0%,#ffffff 95.2%,#ffffff 100.0%);
+ --xp-menu-bottom:linear-gradient(#e6e6ec 0.0%,#cbccda 34.2%,#b7bacd 63.2%,#b3b4c9 73.7%,#b1b3c8 89.5%,#a8a7bf 97.4%,#a8a7bf 100.0%);
+ --xp-menu-right:#e6e6ec;
+ --xp-start:linear-gradient(#0a760d 0.0%,#89cd70 3.1%,#b2e98f 9.4%,#caebb2 12.5%,#ebebee 15.6%,#d1ecbb 18.8%,#c7e9a8 21.9%,#bbe39c 25.0%,#93c977 31.2%,#79ba62 34.4%,#65aa53 37.5%,#5ba34b 40.6%,#5ca14a 56.2%,#55a146 59.4%,#499a3a 62.5%,#2b8f28 68.8%,#248f28 71.9%,#279130 78.1%,#2a983b 81.2%,#349d4e 84.4%,#39a75f 87.5%,#43b471 90.6%,#1d641d 93.8%,#d7dce6 96.9%,#b5c0cd 100.0%);
+ --xp-control:linear-gradient(#ffffff 0.0%,#f2f1f7 5.6%,#e0dfea 16.7%,#d3d3e1 33.3%,#d3d3e0 38.9%,#c8cad9 55.6%,#a7a8c2 88.9%,#9c9ebe 94.4%,#8589b0 100.0%);
+ --xp-close:linear-gradient(#f9e9b6 0.0%,#f2b89e 5.6%,#edb49b 11.1%,#e97e78 22.2%,#e4746f 27.8%,#e36c6c 38.9%,#dc6565 61.1%,#cd595e 88.9%,#c6555c 94.4%,#aa3c55 100.0%);
+ --xp-task:linear-gradient(#ffffff 0.0%,#fefefe 15.8%,#dadbe5 47.4%,#cccddb 63.2%,#cbccda 100.0%);
+ --xp-start-hover:linear-gradient(#006700 0.0%,#83cc60 3.1%,#9ceb68 6.2%,#b6ff76 9.4%,#d3ffa6 12.5%,#f5f5fa 15.6%,#daffb0 18.8%,#d3ff96 21.9%,#c2fa89 25.0%,#aaeb74 28.1%,#94d865 31.2%,#73b952 34.4%,#60a445 37.5%,#539b3d 40.6%,#569b40 53.1%,#559a3c 56.2%,#4f9a38 59.4%,#338c1e 65.6%,#208615 68.8%,#168612 71.9%,#158618 78.1%,#168d20 81.2%,#229336 84.4%,#1db247 87.5%,#20ce5a 90.6%,#165f10 93.8%,#d7dce6 96.9%,#b5c0cd 100.0%);
+ --xp-control-hover:linear-gradient(#ffffff 0.0%,#ffffff 11.1%,#f1f1fd 27.8%,#eaeaf9 33.3%,#eaeaf8 38.9%,#d5d7e9 61.1%,#cccde2 66.7%,#b0b1cd 88.9%,#a2a4c6 94.4%,#8488b1 100.0%);
+ --xp-close-hover:linear-gradient(#f9e9b6 0.0%,#ffcba4 5.6%,#fec59c 11.1%,#ff967e 22.2%,#fe8a71 27.8%,#fb816e 38.9%,#fb826c 44.4%,#f77b68 61.1%,#f17062 72.2%,#e7685c 88.9%,#df6157 94.4%,#c23f4b 100.0%);
+ --xp-task-hover:linear-gradient(#ffffff 0.0%,#d9dae8 5.3%,#d9dae8 31.6%,#dddeed 42.1%,#fcfcff 68.4%,#ffffff 73.7%,#ffffff 100.0%);
+ --xp-start-pressed:linear-gradient(#19591b 0.0%,#78a16a 3.1%,#8ab773 6.2%,#9bc780 9.4%,#b3ce9f 12.5%,#d3d3d5 15.6%,#b9d1a7 18.8%,#b0ce95 21.9%,#a5c68c 25.0%,#83aa6f 31.2%,#6b925d 34.4%,#5c8352 37.5%,#547c4b 40.6%,#557c4d 53.1%,#507a47 59.4%,#3b6d34 65.6%,#30682e 68.8%,#2b672d 71.9%,#2e6833 78.1%,#306d38 81.2%,#387247 84.4%,#398654 87.5%,#409963 90.6%,#2a572a 93.8%,#d7dce6 96.9%,#b5c0cd 100.0%);
+ --xp-control-pressed:linear-gradient(#ece9f8 0.0%,#8d90ae 5.6%,#9c9eb5 11.1%,#aeb0c3 27.8%,#b1b3c7 33.3%,#bfc1d2 44.4%,#c0c0d4 50.0%,#c7c7d9 61.1%,#c6c6db 66.7%,#d8d7e9 83.3%,#ece9f8 88.9%,#fefbff 94.4%,#ffffff 100.0%);
+ --xp-close-pressed:linear-gradient(#c23f4b 0.0%,#fae9b6 5.6%,#eb695c 11.1%,#ef6f5f 16.7%,#f27063 27.8%,#f47865 33.3%,#f57668 38.9%,#fd7e66 50.0%,#fb7f6c 55.6%,#fa816d 61.1%,#fe8a71 72.2%,#ff947e 77.8%,#ffc7a2 88.9%,#ffcba4 94.4%,#f9e9b6 100.0%);
+ --xp-task-pressed:linear-gradient(#43515b 0.0%,#616b78 5.3%,#6c7782 36.8%,#717b88 42.1%,#7b868e 57.9%,#868f98 84.2%,#89919a 100.0%);
+ --xp-task-active:linear-gradient(#43515b 0.0%,#616b78 5.3%,#6c7782 36.8%,#717b88 42.1%,#7b868e 57.9%,#868f98 84.2%,#89919a 100.0%);
+}
+:root[data-desktop-theme=olive]{
+ --xp-face:#ece9d8;
+ --xp-menubar:#ece9d8;
+ --xp-shadow:#aca899;
+ --xp-selection:#93a070;
+ --xp-selection-text:#ffffff;
+ --xp-menu-selection:#93a070;
+ --xp-caption-text:#ffffff;
+ --xp-inactive-text:#ffffff;
+ --xp-caption:linear-gradient(#dbe3b2 0.0%,#bec98f 4.2%,#b8c58d 8.3%,#abba83 12.5%,#a8b680 16.7%,#aab883 50.0%,#b3c48b 62.5%,#bac88e 70.8%,#bbc98f 83.3%,#c2cd95 87.5%,#bbc98f 91.7%,#bac88e 100.0%);
+ --xp-caption-inactive:linear-gradient(#ebebd1 0.0%,#dfdec1 4.2%,#d4d7bb 12.5%,#d4d7bb 50.0%,#e0e1c3 87.5%,#dcdec0 100.0%);
+ --xp-taskbar:linear-gradient(#8ba169 0.0%,#eaf5c9 3.4%,#e0e7b8 6.9%,#c2cd95 10.3%,#afbc84 17.2%,#a8b680 24.1%,#aab883 48.3%,#b4c48b 62.1%,#bbc88f 72.4%,#c2cd95 75.9%,#c2cd95 86.2%,#bbc98f 89.7%,#bbc98f 93.1%,#a7b680 96.6%,#96a867 100.0%);
+ --xp-tray:linear-gradient(#b3a868 0.0%,#fffde9 3.7%,#fcf7d9 7.4%,#f2e5b1 11.1%,#eae2b2 14.8%,#eae2b2 85.2%,#ddcea4 92.6%,#d6c187 96.3%,#d0bc89 100.0%);
+ --xp-menu-top:linear-gradient(#b6c99e 0.0%,#e6f1cb 1.6%,#edf4d3 3.2%,#cfdeb3 4.8%,#bdce9a 6.5%,#b4c593 8.1%,#b0c28f 9.7%,#adbf8b 12.9%,#aebd89 17.7%,#adbf8b 27.4%,#bbcc97 51.6%,#c9d7a3 67.7%,#cfdcae 79.0%,#ddedc0 100.0%);
+ --xp-menu-bottom:linear-gradient(#d9e2b4 0.0%,#d9e2b4 13.2%,#d7e0b0 15.8%,#d5ddaf 23.7%,#d5dcab 28.9%,#cdd9a1 42.1%,#cad49f 44.7%,#c5d29d 50.0%,#c6cf9a 52.6%,#bfcd93 63.2%,#c0cd92 65.8%,#afbc84 94.7%,#a2af7b 100.0%);
+ --xp-menu-right:#f2f2e4;
+ --xp-start:linear-gradient(#2b5b22 0.0%,#8ea970 3.1%,#b4c58c 6.2%,#d2dda7 9.4%,#e5ebb9 12.5%,#eef1c0 15.6%,#e3e8b7 18.8%,#bdcb94 25.0%,#b2c08a 28.1%,#869b66 46.9%,#79925c 56.2%,#5a8045 68.8%,#527d43 75.0%,#528446 81.2%,#639661 87.5%,#72a36f 90.6%,#36522b 93.8%,#b7a798 96.9%,#c8bf9f 100.0%);
+ --xp-control:linear-gradient(#98a77b 0.0%,#afbb94 5.6%,#afbb96 11.1%,#9cad80 22.2%,#9aaa7c 27.8%,#99a877 38.9%,#9dab7b 66.7%,#9ba877 77.8%,#8f9e6c 88.9%,#879661 94.4%,#768753 100.0%);
+ --xp-close:linear-gradient(#d56f4d 0.0%,#db876c 5.6%,#dc896e 11.1%,#d57354 22.2%,#d46e4e 27.8%,#d36b49 38.9%,#d7744c 61.1%,#d7734b 72.2%,#d56c42 83.3%,#d0653a 88.9%,#c1552e 94.4%,#9f3f1e 100.0%);
+ --xp-task:linear-gradient(#ffffe7 0.0%,#e7eccd 5.3%,#e0e7c2 10.5%,#d7deb8 36.8%,#c4cda5 68.4%,#c2cba3 78.9%,#c8d39c 100.0%);
+ --xp-start-hover:linear-gradient(#226115 0.0%,#8eb266 3.1%,#b8ce82 6.2%,#d9e79f 9.4%,#ecf4b2 12.5%,#f7fbb9 15.6%,#eaf1b0 18.8%,#dae39d 21.9%,#c1d58b 25.0%,#b7c981 28.1%,#aec379 31.2%,#97b268 40.6%,#87a35c 46.9%,#789a52 56.2%,#71964a 59.4%,#5f8d41 65.6%,#558939 68.8%,#4c8537 75.0%,#4a8d39 81.2%,#519347 84.4%,#5a9e57 87.5%,#6aab66 90.6%,#305622 93.8%,#b7a798 96.9%,#c8bf9f 100.0%);
+ --xp-control-hover:linear-gradient(#bbd092 0.0%,#d2e3ae 5.6%,#d3e5b0 11.1%,#c0d598 22.2%,#bbd092 33.3%,#bdd08e 38.9%,#c1d392 66.7%,#bed08e 77.8%,#b3c683 88.9%,#a9be77 94.4%,#9aae69 100.0%);
+ --xp-close-hover:linear-gradient(#f37448 0.0%,#f08966 5.6%,#f08b6a 11.1%,#f27c52 22.2%,#f2774e 27.8%,#f2784d 33.3%,#f27e52 44.4%,#f19363 61.1%,#f19665 72.2%,#f19363 77.8%,#f0814e 88.9%,#e66d3a 94.4%,#cb5024 100.0%);
+ --xp-task-hover:linear-gradient(#fbffe8 0.0%,#f2f7d5 5.3%,#eff5ce 10.5%,#e6ecc5 42.1%,#d9e3bb 68.4%,#d4deb7 73.7%,#d6e3b0 100.0%);
+ --xp-start-pressed:linear-gradient(#1f4e17 0.0%,#728c57 3.1%,#91a16d 6.2%,#a9b586 9.4%,#b8c093 12.5%,#c2c59a 15.6%,#b7bd91 18.8%,#99a675 25.0%,#8d9f6b 28.1%,#7f925e 37.5%,#6b8050 46.9%,#68804c 50.0%,#617946 56.2%,#587641 59.4%,#466c34 68.8%,#3e6b33 75.0%,#3c6d34 81.2%,#4a7c4a 87.5%,#568858 90.6%,#294621 93.8%,#b7a798 96.9%,#c8bf9f 100.0%);
+ --xp-control-pressed:linear-gradient(#505340 0.0%,#5e634a 5.6%,#656b4f 11.1%,#676d51 16.7%,#6b7152 55.6%,#6e7354 61.1%,#6e7354 88.9%,#6b7152 100.0%);
+ --xp-close-pressed:linear-gradient(#9b6040 0.0%,#b8744f 5.6%,#c5754f 11.1%,#c46d45 16.7%,#b9552f 27.8%,#b64c26 38.9%,#be5329 72.2%,#b84e26 100.0%);
+ --xp-task-pressed:linear-gradient(#677151 0.0%,#7d876f 5.3%,#8d977e 10.5%,#8d977e 100.0%);
+ --xp-task-active:linear-gradient(#677151 0.0%,#7d876f 5.3%,#8d977e 10.5%,#8d977e 100.0%);
+}

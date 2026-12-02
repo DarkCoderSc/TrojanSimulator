@@ -1,0 +1,234 @@
+/* Project palette only. The Windows desktop, XP dialogs, media, original
+   artwork and the separate Matrix/Tic-Tac-Toe terminals retain their colors.
+   This sheet is loaded after the recovered layout styles. The frame grows
+   outward so the fixed DFM coordinates and caption controls are not clipped. */
+/* A single frame stroke; no second inset ring between frame and content. */
+.retro-window.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal)){background:var(--sub7-background,#000);color:var(--sub7-text,#fff);box-shadow:inset 0 0 0 1px var(--sub7-frame,#808080);outline:calc(var(--sub7-frame-width,1px) - 1px) solid var(--sub7-frame,#808080)}
+/* The caption bitmap includes its right-hand separator. Its independent
+   stroke role remains black in the original and existing adapted palettes. */
+.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal))>.window-titlebar{background:var(--sub7-caption-background,var(--sub7-title,#8080ff));color:var(--sub7-title-text,#fff);border-color:var(--sub7-title-glyph,#000)}
+.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal))>.window-titlebar .system-button{background:transparent;border-color:var(--sub7-title-glyph,#000);color:var(--sub7-caption-control-ink,#000)}
+.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal))>.window-titlebar .system-button:active{background:var(--sub7-background,#000);color:var(--sub7-caption-pressed-ink,#8080ff)}
+.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal)) :is(.vcl-label,.client-help-text,.send-keys-notice){color:var(--sub7-text,#fff)}
+.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal)) :is(.vcl-page,.client-page,.client-page-label){background:var(--sub7-background,#000)}
+.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal)) :is(.blue-panel,.vcl-label.band,.client-status>span){background:var(--sub7-panel,#004080)}
+.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal)) .client-page-label.page-rule{background:var(--sub7-background,#000)}
+.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal)) :is(.modal-heading,.client-page-label.page-rule,.registry-value-heading){border-bottom-color:var(--sub7-rule-border,var(--sub7-text,#fff))}
+
+.sub7-window .vcl-panel{background:var(--sub7-background,#000)}
+
+/* Toolbar panels are identified by their recovered glyph controls. Keep their
+   chrome independent from list/status blue, including inline DFM panel fills. */
+.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal)) :is(.client-connection,.client-toolbar,.vcl-panel:has(>.client-tool)){
+ --sub7-panel:var(--sub7-chrome,#004080);
+ --sub7-button-text:var(--sub7-chrome-text,#fff);
+ --sub7-button-border:var(--sub7-chrome-button-border,#8080ff);
+ background:var(--sub7-chrome,#004080);color:var(--sub7-chrome-text,#fff);
+}
+.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal)) :is(.client-connection,.client-toolbar,.vcl-panel:has(>.client-tool)) :is(.vcl-label,.vcl-check){color:var(--sub7-chrome-text,#fff)}
+.retro-window.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal)) :is(.client-connection,.client-toolbar,.vcl-panel:has(>.client-tool)) .retro-button:hover:not(:disabled){color:var(--sub7-chrome-hover-ink,var(--sub7-button-text,#fff))}
+.retro-window.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal)) :is(.client-connection,.client-toolbar,.vcl-panel:has(>.client-tool)) .retro-button:is(:active,.pressed,.modal-trigger):not(:disabled){color:var(--sub7-chrome-pressed-ink,var(--sub7-button-text,#fff))}
+
+/* Text controls and flat Delphi controls. Input focus is deliberately distinct
+   from row selection: the original Fatsie skin uses two different blues. */
+.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal):not(.client-matrix-chat)) .vcl-edit{background-color:var(--sub7-input,#000);color:var(--sub7-input-text,#fff);border-color:var(--sub7-border,#808080)}
+.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal):not(.client-matrix-chat)) .vcl-edit:focus{background-color:var(--sub7-focus,#004080);border-color:var(--sub7-border,#808080)}
+.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal):not(.client-matrix-chat)) .vcl-edit:disabled{color:var(--sub7-disabled,#808080);-webkit-text-fill-color:var(--sub7-disabled,#808080)}
+/* Adapted disabled edits share input paint; Fatsie keeps the recovered
+   sniffer port's distinctive dark-blue disabled field. */
+:root[data-sub7-scheme]:not([data-sub7-scheme=fatsie]) .sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal):not(.client-matrix-chat)) .vcl-edit:disabled {background-color:var(--sub7-input);color:var(--sub7-disabled);-webkit-text-fill-color:var(--sub7-disabled);border-color:var(--sub7-border)}
+
+.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal)) :is(.vcl-edit,.vcl-memo)::selection{background:var(--sub7-selection,#316ac5);color:var(--sub7-selection-text,#fff)}
+.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal)) select.vcl-flat-combo.vcl-edit{background-color:var(--sub7-input,#000);color:var(--sub7-input-text,#fff);box-shadow:inset 1px 1px var(--sub7-input,#000);border-color:var(--sub7-border,#808080)}
+.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal)) select.vcl-flat-combo.vcl-edit:focus{background-color:var(--sub7-focus,#004080)}
+.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal)) select.vcl-flat-combo.vcl-edit:disabled{background-color:var(--sub7-input,#000);color:var(--sub7-disabled,#808080);-webkit-text-fill-color:var(--sub7-disabled,#808080);border-color:var(--sub7-border,#808080)}
+.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal)) input.vcl-flat-spin.vcl-edit{border-color:var(--sub7-border,#808080)}
+.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal)) input.vcl-flat-spin.vcl-edit:focus{background-color:var(--sub7-focus,#004080);border-color:var(--sub7-border,#808080)}
+.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal)) :is(.vcl-spin-arrows,.vcl-flat-spin-buttons){background:var(--sub7-panel,#004080);border-color:var(--sub7-border,#808080)}
+.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal)) .vcl-spin-step+button{border-color:var(--sub7-border,#808080)}
+.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal)) .vcl-spin-step:hover:not(:disabled){background:var(--sub7-hover,#000080)}
+.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal)) .vcl-spin-step:active:not(:disabled){background:var(--sub7-pressed,#8080ff)}
+.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal)) .vcl-spin-step.up:after{border-bottom-color:var(--sub7-background,#000)}
+.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal)) .vcl-spin-step.down:after{border-top-color:var(--sub7-background,#000)}
+:root[data-sub7-scheme]:not([data-sub7-scheme=fatsie]) .sub7-window .vcl-spin-step.up:after{border-bottom-color:var(--sub7-spin-ink,#000)}
+:root[data-sub7-scheme]:not([data-sub7-scheme=fatsie]) .sub7-window .vcl-spin-step.down:after{border-top-color:var(--sub7-spin-ink,#000)}
+.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal)) .vcl-check input{background-color:var(--sub7-input,#000);border-color:var(--sub7-border,#808080)}
+.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal)) .vcl-check:not(.radio) input:checked:after{border-color:var(--sub7-input-text,#fff)}
+.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal)) .vcl-check.radio input:before{background:var(--sub7-input,#000)}
+.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal)) .vcl-check.radio input:checked:after{background:var(--sub7-radio-mark,#8080ff)}
+.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal)) .vcl-check input:focus-visible{outline-color:var(--sub7-text,#fff)}
+:root[data-render-mode=original] .sub7-window .vcl-check.radio input{background:var(--sub7-border,#808080)}
+:root[data-render-mode=original] .sub7-window .vcl-check:not(.radio) input:checked:after{background:var(--sub7-border,#808080)}
+
+/* One action-button component for the client, S.I.N and Edit Server. The border
+   is 1px; the background image is 2px smaller than the padding box, leaving a
+   real 1px transparent inner ring. No parent color is copied into that ring.
+   Menu buttons, toolbar glyphs, tabs, swatches and XP controls stay separate. */
+.retro-window.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal)) .retro-button:where(:not(.client-tool):not(.glyph-button):not(.capture-tool):not(.webcam-toggle):not(.side-menu):not(.sin-help-button):not(.toolbar-dropdown):not(.color-preferences-swatch):not([role^=menuitem]):not([role=tab])){
+ --sub7-action-fill:transparent;
+ border:1px solid var(--sub7-button-border,#8080ff);border-radius:0;
+ background:linear-gradient(var(--sub7-action-fill),var(--sub7-action-fill)) center/calc(100% - 2px) calc(100% - 2px) no-repeat;
+ background-color:transparent;background-origin:padding-box;background-clip:padding-box;
+ color:var(--sub7-button-text,#fff);box-shadow:none;
+}
+.retro-window.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal)) .retro-button:where(:not(.client-tool):not(.glyph-button):not(.capture-tool):not(.webcam-toggle):not(.side-menu):not(.sin-help-button):not(.toolbar-dropdown):not(.color-preferences-swatch):not([role^=menuitem]):not([role=tab])):hover:not(:disabled){--sub7-action-fill:var(--sub7-hover,#000080)}
+.retro-window.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal)) .retro-button:where(:not(.client-tool):not(.glyph-button):not(.capture-tool):not(.webcam-toggle):not(.side-menu):not(.sin-help-button):not(.toolbar-dropdown):not(.color-preferences-swatch):not([role^=menuitem]):not([role=tab])):is(:active,.pressed,.modal-trigger):not(:disabled){--sub7-action-fill:var(--sub7-pressed,#8080ff);padding-top:2px;padding-bottom:0}
+.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal)) .retro-button:disabled{color:var(--sub7-disabled,#808080)}
+.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal)) :is(.glyph-button:hover,.retro-button.chosen){border-color:var(--sub7-button-border,#8080ff)}
+.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal)) .side-menu{background:var(--sub7-background,#000);color:var(--sub7-button-text,#fff);border-color:var(--sub7-button-border,#8080ff)}
+
+/* Message-symbol selectors have their own historical selected/hover states.
+   Share them between Edit Server and the client instead of action-button fill. */
+.retro-window.sub7-window[data-form=MsgManager] .retro-button:is(.error-icon-choice,.client-message-icon){background:var(--sub7-background,#000);border-color:var(--sub7-border,#808080);color:var(--sub7-button-text,#fff);padding:0 3px}
+.retro-window.sub7-window[data-form=MsgManager] .retro-button:is(.error-icon-choice,.client-message-icon).pressed{background:var(--sub7-panel,#004080);border-color:var(--sub7-button-border,#8080ff);color:var(--sub7-text,#fff)}
+.retro-window.sub7-window[data-form=MsgManager] .retro-button:is(.error-icon-choice,.client-message-icon):hover:not(:disabled){background:var(--sub7-pressed,#8080ff);border-color:var(--sub7-button-border,#8080ff);color:var(--sub7-control-pressed-ink,var(--sub7-button-text,#fff))}
+.retro-window.sub7-window[data-form=MsgManager] .retro-button:is(.error-icon-choice,.client-message-icon):active:not(:disabled){background:var(--sub7-panel,#004080);border-color:var(--sub7-button-border,#8080ff);color:var(--sub7-text,#fff);padding:2px 2px 0 4px}
+
+/* Lists and tree navigation. XP scrollbar assets remain the desktop theme. */
+.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal):not(.client-matrix-chat)) :is(.vcl-memo,.vcl-listview,.vcl-listbox:not(.icon-list),.network-tree){background:var(--sub7-list,#004080);color:var(--sub7-list-text,#fff)}
+.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal)) :is(.list-head,.list-head>.list-column){background:var(--sub7-list-header,var(--chrome-face,#ece9d8));color:var(--sub7-list-header-text,#000)}
+/* Header paint is independent from inactive tree selection. Preserve the
+   recovered 1px bevel and resize grip geometry while theming every edge. */
+.sub7-window .list-head>.list-column{border-color:var(--sub7-header-highlight,#fff) var(--sub7-header-shadow,#808080) var(--sub7-header-shadow,#808080) var(--sub7-header-highlight,#fff)}
+.sub7-window .list-head .column-resizer:focus-visible{outline-color:var(--sub7-header-focus,#000)}
+.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal)) :is(.list-row.selected,.sub7-process-row.selected){background:var(--sub7-selection,#316ac5);color:var(--sub7-selection-text,#fff)}
+.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal)) :is(.registry-tree,.client-tree,.client-tree button){background:var(--sub7-background,#000);color:var(--sub7-text,#fff)}
+.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal)) .client-tree .client-tree-group{color:var(--sub7-tree,#8080ff)}
+.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal)) .client-tree button.selected{background:var(--sub7-focus,#004080);color:var(--sub7-input-text,#fff)}
+.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal)) .client-tree .client-tree-group.selected{color:var(--sub7-input-text,#fff)}
+/* The original skin keeps its purple group label on the dark blue selection. */
+:root[data-sub7-scheme=fatsie] .sub7-window .client-tree .client-tree-group.selected{color:var(--sub7-tree,#8080ff)}
+.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal)) .client-tree ul ul{border-left-color:var(--sub7-tree-border,var(--sub7-tree,#8080ff))}
+.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal)) .client-tree ul ul>li:before{border-top-color:var(--sub7-tree-border,var(--sub7-tree,#8080ff))}
+.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal)) .client-tree ul ul>li:last-child:after{background:var(--sub7-background,#000)}
+.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal)) :is(.registry-expander,.network-expander).has-children{background:var(--sub7-background,#000);border-color:var(--sub7-border,#808080);color:var(--sub7-text,#fff)}
+.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal)) :is(.registry-tree,.network-tree):focus [aria-selected=true] :is(.registry-name,.network-name){background:var(--sub7-selection,#316ac5);color:var(--sub7-selection-text,#fff)}
+.sub7-window.sub7-address-book .list-body{background:var(--sub7-list,#004080)}
+
+/* Popups are mounted outside windows, but these classes belong only to Sub7. */
+.popup-menu.menu-sub7{background:var(--sub7-menu,#000);color:var(--sub7-menu-text,#fff);border-color:var(--sub7-frame,#808080)}
+.popup-menu.menu-sub7 button{color:var(--sub7-menu-text,#fff)}
+.popup-menu.menu-sub7 button.menu-active{background:var(--sub7-menu-selection,#8080ff)}
+.popup-menu.menu-sub7 button:disabled{color:var(--sub7-disabled,#808080)}
+.popup-menu.menu-sub7 hr{border-top-color:var(--sub7-menu-border,var(--sub7-panel,#004080))}
+.vcl-flat-combo-popup{background:var(--sub7-input,#000);color:var(--sub7-input-text,#fff);border-color:var(--sub7-border,#808080);scrollbar-color:var(--sub7-border,#808080) var(--sub7-input,#000)}
+.vcl-flat-combo-popup .vcl-flat-combo-option.active{background:var(--sub7-focus,#004080);color:var(--sub7-input-text,#fff)}
+.vcl-flat-combo-popup .vcl-flat-combo-option[aria-disabled=true]{color:var(--sub7-disabled,#808080)}
+.sub7-hint{background:var(--sub7-menu,#000);color:var(--sub7-menu-text,#fff);border-color:var(--sub7-border,#808080)}
+.sub7-hint-pointer{background:var(--sub7-title,#8080ff)}
+.sub7-hint-pointer:before{background:var(--sub7-title-text,#fff)}
+
+/* DFM panels whose original resting fill is blue. */
+.sub7-window[data-form=es] :is(.vcl-panel,[data-control=Label2]){background:var(--sub7-panel,#004080)}
+.sub7-window[data-form=es] .vcl-listbox .list-row.selected{background:var(--sub7-focus,#004080)}
+.sub7-window[data-form=es] .toolbar-dropdown:after{border-top-color:var(--sub7-text,#fff)}
+.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal)) .client-tab-strip button{background:var(--sub7-panel,#004080);color:var(--sub7-button-text,#fff)}
+.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal)) .client-tab-strip button.selected{background:var(--sub7-background,#000);box-shadow:inset 0 1px var(--sub7-title,#8080ff)}
+.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal)) .client-tabs{border-color:var(--sub7-border,#808080)}
+.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal)) .client-logo{background:var(--sub7-connection,var(--sub7-chrome,#004080))}
+
+/* Inactive tree selection follows the header face, active selection the row
+   palette. Decorative bitmaps and the original console reply colors stay put. */
+.sub7-window :is(.registry-row,.network-row)[aria-selected=true] :is(.registry-name,.network-name){background:var(--sub7-header,#eeecd6);color:var(--sub7-header-text,#000)}
+.sub7-window .registry-value-heading{color:var(--sub7-text,#fff)}
+.sub7-window :is(.registry-tree li:before,.registry-row:before,.network-tree li:before,.network-row:before){border-color:var(--sub7-border,#808080)}
+.sub7-window .sub7-process-list{color:var(--sub7-list-text,#fff)}
+.sub7-window .sub7-transfer-meter{background:var(--sub7-background,#000);border-color:var(--sub7-border,#808080)}
+.sub7-window .vcl-gauge{background:var(--sub7-progress-background,#000);border-color:var(--sub7-border,#808080)}
+.sub7-window .vcl-gauge::-webkit-progress-bar{background:var(--sub7-progress-background,#000)}
+.sub7-window .vcl-gauge::-webkit-progress-value{background:var(--sub7-gauge,#8080ff)}
+.sub7-window .vcl-gauge::-moz-progress-bar{background:var(--sub7-gauge,#8080ff)}
+.sub7-window .vcl-slider::-webkit-slider-runnable-track{background:var(--sub7-background,#000);border-color:var(--sub7-border,#808080)}
+.sub7-window .vcl-slider::-webkit-slider-thumb{background:var(--sub7-title,#8080ff);border-color:var(--sub7-background,#000)}
+
+/* One surface vocabulary for every renderer and preset. These rules paint
+   existing rectangles only: no borders, padding, positions or sizes are added.
+   Recovered DFM classes describe implementation, not a theme role. */
+.retro-window.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal):not(.client-matrix-chat)) {
+ --sub7-frame-edge:calc(1px + var(--sub7-inner-border-width,2px));
+ --sub7-content-top:calc(19px + var(--sub7-inner-border-width,2px));
+ background:var(--sub7-separator,#000);
+}
+/* The main client's inset is independent from secondary form gutters and
+   toolbar dividers. Its one-pixel default is shared by every preset. */
+.retro-window.sub7-window.sub7-client {
+ --sub7-frame-edge:calc(1px + var(--sub7-main-inner-border-width,1px));
+ --sub7-content-top:calc(19px + var(--sub7-main-inner-border-width,1px));
+}
+.retro-window.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal):not(.client-matrix-chat))>.window-content {
+ background:linear-gradient(var(--sub7-background,#000),var(--sub7-background,#000)) var(--sub7-frame-edge) var(--sub7-content-top)/calc(100% - 2 * var(--sub7-frame-edge)) calc(100% - var(--sub7-content-top) - var(--sub7-frame-edge)) no-repeat;
+}
+.sub7-window:is([data-sub7-layout=panes],.sub7-client,.client-webcam,.client-screen-capture,.sub7-console)>.window-content {
+ background:transparent;
+}
+.sub7-window :is(.client-status,.webcam-view){background:var(--sub7-separator,#000)}
+.retro-window.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal):not(.client-matrix-chat)) [data-sub7-surface=page] {
+ background:var(--sub7-background,#000);color:var(--sub7-text,#fff);
+}
+.retro-window.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal):not(.client-matrix-chat)) :is([data-sub7-surface=chrome],.capture-toolbar,.capture-settings,.webcam-toolbar) {
+ --sub7-panel:var(--sub7-chrome,#004080);
+ --sub7-button-text:var(--sub7-chrome-text,#fff);
+ --sub7-button-border:var(--sub7-chrome-button-border,#8080ff);
+ background:var(--sub7-chrome,#004080);color:var(--sub7-chrome-text,#fff);
+}
+.sub7-window :is([data-sub7-surface=chrome],.capture-toolbar,.capture-settings,.webcam-toolbar) :is(.vcl-label,.vcl-check) {color:var(--sub7-chrome-text,#fff)}
+.retro-window.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal):not(.client-matrix-chat)) :is([data-sub7-surface=results],.webcam-pane,.webcam-video) {
+ background:var(--sub7-list,#004080);color:var(--sub7-list-text,#fff);
+}
+.retro-window.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal):not(.client-matrix-chat)) :is([data-sub7-surface=status],.client-status>span) {
+ --sub7-text:var(--sub7-status-text,#fff);
+ background:var(--sub7-status,var(--sub7-panel,#004080));color:var(--sub7-status-text,var(--sub7-text,#fff));
+}
+.sub7-window [data-sub7-surface=separator] {background:var(--sub7-separator,#000)}
+.sub7-window [data-sub7-surface=splitter] {background:var(--sub7-title,#8080ff)}
+.sub7-window [data-sub7-surface=progress] {background:var(--sub7-progress-background,#000);color:var(--sub7-progress-text,#fff)}
+.sub7-window :is([data-sub7-surface=console],.sub7-console-output) {background:var(--sub7-console-background,#242829);color:var(--sub7-console-text,#fff)}
+.sub7-window.sub7-console :is([data-sub7-surface=console-input],[data-control=FlatEdit1]) {background:var(--sub7-console-input,#004080);color:var(--sub7-console-input-text,#fff)}
+.sub7-window.sub7-console .console-reply {color:var(--sub7-console-reply)}
+.sub7-window.sub7-console .console-script {color:var(--sub7-console-script)}
+.sub7-window .capture-view :is(.capture-toolbar,.capture-tools,.capture-interval,.capture-remaining,.capture-settings,.capture-quality) {border-color:var(--sub7-separator,#000)}
+.sub7-window .capture-view .capture-progress {background:var(--sub7-progress-background,#000);color:var(--sub7-progress-text,#fff);border-color:var(--sub7-progress-border,var(--sub7-chrome,#004080))}
+/* The original skin's exceptional black result panes and blue form panels are
+   historical paint, not separate components. They share modern theme roles
+   while retaining the exact original paint when Fatsie is selected. */
+:root[data-sub7-scheme=fatsie] .sub7-window [data-sub7-original-surface=page] {background:var(--sub7-background,#000);color:var(--sub7-text,#fff)}
+:root[data-sub7-scheme=fatsie] .sub7-window [data-sub7-original-surface=status] {background:var(--sub7-panel,#004080);color:var(--sub7-text,#fff)}
+:root[data-sub7-scheme=fatsie] .sub7-window [data-sub7-original-surface=results] {background:var(--sub7-list,#004080);color:var(--sub7-list-text,#fff)}
+
+/* The historical queue inverts white text over its fill. Adapted palettes
+   have an explicit progress-text role, shared with capture and scanner. */
+:root[data-sub7-scheme]:not([data-sub7-scheme=fatsie]) .sub7-transfer-gauge>span {mix-blend-mode:normal}
+
+/* Adapted tabs share toolbar ink; Fatsie retains its recovered tab captions. */
+:root[data-sub7-scheme]:not([data-sub7-scheme=fatsie]) .retro-window.sub7-window.client-spies .client-tab-strip button[role=tab]:not(.selected){color:var(--sub7-chrome-text)}
+
+/* Exact black pixel runs from the original 22x19 sub7-title-logo.png, using
+   the same 21x17 right/center crop. A mask replaces only the two-color bitmap
+   surface; its dimensions and the S7 geometry remain unchanged. */
+.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal))>.window-titlebar .window-caption-icon{opacity:0}
+.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal))>.window-titlebar:before{content:'';position:absolute;left:0;top:0;width:21px;height:17px;pointer-events:none;background:var(--sub7-title-glyph,#000);-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%221%201%2021%2017%22%3E%3Cpath%20d%3D%22M0%200h22v1H0zM0%201h1v1H0zM11%201h1v1H11zM21%201h1v1H21zM0%202h1v1H0zM11%202h1v1H11zM21%202h1v1H21zM0%203h1v1H0zM11%203h1v1H11zM21%203h1v1H21zM0%204h1v1H0zM11%204h1v1H11zM21%204h1v1H21zM0%205h1v1H0zM11%205h1v1H11zM21%205h1v1H21zM0%206h1v1H0zM11%206h1v1H11zM21%206h1v1H21zM0%207h1v1H0zM6%207h10v1H6zM21%207h1v1H21zM0%208h1v1H0zM15%208h1v1H15zM21%208h1v1H21zM0%209h1v1H0zM15%209h1v1H15zM21%209h1v1H21zM0%2010h1v1H0zM15%2010h1v1H15zM21%2010h1v1H21zM0%2011h1v1H0zM15%2011h1v1H15zM21%2011h1v1H21zM0%2012h10v1H0zM15%2012h1v1H15zM21%2012h1v1H21zM0%2013h1v1H0zM15%2013h1v1H15zM21%2013h1v1H21zM0%2014h1v1H0zM15%2014h1v1H15zM21%2014h1v1H21zM0%2015h1v1H0zM15%2015h1v1H15zM21%2015h1v1H21zM0%2016h1v1H0zM15%2016h1v1H15zM21%2016h1v1H21zM0%2017h1v1H0zM15%2017h1v1H15zM21%2017h1v1H21zM0%2018h22v1H0z%22%2F%3E%3C%2Fsvg%3E") center/21px 17px no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%221%201%2021%2017%22%3E%3Cpath%20d%3D%22M0%200h22v1H0zM0%201h1v1H0zM11%201h1v1H11zM21%201h1v1H21zM0%202h1v1H0zM11%202h1v1H11zM21%202h1v1H21zM0%203h1v1H0zM11%203h1v1H11zM21%203h1v1H21zM0%204h1v1H0zM11%204h1v1H11zM21%204h1v1H21zM0%205h1v1H0zM11%205h1v1H11zM21%205h1v1H21zM0%206h1v1H0zM11%206h1v1H11zM21%206h1v1H21zM0%207h1v1H0zM6%207h10v1H6zM21%207h1v1H21zM0%208h1v1H0zM15%208h1v1H15zM21%208h1v1H21zM0%209h1v1H0zM15%209h1v1H15zM21%209h1v1H21zM0%2010h1v1H0zM15%2010h1v1H15zM21%2010h1v1H21zM0%2011h1v1H0zM15%2011h1v1H15zM21%2011h1v1H21zM0%2012h10v1H0zM15%2012h1v1H15zM21%2012h1v1H21zM0%2013h1v1H0zM15%2013h1v1H15zM21%2013h1v1H21zM0%2014h1v1H0zM15%2014h1v1H15zM21%2014h1v1H21zM0%2015h1v1H0zM15%2015h1v1H15zM21%2015h1v1H21zM0%2016h1v1H0zM15%2016h1v1H15zM21%2016h1v1H21zM0%2017h1v1H0zM15%2017h1v1H15zM21%2017h1v1H21zM0%2018h22v1H0z%22%2F%3E%3C%2Fsvg%3E") center/21px 17px no-repeat}
+
+/* Fatsie always displays the untouched original title bitmap. */
+:root[data-sub7-scheme=fatsie] .sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal))>.window-titlebar .window-caption-icon{opacity:1}
+:root[data-sub7-scheme=fatsie] .sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal))>.window-titlebar:before{display:none}
+
+/* Optional caption frame. Add caption space outside the logical form
+   height so recovered controls, result panes and their saved sizes stay put.
+   The setting is off in every preset except Y3K; zero adds no CSS overrides. */
+:root[data-sub7-caption-inset=true] .retro-window.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal):not(.credits-fullscreen)) {
+ box-sizing:content-box;padding-top:var(--sub7-caption-extra,4px);
+}
+:root[data-sub7-caption-inset=true] .retro-window.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal):not(.credits-fullscreen))>.window-content {
+ top:var(--sub7-caption-extra,4px);
+}
+:root[data-sub7-caption-inset=true] .retro-window.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal):not(.credits-fullscreen))>.window-titlebar {
+ height:calc(19px + var(--sub7-caption-extra,4px));
+ padding:var(--sub7-caption-inset-padding,2px);
+ border-color:var(--sub7-caption-inset-outer,#000);
+ box-shadow:inset 0 0 0 var(--sub7-caption-inset-width,1px) var(--sub7-caption-inset-band,#fff),
+  inset 0 0 0 var(--sub7-caption-inset-padding,2px) var(--sub7-caption-inset-inner,#000);
+}
+:root[data-sub7-caption-inset=true] .retro-window.sub7-window:where(:not(.matrix-terminal):not(.ttt-terminal):not(.credits-fullscreen))>.window-titlebar:before {
+ left:var(--sub7-caption-inset-padding,2px);top:var(--sub7-caption-inset-padding,2px);
+}
+

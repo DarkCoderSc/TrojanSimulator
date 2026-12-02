@@ -1,0 +1,60 @@
+ModPlug Player visual resources and historical attribution
+=========================================================
+
+Original ModPlug Player (versions 1.0 through 1.46.02): Olivier Lapicque.
+Original 1.46.02 About resource: Copyright (c) 1998-2002 Olivier Lapicque.
+Support address recorded in that historical resource: olivier@modplug.com.
+
+The repository https://github.com/ModPlugPlayer/ModPlugPlayer is
+the modern ModPlug Player V2 project. Its About credits name Volkan Orhan
+for the new version, Olivier Lapicque for versions 1.0 to 1.46.02, and
+LibOpenMPT Developers for the OpenMPT library. Its source tree contains
+the classic bitmap and icon resources used here. This web recreation is
+not the Qt V2 executable and is not an official upstream release.
+
+Repository revision/ref used for resource retrieval:
+772fb977933b7a3912bf87b70a1722776faa9b75
+Repository license: GNU GPL version 3. The complete retrieved license is
+provided in LICENSE-repository-GPL-3.0.txt. No separate per-resource
+license notice was found in the recovered resource files.
+
+Original release reference:
+https://download.openmpt.org/archive/mpp/mpp1.46.02.zip
+Its README states: "ModPlug Player is intended for public domain
+distribution only." The complete original notice and manual are
+preserved in README-original-player.txt. This distribution statement
+is not presented here as a conclusive public-domain dedication of all
+copyrights or as a separate license grant overriding upstream notices.
+
+Static comparison establishes that the seven recovered bitmap resources
+have identical original palette and pixel bytes in release 1.46.02 and
+the repository. Only the BMP biSizeImage export field differs. All ten
+ICO payloads checked match the original executable resources exactly.
+The executable was inspected as data only and was never run.
+
+graybuttons.png and lcdscreen.png preserve the decoded original source
+palettes. The *-display.png variants apply only a palette substitution
+calibrated to the reference screenshot; dimensions and shapes are
+unchanged. atlas-map.json documents source rectangles and LCD glyphs.
+original-icon-32.png is the decoded original icon 1 resource;
+original-icon-16.png is the repository's supplied 16px icon rendition.
+The latter is not claimed to be a native 16px resource of release 1.46.02.
+
+Visual reference:
+https://commons.wikimedia.org/wiki/File:Modplug_player_416.png
+https://upload.wikimedia.org/wikipedia/commons/d/d6/Modplug_player_416.png
+Commons records the screenshot under GPL-2.0-or-later; this is the
+Commons file's attribution, not evidence that the modern V2 project or
+historical executable has that same license. Original upload:
+HeavyMetal999, 18 October 2006; PNG optimization: McLoaf, 23 October 2007;
+Commons transfer: IngerAlHaosului, uploaded 16 January 2010. The filename's 416 is
+the image width, not evidence for a program version called 4.16.
+
+Source history: https://openmpt.org/legacy_software
+
+Source-only resource copies and extraction metadata are retained under
+licenses/modplug-visuals/source-assets/ in the source distribution. Runtime
+presentation uses original-icon-1-32.png, graybuttons-display.png and
+lcdscreen-display.png beside this notice. Relative display-image names in
+atlas-map.json refer to those runtime assets. No extracted native executable
+is included. Source resources keep their original bytes and rights notices.

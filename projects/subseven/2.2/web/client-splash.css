@@ -1,0 +1,8 @@
+/* Border, lettering and URL are the unchanged original Splash.Image1 bitmap. */
+.client-splash{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:200px;height:83px;z-index:100020;background:#000;overflow:hidden;user-select:none;pointer-events:none;contain:layout paint style}
+.client-splash-art{position:absolute;inset:0;width:200px;height:83px;image-rendering:pixelated}
+.client-splash-version{position:absolute;left:104px;top:8px;width:88px;height:13px;text-align:right;color:#808080;font:9px/13px Arial,sans-serif;white-space:nowrap}
+.client-splash-gauge{position:absolute;left:10px;top:56px;width:179px;height:16px;box-sizing:border-box;border:1px solid #000;background:transparent;overflow:hidden}
+.client-splash-fill{position:absolute;left:0;top:0;height:14px;background:#0080c0}
+.client-splash-label{position:absolute;left:80px;top:57px;width:43px;height:13px;color:#fff;font:11px/13px 'Sub7 Sans',sans-serif;white-space:nowrap}
+[data-render-mode="original"] .client-splash-label{font-family:'Sub7 Pixel sans-11',sans-serif}

@@ -1,0 +1,116 @@
+{
+  "version": "1.46.02",
+  "source": "https://download.openmpt.org/archive/mpp/mpp1.46.02.zip",
+  "resource": "RT_DIALOG/100/1033",
+  "dialog": {
+    "extended": true,
+    "help_id": 0,
+    "style": 2429026752,
+    "extended_style": 0,
+    "rect_dlu": [
+      0,
+      0,
+      206,
+      70
+    ],
+    "coordinate_unit": "dialog_units",
+    "menu": "",
+    "class": "",
+    "title": "About ModPlug Player",
+    "controls": [
+      {
+        "id": 1030,
+        "help_id": 0,
+        "style": 1342177284,
+        "extended_style": 512,
+        "rect_dlu": [
+          4,
+          13,
+          45,
+          41
+        ],
+        "class": {
+          "ordinal": 130
+        },
+        "title": "",
+        "creation_data_hex": ""
+      },
+      {
+        "id": 4294967295,
+        "help_id": 0,
+        "style": 1342308480,
+        "extended_style": 0,
+        "rect_dlu": [
+          53,
+          13,
+          109,
+          8
+        ],
+        "class": {
+          "ordinal": 130
+        },
+        "title": "ModPlug Player Version 1.46.02",
+        "creation_data_hex": ""
+      },
+      {
+        "id": 4294967295,
+        "help_id": 0,
+        "style": 1342308352,
+        "extended_style": 0,
+        "rect_dlu": [
+          53,
+          30,
+          141,
+          25
+        ],
+        "class": {
+          "ordinal": 130
+        },
+        "title": "Copyright \u00a9 1998-2002 Olivier Lapicque\nSupport: olivier@modplug.com",
+        "creation_data_hex": ""
+      },
+      {
+        "id": 1,
+        "help_id": 0,
+        "style": 1342373889,
+        "extended_style": 0,
+        "rect_dlu": [
+          170,
+          7,
+          32,
+          14
+        ],
+        "class": {
+          "ordinal": 128
+        },
+        "title": "OK",
+        "creation_data_hex": ""
+      },
+      {
+        "id": 4294967295,
+        "help_id": 0,
+        "style": 1342308481,
+        "extended_style": 0,
+        "rect_dlu": [
+          4,
+          58,
+          198,
+          8
+        ],
+        "class": {
+          "ordinal": 130
+        },
+        "title": "Get the latest updates at \"http://www.modplug.com\"",
+        "creation_data_hex": ""
+      }
+    ],
+    "font": {
+      "point_size": 8,
+      "weight": 0,
+      "italic": 0,
+      "charset": 1,
+      "face": "MS Sans Serif"
+    }
+  },
+  "limits": "Original logo/animation is not determined by the dialog template alone."
+}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Reconstructed vector flower for the supplied ICQ skin, not an archived asset. -->
+  <defs><linearGradient id="g" x2="0.7" y2="1"><stop stop-color="#d0f75e"/><stop offset="1" stop-color="#4b9b27"/></linearGradient></defs>
+  <g stroke="#304c2a" stroke-width="1.3" stroke-linejoin="round">
+    <ellipse cx="12" cy="5.8" rx="3" ry="4.3" fill="url(#g)"/>
+    <ellipse cx="12" cy="5.8" rx="3" ry="4.3" fill="url(#g)" transform="rotate(45 12 12)"/>
+    <ellipse cx="12" cy="5.8" rx="3" ry="4.3" fill="url(#g)" transform="rotate(90 12 12)"/>
+    <ellipse cx="12" cy="5.8" rx="3" ry="4.3" fill="url(#g)" transform="rotate(135 12 12)"/>
+    <ellipse cx="12" cy="5.8" rx="3" ry="4.3" fill="url(#g)" transform="rotate(180 12 12)"/>
+    <ellipse cx="12" cy="5.8" rx="3" ry="4.3" fill="#d84a39" transform="rotate(225 12 12)"/>
+    <ellipse cx="12" cy="5.8" rx="3" ry="4.3" fill="url(#g)" transform="rotate(270 12 12)"/>
+    <ellipse cx="12" cy="5.8" rx="3" ry="4.3" fill="url(#g)" transform="rotate(315 12 12)"/>
+    <circle cx="12" cy="12" r="3.3" fill="#f4dc6d"/>
+  </g>
+</svg>

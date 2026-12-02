@@ -1,0 +1,33 @@
+/* Royale's pale client controls, separate from its blue/noir caption chrome. */
+:root:is([data-desktop-theme=royale],[data-desktop-theme=royal-black]){
+ --royale-surface-edge:#56799f;
+ --royale-surface-shade:#cfdfed;
+ --royale-surface-inset:#b5cce2;
+ --royale-surface-pressed:#bdcee0;
+ --royale-tab-edge:#91adc7;
+ --royale-panel-edge:#8fa7bf;
+ --royale-status-face:#f1f3f6;
+ --royale-status-edge:#d9dce2;
+}
+:root[data-desktop-theme=royal-black]{
+ --royale-surface-edge:#5d6d81;
+ --royale-surface-shade:#d2dee9;
+ --royale-surface-inset:#b6c7d8;
+ --royale-surface-pressed:#c3cedb;
+ --royale-tab-edge:#95a9bf;
+ --royale-panel-edge:#96a5b6;
+}
+:root:is([data-desktop-theme=royale],[data-desktop-theme=royal-black]) .xp-dialog .xp-button{
+ border:1px solid var(--royale-surface-edge);border-radius:2px;
+ background:linear-gradient(#fff 0%,#fdfefe 45%,#f1f6fb 57%,var(--royale-surface-shade) 100%);
+ box-shadow:inset 0 0 0 1px #fff,inset 0 -3px 2px var(--royale-surface-inset);
+}
+:root:is([data-desktop-theme=royale],[data-desktop-theme=royal-black]) .xp-dialog .xp-button:hover:not(:disabled){
+ background:linear-gradient(#fff,#f7fbff 53%,#e5eef7);
+ box-shadow:inset 0 0 0 1px #fff,inset 0 0 0 3px #ffc267;
+}
+:root:is([data-desktop-theme=royale],[data-desktop-theme=royal-black]) .xp-dialog .xp-button:active:not(:disabled){
+ background:linear-gradient(var(--royale-surface-pressed),#edf3f8);
+ box-shadow:inset 1px 1px 2px #71859b,inset -1px -1px #fff;
+ padding-top:3px;padding-bottom:1px;
+}

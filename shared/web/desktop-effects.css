@@ -1,0 +1,16 @@
+/* Flat system brushes, like SetSysColors on Windows 2000/XP Classic. */
+:root.system-colors-active[data-desktop-theme=classic]{--classic-face:var(--system-face);--chrome-face:var(--system-face);--chrome-menu-face:var(--system-menu)}
+.system-colors-active[data-desktop-theme=classic] .xp-dialog{background:var(--system-face);color:var(--system-face-ink)}
+.system-colors-active[data-desktop-theme=classic] :is(.taskbar,.task-clock,.start-button,.task,.xp-button){color:var(--system-face-ink)}
+.system-colors-active[data-desktop-theme=classic] .task.active{background:color-mix(in srgb,var(--system-face),white 25%)}
+.system-colors-active[data-desktop-theme=classic] .start-word{color:var(--system-face-ink)}
+.system-colors-active[data-desktop-theme=classic] .xp-dialog :is(.xp-button,.taskmgr-tabs button,.taskmgr-panel,.taskmgr-status){background:var(--system-face);color:var(--system-face-ink)}
+.system-colors-active[data-desktop-theme=classic] :is(.xp-start-menu,.start-all-list,.desktop-menu.tray-menu,.popup-menu,.notepad-menubar,.xp-dialog .notepad-menubar){background:var(--system-menu);color:var(--system-menu-ink)}
+.system-colors-active[data-desktop-theme=classic] :is(.xp-start-menu,.start-all-list,.desktop-menu.tray-menu,.popup-menu) button{color:inherit}
+.system-colors-active[data-desktop-theme=classic] :is(.xp-start-menu,.start-all-list,.desktop-menu.tray-menu,.popup-menu) button:hover{background:#0a246a;color:white}
+.system-colors-active[data-desktop-theme=classic] .xp-dialog :is(.notepad-text,.xp-files,.taskmgr-list,input:not([type=checkbox]):not([type=radio]):not([type=color]),textarea,select){background:var(--system-window);color:var(--system-window-ink)}
+.mouse-trail-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;overflow:hidden}
+.mouse-trail-cursor{position:absolute;left:0;top:0;width:13px;height:20px;pointer-events:none;background:#fff;clip-path:polygon(0 0,0 85%,24% 64%,45% 100%,64% 90%,45% 58%,85% 58%);filter:drop-shadow(1px 1px #000);will-change:transform,opacity}
+.mouse-trail-cursor:after{content:'';position:absolute;inset:1px 2px 2px 1px;background:#111;clip-path:inherit}
+.mouse-position-cursor{z-index:2147483000}
+.workspace.mouse-positioned,.workspace.mouse-positioned *{cursor:none!important}

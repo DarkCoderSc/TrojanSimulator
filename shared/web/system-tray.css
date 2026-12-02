@@ -1,0 +1,16 @@
+.task-clock.task-tray{flex:0 0 auto;min-width:80px;gap:8px;padding:0 12px}
+.tray-icons{display:flex;align-items:center;gap:2px}
+.tray-icons:empty{display:none}
+.tray-icon{display:grid;place-items:center;width:20px;height:22px;padding:2px;border:0;background:transparent;box-shadow:none;color:inherit}
+.tray-icon img{width:16px;height:16px;image-rendering:pixelated;pointer-events:none}
+.tray-icon.has-counter{display:flex;width:38px;gap:3px}
+.tray-counter{min-width:14px;text-align:center;font:11px/16px 'XP Tahoma',Tahoma,sans-serif;font-variant-numeric:tabular-nums}
+.tray-icon:focus-visible,.tray-time:focus-visible{outline:1px dotted currentColor;outline-offset:1px}
+.desktop-menu.tray-menu{position:fixed;z-index:100006;min-width:160px;padding:3px;background:#fff;color:#000;border:1px solid #aca899;box-shadow:1px 2px 3px #0006;font:11px/18px 'XP Tahoma',Tahoma,sans-serif}
+.tray-menu button{display:block;width:100%;margin:0;padding:1px 14px;border:0;border-radius:0;background:transparent;color:inherit;font:inherit;white-space:nowrap;text-align:left}
+.tray-menu[data-navigation="pointer"] button:not(:disabled):hover,.tray-menu[data-navigation="keyboard"] button:focus{outline:0;background:#316ac5;color:#fff}
+.tray-menu button:disabled{color:#aca899}.tray-menu button:disabled:hover{background:transparent;color:#aca899}
+.tray-menu hr{height:0;border:0;border-top:1px solid #aca899;border-bottom:1px solid #fff;margin:3px 1px}
+[data-desktop-theme=olive] .tray-menu[data-navigation="pointer"] button:not(:disabled):hover,[data-desktop-theme=olive] .tray-menu[data-navigation="keyboard"] button:focus{background:#93a070}
+[data-desktop-theme=classic] .tray-menu{background:#d4d0c8;border:0;box-shadow:var(--classic-raised)}
+[data-desktop-theme=classic] .tray-menu[data-navigation="pointer"] button:not(:disabled):hover,[data-desktop-theme=classic] .tray-menu[data-navigation="keyboard"] button:focus{background:#0a246a}

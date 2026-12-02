@@ -1,0 +1,14 @@
+:root{--shell-selection:#316ac5;--shell-selection-text:#fff}
+:root[data-desktop-theme=classic]{--shell-selection:#0a246a}
+
+/* Folder and desktop cells remain transparent. XP selects the filename and
+   tints the artwork, while the existing controllers own focus and selection. */
+:is(.document-file,.bonus-item,.desktop-icon,.xp-file),:is(.document-file,.bonus-item,.desktop-icon,.xp-file):focus-visible{outline:none}
+:is(.document-file,.bonus-item,.desktop-icon,.xp-file).selected{background:transparent;border-color:transparent}
+:is(.document-file .document-filename,.bonus-item>span>strong,.desktop-icon>span,.shell-file-label){width:fit-content;max-width:100%}
+:is(.document-file.selected .document-filename,.bonus-item.selected>span>strong,.desktop-icon.selected>span,.xp-file.selected>.shell-file-label){background:var(--shell-selection);color:var(--shell-selection-text);text-shadow:none}
+:is(.document-file:focus-visible .document-filename,.bonus-item:focus-visible>span>strong,.desktop-icon:focus-visible>span,.xp-file:focus-visible>.shell-file-label){outline:1px dotted currentColor;outline-offset:0}
+
+/* Tint RGB without reducing alpha. Apply the same filter to a shortcut's
+   whole composite so the badge stays aligned with its original artwork. */
+:is(.document-file,.bonus-item,.desktop-icon,.xp-file).selected>:is(img,.shell-shortcut-icon){filter:url('#shell-selection-tint')}

@@ -1,0 +1,58 @@
+/* XP's unthemed console frame stays classic under every desktop palette. */
+@font-face{font-family:'XP Console';src:url('../windows-xp/fonts/fixedsys.woff') format('woff');font-weight:400;font-display:swap}
+:root[data-desktop-theme] .retro-window.xp-dialog.command-prompt{
+ border:0;border-radius:0;background:#d4d0c8;color:#c0c0c0;
+ box-shadow:inset 1px 1px #dfdfdf,inset -1px -1px #404040,inset 2px 2px #fff,inset -2px -2px #808080;
+}
+:root[data-desktop-theme] .xp-dialog.command-prompt:before,
+:root[data-desktop-theme] .xp-dialog.command-prompt:after{display:none}
+:root[data-desktop-theme] .xp-dialog.command-prompt .window-titlebar{
+ inset:3px 3px auto;height:22px;padding:0 2px;border:0;border-radius:0;box-shadow:none;
+ background:linear-gradient(90deg,#0964da,#3a98ff);color:#fff;font:bold 12px/18px 'XP Tahoma',Tahoma,sans-serif;text-shadow:none;
+}
+:root[data-desktop-theme] .xp-dialog.command-prompt:not(.active) .window-titlebar{background:linear-gradient(90deg,#7a96b6,#b8c8dc);color:#e6e6e6}
+:root[data-desktop-theme] .xp-dialog.command-prompt .window-titlebar:before,
+:root[data-desktop-theme] .xp-dialog.command-prompt .window-titlebar:after{display:none}
+:root[data-desktop-theme] .xp-dialog.command-prompt .window-caption-icon{width:16px;height:16px;margin:0 3px 0 0;object-fit:contain;image-rendering:pixelated}
+:root[data-desktop-theme] .xp-dialog.command-prompt .window-title{font:inherit;padding:0;margin-right:56px;text-shadow:none;letter-spacing:0}
+:root[data-desktop-theme] .xp-dialog.command-prompt .window-controls{top:2px;right:2px;height:18px;gap:2px;margin:0;align-items:center}
+:root[data-desktop-theme] .xp-dialog.command-prompt .system-button{
+ flex:0 0 16px;width:16px;height:18px;margin:0;padding:0;min-width:0;min-height:0;border:0;border-radius:0;color:#000;background:#d4d0c8;
+ box-shadow:inset 1px 1px #fff,inset -1px -1px #404040,inset -2px -2px #808080;filter:none;
+}
+:root[data-desktop-theme] .xp-dialog.command-prompt .system-button:hover{background:#d4d0c8;color:#000}
+:root[data-desktop-theme] .xp-dialog.command-prompt .system-button:active{background:#d4d0c8;box-shadow:inset 1px 1px #404040,inset -1px -1px #fff,inset 2px 2px #808080}
+:root[data-desktop-theme] .xp-dialog.command-prompt .system-button:before,
+:root[data-desktop-theme] .xp-dialog.command-prompt .system-button:after{display:block;border:0;box-shadow:none;border-radius:0;background:#000;filter:none;opacity:1;transform:none;translate:none;clip-path:none;inset:auto}
+:root[data-desktop-theme] .xp-dialog.command-prompt .system-button:active:before,
+:root[data-desktop-theme] .xp-dialog.command-prompt .system-button:active:after{translate:1px 1px}
+:root[data-desktop-theme] .xp-dialog.command-prompt .minimize:before{width:7px;height:2px;left:3px;bottom:4px}
+:root[data-desktop-theme] .xp-dialog.command-prompt .maximize:before{width:10px;height:9px;left:3px;top:4px;background:transparent;border:1px solid #000;border-top-width:2px;box-sizing:border-box}
+:root[data-desktop-theme] .xp-dialog.command-prompt .maximize:after{display:none}
+:root[data-desktop-theme] .xp-dialog.command-prompt.maximized .maximize:before{left:2px;top:7px;width:9px;height:8px}
+:root[data-desktop-theme] .xp-dialog.command-prompt.maximized .maximize:after{display:block;left:5px;top:4px;width:9px;height:8px;border:1px solid #000;border-top-width:2px;box-sizing:border-box;background:transparent;clip-path:polygon(0 0,100% 0,100% 100%,70% 100%,70% 30%,0 30%)}
+:root[data-desktop-theme] .xp-dialog.command-prompt .close:before,
+:root[data-desktop-theme] .xp-dialog.command-prompt .close:after{width:11px;height:2px;left:3px;top:8px;transform:rotate(45deg)}
+:root[data-desktop-theme] .xp-dialog.command-prompt .close:after{transform:rotate(-45deg)}
+:root[data-desktop-theme] .xp-dialog.command-prompt .window-content{inset:0;background:transparent}
+:root[data-desktop-theme] .xp-dialog.command-prompt>.window-content:after{display:none}
+.command-prompt .command-screen{position:absolute;inset:26px 4px 4px;border:1px solid;border-color:#808080 #fff #fff #808080;overflow:auto;background:#000;color:#c0c0c0;padding:0 2px;font:16px/16px 'XP Console', 'Courier New',monospace;font-variant-ligatures:none;white-space:pre;user-select:text}
+.command-output{font:inherit;color:inherit;white-space:pre;margin:0;min-width:max-content}
+.command-line{display:flex;min-height:16px;align-items:baseline;min-width:max-content}
+/* Console input uses its own palette, including under Classic SetSysColors. */
+:root[data-desktop-theme] .xp-dialog.command-prompt .command-screen .command-line .command-input{font:inherit;color:inherit;caret-color:currentColor;caret-shape:block;background:transparent;border:0;outline:0;border-radius:0;padding:0;margin:0;flex:1;min-width:150px;height:16px;box-shadow:none}
+:root[data-desktop-theme] .xp-dialog.command-prompt .command-screen .command-line .command-input.password-entry{color:transparent;caret-color:transparent}
+.command-prompt .resize-grip{display:none}
+/* WebKit resolves scrollbar state rules unreliably through themed ancestors.
+   Keep these paints on the scrolling element and override all theme states. */
+.command-screen::-webkit-scrollbar{width:16px!important;height:16px!important;background:#d4d0c8!important}
+.command-screen::-webkit-scrollbar-track{background:repeating-conic-gradient(#d4d0c8 0 25%,#fff 0 50%) 0/2px 2px!important}
+.command-screen::-webkit-scrollbar-thumb,
+.command-screen::-webkit-scrollbar-button{border-radius:0!important;background:#d4d0c8!important;box-shadow:inset 1px 1px #fff,inset -1px -1px #404040,inset -2px -2px #808080!important;border:0!important}
+.command-screen::-webkit-scrollbar-corner{background:#d4d0c8!important}
+.command-screen::-webkit-scrollbar-button{width:16px!important;height:16px!important}
+.command-screen::-webkit-scrollbar-button:vertical:decrement{background:#d4d0c8 conic-gradient(from 135deg at 50% 0,#000 0deg 90deg,transparent 90deg) center/8px 4px no-repeat!important}
+.command-screen::-webkit-scrollbar-button:vertical:increment{background:#d4d0c8 conic-gradient(from -45deg at 50% 100%,#000 0deg 90deg,transparent 90deg) center/8px 4px no-repeat!important}
+.command-screen::-webkit-scrollbar-button:horizontal:decrement{background:#d4d0c8 conic-gradient(from 45deg at 0 50%,#000 0deg 90deg,transparent 90deg) center/4px 8px no-repeat!important}
+.command-screen::-webkit-scrollbar-button:horizontal:increment{background:#d4d0c8 conic-gradient(from 225deg at 100% 50%,#000 0deg 90deg,transparent 90deg) center/4px 8px no-repeat!important}
+.command-screen::-webkit-scrollbar-button:active{box-shadow:inset 1px 1px #404040,inset -1px -1px #fff,inset 2px 2px #808080!important}

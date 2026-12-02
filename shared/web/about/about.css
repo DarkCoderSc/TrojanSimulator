@@ -1,0 +1,45 @@
+:root[data-desktop-theme] .xp-dialog.simulator-about>.window-content{display:flex;flex-direction:column;padding-top:29px;font:11px/16px 'XP Tahoma',Tahoma,sans-serif}
+:root[data-desktop-theme=classic] .xp-dialog.simulator-about>.window-content{padding-top:21px}
+.simulator-about{container:about-window / size}
+.about-banner{height:86px;flex-shrink:0;display:flex;align-items:center;justify-content:center;gap:17px;color:white;background:radial-gradient(ellipse at 65% 30%,#a9c8f5,transparent 65%),linear-gradient(110deg,#6183de,#7ca8e5 65%,#6183de);border-bottom:5px solid;border-image:linear-gradient(90deg,#ad9eb6,#efcc8e,#c4a1b6) 1}
+.about-banner img{width:48px;height:48px;image-rendering:auto}
+.about-banner small,.about-banner strong,.about-banner span{display:block}
+.about-banner small{font:11px/14px 'XP Tahoma',Tahoma,sans-serif}
+.about-banner strong{font:26px/29px 'Trebuchet MS','XP Tahoma',Tahoma,sans-serif;letter-spacing:-.7px}
+.about-banner span{font:13px/17px 'XP Tahoma',Tahoma,sans-serif}
+.about-body{flex:1;min-height:0;padding:16px 24px 13px;display:flex;flex-direction:column}
+.about-intro{margin:0 0 15px;font-weight:bold}
+.about-credit{flex:none;min-height:18px;margin:0 0 10px;font:12px/18px 'Courier New',monospace;white-space:pre-wrap;overflow-wrap:break-word}
+.about-story{flex:1;min-height:0;overflow:auto;white-space:pre-wrap;margin:0 0 14px;font:11px/16px 'XP Tahoma',Tahoma,sans-serif}
+.about-profile{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.about-profile:hover{text-decoration-thickness:2px}
+.about-profile:focus-visible{outline:1px dotted currentColor;outline-offset:2px}
+.simulator-about .typing:after{content:'';display:inline-block;width:1px;height:1em;vertical-align:-2px;margin-left:1px;background:currentColor;animation:about-caret 1s steps(1) infinite}
+.about-footer{margin-top:auto;border-top:1px solid #aca899;box-shadow:0 -1px #fff;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;font-size:10px}
+.about-footer .xp-button{flex:0 0 75px;min-height:23px}
+.about-accessible{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@keyframes about-caret{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.simulator-about .typing:after{animation:none}}
+/* Replace the completed <3 token with a small, sharp CSS heart. */
+.about-heart{display:inline-block;position:relative;width:9px;height:9px;margin:0 4px;vertical-align:0;background:#cf2b48;transform:rotate(-45deg)}
+.about-heart:before,.about-heart:after{content:'';position:absolute;width:9px;height:9px;background:inherit;border-radius:50%}.about-heart:before{top:-4.5px;left:0}.about-heart:after{left:4.5px;top:0}
+/* The last prose paragraph cues a transparent fly-by behind the banner title. */
+.about-body{position:relative;overflow:hidden}
+.about-banner{position:relative;isolation:isolate;overflow:hidden}
+.about-banner>:not(.about-sky){position:relative;z-index:1}
+.about-sky{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;opacity:.65}
+.about-comet{display:block;width:100%;height:100%}
+.about-comet[hidden]{display:none}
+.about-footer .about-music{display:inline-flex;align-items:center;gap:5px;min-height:23px;margin:0;padding:0;background:none;border:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer}
+.about-speaker{position:relative;display:inline-flex;width:16px;height:16px}
+.about-mute-badge{position:absolute;right:0;bottom:0;width:9px;height:9px}
+.about-footer .about-music:focus-visible{outline:1px dotted currentColor;outline-offset:2px}
+@container about-window (max-height:360px){
+ .about-banner{height:46px}
+ .about-banner img{width:32px;height:32px}
+ .about-banner strong{font-size:20px;line-height:23px}
+ .about-body{padding:6px 12px}
+ .about-intro,.about-credit,.about-story{margin-bottom:4px}
+ .about-footer{padding-top:4px}
+}
+@media(prefers-reduced-motion:reduce){.about-sky{display:none}}

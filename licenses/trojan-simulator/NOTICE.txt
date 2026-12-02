@@ -1,0 +1,24 @@
+Trojan Simulator application icon
+
+Asset: shared/web/assets/trojan-simulator/trojan-horse.png
+Original source filename: Wheeled Wooden Trojan Horse.png
+Source: supplied official application branding.
+
+The supplied PNG is retained unchanged, including its content-credentials
+metadata. No additional third-party author credit or separate license grant
+was supplied with the image. This notice records its provenance and does not
+apply a license to any other resource. The project uses the same local image
+for catalog branding, home navigation and the desktop action-bar breadcrumb.
+
+See provenance.json for dimensions, byte count and the original SHA-256.
+
+Start menu GitHub shortcut artwork
+
+The supplied 188 × 188 PNG is used for the Source Code link in the Start
+menu. Its image data and color profile were retained. Only the EXIF chunk
+was removed. No artist attribution or separate redistribution license was
+supplied. GitHub is a trademark of GitHub, Inc.
+
+Runtime file: shared/web/assets/trojan-simulator/github.png
+Source SHA-256: 2776a630233cf838ea819b062f60d4e2b2852d24942e5a9c89bf1f0de11048ba
+Runtime SHA-256: 830ee90d6a5e6322808a0595737b8938fed231ca253170af1c0227584cb49929

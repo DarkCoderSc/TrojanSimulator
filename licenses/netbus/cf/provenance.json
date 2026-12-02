@@ -1,0 +1,55 @@
+{
+  "publisher": "Carl-Fredrik Neikter (cf)",
+  "release": "NetBus 1.70",
+  "year": 1998,
+  "archive_sha256": "8b0563e23f4d16dec5690ab5d13db89470b8982e25ec8fd12cba22eccb7916f4",
+  "source_files": [
+    {
+      "path": "NetBus.exe",
+      "bytes": 599552,
+      "sha256": "848e12d94d467f2add01403a730e0b4762f594baf70c425fe86b3917c3f0b00b"
+    },
+    {
+      "path": "Patch.exe",
+      "bytes": 494592,
+      "sha256": "73a62d6593e3c70b60455299b793bb18d31eddd5f15d04442932c1d3ccb7eb0c"
+    },
+    {
+      "path": "NetBus.rtf",
+      "bytes": 22729,
+      "sha256": "de14106b1859f015a0e8212a2f76b21e44869e9558c4288c0aff800e019e2386"
+    }
+  ],
+  "presentation_assets": [
+    {
+      "asset": "netbus.png",
+      "source_file": "NetBus.exe",
+      "resource": "MAINICON",
+      "sha256": "58655c85bb916942ac9004196b39702a04709d3f1f1019ea62546eaa0d9fd071",
+      "bytes": 524,
+      "conversion": "Passive icon/bitmap decoding to PNG; no executable payload."
+    },
+    {
+      "asset": "patch.png",
+      "source_file": "Patch.exe",
+      "resource": "MAINICON",
+      "sha256": "fd0d96d2a07a0bfcfb1fb78b998cbab7e163d8b7e01f1ef34b76c1b7cc2ef542",
+      "bytes": 524,
+      "conversion": "Passive icon/bitmap decoding to PNG; no executable payload."
+    },
+    {
+      "asset": "about.png",
+      "source_file": "NetBus.exe",
+      "resource": "TABOUTFORM ProgramIcon",
+      "sha256": "6420c07ac890691628833c372577d36410c369ea51abb2f4866eda94d7dc12e0",
+      "bytes": 3052,
+      "conversion": "Passive icon/bitmap decoding to PNG; no executable payload."
+    }
+  ],
+  "manual": {
+    "source": "NetBus.rtf",
+    "output": "projects/netbus/1.70/web/data/manual.json",
+    "conversion": "Passive conversion to plain text and bounded paragraph/text-run presentation data. Preserves original text, font sizes, emphasis, alignment, spacing, and list markers. Original RTF control words, document metadata, embedded objects, fields and active content are not served."
+  },
+  "license": "Copyright 1998 Carl-Fredrik Neikter. All Rights Reserved. No general redistribution grant supplied."
+}

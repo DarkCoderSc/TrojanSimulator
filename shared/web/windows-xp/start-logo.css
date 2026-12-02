@@ -1,0 +1,13 @@
+/* Reuse the flag pixels from Luna's unchanged 183x183 button sprite. The
+   45x42 source region is displayed at the same 96/183 scale as Luna itself.
+   The traced pane outlines exclude its green button background. */
+[data-desktop-theme]:not([data-desktop-theme=luna]) .start-button .start-flag{
+ display:block;position:relative;flex:0 0 23.606557px;width:23.606557px;height:22.032787px;
+ background:none;transform:none;filter:none;
+}
+[data-desktop-theme]:not([data-desktop-theme=luna]) .start-flag::before{
+ content:'';position:absolute;left:0;top:0;width:45px;height:42px;
+ background:url('/shared/windows-xp/png/start-button-states.png') -10px -9px/183px 183px no-repeat;
+ transform-origin:0 0;transform:scale(.5245901639);
+ clip-path:path('M9 3 C14 0 20 1 25 4 L21 19 C14 15 10 16 4 18 Z M26 5 C32 9 36 10 44 7 L39 23 C33 25 26 23 22 20 Z M5 20 C10 16 16 18 21 21 L17 36 C11 32 7 32 0 34 Z M22 23 C28 26 34 26 40 24 L35 39 C29 42 24 40 18 37 Z');
+}

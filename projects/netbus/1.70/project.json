@@ -1,0 +1,13 @@
+{
+  "name": "NetBus",
+  "version": "1.70",
+  "icon": "assets/cf/netbus.png",
+  "description": "The 1998 NetBus 1.70 client by Carl-Fredrik Neikter, reconstructed from its original Delphi forms.",
+  "platform": "WINDOWS · DELPHI",
+  "year": 1998,
+  "keywords": ["netbus", "patch", "cf", "delphi"],
+  "programs": [
+    {"id": "netbus-client", "name": "NetBus", "icon": "assets/cf/netbus.png"},
+    {"id": "netbus-patch", "name": "Patch", "icon": "assets/cf/patch.png"}
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "SubSeven",
+  "version": "2.2",
+  "icon": "assets/extracted/53f115d1af276a251b0cea0e61e6f70f47717d79c0c0346d243dfe4fd2e31923.png",
+  "description": "First seen in 1999, SubSeven was a Windows backdoor that put infected PCs under remote control. Its features ranged from password theft and surveillance to disruptive desktop pranks.",
+  "platform": "WINDOWS \u00b7 DELPHI",
+  "year": 2001,
+  "keywords": [
+    "sub7",
+    "sin",
+    "edit server",
+    "delphi"
+  ],
+  "programs": [
+    {
+      "id": "editor",
+      "name": "Edit Server",
+      "icon": "assets/extracted/59d8e10c8df09026904600dc17b4fa7d5f16e5b05107547262f152bbbe681720.png"
+    },
+    {
+      "id": "sin",
+      "name": "S.I.N.",
+      "icon": "assets/extracted/d702d73a0758f2166e1af73333c71ddba02dcf1eb384a6e903766ec7815319d8.png"
+    },
+    {
+      "id": "client",
+      "name": "SubSeven",
+      "icon": "assets/extracted/53f115d1af276a251b0cea0e61e6f70f47717d79c0c0346d243dfe4fd2e31923.png"
+    }
+  ]
+}

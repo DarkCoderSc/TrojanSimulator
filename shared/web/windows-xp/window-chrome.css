@@ -1,0 +1,194 @@
+/* One caption/frame implementation for every shared Windows theme. */
+@import url('./window-palette.css');
+@import url('./window-scrollbars.css');
+
+[data-desktop-theme] .xp-dialog{
+ --frame-left:var(--chrome-frameleft-active);--frame-right:var(--chrome-frameright-active);
+ --frame-bottom:var(--chrome-framebottom-active);--caption:var(--chrome-caption-active);
+ --frame-outline:var(--chrome-frame-outline-active);
+ --caption-text:var(--chrome-caption-text);
+ --control-normal:var(--chrome-control-normal);--control-hot:var(--chrome-control-hot);--control-pressed:var(--chrome-control-pressed);
+ --control-normal-edge:var(--chrome-control-normal-edge);--control-hot-edge:var(--chrome-control-hot-edge);--control-pressed-edge:var(--chrome-control-pressed-edge);
+ --control-normal-inset:var(--chrome-control-normal-inset);--control-hot-inset:var(--chrome-control-hot-inset);--control-pressed-inset:var(--chrome-control-pressed-inset);
+ --control-normal-light:var(--chrome-control-normal-light);--control-hot-light:var(--chrome-control-hot-light);--control-pressed-light:var(--chrome-control-pressed-light);
+ --close-normal:var(--chrome-close-normal);--close-hot:var(--chrome-close-hot);--close-pressed:var(--chrome-close-pressed);
+ --close-normal-edge:var(--chrome-close-normal-edge);--close-hot-edge:var(--chrome-close-hot-edge);--close-pressed-edge:var(--chrome-close-pressed-edge);
+ --close-normal-inset:var(--chrome-close-normal-inset);--close-hot-inset:var(--chrome-close-hot-inset);--close-pressed-inset:var(--chrome-close-pressed-inset);
+ --close-normal-light:var(--chrome-close-normal-light);--close-hot-light:var(--chrome-close-hot-light);--close-pressed-light:var(--chrome-close-pressed-light);
+ --control-glyph:var(--chrome-control-glyph-active);--close-glyph:var(--chrome-close-glyph-active);
+ border:0;border-radius:8px 8px 0 0;box-shadow:none;color:#000;
+ /* A dark undercoat prevents the light client-area face from bleeding
+    through the antialiased caption corners. */
+ background:linear-gradient(var(--frame-outline),var(--frame-outline)) top/100% 29px no-repeat,var(--chrome-face);
+}
+/* Paint the frame above the caption as one continuous surface. Its upper
+   fade joins the caption lighting to the side rails instead of ending the
+   title at a hard horizontal seam. Only the four-pixel rails are painted. */
+[data-desktop-theme]:not([data-desktop-theme=classic]) .xp-dialog:before{
+ content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:11;
+ background-image:var(--frame-left),var(--frame-right);
+ background-position:left bottom,right bottom;
+ background-size:4px 100%,4px 100%;background-repeat:no-repeat;
+ clip-path:polygon(0 0,100% 0,100% 100%,calc(100% - 4px) calc(100% - 4px),4px calc(100% - 4px),0 100%);
+ -webkit-mask-image:linear-gradient(transparent 8px,rgb(0 0 0 / .156) 13px,rgb(0 0 0 / .5) 18px,rgb(0 0 0 / .844) 23px,#000 28px);
+ mask-image:linear-gradient(transparent 8px,rgb(0 0 0 / .156) 13px,rgb(0 0 0 / .5) 18px,rgb(0 0 0 / .844) 23px,#000 28px);
+}
+[data-desktop-theme] .xp-dialog:not(.active){
+ --frame-left:var(--chrome-frameleft-inactive);--frame-right:var(--chrome-frameright-inactive);
+ --frame-bottom:var(--chrome-framebottom-inactive);--caption:var(--chrome-caption-inactive);
+ --frame-outline:var(--chrome-frame-outline-inactive);
+ --caption-text:var(--chrome-caption-text-inactive);
+ --control-normal:var(--chrome-control-inactive);--control-hot:var(--chrome-control-inactive-hot);--control-pressed:var(--chrome-control-inactive-pressed);
+ --control-normal-edge:var(--chrome-control-inactive-edge);--control-hot-edge:var(--chrome-control-inactive-hot-edge);--control-pressed-edge:var(--chrome-control-inactive-pressed-edge);
+ --control-normal-inset:var(--chrome-control-inactive-inset);--control-hot-inset:var(--chrome-control-inactive-hot-inset);--control-pressed-inset:var(--chrome-control-inactive-pressed-inset);
+ --control-normal-light:var(--chrome-control-inactive-light);--control-hot-light:var(--chrome-control-inactive-hot-light);--control-pressed-light:var(--chrome-control-inactive-pressed-light);
+ --close-normal:var(--chrome-close-inactive);--close-hot:var(--chrome-close-inactive-hot);--close-pressed:var(--chrome-close-inactive-pressed);
+ --close-normal-edge:var(--chrome-close-inactive-edge);--close-hot-edge:var(--chrome-close-inactive-hot-edge);--close-pressed-edge:var(--chrome-close-inactive-pressed-edge);
+ --close-normal-inset:var(--chrome-close-inactive-inset);--close-hot-inset:var(--chrome-close-inactive-hot-inset);--close-pressed-inset:var(--chrome-close-inactive-pressed-inset);
+ --close-normal-light:var(--chrome-close-inactive-light);--close-hot-light:var(--chrome-close-inactive-hot-light);--close-pressed-light:var(--chrome-close-inactive-pressed-light);
+ --control-glyph:var(--chrome-control-glyph-inactive);--close-glyph:var(--chrome-close-glyph-inactive);
+}
+[data-desktop-theme] .xp-dialog .window-content{inset:0 4px 4px}
+/* Rolled-up windows hide the content node that normally paints this edge. */
+[data-desktop-theme]:not([data-desktop-theme=classic]) .xp-dialog.rolled-up:after{
+ content:'';position:absolute;left:0;right:0;bottom:0;height:4px;
+ background:var(--frame-bottom);pointer-events:none;z-index:12;
+}
+/* Meet the side rails at 45 degrees, instead of stacking three gradients at
+   the bottom corners. Content is inset four pixels, so this paint stays on
+   the frame. Keeping it here leaves the window's modal-blocking overlay free. */
+[data-desktop-theme]:not([data-desktop-theme=classic]) .xp-dialog>.window-content:after{
+ content:'';position:absolute;left:-4px;right:-4px;bottom:-4px;height:4px;
+ background:var(--frame-bottom);pointer-events:none;z-index:11;
+ clip-path:polygon(4px 0,calc(100% - 4px) 0,100% 100%,0 100%);
+}
+[data-desktop-theme]:not([data-desktop-theme=classic]) .xp-dialog>.resize-grip{background:none}
+[data-desktop-theme] .xp-dialog .window-titlebar{
+ inset:0 0 auto;height:29px;padding:2px 4px 0 5px;gap:4px;border:0;border-radius:8px 8px 0 0;
+ color:var(--caption-text);background:var(--caption);filter:none;opacity:1;
+ font:bold 13px/16px 'Trebuchet MS','XP Tahoma',Tahoma,sans-serif;letter-spacing:0;
+ text-shadow:1px 1px var(--chrome-caption-shadow);
+}
+[data-desktop-theme] .xp-dialog:not(.active) .window-titlebar{text-shadow:none}
+/* Carry the side rail's dark outer edge around both rounded corners. The
+   caption highlight stays inside this stroke, never on the outer silhouette. */
+[data-desktop-theme]:not([data-desktop-theme=classic]) .xp-dialog .window-titlebar:before{
+ content:'';position:absolute;inset:0;box-sizing:border-box;
+ border:1px solid var(--frame-outline);border-bottom:0;border-radius:inherit;pointer-events:none;
+}
+[data-desktop-theme] .xp-dialog .window-caption-icon{
+ display:block;flex:0 0 16px;width:16px;height:16px;object-fit:contain;margin:0;image-rendering:auto;
+}
+[data-desktop-theme] .xp-dialog .window-title{padding:0;margin:0 78px 0 0}
+[data-desktop-theme] .xp-dialog:has(.window-controls>:only-child) .window-title{margin-right:30px}
+[data-desktop-theme] .xp-dialog .window-controls{
+ position:absolute;top:5px;right:6px;height:21px;display:flex;align-items:center;gap:3px;margin:0;opacity:1;
+}
+[data-desktop-theme] .xp-dialog .system-button{
+ --button-normal:var(--control-normal);--button-hot:var(--control-hot);--button-pressed:var(--control-pressed);
+ --button-normal-edge:var(--control-normal-edge);--button-hot-edge:var(--control-hot-edge);--button-pressed-edge:var(--control-pressed-edge);
+ --button-normal-inset:var(--control-normal-inset);--button-hot-inset:var(--control-hot-inset);--button-pressed-inset:var(--control-pressed-inset);
+ --button-normal-light:var(--control-normal-light);--button-hot-light:var(--control-hot-light);--button-pressed-light:var(--control-pressed-light);
+ appearance:none;position:relative;flex:0 0 21px;width:21px;height:21px;min-width:21px;min-height:21px;
+ padding:0;margin:0;border:1px solid;border-color:var(--button-normal-edge);border-radius:3px;
+ color:var(--control-glyph);background:var(--button-normal-light),var(--button-normal);
+ box-shadow:var(--button-normal-inset);font-size:0;filter:none;outline:none;overflow:hidden;
+ transition:none;transform:none;
+}
+[data-desktop-theme] .xp-dialog .system-button.close{
+ --button-normal:var(--close-normal);--button-hot:var(--close-hot);--button-pressed:var(--close-pressed);
+ --button-normal-edge:var(--close-normal-edge);--button-hot-edge:var(--close-hot-edge);--button-pressed-edge:var(--close-pressed-edge);
+ --button-normal-inset:var(--close-normal-inset);--button-hot-inset:var(--close-hot-inset);--button-pressed-inset:var(--close-pressed-inset);
+ --button-normal-light:var(--close-normal-light);--button-hot-light:var(--close-hot-light);--button-pressed-light:var(--close-pressed-light);
+ color:var(--close-glyph);
+}
+/* The same selector owns every state, including Close. Theme files never
+   override a hover with a weaker selector. Classic sets hot == normal. */
+[data-desktop-theme] .xp-dialog .system-button:hover{
+ background:var(--button-hot-light),var(--button-hot);border-color:var(--button-hot-edge);box-shadow:var(--button-hot-inset);
+}
+[data-desktop-theme] .xp-dialog .system-button:active{
+ background:var(--button-pressed-light),var(--button-pressed);border-color:var(--button-pressed-edge);box-shadow:var(--button-pressed-inset);
+}
+[data-desktop-theme] .xp-dialog .system-button:focus-visible{outline:1px dotted currentColor;outline-offset:-4px}
+[data-desktop-theme] .xp-dialog .system-button:before,
+[data-desktop-theme] .xp-dialog .system-button:after{
+ content:'';position:absolute;display:block;background:currentColor;border:0;border-radius:0;
+ box-shadow:none;transform:none;translate:none;
+}
+[data-desktop-theme] .xp-dialog .system-button.close:before,
+[data-desktop-theme] .xp-dialog .system-button.close:after{
+ left:3px;top:8px;width:13px;height:2px;transform:rotate(45deg);
+}
+[data-desktop-theme] .xp-dialog .system-button.close:after{transform:rotate(-45deg)}
+[data-desktop-theme] .xp-dialog .system-button.minimize:before{left:4px;top:auto;bottom:4px;width:7px;height:3px}
+[data-desktop-theme] .xp-dialog .system-button.minimize:after{display:none}
+[data-desktop-theme] .xp-dialog .system-button.maximize:before{
+ left:4px;top:4px;width:11px;height:11px;border:1px solid currentColor;border-top-width:3px;background:transparent;
+}
+[data-desktop-theme] .xp-dialog .system-button.maximize:after{display:none}
+/* Borders belong inside the specified glyph dimensions, in Classic as well
+   as XP. Universal * sizing rules do not include pseudo-elements. */
+[data-desktop-theme] .xp-dialog .system-button.maximize:before,
+[data-desktop-theme] .xp-dialog .system-button.maximize:after{box-sizing:border-box}
+[data-desktop-theme] .xp-dialog.maximized .system-button.maximize:before{left:3px;top:7px;width:9px;height:8px;border-top-width:2px}
+[data-desktop-theme] .xp-dialog.maximized .system-button.maximize:after{
+ display:block;left:6px;top:4px;width:9px;height:8px;border:1px solid currentColor;border-top-width:2px;background:transparent;
+ clip-path:polygon(0 0,100% 0,100% 100%,70% 100%,70% 30%,0 30%);
+}
+[data-desktop-theme] .xp-notepad .window-content{padding-top:29px;background:transparent}
+[data-desktop-theme] .xp-dialog .notepad-menubar{background:var(--chrome-menu-face)}
+
+/* Classic is deliberately mechanical: a flat face with reversed bevels on
+   press. No color, light or opacity change on hover. */
+[data-desktop-theme=classic] .xp-dialog,
+[data-desktop-theme=classic] .xp-dialog:not(.active){
+ --control-normal:linear-gradient(#d4d0c8,#d4d0c8);--control-hot:var(--control-normal);--control-pressed:var(--control-normal);
+ --close-normal:var(--control-normal);--close-hot:var(--control-normal);--close-pressed:var(--control-normal);
+ --control-normal-edge:transparent;--control-hot-edge:transparent;--control-pressed-edge:transparent;
+ --close-normal-edge:transparent;--close-hot-edge:transparent;--close-pressed-edge:transparent;
+ --control-normal-inset:var(--classic-raised);--control-hot-inset:var(--classic-raised);--control-pressed-inset:var(--classic-sunken);
+ --close-normal-inset:var(--classic-raised);--close-hot-inset:var(--classic-raised);--close-pressed-inset:var(--classic-sunken);
+ --control-normal-light:linear-gradient(transparent,transparent);--control-hot-light:var(--control-normal-light);--control-pressed-light:var(--control-normal-light);
+ --close-normal-light:var(--control-normal-light);--close-hot-light:var(--control-normal-light);--close-pressed-light:var(--control-normal-light);
+ --control-glyph:#000;--close-glyph:#000;--chrome-menu-face:#d4d0c8;
+ --caption:linear-gradient(90deg,#0a246a,#a6caf0);--caption-text:#fff;
+ border:0;border-radius:0;background:#d4d0c8;box-shadow:var(--classic-raised);
+}
+[data-desktop-theme=classic] .xp-dialog:not(.active){
+ --caption:linear-gradient(90deg,#808080,#d4d0c8);--caption-text:#d4d0c8;--control-glyph:#808080;--close-glyph:#808080;
+}
+[data-desktop-theme=classic] .xp-dialog .window-content{inset:0 3px 3px}
+[data-desktop-theme=classic] .xp-dialog .window-titlebar{
+ inset:3px 3px auto;height:18px;padding:0 2px;gap:2px;border-radius:0;
+ font:bold 11px/18px 'XP Tahoma',Tahoma,sans-serif;text-shadow:none;
+}
+[data-desktop-theme=classic] .xp-dialog .window-controls{top:2px;right:2px;height:14px;gap:0}
+[data-desktop-theme=classic] .xp-dialog .system-button{
+ flex-basis:16px;width:16px;min-width:16px;height:14px;min-height:14px;border-width:0;border-radius:0;
+}
+[data-desktop-theme=classic] .xp-dialog .system-button.close{margin-left:2px}
+[data-desktop-theme=classic] .xp-dialog .system-button:active:before,
+[data-desktop-theme=classic] .xp-dialog .system-button:active:after{translate:1px 1px}
+[data-desktop-theme=classic] .xp-dialog .system-button.close:before{
+ left:4px;top:3px;width:8px;height:7px;transform:none;
+ clip-path:polygon(0 0,25% 0,50% 29%,75% 0,100% 0,100% 14%,63% 50%,100% 86%,100% 100%,75% 100%,50% 71%,25% 100%,0 100%,0 86%,38% 50%,0 14%);
+}
+[data-desktop-theme=classic] .xp-dialog .system-button.close:after{display:none}
+[data-desktop-theme=classic] .xp-dialog .system-button.minimize:before{left:4px;bottom:3px;width:6px;height:2px}
+[data-desktop-theme=classic] .xp-dialog .system-button.maximize:before{left:4px;top:3px;width:8px;height:7px;border-width:1px;border-top-width:2px}
+[data-desktop-theme=classic] .xp-dialog.maximized .system-button.maximize:before{left:3px;top:5px;width:7px;height:6px}
+[data-desktop-theme=classic] .xp-dialog.maximized .system-button.maximize:after{left:5px;top:3px;width:7px;height:6px}
+[data-desktop-theme=classic] .xp-notepad .window-content{padding-top:21px}
+
+[data-desktop-theme] .xp-dialog.maximized{border-radius:0;box-shadow:none;background-image:none}
+[data-desktop-theme] .xp-dialog.maximized:before{display:none}
+[data-desktop-theme] .xp-dialog.maximized .window-titlebar:before{display:none}
+[data-desktop-theme] .xp-dialog.maximized>.window-content:after{display:none}
+[data-desktop-theme] .xp-dialog.maximized .window-content{inset:0}
+[data-desktop-theme] .xp-dialog.maximized .window-titlebar{border-radius:0;height:25px}
+[data-desktop-theme] .xp-dialog.maximized .window-controls{top:1px}
+[data-desktop-theme] .xp-notepad.maximized .window-content{padding-top:25px}
+[data-desktop-theme=classic] .xp-dialog.maximized .window-titlebar{inset:0 0 auto;height:18px}
+[data-desktop-theme=classic] .xp-dialog.maximized .window-controls{top:2px}
+[data-desktop-theme=classic] .xp-notepad.maximized .window-content{padding-top:18px}

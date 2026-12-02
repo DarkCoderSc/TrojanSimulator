@@ -1,0 +1,27 @@
+.capture-fullscreen :is(.taskbar,.simulation-toast){display:none}
+.capture-fullscreen-view.retro-window{position:absolute;inset:0;width:100%;height:100%;z-index:100000;background:#000;box-shadow:none;border:0;overflow:hidden;outline:0}
+.capture-fullscreen-view .capture-fullscreen-image{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;background:#000;pointer-events:none;image-rendering:auto}
+.capture-fullscreen-view .capture-fullscreen-toolbar{position:absolute;left:4px;top:4px;width:73px;height:28px;padding:1px;background:#000;border:0;box-shadow:1px 1px #0008;z-index:1}
+.capture-fullscreen-view .capture-fullscreen-toolbar-inner{display:flex;align-items:center;width:71px;height:26px;padding:2px;background:#000;box-shadow:inset 1px 1px #004080,inset -1px -1px #004080}
+.capture-fullscreen-view .capture-fullscreen-tool{appearance:none;-webkit-appearance:none;display:flex;align-items:center;justify-content:center;flex:none;width:23px;height:22px;padding:0;border:1px solid transparent;border-radius:0;box-shadow:none;background:transparent;outline:0}
+.capture-fullscreen-view .capture-fullscreen-delete{width:21px}
+.capture-fullscreen-view .capture-fullscreen-tool:hover,.capture-fullscreen-view .capture-fullscreen-tool:focus-visible{border-color:#8080ff;background:transparent}
+.capture-fullscreen-view .capture-fullscreen-tool:active{border-color:#8080ff;background:#8080ff}
+.capture-fullscreen-view .capture-fullscreen-tool:disabled{opacity:.4;border-color:transparent;background:transparent}
+.capture-fullscreen-view .capture-fullscreen-tool img{display:block;pointer-events:none;image-rendering:pixelated}
+.capture-save-shade{position:absolute;inset:0;z-index:2;background:#0003;display:flex;align-items:center;justify-content:center}
+.capture-save-dialog.retro-window{position:relative;left:auto;top:auto;width:min(410px,95%);height:220px;flex:none}
+.capture-save-dialog .capture-save-form{padding:40px 16px 16px;display:flex;flex-direction:column;gap:10px;color:#000;font:11px 'XP Tahoma',Tahoma,sans-serif}
+.capture-save-form label{display:grid;grid-template-columns:75px 1fr;align-items:center;gap:8px}
+.capture-save-form input{min-width:0;width:100%;height:23px;padding:2px 4px;background:#fff;color:#000;border:1px solid #7f9db9;font:inherit;user-select:text}
+.capture-save-form input[readonly]{background:#f4f3ee}
+.capture-save-form .capture-save-feedback{min-height:14px;white-space:normal}
+.capture-save-actions{display:flex;justify-content:flex-end;gap:8px}
+.capture-save-actions .xp-button{min-width:75px;height:24px}
+
+/* Fullscreen commands use the same toolbar palette; captured pixels remain
+   untouched. The original Fatsie floating toolbar keeps its black face. */
+:root[data-sub7-scheme]:not([data-sub7-scheme=fatsie]) .capture-fullscreen-view :is(.capture-fullscreen-toolbar,.capture-fullscreen-toolbar-inner){background:var(--sub7-chrome)}
+:root[data-sub7-scheme]:not([data-sub7-scheme=fatsie]) .capture-fullscreen-view .capture-fullscreen-toolbar-inner{box-shadow:inset 1px 1px var(--sub7-separator),inset -1px -1px var(--sub7-separator)}
+:root[data-sub7-scheme]:not([data-sub7-scheme=fatsie]) .capture-fullscreen-view .capture-fullscreen-tool:is(:hover,:focus-visible){border-color:var(--sub7-chrome-button-border)}
+:root[data-sub7-scheme]:not([data-sub7-scheme=fatsie]) .capture-fullscreen-view .capture-fullscreen-tool:active{border-color:var(--sub7-chrome-button-border);background:var(--sub7-pressed)}

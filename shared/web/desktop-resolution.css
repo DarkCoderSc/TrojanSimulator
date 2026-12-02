@@ -1,0 +1,9 @@
+.desktop-resolution-surface{position:relative;display:flex;flex:1;flex-direction:column;min-height:0;min-width:0;transform-origin:0 0}
+.desktop-machine.has-fake-resolution{overflow:hidden;background:#050505}
+.desktop-resolution-surface.resolution-active{position:absolute;flex:none;overflow:hidden}
+.desktop-resolution-surface.resolution-active>.desktop-flip-surface{width:100%;height:100%;flex:none}
+.desktop-resolution-revert{position:absolute;right:16px;bottom:44px;z-index:100026;max-width:calc(100% - 32px);min-height:34px;padding:8px 12px;border:1px solid #707070;border-radius:4px;background:#202020;color:#eee;font:12px 'XP Tahoma',Tahoma,sans-serif;box-shadow:0 2px 6px #0005;cursor:pointer}
+.desktop-resolution-revert:hover{background:#383838}
+.desktop-resolution-revert:focus-visible{outline:1px dotted white;outline-offset:-4px}
+.desktop-machine:has(>.desktop-flip-revert)>.desktop-resolution-revert{bottom:86px}
+.desktop-machine:has(>.desktop-power-overlay)>.desktop-resolution-revert{display:none}

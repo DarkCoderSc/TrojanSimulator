@@ -1,0 +1,124 @@
+TROJAN SIMULATOR
+Use, safety and third-party rights notice
+Last updated: 26 November 2026
+
+1. A SIMULATED DESKTOP, NOT THE ORIGINAL MALWARE
+
+Trojan Simulator is an interactive reconstruction of historical software
+interfaces. It is intended for education, historical exploration and
+nostalgia. The desktop applications shown here are simulations, not the
+original malicious programs.
+
+The simulated connections, generated servers, firewall alerts, infections,
+file encryption and shutdowns are visual or in-memory effects. They do not
+execute the historical malware, compromise remote computers, spread across
+networks, encrypt your real documents or shut down your operating system.
+Fictional files and machines belong to the simulated session.
+
+Ordinary browser features may still be used, including local preferences,
+audio playback, and clipboard or file export actions you choose. This
+notice is not a guarantee that any software, browser or third-party copy
+will be free of bugs or vulnerabilities.
+
+2. EDUCATIONAL AND NON-COMMERCIAL PURPOSE
+
+This project is offered free of charge for learning, preservation and
+personal exploration. It is not intended for sale, paid access, advertising
+revenue or other commercial exploitation. No profit from the reproduction
+of third-party software, brands or media is intended.
+
+Its purpose is to let people explore the look and feel of a past era in a
+simulated environment. It does not promote malware deployment, intrusion,
+extortion, surveillance or harm to other people or their systems.
+
+3. REAL-WORLD ACTIONS AND EXTERNAL REFERENCES
+
+A historical name, filename, address or link is a reference, not a
+recommendation to obtain or run the original program. External resources
+are not controlled by the project and may change, disappear, or contain
+unsafe or unlawful material. Inclusion does not endorse their content,
+authors, downloads or services.
+
+Choosing to leave the simulator, follow an external link, acquire a real
+sample, run a third-party program, modify this project or reproduce an
+attack is an independent action outside the simulated experience. You are
+responsible for those choices, for obtaining any required authorization,
+and for complying with applicable law. Nothing here grants permission to
+access, test, modify or interfere with someone else's devices or data.
+
+To the fullest extent permitted by applicable law, DarkCoderSc and the
+project's contributors disclaim liability for loss, damage or claims
+arising from those independent actions, including malware infection, data
+loss, financial loss, service interruption or harm to third parties. The
+fact that this project sparked an interest in historical malware does not
+amount to advice, authorization or supervision of its real-world use.
+
+4. THIRD-PARTY OWNERSHIP AND ATTRIBUTION
+
+All rights in third-party material remain with its respective creators,
+authors, publishers, trademark owners or other lawful rights holders.
+No ownership of those works or marks is claimed by this project.
+
+This includes, where protected by law, the software being represented or
+simulated; graphical interfaces and their visual or interaction design;
+icons, logos, illustrations, photographs, wallpapers, fonts, animations,
+sounds, music, text, product names, trademarks and other original assets.
+Recreating a visual element in code does not transfer the underlying
+third-party rights to the project's author.
+
+The use of a name, visual identity or interface identifies the historical
+subject. It does not imply affiliation, sponsorship, approval or
+endorsement by its original creators or rights holders. Their products
+and this independent reconstruction must not be confused.
+
+5. SCOPE OF THIS NOTICE AND EXISTING LICENSES
+
+This file is a use and rights notice. It is not a blanket license to copy,
+redistribute, sell or commercially exploit the represented software or
+third-party assets. It does not place those materials in the public domain
+or claim that educational, non-commercial or historical use automatically
+qualifies for a copyright exception.
+
+Any applicable third-party license, attribution requirement or other
+mandatory condition continues to govern the relevant component. This
+notice does not replace, revoke or restrict rights granted by a separate
+applicable license, including a free or open-source software license.
+The hosted simulator includes component credits and license texts at
+/third-party-notices.txt.
+No wider rights in third-party material are granted by the project.
+
+Any separate license for the project's original code applies only within
+its stated scope. It cannot grant rights the licensor does not hold.
+Reusers and distributors must independently verify the permissions and
+conditions that apply to the material they intend to use. A credit line,
+a disclaimer or the absence of a commercial purpose is not a substitute
+for permission where permission is required.
+
+6. RIGHTS-HOLDER CONCERNS
+
+A rights holder who believes material has been used without the necessary
+permission may contact the maintainer through the contact or issue channel
+provided with the official distribution of Trojan Simulator. Please
+identify the material, its location, your relationship to the rights holder
+and the concern so that it can be reviewed and, where appropriate,
+corrected, replaced or removed.
+
+7. WARRANTY AND LIMITS
+
+To the extent permitted by applicable law, the project is provided "as is"
+and "as available", without warranties of uninterrupted operation,
+accuracy, suitability for a particular purpose or compatibility with a
+particular system. Historical behavior may be simplified or deliberately
+changed for the simulated experience.
+
+Nothing in this notice excludes or limits liability that cannot lawfully
+be excluded or limited, excuses intentional wrongdoing, or overrides
+mandatory law or non-waivable user rights. Any unenforceable provision
+applies only to the extent it can lawfully do so; the remaining provisions
+are subject to the same legal limits.
+
+This notice does not establish that every third-party use is authorized,
+and does not replace the permissions or legal review needed for a public
+distribution.
+
+Explore the memory. Keep the harm in the past.

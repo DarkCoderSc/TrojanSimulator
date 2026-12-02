@@ -1,0 +1,10 @@
+{
+  "source_url": "https://www.myinstants.com/media/sounds/window-xp-shut-down.mp3",
+  "retrieved": "2026-11-21",
+  "bytes": 52483,
+  "sha256": "cbf93d6fbc1f93bdc73d41b0a61e41986b664252cd2b0abec9b6dd7c9a75fe35",
+  "duration_seconds": 3.24,
+  "transformation": "None. Original downloaded MP3 bytes.",
+  "purpose": "Shutdown audio for the shared simulated desktop.",
+  "runtime_url": "/shared/assets/external/windows-xp/shutdown.mp3"
+}

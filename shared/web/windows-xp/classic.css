@@ -1,0 +1,201 @@
+/* Windows Classic / Windows Standard colors, square controls and 2px bevels.
+   Shared desktop only: application-owned frames retain their own design. */
+:root[data-desktop-theme=classic]{
+ --classic-face:#d4d0c8;--classic-shadow:#808080;--classic-dark:#404040;
+ --classic-raised:inset 1px 1px #fff,inset -1px -1px #404040,inset 2px 2px #dfdfdf,inset -2px -2px #808080;
+ --classic-sunken:inset 1px 1px #404040,inset -1px -1px #fff,inset 2px 2px #808080,inset -2px -2px #dfdfdf;
+ --xp-caption:linear-gradient(90deg,#0a246a,#a6caf0);--xp-frame:#d4d0c8;
+}
+[data-desktop-theme=classic] .workspace{background:#3a6ea5}
+[data-desktop-theme=classic] .taskbar{
+ height:28px;background:var(--classic-face);border:0;box-shadow:inset 0 1px #dfdfdf,inset 0 2px #fff;
+ gap:4px;padding:3px 2px 2px;color:#000;
+}
+[data-desktop-theme=classic] .start-button{
+ position:relative;display:flex;align-self:center;align-items:center;justify-content:center;gap:3px;
+ width:67px;flex-basis:67px;height:26px;margin:0;padding:1px 5px;
+ border:0;border-radius:0;background:var(--classic-face);box-shadow:var(--classic-raised);
+}
+[data-desktop-theme=classic] .start-button:hover{background:var(--classic-face)}
+[data-desktop-theme=classic] .start-button:active,
+[data-desktop-theme=classic] .start-button[aria-expanded=true]{background:var(--classic-face);box-shadow:var(--classic-sunken)}
+[data-desktop-theme=classic] .start-button:active>*,
+[data-desktop-theme=classic] .start-button[aria-expanded=true]>*{translate:1px 1px}
+[data-desktop-theme=classic] .start-button .start-word{
+ display:block;color:#000;text-shadow:none;font:bold italic 11px/1 'XP Tahoma',Tahoma,sans-serif;
+ text-transform:none;letter-spacing:0;padding:0;margin:0;
+}
+[data-desktop-theme=classic] .task{
+ height:22px;border:0;border-radius:0;color:#000;background:var(--classic-face);box-shadow:var(--classic-raised);
+}
+[data-desktop-theme=classic] .task:hover{background:var(--classic-face)}
+[data-desktop-theme=classic] .task.active,
+[data-desktop-theme=classic] .task:active{
+ background:repeating-conic-gradient(#fff 0 25%,#dfdfdf 0 50%) 0 0/2px 2px;
+ box-shadow:var(--classic-sunken);font-weight:bold;
+}
+[data-desktop-theme=classic] .task:active>*{translate:1px 1px}
+[data-desktop-theme=classic] .task-clock{
+ background:var(--classic-face);color:#000;border:0;box-shadow:inset 1px 1px #808080,inset -1px -1px #fff;
+ margin-left:4px;
+}
+[data-desktop-theme=classic] .xp-start-menu{
+ width:242px;padding:3px 3px 3px 27px;border:0;border-radius:0;background:var(--classic-face);
+ color:#000;box-shadow:var(--classic-raised);font:11px/1.3 'XP Tahoma',Tahoma,sans-serif;
+}
+[data-desktop-theme=classic] .start-user{
+ position:absolute;left:3px;top:3px;bottom:3px;width:22px;height:auto;padding:5px 2px;
+ border:0;border-radius:0;background:linear-gradient(#a6caf0,#0a246a 75%);box-shadow:none;
+ writing-mode:vertical-rl;transform:rotate(180deg);justify-content:flex-start;text-shadow:none;font-size:16px;
+}
+[data-desktop-theme=classic] .start-avatar,
+[data-desktop-theme=classic] .start-project-name,
+[data-desktop-theme=classic] .start-all-programs,
+[data-desktop-theme=classic] .xp-start-menu small{display:none}
+[data-desktop-theme=classic] .start-columns{display:block;min-height:0}
+[data-desktop-theme=classic] .start-programs,
+[data-desktop-theme=classic] .start-places{padding:0;background:transparent;border:0}
+[data-desktop-theme=classic] .start-places{border-top:1px solid #808080;box-shadow:inset 0 1px #fff;margin-top:4px;padding-top:4px}
+[data-desktop-theme=classic] .xp-start-menu button{padding:5px 6px;min-height:31px;gap:8px;font-size:11px}
+[data-desktop-theme=classic] .xp-start-menu button strong{font-weight:400}
+[data-desktop-theme=classic] .xp-start-menu button>img{width:24px;height:24px}
+[data-desktop-theme=classic] .xp-start-menu[data-navigation="pointer"] button:hover,
+[data-desktop-theme=classic] .xp-start-menu[data-navigation="keyboard"] button:focus{background:#0a246a;color:#fff}
+[data-desktop-theme=classic] .start-places hr{height:2px;background:#808080;border-bottom:1px solid #fff;margin:4px 0}
+[data-desktop-theme=classic] .start-footer{
+ display:block;height:auto;padding:4px 0 0;margin-top:4px;color:#000;background:transparent;
+ border-top:1px solid #808080;box-shadow:inset 0 1px #fff;
+}
+[data-desktop-theme=classic] .start-footer button{width:100%}
+[data-desktop-theme=classic] .start-exit-icon{width:24px;flex:0 0 24px;height:24px}
+[data-desktop-theme=classic] .desktop-icon span{text-shadow:none}
+[data-desktop-theme=classic] .xp-dialog .notepad-menubar{background:var(--classic-face);border-bottom:0}
+[data-desktop-theme=classic] .xp-dialog :is(input,select,.xp-files,.notepad-text){
+ border:2px solid;border-color:#808080 #fff #fff #808080;
+ box-shadow:inset 1px 1px #404040,inset -1px -1px #dfdfdf;border-radius:0;
+}
+[data-desktop-theme=classic] .xp-dialog .xp-button{
+ border:0;border-radius:0;background:var(--classic-face);box-shadow:var(--classic-raised);
+}
+[data-desktop-theme=classic] .xp-dialog .xp-button:hover{background:var(--classic-face);box-shadow:var(--classic-raised)}
+[data-desktop-theme=classic] .xp-dialog .xp-button:active{background:var(--classic-face);box-shadow:var(--classic-sunken)}
+
+/* Un-themed applications opt in through WindowManager's contentTheme option.
+   Keep these values on the client area: the caption and frame inherit the
+   desktop palette, and neighbouring applications retain their normal theme. */
+:root .retro-window>.window-content[data-content-theme=classic]{
+ --classic-face:var(--classic-content-face,#ece9d8);--classic-shadow:#808080;--classic-dark:#404040;
+ --classic-raised:inset 1px 1px #fff,inset -1px -1px #404040,inset 2px 2px #dfdfdf,inset -2px -2px #808080;
+ --classic-sunken:inset 1px 1px #808080,inset -1px -1px #fff,inset 2px 2px #404040,inset -2px -2px #dfdfdf;
+ --chrome-menu-face:var(--classic-face);--chrome-scroll-glyph:#000;
+ --chrome-scroll-normal:linear-gradient(var(--classic-face),var(--classic-face));
+ --chrome-scroll-hot:var(--chrome-scroll-normal);--chrome-scroll-pressed:var(--chrome-scroll-normal);
+ --chrome-scroll-horizontal-normal:var(--chrome-scroll-normal);--chrome-scroll-horizontal-hot:var(--chrome-scroll-normal);--chrome-scroll-horizontal-pressed:var(--chrome-scroll-normal);
+ --chrome-scroll-button-normal:var(--chrome-scroll-normal);--chrome-scroll-button-hot:var(--chrome-scroll-normal);--chrome-scroll-button-pressed:var(--chrome-scroll-normal);
+ --xp-scroll-grip-v:linear-gradient(transparent,transparent);--xp-scroll-grip-h:linear-gradient(transparent,transparent);
+ --xp-scroll-track-v:repeating-conic-gradient(#fff 0 25%,#dfdfdf 0 50%);--xp-scroll-track-h:var(--xp-scroll-track-v);
+ --xp-scroll-track-size:2px 2px;--xp-scroll-radius:0;--xp-scroll-border:0;
+ --xp-scroll-shadow:var(--classic-raised);--xp-scroll-shadow-pressed:var(--classic-sunken);
+ --xp-arrow-a:linear-gradient(135deg,transparent 35%,#000 36% 65%,transparent 66%);
+ --xp-arrow-b:linear-gradient(45deg,transparent 35%,#000 36% 65%,transparent 66%);
+ background:var(--classic-face);color:#000;color-scheme:light;
+}
+/* Higher specificity than each desktop theme's hover/pressed rules. No !important
+   is needed, and applications remain free to set control dimensions and fonts. */
+:root[data-desktop-theme] .retro-window.xp-dialog>.window-content[data-content-theme=classic] button{
+ appearance:none;border:0;border-radius:0;background:var(--classic-face);color:#000;
+ box-shadow:var(--classic-raised);text-shadow:none;filter:none;font:inherit;
+}
+:root[data-desktop-theme] .retro-window.xp-dialog>.window-content[data-content-theme=classic] button:hover{
+ background:var(--classic-face);box-shadow:var(--classic-raised);
+}
+:root[data-desktop-theme] .retro-window.xp-dialog>.window-content[data-content-theme=classic] button:active:not(:disabled){
+ background:var(--classic-face);box-shadow:var(--classic-sunken);
+}
+:root[data-desktop-theme] .retro-window.xp-dialog>.window-content[data-content-theme=classic] button:disabled{
+ opacity:1;color:#808080;text-shadow:1px 1px #fff;
+}
+/* Opt-in classic push-button focus: retain the black default edge when its
+   window loses activation, and show the dotted control focus only while active. */
+:root[data-desktop-theme] .retro-window.xp-dialog>.window-content[data-button-focus=classic] .xp-button{
+ outline:none;
+}
+:root[data-desktop-theme] .retro-window.xp-dialog>.window-content[data-button-focus=classic] .xp-button.xp-button-default:not(:disabled){
+ box-shadow:inset 0 0 0 1px #000,inset 2px 2px #fff,inset -2px -2px #404040,inset 3px 3px #dfdfdf,inset -3px -3px #808080;
+}
+:root[data-desktop-theme] .retro-window.xp-dialog>.window-content[data-button-focus=classic] .xp-button.xp-button-default:active:not(:disabled){
+ box-shadow:inset 0 0 0 1px #000,inset 2px 2px #808080,inset -2px -2px #fff,inset 3px 3px #404040,inset -3px -3px #dfdfdf;
+}
+:root[data-desktop-theme] .retro-window.xp-dialog.active>.window-content[data-button-focus=classic] .xp-button.xp-button-focus:not(:disabled){
+ outline:1px dotted #000;outline-offset:-4px;
+}
+:root[data-desktop-theme] .retro-window.xp-dialog>.window-content[data-content-theme=classic] :is(input,textarea,select){
+ appearance:none;border:0;border-radius:0;background:#fff;color:#000;
+ box-shadow:var(--classic-sunken);font:inherit;outline-offset:-4px;
+}
+:root[data-desktop-theme] .retro-window.xp-dialog>.window-content[data-content-theme=classic] :is(input:not([type=checkbox]):not([type=radio]),textarea,select):focus{
+ outline:none;
+}
+:root[data-desktop-theme] .retro-window.xp-dialog>.window-content[data-content-theme=classic] :is(input[type=checkbox],input[type=radio]):focus-visible{
+ outline:1px dotted #000;outline-offset:2px;
+}
+:root[data-desktop-theme] .retro-window.xp-dialog>.window-content[data-content-theme=classic] select{
+ padding-right:20px;
+ background-image:linear-gradient(45deg,transparent 50%,#000 50%),linear-gradient(135deg,#000 50%,transparent 50%),linear-gradient(var(--classic-face),var(--classic-face));
+ background-size:4px 4px,4px 4px,17px calc(100% - 4px);
+ background-position:calc(100% - 11px) center,calc(100% - 7px) center,calc(100% - 2px) center;background-repeat:no-repeat;
+}
+:root[data-desktop-theme] .retro-window.xp-dialog>.window-content[data-content-theme=classic] :is(input[type=checkbox],input[type=radio]){
+ display:inline-grid;place-content:center;flex:none;width:13px;height:13px;padding:0;margin:0 4px 0 0;vertical-align:middle;
+}
+:root[data-desktop-theme] .retro-window.xp-dialog>.window-content[data-content-theme=classic] input[type=checkbox]:checked:before{
+ content:'';width:7px;height:4px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-1px) rotate(-45deg);
+}
+:root[data-desktop-theme=classic] .xp-dialog input[type=radio],
+:root[data-desktop-theme] .retro-window.xp-dialog>.window-content[data-content-theme=classic] input[type=radio]{
+ appearance:none;display:inline-grid;place-content:center;flex:none;width:13px;height:13px;padding:0;
+ border:1px solid;border-color:#808080 #fff #fff #808080;border-radius:50%;
+ background:#fff;color:#000;box-shadow:inset 1px 1px #404040,inset -1px -1px #dfdfdf;
+}
+:root[data-desktop-theme=classic] .xp-dialog input[type=radio]:checked:before,
+:root[data-desktop-theme] .retro-window.xp-dialog>.window-content[data-content-theme=classic] input[type=radio]:checked:before{
+ content:'';display:block;width:5px;height:5px;border:0;border-radius:50%;background:currentColor;transform:none;
+}
+:root[data-desktop-theme=classic] .xp-dialog input[type=radio]:disabled,
+:root[data-desktop-theme] .retro-window.xp-dialog>.window-content[data-content-theme=classic] input[type=radio]:disabled{
+ opacity:1;background:var(--classic-face);color:#808080;
+}
+:root[data-desktop-theme=classic] .xp-dialog input[type=radio]:active:not(:disabled),
+:root[data-desktop-theme] .retro-window.xp-dialog>.window-content[data-content-theme=classic] input[type=radio]:active:not(:disabled){
+ background:var(--classic-face);
+}
+:root[data-desktop-theme] .retro-window.xp-dialog>.window-content[data-content-theme=classic] :is(input,textarea,select):disabled{
+ background-color:var(--classic-face);color:#808080;
+}
+:root[data-desktop-theme] .retro-window.xp-dialog>.window-content[data-content-theme=classic] :is(.xp-statusbar,.status-bar){
+ border:0;background:var(--classic-face);color:#000;box-shadow:inset 1px 1px #808080,inset -1px -1px #fff;
+}
+:root[data-desktop-theme] .retro-window.xp-dialog>.window-content[data-content-theme=classic] select[size]:not([size="1"]){
+ background-image:none;padding-right:1px;
+}
+:root[data-desktop-theme] .retro-window.xp-dialog>.window-content[data-content-theme=classic] input[type=range]{
+ appearance:none;background:transparent;box-shadow:none;border:0;padding:0 4px;
+}
+:root[data-desktop-theme] .retro-window.xp-dialog>.window-content[data-content-theme=classic] input[type=range]::-webkit-slider-runnable-track{
+ height:4px;background:var(--classic-face);box-shadow:inset 1px 1px #808080,inset -1px -1px #fff;
+}
+:root[data-desktop-theme] .retro-window.xp-dialog>.window-content[data-content-theme=classic] input[type=range]::-webkit-slider-thumb{
+ appearance:none;width:11px;height:21px;margin-top:-8px;border:0;border-radius:0;background:var(--classic-face);box-shadow:var(--classic-raised);
+}
+:root[data-desktop-theme] .retro-window.xp-dialog>.window-content[data-content-theme=classic] input[type=range]::-moz-range-track{
+ height:4px;background:var(--classic-face);box-shadow:inset 1px 1px #808080,inset -1px -1px #fff;
+}
+:root[data-desktop-theme] .retro-window.xp-dialog>.window-content[data-content-theme=classic] input[type=range]::-moz-range-thumb{
+ width:11px;height:21px;border:0;border-radius:0;background:var(--classic-face);box-shadow:var(--classic-raised);
+}
+:root[data-desktop-theme] .retro-window.xp-dialog>.window-content[data-content-theme=classic] progress{
+ appearance:none;border:2px solid;border-color:#808080 #fff #fff #808080;background:#fff;overflow:hidden;
+}
+:root[data-desktop-theme] .retro-window.xp-dialog>.window-content[data-content-theme=classic] progress::-webkit-progress-bar{background:#fff}
+:root[data-desktop-theme] .retro-window.xp-dialog>.window-content[data-content-theme=classic] progress::-webkit-progress-value{background:#0a246a}
+:root[data-desktop-theme] .retro-window.xp-dialog>.window-content[data-content-theme=classic] progress::-moz-progress-bar{background:#0a246a}

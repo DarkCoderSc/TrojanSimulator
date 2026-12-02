@@ -1,0 +1,16 @@
+.client-registry .registry-tree{overflow:auto;outline:0;padding:1px 0;background:#000;color:#fff;white-space:nowrap}
+.registry-tree ul{list-style:none;margin:0;padding:0 0 0 19px;width:max-content;min-width:100%}
+.registry-tree>ul{padding-left:0}
+.registry-tree li{position:relative;margin:0;padding:0}
+.registry-tree li:before{content:'';position:absolute;left:7px;top:0;bottom:0;border-left:1px dotted #808070}
+.registry-tree li:last-child:before{height:8px;bottom:auto}
+.registry-tree .registry-row{position:relative;display:flex;align-items:center;height:16px;line-height:16px;outline:0;cursor:default}
+.registry-tree .registry-row:before{content:'';position:absolute;left:7px;top:8px;width:12px;border-top:1px dotted #808070}
+.registry-expander{position:relative;z-index:1;flex:0 0 9px;width:9px;height:9px;margin:0 5px 0 3px;font:10px/7px monospace;color:#b8b8a8;text-align:center;background:transparent}
+.registry-expander.has-children{border:1px solid #a0a090;background:#000}
+.registry-row img{position:relative;flex:none;object-fit:contain;image-rendering:pixelated;margin:0 3px 0 0}
+.registry-name{display:inline-block;padding:0 2px;line-height:14px;min-height:14px}
+.registry-row[aria-selected="true"] .registry-name{color:#000;background:#eeecd6}
+.registry-tree:focus .registry-row[aria-selected="true"] .registry-name{color:#fff;background:#316ac5;outline:1px dotted #dcc36a;outline-offset:-1px}
+.registry-value-heading{position:absolute;left:12px;right:12px;top:1px;height:14px;text-align:center;border-bottom:1px solid #fff;color:#fff;font:inherit;line-height:13px}
+.client-registry-value .vcl-label{line-height:13px}

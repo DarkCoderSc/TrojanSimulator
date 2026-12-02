@@ -1,0 +1,9 @@
+.desktop-flip-surface{position:relative;display:flex;flex-direction:column;flex:1;min-height:0;transform-origin:center;isolation:isolate}
+.desktop-flip-revert{position:absolute;right:16px;bottom:44px;z-index:100025;padding:8px 12px;border:1px solid #707070;border-radius:4px;background:#202020;color:#eee;font:12px 'XP Tahoma',Tahoma,sans-serif;box-shadow:0 2px 6px #0005;cursor:pointer}
+.desktop-flip-revert:hover{background:#383838}
+.desktop-flip-revert:focus-visible{outline:1px dotted white;outline-offset:-4px}
+.desktop-monitor-off{position:absolute;inset:0;z-index:100030;background:#000;color:#fff}
+.desktop-monitor-off .monitor-wake{position:absolute;right:16px;bottom:14px;display:flex;align-items:center;gap:7px;min-height:34px;padding:7px 12px;border:1px solid #707070;border-radius:4px;background:#202020;color:#eee;font:12px 'XP Tahoma',Tahoma,sans-serif;cursor:pointer}
+.desktop-monitor-off .monitor-wake::before{content:'';width:14px;height:10px;border:1px solid #ddd;box-shadow:0 3px 0 -1px #ddd}
+.desktop-monitor-off .monitor-wake:hover{background:#383838;color:#fff}
+.desktop-monitor-off .monitor-wake:focus-visible{outline:1px dotted #fff;outline-offset:-4px}

@@ -1,0 +1,5 @@
+/* WordPad shares Notepad's window chrome; the document alone owns typography. */
+.xp-wordpad .wordpad-page{flex:1;min-height:0;width:100%;margin:0;padding:8px 10px;background:#fff;color:#000;border:1px solid;border-color:#808080 #fff #fff #808080;outline:none;overflow:auto;white-space:pre-wrap;overflow-wrap:break-word;font:12pt/normal 'Times New Roman',Times,serif;letter-spacing:0;text-shadow:none;-webkit-text-stroke:0;user-select:text;-webkit-user-select:text;tab-size:36pt}
+.wordpad-page p{margin:0;min-height:1em;white-space:pre-wrap;line-height:normal}
+.wordpad-page span{letter-spacing:0;text-shadow:none;-webkit-text-stroke:0}
+.xp-wordpad .wordpad-status{flex:0 0 20px;min-height:20px;padding:2px 4px;border-top:1px solid #aca899;background:var(--chrome-menu-face,#ece9d8);color:#000;font:11px/15px 'XP Tahoma',Tahoma,sans-serif}

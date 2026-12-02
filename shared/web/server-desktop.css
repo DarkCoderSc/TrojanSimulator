@@ -1,0 +1,15 @@
+.workspace>.desktop-icons{bottom:16px;display:grid;grid-auto-flow:column;grid-template-rows:repeat(auto-fill,74px);grid-auto-columns:86px;gap:20px;align-content:start}
+:root[data-desktop-theme] .windows-firewall-alert .window-content{font:11px/13px 'XP Tahoma',Tahoma,sans-serif;background:#e1e1e6;color:#000}
+.firewall-banner{position:absolute;left:0;right:0;top:29px;height:65px;padding:17px 4px 0 56px;background:linear-gradient(#1d4fc6,#2859f7);color:white;white-space:pre;line-height:13px}
+.firewall-banner>img{position:absolute;left:9px;top:7px;width:40px;height:48px}
+.windows-firewall-alert .window-caption-icon{display:block;width:16px;height:16px;object-fit:contain;margin-left:3px;image-rendering:auto}
+.firewall-banner strong{font-weight:700;text-shadow:0 1px #173f8c}
+.firewall-question{position:absolute;top:104px;left:10px;font-weight:700}
+.firewall-program-icon{position:absolute;left:10px;top:132px;width:32px;height:32px}
+.firewall-program{position:absolute;left:56px;top:132px;margin:0;display:grid;grid-template-columns:53px 1fr;gap:8px 0;max-width:calc(100% - 65px)}
+.firewall-program dd,.firewall-program dt{margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.firewall-actions{position:absolute;top:205px;right:12px;display:flex;gap:8px}
+.firewall-actions button{width:97px;height:23px;padding:0;font:11px 'XP Tahoma',Tahoma,sans-serif}
+.firewall-explanation{position:absolute;left:0;right:0;top:239px;bottom:0;padding:10px 10px 5px;white-space:normal;border-top:1px solid #a0a0a0;box-shadow:inset 0 1px #fff;background:#e1e1e6;font:11px/13px 'XP Tahoma',Tahoma,sans-serif}
+.firewall-help{display:inline;padding:0;border:0;background:transparent;color:#000080;text-decoration:underline;font:inherit;white-space:normal}
+:root[data-desktop-theme=classic] .firewall-banner{top:21px;height:73px;padding-top:25px}

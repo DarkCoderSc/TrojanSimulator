@@ -1,0 +1,14 @@
+/* The group menu belongs to the desktop, independently of the application skin. */
+.task .task-label{flex:1;text-align:left}
+.task .task-group-mark{position:relative;flex:none;width:11px;height:11px;margin-left:auto;overflow:visible;opacity:.8}
+.task-group-mark:before,.task-group-mark:after{content:'';position:absolute;width:8px;height:7px;border:1px solid currentColor;box-shadow:0 -1px currentColor inset}
+.task-group-mark:before{left:0;top:0;opacity:.65}.task-group-mark:after{left:3px;top:3px;background:inherit}
+.desktop-menu.task-group-menu{min-width:190px;max-width:min(360px,calc(100vw - 12px));padding:2px;border:1px solid #7f9db9;background:#fff;box-shadow:2px 3px 6px #0006;color:#000;font:11px/18px 'XP Tahoma',Tahoma,sans-serif;overflow:auto}
+.task-group-menu button{display:flex;align-items:center;gap:7px;width:100%;min-height:25px;border:0;border-radius:0;padding:3px 8px;background:transparent;color:inherit;text-align:left;font:inherit;white-space:nowrap}
+.task-group-menu button>img{width:16px;height:16px;flex:none;object-fit:contain;image-rendering:pixelated}
+.task-group-window-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.task-group-window-state{margin-left:8px;font-size:10px;opacity:.7}
+.task-group-menu[data-navigation=pointer] button:hover,.task-group-menu[data-navigation=keyboard] button:focus{background:#316ac5;color:#fff}
+.task-group-menu button:disabled{opacity:1;color:#808080}
+[data-desktop-theme=classic] .desktop-menu.task-group-menu{background:#d4d0c8;border-color:#fff #404040 #404040 #fff;box-shadow:inset -1px -1px #808080}
+[data-desktop-theme=classic] .task-group-menu[data-navigation=pointer] button:hover,[data-desktop-theme=classic] .task-group-menu[data-navigation=keyboard] button:focus{background:#0a246a;color:#fff}

@@ -1,0 +1,62 @@
+{
+  "upstream_commit": "76f8e9479548cbc5bdb8b3bd499e4768e7c25078",
+  "assets": [
+    {
+      "path": "fonts/tahoma.ttf",
+      "url": "https://raw.githubusercontent.com/wine-mirror/wine/76f8e9479548cbc5bdb8b3bd499e4768e7c25078/fonts/tahoma.ttf",
+      "sha256": "f1e0bfc7e7102145f2416fdc19e375fe61d0038910dcf4e8c07750aaaeb8e801",
+      "size": 144036,
+      "rights": "Wine replacement font, LGPL-2.1-or-later; see embedded license and font sources"
+    },
+    {
+      "path": "fonts/tahomabd.ttf",
+      "url": "https://raw.githubusercontent.com/wine-mirror/wine/76f8e9479548cbc5bdb8b3bd499e4768e7c25078/fonts/tahomabd.ttf",
+      "sha256": "287d63199b931de89a76ea80551df50f74dba9a9a800034f4eb584887684d272",
+      "size": 139012,
+      "rights": "Wine replacement font, LGPL-2.1-or-later; see embedded license and font sources"
+    },
+    {
+      "path": "fonts/ms_sans_serif.ttf",
+      "url": "https://raw.githubusercontent.com/wine-mirror/wine/76f8e9479548cbc5bdb8b3bd499e4768e7c25078/fonts/ms_sans_serif.ttf",
+      "sha256": "91877b45939e98d01b4c82e20c575db692c3e82a01ec3748277f3a3471d359cd",
+      "size": 38536,
+      "rights": "Wine replacement font, LGPL-2.1-or-later; see embedded license and font sources"
+    },
+    {
+      "path": "fonts/tahoma.sfd",
+      "url": "https://raw.githubusercontent.com/wine-mirror/wine/76f8e9479548cbc5bdb8b3bd499e4768e7c25078/fonts/tahoma.sfd",
+      "sha256": "953c20be1edf2f96374c4bbaf78da4eec15cfb5768eeb2661019bdb9467134e6",
+      "size": 648586,
+      "rights": "Wine replacement font, LGPL-2.1-or-later; see embedded license and font sources"
+    },
+    {
+      "path": "fonts/tahomabd.sfd",
+      "url": "https://raw.githubusercontent.com/wine-mirror/wine/76f8e9479548cbc5bdb8b3bd499e4768e7c25078/fonts/tahomabd.sfd",
+      "sha256": "645f7aa0eb7327b4a7e7be3dd4ab91f237aa90fa3a86cb22fa98676e705c6bf6",
+      "size": 619982,
+      "rights": "Wine replacement font, LGPL-2.1-or-later; see embedded license and font sources"
+    },
+    {
+      "path": "fonts/ms_sans_serif.sfd",
+      "url": "https://raw.githubusercontent.com/wine-mirror/wine/76f8e9479548cbc5bdb8b3bd499e4768e7c25078/fonts/ms_sans_serif.sfd",
+      "sha256": "d8cc5e8e93d70478e810b9aa3272006da57e819a063c2b34f5cf92a233b0f3f3",
+      "size": 126257,
+      "rights": "Wine replacement font, LGPL-2.1-or-later; see embedded license and font sources"
+    },
+    {
+      "path": "fonts/COPYING.LIB",
+      "url": "https://raw.githubusercontent.com/wine-mirror/wine/76f8e9479548cbc5bdb8b3bd499e4768e7c25078/COPYING.LIB",
+      "sha256": "e237fa56668030e928551ddd60f05df5fe957f75eab874bbd017e085ed722e7c",
+      "size": 26434,
+      "rights": "LGPL-2.1 license text"
+    },
+    {
+      "path": "fonts/WINE-LICENSE",
+      "url": "https://raw.githubusercontent.com/wine-mirror/wine/76f8e9479548cbc5bdb8b3bd499e4768e7c25078/LICENSE",
+      "sha256": "ae025f125a5d639f0f7abe5146efa1e3d7453cc10b744b2910806fa3f46626ef",
+      "size": 824,
+      "rights": "Wine license notice"
+    }
+  ],
+  "generator_source": "Author-maintained bitmap-outline generator; retained as source context, not a runtime dependency."
+}

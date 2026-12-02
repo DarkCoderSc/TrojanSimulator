@@ -1,0 +1,14 @@
+.xp-tray-balloon{position:absolute;z-index:100008;box-sizing:border-box;width:340px;padding:8px 10px 10px;color:#000;background:#ffffe1;border:1px solid #000;border-radius:8px;box-shadow:1px 2px 1px #0005;font:11px/14px 'XP Tahoma',Tahoma,sans-serif;text-align:left;isolation:isolate;--balloon-tail-right:28px}
+.xp-tray-balloon *{box-sizing:border-box}
+.xp-tray-balloon-heading{display:flex;align-items:flex-start;gap:7px;margin-bottom:5px;min-height:16px;padding-right:15px}
+.xp-tray-balloon-icon{display:block;width:16px;height:16px;flex:none;image-rendering:auto}
+.xp-tray-balloon-title{padding-top:1px;font-weight:700;overflow-wrap:anywhere}
+.xp-tray-balloon-message{white-space:pre-wrap;overflow-wrap:anywhere}
+.xp-tray-balloon-close{position:absolute;top:4px;right:4px;width:14px;height:14px;margin:0;padding:0;background:transparent;border:1px solid #c4c4ae;border-radius:2px;box-shadow:inset 0 0 0 1px #fffff1;color:#aaa99b;cursor:default}
+.xp-tray-balloon-close::before,.xp-tray-balloon-close::after{content:'';position:absolute;top:5px;left:2px;width:8px;height:2px;background:currentColor;transform:rotate(45deg)}
+.xp-tray-balloon-close::after{transform:rotate(-45deg)}
+.xp-tray-balloon-close:hover{color:#5c5c52;border-color:#929282}
+.xp-tray-balloon-close:active{background:#eeeed4;box-shadow:inset 1px 1px #aaa}
+.xp-tray-balloon-close:focus-visible{outline:1px dotted #555;outline-offset:2px}
+.xp-tray-balloon-tail{position:absolute;bottom:-23px;right:var(--balloon-tail-right);width:24px;height:24px;background:#000;clip-path:polygon(0 0,100% 0,100% 100%);pointer-events:none}
+.xp-tray-balloon-tail::after{content:'';position:absolute;top:0;right:1px;width:22px;height:22px;background:#ffffe1;clip-path:polygon(0 0,100% 0,100% 100%)}

@@ -1,0 +1,13 @@
+@font-face{font-family:'Sub7 Credits Courier';src:url('./assets/credits/courier-regular.woff') format('woff');font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:'Sub7 Credits Courier';src:url('./assets/credits/courier-bold.woff') format('woff');font-weight:700;font-style:normal;font-display:block}
+@font-face{font-family:'Sub7 Credits Courier';src:url('./assets/credits/courier-italic.woff') format('woff');font-weight:400;font-style:italic;font-display:block}
+@font-face{font-family:'Sub7 Pixel courier-12-bold';src:url('./assets/fonts/courier-12-bold.woff') format('woff');font-weight:700;font-display:block}
+@font-face{font-family:'Sub7 Pixel courier-36-bold';src:url('./assets/fonts/courier-36-bold.woff') format('woff');font-weight:700;font-display:block}
+.client-about-stage{background:#000;overflow:hidden;outline:0;display:grid;place-items:center}
+.credits-canvas{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+[data-render-mode=original] .credits-canvas{image-rendering:pixelated}
+.credits-loading{position:absolute;inset:0;display:grid;place-items:center;font:11px 'XP Tahoma',sans-serif}
+.credits-transcript{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.client-about.credits-fullscreen .window-titlebar{display:none}
+.client-about.credits-fullscreen .client-about-stage{inset:0!important;width:100%!important;height:100%!important}
+.client-about.credits-fullscreen{box-shadow:none}

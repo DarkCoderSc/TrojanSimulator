@@ -1,0 +1,29 @@
+{
+  "publisher": "Microsoft Corporation (original Windows XP sounds)",
+  "source": "Myinstants user uploads",
+  "notice": "No general redistribution license supplied. Source titles intentionally differ from simulated transition assignments.",
+  "assets": [
+    {
+      "file": "session-logoff.mp3",
+      "source_page": "https://www.myinstants.com/en/instant/windows-xp-logon-sound-67928/",
+      "source_url": "https://www.myinstants.com/media/sounds/windows-xp-logon-sound.mp3",
+      "retrieved": "2026-11-27",
+      "bytes": 58063,
+      "sha256": "f7ad72c41d28a3a6a9d16282fe5180792043c43de7e620177a1c2fef7b28baa2",
+      "purpose": "Logoff transition",
+      "transformation": "None. Original downloaded MP3 bytes.",
+      "runtime_url": "/shared/assets/external/windows-xp/session-logoff.mp3"
+    },
+    {
+      "file": "session-logon.mp3",
+      "source_page": "https://www.myinstants.com/en/instant/windows-xp-logoff-80075/",
+      "source_url": "https://www.myinstants.com/media/sounds/windows-xp-logoff.mp3",
+      "retrieved": "2026-11-27",
+      "bytes": 33480,
+      "sha256": "d38f8963891dfa57b02a487dfb547df64000763dda5bd523bfa2a1bf7d30b5bd",
+      "purpose": "Logon after logoff",
+      "transformation": "None. Original downloaded MP3 bytes.",
+      "runtime_url": "/shared/assets/external/windows-xp/session-logon.mp3"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+# Your first five minutes on the desktop
+
+Click the account picture to enter the desktop. Start with **Start → All Programs** to see what the project includes. A single click selects a file, and a double-click opens it. The taskbar brings a covered or minimized window back to the front.
+
+![The open Start menu, All Programs button and project controls on a fresh SubSeven desktop](images/desktop.jpg)
+
+| Control | What it does |
+| --- | --- |
+| Project name, top left | Switches between SubSeven and NetBus. Each project has its own files, open windows and saved session. |
+| Enhanced / Original | Changes the reconstruction’s rendering. Try Original to see the older typography and spacing. |
+| Desktop scale | Enlarges the simulated controls and their text. |
+| Desktop theme | Changes the Windows frame, controls and taskbar. Individual programs can have their own internal skins. |
+| Full screen | The pin keeps the action bar visible. Unpin it to hide the bar three seconds after the pointer leaves. Click the small tab at the top right to bring it back. |
+| Power | Offers Shutdown, Reboot and Reset Environment. |
+| Start → Close all windows | Clears the desktop of open windows. Background programs can keep running. |
+
+## Try a small experiment
+
+Open **My Documents** and double-click one of the fictional text files. Then open **Task Manager** from the desktop to see the program that opened it. Switch away and back with the taskbar. The desktop applications and the historical clients see the same simulated machine within that project.
+
+## End a scenario or start over
+
+Use **Stop Infection** at the bottom right during a Bonus scenario. **Revert Action** appears for supported disruptive actions in a project. These controls sit outside the affected desktop, so you can still reach them during effects such as a mouse swap or a simulated disk failure.
+
+To start a project from a clean environment, use **Power → Reset Environment** and confirm. This discards changes to that project’s virtual environment. For a temporary visit, use a separate browser profile or private window. A normal page reload restores the saved session. Camera and microphone access are optional.
+
+[Try SubSeven](subseven.md) · [Try NetBus](netbus.md) · [Explore the applications](apps.md) · [Back to the README](../README.md)

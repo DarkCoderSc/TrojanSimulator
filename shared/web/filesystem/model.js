@@ -1,0 +1,361 @@
+import {XP_DIRECTORIES} from './xp-directories.js';
+import {XP_FILES,XP_FOLDERS} from './xp-files.js';
+import {fileIcon} from '../windows-xp/file-icons.js';
+import {NETWORK_FILES,NETWORK_SHARES} from './network-shares.js';
+
+export const DESKTOP_PATH='C:\\Documents and Settings\\Administrator\\Desktop';
+export const DOCUMENTS_PATH='C:\\Documents and Settings\\Administrator\\My Documents';
+export const OPTICAL_PATH='D:\\';
+export function normalizePath(path){
+ const input=String(path).replaceAll('/','\\');let root,rest;
+ if(input.startsWith('\\\\')){
+  const match=/^\\\\([^\\]+)\\([^\\]+)(?:\\(.*))?$/.exec(input);
+  if(!match||[match[1],match[2]].some(part=>part==='.'||part==='..'||/[<>:"|?*\x00-\x1f]/.test(part)))throw new Error('Enter a valid simulated network share path.');
+  const host=match[1].toUpperCase()==='ARCHIVE-PC'?'TROJAN-PC':match[1];
+  root='\\\\'+host+'\\'+match[2];rest=match[3]||'';
+  if(host.toUpperCase()==='TROJAN-PC'&&match[2].toLowerCase()==='shareddocs')rest=rest.replace(/^Archive(?=\\|$)/i,'History');
+ }else{
+  const match=/^([a-z]):(.*)$/i.exec(input);if(!match)throw new Error('Only simulated drive and network paths are available.');
+  root=match[1].toUpperCase()+':\\';rest=match[2];
+ }
+ const clean=[];
+ for(const part of rest.split('\\')){if(!part||part==='.')continue;if(part==='..'){clean.pop();continue;}
+  if(/[<>:"|?*\x00-\x1f]/.test(part))throw new Error('Invalid simulated path.');clean.push(part);}
+ return root+(clean.length?(root.endsWith('\\')?'':'\\')+clean.join('\\'):'');
+}
+export const rootPath=path=>{path=normalizePath(path);return path.startsWith('\\\\')?path.split('\\').slice(0,4).join('\\'):path.slice(0,3);};
+const key=path=>normalizePath(path).toLowerCase();
+export const parentPath=path=>{path=normalizePath(path);const root=rootPath(path);if(path===root)return null;const index=path.lastIndexOf('\\');return index<root.length?root:path.slice(0,index);};
+const record=entry=>{const path=normalizePath(entry.path);return {...entry,path,name:path==='C:\\'?'Local Disk (C:)':path.slice(path.lastIndexOf('\\')+1)||path.slice(0,2),parent:parentPath(path)};};
+const beneath=(path,folder)=>key(path)===key(folder)||key(path).startsWith(key(folder)+'\\');
+const validName=name=>typeof name==='string'&&name.length>0&&name.length<=255&&!/[\\/<>:"|?*\x00-\x1f]/.test(name)&&!/[. ]$/.test(name)&&!/^\s*$/.test(name)&&!/^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(name);
+const localAsset=value=>typeof value==='string'&&value.length<=512&&/^\/(?:shared|projects)\//.test(value)&&!value.includes('..')&&!/[\x00-\x1f\\]/.test(value)?value:undefined;
+const identity=entry=>entry.sessionId||entry.documentId||entry.programId||null;
+const MAX_CHANGES=1024;
+const MAX_BACKUP_ENTRIES=512;
+const fileNames=new Intl.Collator('en',{numeric:true,sensitivity:'base'});
+const directoryOrder=(a,b)=>(a.kind==='directory'?0:1)-(b.kind==='directory'?0:1)||fileNames.compare(a.name,b.name);
+const opticalError=(code,message)=>Object.assign(new Error(message),{code,drive:OPTICAL_PATH});
+const noDisk=()=>opticalError('NO_DISK','There is no disk in the drive. Please insert a disk into drive D:.');
+const writeProtected=()=>opticalError('WRITE_PROTECTED','The disk is write-protected. Remove the write-protection or use another disk.');
+const immutableError=()=>Object.assign(new Error('Access is denied. These files are part of the simulation and cannot be changed.'),{code:'IMMUTABLE'});
+// A bundled application may explicitly allow user configuration files beside
+// its immutable binaries. This never grants writes to the directory itself,
+// its ancestors, or nested package directories.
+const intersectsImmutable=(path,protectedEntries)=>protectedEntries.some(entry=>{
+ if(beneath(entry.path,path))return true;
+ if(!beneath(path,entry.path))return false;
+ return !(entry.kind==='directory'&&key(parentPath(path)||'')===key(entry.path)&&
+  entry.userFileExtensions?.some(extension=>path.toLowerCase().endsWith(extension)));
+});
+const discRoot=()=>record({path:OPTICAL_PATH,kind:'directory',source:'optical',readOnly:true,volumeLabel:'Backup'});
+// The disc stores detached, bounded display metadata: never executable identities
+// or a live alias to My Documents. Only already bundled image URLs are retained.
+const backupEntry=(entry,path)=>{
+ const copy={path,kind:entry.kind,source:'optical',readOnly:true,size:Number.isFinite(entry.size)?Math.max(0,Math.min(1e12,entry.size)):0,locked:entry.locked===true};
+ if(typeof entry.content==='string')copy.content=entry.content.slice(0,65536);
+ for(const field of ['image','icon','sourceUrl'])if(localAsset(entry[field]))copy[field]=entry[field];
+ const modified=entry.modified instanceof Date?entry.modified.toISOString():entry.modified;
+ if(typeof modified==='string'&&Number.isFinite(Date.parse(modified)))copy.modified=modified;
+ return record(copy);
+};
+
+// A search can hold a read-only view of one revision while yielding to the UI.
+class DirectoryReader{
+ #childrenByParent=null;
+ #entries;
+ get entries(){return this.#entries;}
+ set entries(entries){this.#entries=entries;this.#childrenByParent=null;}
+ directorySnapshot(){
+  const view=new DirectoryReader();
+  view.entries=this.entries;
+  view.mounts=new Map(this.mounts);
+  view.discInserted=this.discInserted;
+  view.#childrenByParent=this.#childrenByParent;
+  return view;
+ }
+ resolvePath(path){
+  path=normalizePath(path);const root=rootPath(path);
+  if(root===OPTICAL_PATH){if(!this.discInserted)throw noDisk();return path;}
+  if(root.startsWith('\\\\')||root==='C:\\')return path;
+  const share=this.mounts.get(root.slice(0,2));if(!share)throw Error('The specified drive is not mapped.');
+  return share+(path.length>3?'\\'+path.slice(3):'');
+ }
+ displayEntry(entry,path){
+  if(!entry)return null;const normalized=normalizePath(path),root=rootPath(normalized);
+  if(!root.startsWith('\\\\')&&root!=='C:\\'&&root!==OPTICAL_PATH){
+   const mapped=this.mounts.get(root.slice(0,2)),relative=entry.path.slice(mapped.length).replace(/^\\/,'');
+   return record({...entry,path:root+relative});
+  }return entry;
+ }
+ stat(path){return this.displayEntry(this.entries.get(key(this.resolvePath(path)))||null,path);}
+ drives(){return [{path:'C:\\',label:'C:\\ (fixed)',kind:'fixed'},
+  {path:OPTICAL_PATH,label:'D:\\ (CD-ROM)',kind:'optical',name:'CD-RW Drive (D:)',volumeLabel:this.discInserted?'Backup':'',inserted:this.discInserted},
+  ...this.mappings().map(m=>({path:m.drive+'\\',label:m.drive+'\\ (network)',kind:'network',share:m.path}))];}
+ mappings(){return [...this.mounts].sort(([a],[b])=>a.localeCompare(b)).map(([drive,path])=>({drive,path}));}
+ list(path='C:\\'){
+  const resolved=this.resolvePath(path),folderKey=resolved.toLowerCase();
+  if(this.entries.get(folderKey)?.kind!=='directory')return [];
+  // Records already have normalized paths. Build the child lists once per
+  // filesystem revision so walking a tree visits each directory only once.
+  if(!this.#childrenByParent){
+   this.#childrenByParent=new Map();
+   for(const entry of this.entries.values()){
+    if(!entry.parent)continue;
+    const parent=entry.parent.toLowerCase();
+    let children=this.#childrenByParent.get(parent);
+    if(!children)this.#childrenByParent.set(parent,children=[]);
+    children.push(entry);
+   }
+   for(const children of this.#childrenByParent.values())children.sort(directoryOrder);
+  }
+  const children=this.#childrenByParent.get(folderKey)||[];
+  return rootPath(path)===rootPath(resolved)?children.slice():children.map(entry=>this.displayEntry(entry,path));
+ }
+}
+
+// Directory evidence plus replaceable session overlays, never real files or bytes
+// from executable programs. All project file managers share this one model.
+export class VirtualFileSystem extends DirectoryReader{
+ #formatOverlay=null;
+ beginFormatPreview(){
+  if(this.#formatOverlay)throw Error('A disk operation is already running.');
+  const removed=new Set();this.#formatOverlay=removed;let active=true;
+  const removeMany=paths=>{
+   if(!active)return false;let changed=false;
+   for(let path of paths){path=normalizePath(path);if(!path.startsWith('C:\\')||path==='C:\\')continue;removed.add(key(path));changed=true;}
+   if(changed)this.rebuild();return changed;
+  };
+  return {remove:path=>removeMany([path]),removeMany,restore:()=>{if(!active)return;active=false;this.#formatOverlay=null;this.rebuild();}};
+ }
+ constructor(directories=XP_DIRECTORIES,files=XP_FILES){
+  super();
+  this.base=new Map(directories.map(path=>[key(path),record({path,kind:'directory',source:'filetree'})]));
+  for(const entry of [...XP_FOLDERS,...files,...NETWORK_FILES])this.base.set(key(entry.path),record(entry));
+  this.mounts=new Map();this.layers=new Map();this.listeners=new Set();this.entries=new Map(this.base);this.changes=[];
+  this.discInserted=true;this.discInitialized=false;this.disc=new Map([[key(OPTICAL_PATH),discRoot()]]);this.entries.set(key(OPTICAL_PATH),discRoot());
+ }
+ get opticalInserted(){return this.discInserted;}
+ setOpticalInserted(inserted){
+  inserted=inserted===true;if(inserted===this.discInserted)return false;
+  this.discInserted=inserted;this.rebuild();return true;
+ }
+ createOpticalBackup(){
+  if(this.discInitialized)return false;
+  this.disc=new Map([[key(OPTICAL_PATH),discRoot()]]);
+  const documents=[...this.entries.values()].filter(entry=>beneath(entry.path,DOCUMENTS_PATH)&&key(entry.path)!==key(DOCUMENTS_PATH))
+   .sort((a,b)=>a.path.length-b.path.length);
+  for(const entry of documents.slice(0,MAX_BACKUP_ENTRIES)){
+   const path=OPTICAL_PATH+entry.path.slice(DOCUMENTS_PATH.length+1),copy=backupEntry(entry,path);
+   this.disc.set(key(path),copy);
+  }
+  this.discInitialized=true;this.rebuild();return true;
+ }
+ subscribe(fn){this.listeners.add(fn);return()=>this.listeners.delete(fn);}
+ replaceLayer(name,entries){
+  this.layers.set(name,entries.map(record));this.rebuild();
+ }
+ immutableEntries(){
+  const protectedByPath=new Map();
+  for(const entry of [...this.base.values(),...[...this.layers.values()].flat()])if(entry.immutable===true&&entry.userGenerated!==true)
+   protectedByPath.set(key(entry.path),{...protectedByPath.get(key(entry.path)),...entry});
+  return [...protectedByPath.values()];
+ }
+ rebuild(){
+  this.entries=new Map(this.base);
+  const protectedPaths=this.immutableEntries();
+  for(const layer of this.layers.values())for(const entry of layer){
+   // Restored generated-server records arrive as a layer rather than a file
+   // edit. They cannot replace a bundled file or add children to its package.
+   if(entry.userGenerated===true&&intersectsImmutable(entry.path,protectedPaths))continue;
+   for(let p=entry.parent;p;p=parentPath(p))if(!this.entries.has(key(p)))this.entries.set(key(p),record({path:p,kind:'directory',source:'session'}));
+   const previous=this.entries.get(key(entry.path));this.entries.set(key(entry.path),entry.kind==='directory'&&previous?.kind==='directory'?{...previous,...entry}:entry);
+  }
+  // Reapply session edits after every source refresh. In particular, a server
+  // refresh or a saved capture arriving must not resurrect a deleted file.
+  const original=new Map(this.entries);
+  for(const change of this.changes){
+   const source=change.id?[...this.entries.values()].find(entry=>identity(entry)===change.id):this.entries.get(key(change.path));
+   // Older saves can predate a newly bundled package. Never replay a saved
+   // edit over it, inside it, or over an ancestor that would remove its tree.
+   if([change.path,source?.path,change.to].filter(Boolean).some(path=>intersectsImmutable(path,protectedPaths)))continue;
+   if(change.type==='put'&&change.entry?.kind==='directory'&&this.entries.get(key(parentPath(change.path)))?.immutable)continue;
+   if(change.type==='remove'){
+    // An identity-bound deletion belongs to that file generation, not to a
+    // newly generated file that happens to reuse the same Windows path.
+    if(change.id&&!source)continue;
+    // Map keys already contain the normalized, case-insensitive paths. A
+    // long edit history should not reparse the whole XP tree for each edit.
+    const root=key(source?.path||change.path),prefix=root+'\\';
+    for(const candidate of this.entries.keys())if(candidate===root||candidate.startsWith(prefix))this.entries.delete(candidate);
+   }else if(change.type==='rename'){
+    if(!source)continue;
+    const root=key(source.path),prefix=root+'\\',moved=[];
+    for(const [candidate,entry] of this.entries)if(candidate===root||candidate.startsWith(prefix)){
+     moved.push(entry);
+     this.entries.delete(candidate);
+    }
+    for(const entry of moved){const next=record({...entry,originPath:entry.originPath||entry.path,path:change.to+entry.path.slice(source.path.length)});this.entries.set(key(next.path),next);}
+   }else if(change.type==='put'){
+    // Editing a library document changes its text, not its identity or current
+    // location/lock state. Follow the live record after document renames and
+    // WannaCry transitions instead of replaying a stale unlocked pathname.
+    if(change.entry.documentId&&change.entry.kind==='file'){
+     const document=[...this.entries.values()].find(entry=>entry.documentId===change.entry.documentId&&entry.kind==='file');
+     if(!document)continue;
+     if(intersectsImmutable(document.path,protectedPaths))continue;
+     const entry=record({...document,content:change.entry.content,size:change.entry.size,modified:change.entry.modified});
+     this.entries.set(key(entry.path),entry);continue;
+    }
+    if(this.entries.get(key(parentPath(change.path)))?.kind!=='directory')continue;
+    const current=this.entries.get(key(change.path));
+    // Saving a newly generated server over an old user-created file replaces
+    // that generation. Historical copied-file payloads must not cover it again.
+    if(current?.programId?.startsWith('generated-server-')&&change.entry.programId!==current.programId)continue;
+    const sourceEntry=change.originId?[...original.values()].find(entry=>identity(entry)===change.originId):original.get(key(change.origin||change.path));
+    const entry=record({...change.entry,path:change.path,
+     ...(change.imageFromOrigin&&sourceEntry?.image?{image:sourceEntry.image}:{}),
+     ...(change.contentFromOrigin&&typeof sourceEntry?.content==='string'?{content:sourceEntry.content}:{})});
+    this.entries.set(key(entry.path),entry);
+   }
+  }
+  // Overlay the immutable disc last, so C: edits cannot bind to its file IDs.
+  if(this.discInserted)for(const [path,entry]of this.disc)this.entries.set(path,{...entry});
+  // A trusted, transient Format transaction changes the active disk view.
+  // Its removals are never serializable and never weaken ordinary mutations.
+  if(this.#formatOverlay)for(const path of this.entries.keys()){
+   if(!path.startsWith('c:\\'))continue;
+   // The overlay also stores canonical map keys and cannot contain a root.
+   for(let p=path;p.length>3;p=p.slice(0,p.lastIndexOf('\\')))if(this.#formatOverlay.has(p)){
+    this.entries.delete(path);break;
+   }
+  }
+  for(const fn of this.listeners)fn();
+ }
+ mapDrive(letter,path){
+  const drive=String(letter).toUpperCase().replace(/\\$/,'');
+  if(!/^[D-Z]:$/.test(drive))throw Error('Choose an available drive from D: to Z:.');
+  if(drive==='D:'||this.mounts.has(drive))throw Error('That drive letter is already in use.');
+  path=normalizePath(path);const share=NETWORK_SHARES.find(s=>s.kind==='disk'&&key(s.path)===key(path));
+  if(!share)throw Error('The specified network share is unavailable.');
+  this.mounts.set(drive,share.path);for(const fn of this.listeners)fn();return {drive,path:share.path};
+ }
+ unmapDrive(letter){const drive=String(letter).toUpperCase().replace(/\\$/,'');if(!this.mounts.delete(drive))throw Error('The selected drive is not mapped.');for(const fn of this.listeners)fn();return true;}
+ readText(path){const entry=this.stat(path);return entry&&!entry.locked&&typeof entry.content==='string'?entry.content:null;}
+ assertMutable(path){
+  // Format can hide protected entries from the live view, but cannot grant
+  // write permission to their original paths or parents.
+  if(intersectsImmutable(path,this.immutableEntries()))throw immutableError();
+ }
+ assertNotInUse(path){
+  if(this.isFileInUse&&[...this.entries.values()].some(entry=>beneath(entry.path,path)&&this.isFileInUse(entry.path)))
+   throw Object.assign(Error('The file is being used by another person or program. Close any programs that might be using the file and try again.'),{code:'FILE_IN_USE'});
+ }
+ destination(path){
+  path=this.resolvePath(path);if(rootPath(path)===OPTICAL_PATH)throw writeProtected();if(parentPath(path)===null)throw Error('The drive root cannot be changed.');
+  this.assertMutable(path);
+  if(!validName(path.slice(path.lastIndexOf('\\')+1)))throw Error('The file or folder name is not valid.');
+  if(this.stat(parentPath(path))?.kind!=='directory')throw Error('The destination folder does not exist.');
+  return path;
+ }
+ commit(change){if(rootPath(change.path)===OPTICAL_PATH){this.resolvePath(change.path);throw writeProtected();}if(this.changes.length>=MAX_CHANGES)throw Error('This session has too many file changes. Reset the desktop to start again.');
+  this.assertMutable(change.path);if(change.to)this.assertMutable(change.to);
+  this.assertNotInUse(change.path);if(change.to)this.assertNotInUse(change.to);
+  if(change.type==='put'&&change.entry?.kind==='directory'&&this.stat(parentPath(change.path))?.immutable)throw immutableError();
+  if(change.type==='put'&&change.entry&&change.entry.userGenerated===undefined)change={...change,entry:{...change.entry,userGenerated:this.stat(change.path)?.userGenerated===true||!this.stat(change.path)}};
+  this.changes.push(change);this.rebuild();return this.stat(change.to||change.path);}
+ createFolder(path){const requested=path;path=this.destination(path);if(this.stat(path))throw Error('A file or folder with that name already exists.');this.commit({type:'put',path,entry:{kind:'directory',source:'session',sessionId:'session-file-'+this.changes.length}});return this.stat(requested);}
+ remove(path){
+  const entry=this.stat(this.resolvePath(path));if(!entry)throw Error('The file or folder no longer exists.');if(rootPath(entry.path)===OPTICAL_PATH)throw writeProtected();if(parentPath(entry.path)===null)throw Error('The drive root cannot be deleted.');
+  this.commit({type:'remove',path:entry.path,id:identity(entry)});return entry;
+ }
+ rename(path,newName){
+  const entry=this.stat(this.resolvePath(path));if(!entry)throw Error('The file or folder no longer exists.');if(rootPath(entry.path)===OPTICAL_PATH)throw writeProtected();if(parentPath(entry.path)===null)throw Error('The drive root cannot be renamed.');
+  if(!validName(newName))throw Error('The file or folder name is not valid.');
+  const to=this.destination(entry.parent+'\\'+newName),existing=this.stat(to);
+  if(existing&&key(existing.path)!==key(entry.path))throw Error('A file or folder with that name already exists.');
+  this.commit({type:'rename',path:entry.path,to,id:identity(entry)});return this.stat(parentPath(path)+'\\'+newName);
+ }
+ copyFile(sourcePath,destinationPath){
+  const source=this.stat(this.resolvePath(sourcePath));if(source?.kind!=='file')throw Error('Select a file to transfer.');if(source.locked)throw Error('The selected file cannot be read.');
+  const path=this.destination(destinationPath);if(this.stat(path))throw Error('A file or folder with that name already exists.');
+  const entry={kind:'file',source:'session',sessionId:'session-file-'+this.changes.length,originPath:source.originPath||source.path,originId:source.documentId||source.originId||null,size:source.size||0,locked:false,modified:new Date().toISOString(),
+   ...(typeof source.content==='string'&&source.content.length<=65536?{content:source.content}:{}),
+   ...(localAsset(source.image)?{image:source.image}:{}),...(localAsset(source.sourceUrl)?{sourceUrl:source.sourceUrl}:{}),
+   ...(typeof source.recordingId==='string'&&/^recording-[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(source.recordingId)?{recordingId:source.recordingId}:{}),
+   ...(localAsset(source.icon)?{icon:source.icon}:{}),...(source.executable?{executable:true}:{})};
+  return this.commit({type:'put',path,entry,origin:source.originPath||source.path,originId:source.documentId||source.originId||null,
+   imageFromOrigin:!!source.image&&!localAsset(source.image),contentFromOrigin:typeof source.content==='string'&&source.content.length>65536});
+ }
+ writeText(path,value){
+  const entry=this.stat(this.resolvePath(path));if(entry?.kind!=='file'||entry.image||entry.recordingId||entry.locked||entry.readOnly)throw Error('This file cannot be edited.');
+  this.assertMutable(entry.path);
+  this.assertNotInUse(entry.path);
+  const content=String(value).slice(0,65536),change={type:'put',path:entry.path,entry:{...entry,content,size:new TextEncoder().encode(content).length,modified:new Date().toISOString()}};
+  const last=this.changes.at(-1);if(last?.type==='put'&&key(last.path)===key(entry.path)){this.changes[this.changes.length-1]=change;this.rebuild();return this.stat(entry.path);}return this.commit(change);
+ }
+ snapshot(){return [...this.changes.map(change=>({...change,...(change.entry?{entry:{...change.entry}}:{})})),...(this.mounts.size?[{type:'network-mounts',mounts:this.mappings()}]:[]),
+  {type:'optical-disc',inserted:this.discInserted,initialized:this.discInitialized,entries:[...this.disc.values()].filter(entry=>entry.path!==OPTICAL_PATH).map(entry=>({...entry}))}];}
+ restore(saved){
+  const changes=[];this.mounts.clear();
+  this.discInserted=true;this.discInitialized=false;this.disc=new Map([[key(OPTICAL_PATH),discRoot()]]);
+  for(const raw of Array.isArray(saved)?saved:[])if(raw?.type==='optical-disc'){
+   this.discInserted=raw.inserted!==false;this.discInitialized=raw.initialized===true;
+   const entries=Array.isArray(raw.entries)?raw.entries.slice(0,MAX_BACKUP_ENTRIES):[];
+   for(const entry of entries.sort((a,b)=>String(a?.path).length-String(b?.path).length)){try{
+    if(!entry||!['file','directory'].includes(entry.kind)||typeof entry.path!=='string'||entry.path.length>4096)continue;
+    const path=normalizePath(entry.path);if(rootPath(path)!==OPTICAL_PATH||path===OPTICAL_PATH||!this.disc.has(key(parentPath(path))))continue;
+    if(this.disc.get(key(parentPath(path))).kind!=='directory')continue;
+    this.disc.set(key(path),backupEntry(entry,path));
+   }catch{}}
+   break;
+  }
+  for(const raw of Array.isArray(saved)?saved:[])if(raw?.type==='network-mounts'&&Array.isArray(raw.mounts)){for(const mount of raw.mounts.slice(0,23)){try{const drive=String(mount.drive),path=normalizePath(mount.path),share=NETWORK_SHARES.find(s=>s.kind==='disk'&&key(s.path)===key(path));if(/^[E-Z]:$/.test(drive)&&share&&!this.mounts.has(drive))this.mounts.set(drive,share.path);}catch{}}break;}
+  for(const raw of Array.isArray(saved)?saved.slice(0,MAX_CHANGES):[]){try{
+   if(!raw||typeof raw!=='object'||typeof raw.path!=='string'||raw.path.length>4096)continue;
+   const path=normalizePath(raw.path);if(parentPath(path)===null)continue;
+   const root=rootPath(path);if(root!=='C:\\'&&!NETWORK_SHARES.some(s=>s.kind==='disk'&&key(s.path)===key(root)))continue;
+   // The retired TREE placeholder may be present in older session copies.
+   // Keep the directory seed, but do not bring its generated text file back.
+   if([path,raw.origin,raw.entry?.originPath].some(p=>typeof p==='string'&&key(p)==='c:\\filetree.txt'))continue;
+   const id=typeof raw.id==='string'?raw.id.slice(0,200):null;
+   if(raw.type==='remove')changes.push({type:'remove',path,id});
+   else if(raw.type==='rename'&&typeof raw.to==='string'&&raw.to.length<=4096){const to=normalizePath(raw.to);if(parentPath(to)!==parentPath(path)||!validName(to.slice(to.lastIndexOf('\\')+1)))continue;changes.push({type:'rename',path,to,id});}
+   else if(raw.type==='put'&&['file','directory'].includes(raw.entry?.kind)){
+    const e=raw.entry,entry={kind:e.kind,source:'session',userGenerated:e.userGenerated===true||(e.userGenerated!==false&&typeof e.sessionId==='string'&&!this.base.has(key(path))),...(typeof e.sessionId==='string'?{sessionId:e.sessionId.slice(0,200)}:typeof e.documentId==='string'?{}:{sessionId:'session-file-'+changes.length}),
+     size:typeof e.size==='number'&&Number.isFinite(e.size)?Math.max(0,Math.min(1e12,e.size)):0,locked:e.locked===true,readOnly:e.readOnly===true};
+    for(const field of ['image','icon','sourceUrl'])if(localAsset(e[field]))entry[field]=e[field];
+    if(typeof e.recordingId==='string'&&/^recording-[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(e.recordingId))entry.recordingId=e.recordingId;
+    if(typeof e.originId==='string')entry.originId=e.originId.slice(0,200);
+    if(typeof e.documentId==='string')entry.documentId=e.documentId.slice(0,200);
+    if(typeof e.originPath==='string'&&e.originPath.length<=4096)entry.originPath=normalizePath(e.originPath);
+    if(typeof e.content==='string')entry.content=e.content.slice(0,65536);if(e.executable===true)entry.executable=true;
+    if(typeof e.modified==='string'&&Number.isFinite(Date.parse(e.modified)))entry.modified=e.modified;
+    const origin=typeof raw.origin==='string'&&raw.origin.length<=4096?normalizePath(raw.origin):path;
+    changes.push({type:'put',path,entry,origin,originId:typeof raw.originId==='string'?raw.originId.slice(0,200):null,imageFromOrigin:raw.imageFromOrigin===true,contentFromOrigin:raw.contentFromOrigin===true});
+   }
+  }catch{}}
+  this.changes=changes;this.rebuild();if(!this.discInitialized)this.createOpticalBackup();
+ }
+ reset(){this.changes=[];this.mounts.clear();this.discInserted=true;this.discInitialized=false;this.disc=new Map([[key(OPTICAL_PATH),discRoot()]]);this.rebuild();this.createOpticalBackup();}
+}
+
+export function connectFileSystem({documents,programs,servers,extraFiles=()=>[]}){
+ const fs=new VirtualFileSystem();
+ fs.isFileInUse=path=>servers.isRunningFile?.(path)===true;
+ const documentPath=id=>{const folder=documents.folders.find(f=>f.id===id);return !folder||!folder.parent?DOCUMENTS_PATH:documentPath(folder.parent)+'\\'+folder.name;};
+ const refreshDocuments=()=>fs.replaceLayer('documents',[
+  ...documents.folders.map(f=>({path:documentPath(f.id),kind:'directory',source:'documents',documentId:f.id})),
+  ...documents.files.map(f=>({path:(f.capture&&f.folder==='desktop'?DESKTOP_PATH:documentPath(f.folder))+'\\'+documents.displayName(f),kind:'file',source:'documents',documentId:f.id,userGenerated:f.id.startsWith('capture-'),
+   size:f.size,content:f.content,image:f.image,icon:fileIcon(f),locked:f.locked,modified:f.modified}))]);
+ const refreshDesktop=()=>fs.replaceLayer('desktop',[...programs().map(p=>({
+  path:p.desktopPath||DESKTOP_PATH+'\\'+(p.shortcutTarget?p.name+'.lnk':p.file?.toLowerCase().endsWith('.exe')?p.file:p.name),
+  kind:p.directory?'directory':'file',source:'desktop',programId:p.id,sessionId:p.sessionId,serverRole:p.serverRole,userGenerated:p.userGenerated===true||p.id.startsWith('generated-server-'),icon:p.icon,
+  immutable:p.immutable===true,readOnly:p.readOnly===true||p.immutable===true||p.id==='shared-license',content:p.content,sourceUrl:p.sourceUrl,
+  ...(p.shortcutTarget?{shortcutTarget:normalizePath(p.shortcutTarget)}:{}),
+  executable:!p.shortcutTarget&&/\.exe$/i.test(p.file||''),size:p.shortcutTarget?0:p.file?.endsWith('.exe')?56065:0
+ })),...extraFiles()]);
+ refreshDocuments();refreshDesktop();fs.createOpticalBackup();
+ const disposers=[documents.subscribe(refreshDocuments),servers.subscribe(refreshDesktop)];
+ return Object.assign(fs,{refreshDesktop,dispose:()=>disposers.forEach(fn=>fn())});
+}

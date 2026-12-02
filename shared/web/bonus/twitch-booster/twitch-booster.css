@@ -1,0 +1,53 @@
+.twitch-melter{position:absolute;inset:0;width:100%;height:100%;z-index:9990}
+.twitch-melter-taskbar{position:absolute;left:0;width:100%;z-index:100020;pointer-events:none}
+.twitch-melting>.retro-window[data-window^="shared-bonus-twitch-booster"]{z-index:10000!important}
+.twitch-melting>.retro-window[data-window^="shared-bonus-twitch-booster"].active{z-index:10001!important}
+.desktop-shell.twitch-locked{position:relative}
+.twitch-locked .workspace{pointer-events:none}
+.twitch-locked .retro-window[data-window^="shared-bonus-twitch-booster"]{pointer-events:auto}
+.twitch-language{display:flex;align-items:center;gap:7px;flex:none;cursor:default}
+.twitch-language input{appearance:none;-webkit-appearance:none;position:relative;flex:0 0 13px;width:13px;height:13px;margin:0;padding:0;border:1px solid #1c5180;border-radius:0;background:linear-gradient(135deg,#e5e7e8,#fff 45%);box-shadow:inset 0 0 0 1px #fff,inset 1px 1px 1px #c5cbd0}
+.twitch-language input:checked:after{content:'';position:absolute;left:2px;top:1px;width:7px;height:8px;background:linear-gradient(#59bf51,#188a2a);clip-path:polygon(0 35%,30% 60%,100% 0,100% 38%,30% 100%,0 68%)}
+.twitch-language input:hover{box-shadow:inset 0 0 0 1px #ffc267}
+.twitch-language input:active{background:#dce6ed;box-shadow:inset 1px 1px #aeb9c2}
+.twitch-language input:focus-visible{outline:1px dotted #333;outline-offset:3px}
+[data-desktop-theme=olive] .twitch-language input{border-color:#7d8a5b;background:linear-gradient(135deg,#c4cdad,#fff 68%)}
+[data-desktop-theme=olive] .twitch-language input:checked:after{background:#607c39}
+[data-desktop-theme=silver] .twitch-language input{border-color:#73778c;background:linear-gradient(135deg,#d2d4df,#fff 68%)}
+[data-desktop-theme=silver] .twitch-language input:checked:after{background:#4a5e94}
+[data-desktop-theme=classic] .twitch-language input{border:0;background:#fff;box-shadow:var(--classic-sunken)}
+[data-desktop-theme=classic] .twitch-language input:checked:after{left:3px;top:2px;background:#000}
+[data-desktop-theme=classic] .twitch-language input:active{background:#d4d0c8}
+
+/* Inherit the Windows desktop palette, never the SubSeven application skin.
+   CSS inheritance also updates an already-visible notice on a theme change. */
+.twitch-logoff-overlay{--logoff-background:#3368cf;--logoff-text:#fff;--logoff-heading-shadow:1px 2px 1px #173f97;position:absolute;inset:0;z-index:100020;display:flex;align-items:center;background:#0006;animation:twitch-logoff-reveal .65s ease-out both;font:14px/1.5 'XP Tahoma',Tahoma,sans-serif;color:var(--logoff-text)}
+.twitch-logoff-banner{box-sizing:border-box;width:100%;padding:26px 32px 23px;background:var(--logoff-background);text-align:left}
+.twitch-logoff-content{max-width:800px;margin:auto}
+.twitch-logoff-banner h2{margin:0 0 16px;font:normal clamp(22px,3vw,30px)/1.2 'XP Tahoma',Tahoma,sans-serif;text-shadow:var(--logoff-heading-shadow)}
+.twitch-logoff-banner p{margin:0;line-height:1.6;overflow-wrap:anywhere}
+.twitch-logoff-actions{display:flex;justify-content:flex-end;margin-top:22px}
+.twitch-logoff-close{box-sizing:border-box;min-width:94px;min-height:29px;padding:3px 16px;border:1px solid #003c74;border-radius:3px;background:linear-gradient(#fff,#ece9d8);box-shadow:inset 1px 1px #fff,inset -1px -1px #c1bba8;color:#000;font:12px 'XP Tahoma',Tahoma,sans-serif;text-shadow:none;cursor:default}
+.twitch-logoff-close:hover{box-shadow:inset 0 0 0 2px #f8c96b}
+.twitch-logoff-close:active{background:linear-gradient(#e2dfd1,#f1efe3);box-shadow:inset 1px 1px #b7b2a1}
+.twitch-logoff-close:focus-visible{outline:1px dotted #000;outline-offset:-5px}
+
+[data-desktop-theme=silver] .twitch-logoff-overlay{--logoff-background:#c6c6d6;--logoff-text:var(--xp-menu-text,#373738);--logoff-heading-shadow:none}
+[data-desktop-theme=olive] .twitch-logoff-overlay{--logoff-background:#bbcc97;--logoff-text:var(--xp-task-text,#41400a);--logoff-heading-shadow:none}
+[data-desktop-theme=royale] .twitch-logoff-overlay{--logoff-background:#3a66a6;--logoff-heading-shadow:1px 2px 1px #173a68}
+[data-desktop-theme=royal-black] .twitch-logoff-overlay{--logoff-background:#303d4a;--logoff-heading-shadow:1px 2px 1px #101b29}
+[data-desktop-theme=classic] .twitch-logoff-overlay{--logoff-background:var(--classic-face);--logoff-text:#000;--logoff-heading-shadow:none}
+
+/* Use the same button surfaces and state colors as each Windows theme. */
+:is([data-desktop-theme=silver],[data-desktop-theme=olive]) .twitch-logoff-close{border-color:var(--xp-button-edge);background:linear-gradient(#fff,#faf9f7 55%,var(--xp-face));box-shadow:inset 1px 1px #fff,inset -1px -1px var(--xp-shadow)}
+:is([data-desktop-theme=silver],[data-desktop-theme=olive]) .twitch-logoff-close:hover{background:linear-gradient(#fff,#f8f7f3);box-shadow:inset 0 0 0 2px var(--xp-button-hot)}
+:is([data-desktop-theme=silver],[data-desktop-theme=olive]) .twitch-logoff-close:active{background:var(--xp-face);box-shadow:inset 1px 1px var(--xp-shadow),inset -1px -1px #fff}
+:is([data-desktop-theme=royale],[data-desktop-theme=royal-black]) .twitch-logoff-close{border-color:var(--royale-surface-edge);border-radius:2px;background:linear-gradient(#fff 0%,#fdfefe 45%,#f1f6fb 57%,var(--royale-surface-shade) 100%);box-shadow:inset 0 0 0 1px #fff,inset 0 -3px 2px var(--royale-surface-inset)}
+:is([data-desktop-theme=royale],[data-desktop-theme=royal-black]) .twitch-logoff-close:hover{background:linear-gradient(#fff,#f7fbff 53%,#e5eef7);box-shadow:inset 0 0 0 1px #fff,inset 0 0 0 3px #ffc267}
+:is([data-desktop-theme=royale],[data-desktop-theme=royal-black]) .twitch-logoff-close:active{background:linear-gradient(var(--royale-surface-pressed),#edf3f8);box-shadow:inset 1px 1px 2px #71859b,inset -1px -1px #fff}
+[data-desktop-theme=classic] .twitch-logoff-close{border:0;border-radius:0;background:var(--classic-face);box-shadow:var(--classic-raised)}
+[data-desktop-theme=classic] .twitch-logoff-close:hover{background:var(--classic-face);box-shadow:var(--classic-raised)}
+[data-desktop-theme=classic] .twitch-logoff-close:active{background:var(--classic-face);box-shadow:var(--classic-sunken)}
+@keyframes twitch-logoff-reveal{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.twitch-logoff-overlay{animation-duration:.01s}}
+@media(max-width:600px){.twitch-logoff-banner{padding:20px}.twitch-logoff-banner h2{font-size:22px}.twitch-logoff-overlay{font-size:12px}}

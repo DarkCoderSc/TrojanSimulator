@@ -1,0 +1,19 @@
+.explorer-navigation{flex-shrink:0;display:flex;align-items:center;gap:5px;min-height:37px;padding:3px 7px;border-top:1px solid #fff;border-bottom:1px solid #c8c6bb;background:linear-gradient(#ffffff80,transparent),var(--chrome-menu-face,#ece9d8);color:#000}
+.explorer-nav-group{display:flex;align-items:stretch;gap:1px}
+.explorer-nav-button,.explorer-nav-history{appearance:none;display:flex;align-items:center;justify-content:center;gap:5px;margin:0;padding:2px;border:1px solid transparent;border-radius:2px;background:transparent;color:inherit;font:11px/15px 'XP Tahoma',Tahoma,sans-serif}
+.explorer-nav-button:hover:not(:disabled),.explorer-nav-history:hover:not(:disabled),.explorer-nav-history[aria-expanded=true]{border-color:#a7bed7;background:#e6eef7}
+.explorer-nav-button:active:not(:disabled),.explorer-nav-history:active:not(:disabled){border-color:#7e9cbd;background:#d1e1f2;box-shadow:inset 1px 1px #a5b9ce}
+.explorer-nav-button:active:not(:disabled)>*{translate:1px 1px}
+.explorer-nav-button:disabled,.explorer-nav-history:disabled{opacity:1;color:#a1a1a1}
+.explorer-nav-history{width:15px}
+.explorer-nav-history>span{border:3px solid transparent;border-bottom:0;border-top-color:currentColor;width:0;height:0}
+.explorer-nav-orb{position:relative;display:block;flex:0 0 24px;width:24px;height:24px;border-radius:50%;border:1px solid #3d8d19;background:radial-gradient(ellipse at 31% 12%,#f1ffcb99,transparent 55%),linear-gradient(#8ddb63 0%,#56be28 46%,#38a80f 51%,#42ab15 78%,#6bc43a 100%);box-shadow:inset 1px 1px 1px #c4efa1,inset -1px -1px 1px #347f1b,0 1px 1px #0002}
+.explorer-nav-orb:before{content:'';position:absolute;left:4px;top:4px;width:14px;height:14px;background:#fff;clip-path:polygon(0 50%,48% 2%,60% 14%,33% 40%,100% 40%,100% 60%,33% 60%,60% 86%,48% 98%);filter:drop-shadow(0 1px #397b20)}
+.explorer-nav-orb.forward:before{transform:rotate(180deg)}
+.explorer-nav-button:hover:not(:disabled) .explorer-nav-orb{filter:brightness(1.08)}
+.explorer-nav-button:active:not(:disabled) .explorer-nav-orb{filter:brightness(.94)}
+.explorer-nav-button:disabled .explorer-nav-orb{border-color:#b6b8b5;background:radial-gradient(ellipse at 31% 12%,#fff8,transparent 55%),linear-gradient(#e1e1df,#bcbeba 50%,#b4b6b2 52%,#c5c7c3);box-shadow:inset 1px 1px #f2f3f0,inset -1px -1px #a6a9a4,0 1px 1px #0001}
+.explorer-nav-button:disabled .explorer-nav-orb:before{background:#f4f5f2;filter:none}
+[data-desktop-theme=classic] .explorer-navigation{background:#d4d0c8;border-bottom-color:#808080}
+[data-desktop-theme=classic] :is(.explorer-nav-button,.explorer-nav-history):hover:not(:disabled){border-color:transparent;box-shadow:var(--classic-raised);background:#d4d0c8}
+[data-desktop-theme=classic] :is(.explorer-nav-button,.explorer-nav-history):active:not(:disabled){box-shadow:var(--classic-sunken)}

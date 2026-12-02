@@ -1,0 +1,14 @@
+NETBUS 1.70 PRESENTATION RESOURCES
+
+Copyright 1998 Carl-Fredrik Neikter (cf). All Rights Reserved.
+
+The NetBus and Patch icons, About logo, historical captions and manual text
+are derived from the supplied NetBus 1.70 release. Original copyright and
+authorship remain with their respective owners. No general redistribution
+license was supplied; this project does not relicense the historical assets.
+
+Only reviewed presentation images, text and passive rich-text formatting data
+are used by the simulator.
+Native executables, raw resources, disassembly and analysis are not distributed.
+Source hashes and conversion details are recorded in provenance.json.
+The JavaScript simulation is an independent implementation.

@@ -1,0 +1,52 @@
+{
+  "package": "chiptune3",
+  "version": "0.8.10",
+  "library_version": "0.8.10+r25841.pkg",
+  "package_url": "https://registry.npmjs.org/chiptune3/-/chiptune3-0.8.10.tgz",
+  "package_sha512": "sha512-TXe8OMw2EyS744LC5dMODVk46DVQL9i/dahFfArUZf2WwS4Uyarm3rXZPAVlF2+zta/Vl7TnBT563WbkwcRjVA==",
+  "package_sha256": "dd17dfc4294c5292d565a2b8dd8b263a47704207939291e4520fb787b965dcf2",
+  "upstream_git_commit": "1a23c2fb07d3c7aa22a38aebd8f10eacf7571517",
+  "upstream_repository": "https://github.com/DrSnuggles/chiptune",
+  "compiled_decoder_original_member": "package/libopenmpt.worklet.js",
+  "compiled_decoder_local_file": "libopenmpt.js",
+  "compiled_decoder_modified": false,
+  "license_sources": [
+    "npm package/LICENSE",
+    "https://raw.githubusercontent.com/DrSnuggles/chiptune/1a23c2fb07d3c7aa22a38aebd8f10eacf7571517/licenses/license.libopenmpt.txt",
+    "https://raw.githubusercontent.com/DrSnuggles/chiptune/1a23c2fb07d3c7aa22a38aebd8f10eacf7571517/licenses/license.miniz.txt",
+    "https://raw.githubusercontent.com/DrSnuggles/chiptune/1a23c2fb07d3c7aa22a38aebd8f10eacf7571517/licenses/license.stb_vorbis.txt",
+    "LICENSE.bundled-libopenmpt: openmpt_get_string(\"license\") from this exact binary"
+  ],
+  "files": [
+    {
+      "file": "LICENSE.bundled-libopenmpt",
+      "bytes": 1597,
+      "sha256": "1c96916399a52547846e35135a0349d555ce4647c1e40b1dd07b8a1b3bd0791a"
+    },
+    {
+      "file": "LICENSE.chiptune",
+      "bytes": 1267,
+      "sha256": "b2e433ae3e14c3059db428677d53280edd9d85dfb293851ba1fee9f8bc791c83"
+    },
+    {
+      "file": "LICENSE.libopenmpt",
+      "bytes": 1611,
+      "sha256": "b0bbc15761e660c3d4e924ceb0d8415a7b0e6d42e7290ea778c56bdecf0e3f74"
+    },
+    {
+      "file": "LICENSE.miniz",
+      "bytes": 314275,
+      "sha256": "3e5c9cc9656e4503f8dfc4ea6baa2e979e21cff1346f0c880974cc1b54a54a63"
+    },
+    {
+      "file": "LICENSE.stb_vorbis",
+      "bytes": 187796,
+      "sha256": "ebd77ae7b20ef860a7be90613235e0fec57e8ec37699917051a744ffbe4fce91"
+    },
+    {
+      "file": "libopenmpt.js",
+      "bytes": 1538505,
+      "sha256": "a4dc170ba5f5904d2c22af57b002287bee77c4f0cf29bdeab2846f2f7c7eadf2"
+    }
+  ]
+}

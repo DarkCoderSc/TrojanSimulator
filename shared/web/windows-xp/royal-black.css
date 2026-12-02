@@ -1,0 +1,89 @@
+/* Royal Black: CSS reconstruction from the supplied XP theme preview.
+   Shared desktop chrome only; historical application skins keep their colors. */
+:root[data-desktop-theme="royal-black"] {
+ --xp-caption:linear-gradient(#a0aab3 0,#7c8893 5%,#606e7c 12%,#4b5967 44%,#354352 49%,#293744 88%,#222e3b);
+ --xp-frame:#555e68;
+ --xp-menu-top:linear-gradient(#a3adb7 0,#76828e 4%,#53616e 13%,#303d4a 52%,#1d2936 100%);
+ --xp-menu-bottom:linear-gradient(#65717c,#414d59 12%,#283441 82%,#172330);
+ --xp-menu-right:#e4e7eb;
+ --xp-menu-border:#535e6a;
+ --xp-control:linear-gradient(#b0bac4,#87939f 9%,#667381 44%,#4a5765 49%,#586573 88%,#7b8792);
+ --xp-control-hover:linear-gradient(#d6e0e9,#adbbc8 9%,#899bad 44%,#687c90 49%,#7b8fa2 88%,#a7b6c4);
+ --xp-control-pressed:linear-gradient(#18232f,#303d49 12%,#40505f 46%,#293948 49%,#495a69);
+ --xp-close:linear-gradient(#ffd8bf,#f3a37f 10%,#eb7752 44%,#d9502e 49%,#ec6943 88%,#f2a17d);
+ --xp-close-hover:linear-gradient(#ffe9d8,#ffc8a3 10%,#ff9b71 44%,#f17145 49%,#ff895a 88%,#ffc7a3);
+ --xp-close-pressed:linear-gradient(#6f291c,#a54428 12%,#bd5834 46%,#9f3f23 49%,#ce724a);
+ --xp-control-edge:#c0c7cf;
+ --xp-control-light:#ffffff66;
+ --xp-control-dark:#15202c99;
+}
+[data-desktop-theme="royal-black"] .workspace {
+ background-color:#0c1823;
+ background-image:url('/shared/windows-xp/wallpapers/royal-black.jpg');
+}
+[data-desktop-theme="royal-black"] .taskbar {
+ height:33px;
+ border-top:1px solid #8a959f;
+ background:linear-gradient(#737e89 0,#56626e 7%,#3e4b58 17%,#2f3c49 45%,#1e2a37 49%,#15212f 86%,#101b29);
+ box-shadow:inset 0 1px #bbc2c977;
+ gap:7px;
+}
+[data-desktop-theme="royal-black"] .start-button {
+ position:relative;display:flex;align-items:center;justify-content:center;gap:4px;
+ flex-basis:99px;width:99px;height:33px;
+ border:1px solid #000711;border-left:0;
+ border-radius:0 11px 13px 0 / 0 16px 17px 0;
+ /* Colors/shine break sampled from the msstyles; all geometry is CSS. */
+ background:linear-gradient(180deg,#253649 0%,#253649 29%,#1c2b41 46%,#010409 49%,#020a19 58%,#00091c 100%);
+ box-shadow:inset 0 1px #63718544,inset -1px 0 #7a859088,inset 0 -1px #000611;
+}
+[data-desktop-theme="royal-black"] .start-button:hover {
+ border-color:#526859;
+ background:
+  linear-gradient(90deg,#163b202b,transparent 20%,transparent 73%,#14351e44),
+  linear-gradient(180deg,#eff3f1 0%,#c5d3c7 5%,#9ab39e 11%,#7b9f7c 29%,#81ae85 46%,#4b9350 49%,#5aad5f 75%,#4ca050 93%,#36624d 100%);
+ box-shadow:inset 0 1px #ffffffb3,inset -1px 0 #d1e2d38c,inset 0 -1px #244d37;
+}
+[data-desktop-theme="royal-black"] .start-button:active,
+[data-desktop-theme="royal-black"] .start-button[aria-expanded="true"] {
+ border-color:#283e30;
+ background:linear-gradient(180deg,#2c4d2e 0%,#678768 5%,#5d7e61 10%,#385f39 29%,#2d532f 46%,#1a3c1a 49%,#1b3d1c 74%,#285c28 96%,#688869 100%);
+ box-shadow:inset 0 2px 2px #0b1e11a6,inset -1px 0 #7eaa8180,inset 0 -1px #a2c3a080;
+}
+[data-desktop-theme="royal-black"] .start-button .start-word {
+ display:block;padding-right:5px;margin-top:-2px;
+ font:bold italic 23px/1 'XP Tahoma',Tahoma,sans-serif;letter-spacing:-.5px;
+ color:#fff;text-shadow:1px 2px 2px #07111f;
+}
+[data-desktop-theme="royal-black"] .start-button:active>* {translate:1px 1px}
+[data-desktop-theme="royal-black"] .start-button:focus-visible {outline:1px dotted #fff;outline-offset:-5px}
+[data-desktop-theme="royal-black"] .task {
+ border-color:#15202d;border-radius:3px;
+ background:linear-gradient(#88939e,#657380 12%,#536170 45%,#3d4b5b 50%,#526170);
+ box-shadow:inset 1px 1px #b4bdc5,inset -1px -1px #303d4a;
+}
+[data-desktop-theme="royal-black"] .task:hover {
+ background:linear-gradient(#a5b2bf,#7c90a2 12%,#687d91 45%,#526a81 50%,#6d8296);
+}
+[data-desktop-theme="royal-black"] .task.active,
+[data-desktop-theme="royal-black"] .task:active {
+ background:linear-gradient(#101c29,#233444 65%,#2e4051);
+ border-color:#0a1521;box-shadow:inset 1px 1px 3px #060f18;
+}
+[data-desktop-theme="royal-black"] .task.active:hover {background:linear-gradient(#1c2e40,#30485f 65%,#405a72)}
+[data-desktop-theme="royal-black"] .task-clock {
+ border-left-color:#192634;box-shadow:inset 1px 0 #9ba6b0;
+ background:linear-gradient(#929da8,#6a7885 10%,#4c5d6d 36%,#3c4d5e 49%,#4a5b6c 88%,#2c3c4c);
+}
+[data-desktop-theme="royal-black"] .xp-start-menu {color:#172330}
+[data-desktop-theme="royal-black"] .start-user {
+ border-bottom:2px solid #8795a4;box-shadow:inset 0 1px #cbd0d6;text-shadow:1px 1px #111c29;
+}
+[data-desktop-theme="royal-black"] .start-avatar {
+ border-color:#e7e9ec;background:linear-gradient(#fff,#cdd4dc);box-shadow:1px 1px 3px #111c29;
+}
+[data-desktop-theme="royal-black"] .start-places {border-left-color:#b4bdc7}
+[data-desktop-theme="royal-black"] .start-places hr {background:linear-gradient(90deg,transparent,#a3aeb9,transparent)}
+[data-desktop-theme="royal-black"] .start-footer {border-top-color:#798591}
+[data-desktop-theme="royal-black"] .start-all-list {border-color:#596675}
+[data-desktop-theme="royal-black"] .xp-dialog .notepad-menubar {background:#ecebf0;border-color:#a9b1bd}

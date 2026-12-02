@@ -1,0 +1,21 @@
+Wine replacement fonts
+======================
+
+The simulator's `shared/web/windows-xp/fonts/tahoma.ttf` and `tahomabd.ttf`
+are Wine replacements, not copied Microsoft Tahoma files. Their unchanged
+FontForge SFD sources and the Wine LGPL-2.1-or-later notices are retained here.
+`provenance.json` records the pinned upstream URLs and hashes.
+
+`ms_sans_serif.ttf` and `ms_sans_serif.sfd` are the Wine source for the
+SubSeven `sans-11.woff` bitmap-outline reconstruction. The authored
+`build_pixel_fonts.py` generator is retained as source context and is not a
+runtime dependency. It defaults to the bundled Wine source. Optional font names
+select separate Arial/Courier specifications whose redistribution status is
+unresolved; those proprietary sources are not included. When explicitly supplied,
+they belong in local `system-fonts/` or `corefonts/` directories beside the
+generator, which are excluded from Git. Regeneration needs Pillow and fontTools,
+installed separately; normal launch needs neither. Generated provenance records
+use source basenames and are written only to the ignored project `.tmp/` directory.
+
+No license in this directory applies to the other Windows graphics, sounds,
+wallpapers, proprietary font derivatives, or represented software.

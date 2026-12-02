@@ -1,0 +1,13 @@
+/* The recovered Spies form has a blue tab strip, an outlined active tab, and
+   a black page surround. Keep this scoped so other original forms do not move. */
+.sub7-window.client-spies .client-tabs{border:0}
+.sub7-window.client-spies .client-tabs:before{content:'';position:absolute;inset:17px 0 0;border:1px solid var(--sub7-border,#808080);background:var(--sub7-background,#000)}
+.sub7-window.client-spies .client-tab-strip{height:18px;gap:0;align-items:flex-end;z-index:1}
+.retro-window.sub7-window.client-spies .client-tab-strip button[role=tab]{height:18px;padding:0 9px;border:1px solid transparent;background:transparent;color:var(--sub7-header-text,#000);box-shadow:none;font:inherit;line-height:16px}
+.retro-window.sub7-window.client-spies .client-tab-strip button[role=tab]:is(:hover,:active){padding:0 9px;background:transparent;color:var(--sub7-header-text,#000);box-shadow:none}
+.retro-window.sub7-window.client-spies .client-tab-strip button[role=tab].selected{border-color:var(--sub7-border,#808080);border-bottom-color:var(--sub7-background,#000);background:var(--sub7-background,#000);color:var(--sub7-text,#fff);box-shadow:none}
+.retro-window.sub7-window.client-spies .client-tab-strip button:focus-visible{outline:1px dotted var(--sub7-text,#fff);outline-offset:-4px}
+.sub7-window.client-spies .vcl-notebook .spy-splitter{cursor:col-resize;touch-action:none;z-index:2}
+.sub7-window.client-spies .spy-splitter:focus-visible{outline:1px dotted var(--sub7-text,#fff);outline-offset:-1px}
+.sub7-window.client-spies .vcl-listbox{padding:0;border:0}
+.sub7-window.client-spies .vcl-memo{border:0;resize:none;padding:0 2px}

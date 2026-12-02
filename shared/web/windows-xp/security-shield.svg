@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="48" viewBox="0 0 40 48">
+<defs><linearGradient id="edge" x2=".7" y2="1"><stop stop-color="#fff"/><stop offset=".4" stop-color="#b8c5cf"/><stop offset="1" stop-color="#35435a"/></linearGradient><linearGradient id="blue" x2="1" y2="1"><stop stop-color="#4990ff"/><stop offset="1" stop-color="#17318d"/></linearGradient><linearGradient id="green" x2=".7" y2="1"><stop stop-color="#a3e342"/><stop offset="1" stop-color="#238217"/></linearGradient><linearGradient id="yellow" x2="1" y2="1"><stop stop-color="#fffb83"/><stop offset="1" stop-color="#d2a221"/></linearGradient><linearGradient id="red" x2="1" y2="1"><stop stop-color="#ffb143"/><stop offset="1" stop-color="#d3340d"/></linearGradient></defs>
+<path d="M20 2C14 7 9 8 3 9L4 27C6 37 13 43 20 46c9-4 15-12 17-21l1-16C31 8 25 6 20 2Z" fill="#142037" opacity=".5" transform="translate(1 1)"/>
+<path d="M20 1C14 6 9 7 2 8l2 18c2 10 8 16 16 20 8-4 14-10 16-20l2-18C31 7 26 6 20 1Z" fill="url(#edge)" stroke="#192b43"/>
+<path d="M20 4C15 8 10 9 5 10l1 14h14Z" fill="url(#red)"/><path d="M20 4c5 4 10 5 15 6l-1 14H20Z" fill="url(#green)"/>
+<path d="M6 24h14v18C12 38 8 32 6 24Z" fill="url(#blue)"/><path d="M20 24h14c-2 8-6 14-14 18Z" fill="url(#yellow)"/>
+<path d="M20 4C15 8 10 9 5 10l1 14c2 8 6 14 14 18 8-4 12-10 14-18l1-14C30 9 25 8 20 4Z" fill="none" stroke="#fff" stroke-opacity=".7"/>
+</svg>

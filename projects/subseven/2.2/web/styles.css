@@ -1,0 +1,165 @@
+@import url('./notifications.css');
+@import url('./client-console.css');
+@import url('./client-connection-picker.css');
+@import url('./client-scanners.css');
+@import url('./client-splash.css');
+@import url('./client-pc-info.css');
+@import url('./client-address-book.css');
+@import url('./client-processes.css');
+@import url('./client-netstat.css');
+@import url('./network-browser.css');
+@import url('./registry.css');
+@import url('./tictactoe.css');
+@import url('./screen-capture.css');
+@import url('./webcam.css');
+@import url('./client.css');
+@import url('./client-recorded-passwords.css');
+@import url('./client-spies.css');
+@import url('./icq-signin.css');
+@import url('./realistic-matrix.css');
+@import url('./matrix-crt.css');
+@import url('./flat-controls.css');
+@import url('./credits.css');
+@import url('./server-save-dialog.css');
+@import url('./hints.css');
+@import url('./file-manager.css');
+@import url('./file-transfers.css');
+@font-face{font-family:'Sub7 Sans';src:local('Tahoma'),url('/shared/windows-xp/fonts/tahoma.ttf') format('truetype');font-weight:400;font-display:swap}
+
+
+
+
+.retro-window{position:absolute;background:#000;color:#fff;box-shadow:inset 0 0 0 1px #808080,inset 0 0 0 2px #000;overflow:hidden;font:11px/13px 'Sub7 Sans',sans-serif;user-select:none}.window-content{position:absolute;inset:0;line-height:13px}.window-titlebar{position:absolute;top:1px;left:1px;right:1px;height:19px;border:1px solid #000;display:flex;align-items:center;background:#8080ff;color:#fff;font:12px/17px 'Courier New',monospace;letter-spacing:-.2px;overflow:hidden;z-index:10;touch-action:none}.window-caption-icon{width:21px;height:17px;flex-shrink:0;image-rendering:pixelated;object-fit:none;object-position:right center}.window-title{white-space:pre;flex:1;padding-left:5px;overflow:hidden}.window-controls{height:17px;display:flex;margin-left:auto}.system-button{width:18px;height:17px;border:0;border-left:1px solid #000;background:#8080ff;position:relative;padding:0;color:#000}.system-button:hover{background:#8080ff}.system-button:active{background:#000;color:#8080ff}.system-button.close:before,.system-button.close:after{content:'';position:absolute;width:11px;height:1px;background:currentColor;left:3px;top:8px;transform:rotate(55deg)}.system-button.close:after{transform:rotate(-55deg)}.system-button.minimize:before{content:'';position:absolute;width:9px;height:1px;background:currentColor;left:4px;bottom:4px}.retro-window.blocked:after{content:'';position:absolute;inset:0;z-index:15;cursor:default}.vcl-label{white-space:pre;overflow:hidden;color:#fff;line-height:inherit;user-select:text}.vcl-label.band,.blue-panel{background:#004080}.retro-button{color:#fff;background:#000;border:1px solid #8080ff;border-radius:0;padding:0 3px;box-shadow:none;white-space:pre;line-height:normal;min-width:0;overflow:hidden;font:inherit;user-select:none}.retro-button:hover{background:#004080}.retro-button:active{background:#8080ff;padding-top:2px;padding-bottom:0}.retro-button.pressed{background:#8080ff}.retro-button.chosen{border-color:#8080ff;color:#fff}.retro-button img{vertical-align:middle;image-rendering:pixelated}.glyph-button{border-color:transparent;padding:0}.glyph-button:hover{border-color:#8080ff}.glyph-caption{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}.vcl-panel{background:#000}.vcl-panel.blue-panel{background:#004080}.vcl-page{background:#000}.vcl-check{display:block;padding:1px 0 0 16px;white-space:pre-wrap;overflow:hidden;cursor:default}.vcl-check span{display:block;white-space:pre-wrap}.vcl-check[data-font="courier"]{padding-left:15px}.vcl-check input{appearance:none;-webkit-appearance:none;flex-shrink:0;width:11px;height:11px;border:1px solid #808080;background:#000;margin:0;position:absolute;left:2px;top:3px;border-radius:0}.vcl-check input:checked:after{content:'';position:absolute;width:6px;height:3px;border-left:1px solid #fff;border-bottom:1px solid #fff;transform:rotate(-45deg);left:1px;top:2px}.vcl-check[data-font="courier"] input{left:1px}.vcl-check.radio input{border-radius:50%;width:10px;height:10px;top:4px}.vcl-check.radio input:checked:after{border:0;background:#8080ff;width:4px;height:4px;border-radius:50%;left:2px;top:2px;transform:none}.vcl-check input:focus-visible{outline:1px dotted #fff;outline-offset:2px}.vcl-edit{color:#fff;background:#000;border:1px solid #808080;border-radius:0;padding:0 3px;outline:0;line-height:normal;min-width:0}.vcl-edit:focus{border-color:#a4a4a4}.vcl-edit:disabled{color:#a0a0a0;opacity:1}.vcl-edit::selection,.vcl-memo::selection{background:#0a246a;color:#fff}.vcl-memo{color:#fff;background:#004080;border:0;border-radius:0;resize:none;padding:1px 2px;outline:0;line-height:15px;white-space:pre-wrap;overflow:auto}.vcl-listbox,.vcl-listview{background:#004080;color:#fff;overflow:auto;outline:0}.list-head{height:17px;display:flex;color:#000;background:#d4d0c8;font:11px/15px 'Sub7 Sans',sans-serif;position:sticky;top:0;z-index:1;width:100%;overflow:hidden}.list-head>span{flex-shrink:0;white-space:nowrap;overflow:hidden;padding-left:4px;border:1px solid;border-color:#fff #808080 #808080 #fff;height:17px}.list-body{min-width:100%}.list-row{display:flex;align-items:center;min-height:13px;line-height:13px;padding:0 2px;white-space:pre;overflow:hidden}.normal-editor .list-row{min-height:15px;line-height:15px}.list-row span{display:block;flex-shrink:0;overflow:hidden;white-space:nowrap}.list-row.selected{background:#316ac5;color:#fff;outline:none}.vcl-listbox .list-row{white-space:pre;display:block}.vcl-shape{background:#fff;border:1px solid #808080}.vcl-image{image-rendering:pixelated;object-fit:contain}.icon-list{background:white;display:flex;flex-wrap:nowrap;overflow-x:scroll;overflow-y:hidden;align-items:flex-start}.icon-choice{padding:0;border:1px solid transparent;flex:0 0 34px;height:34px;background:#fff}.icon-choice.selected{border:1px dotted #000;background:#b7c9e9}.popup-menu{position:fixed;background:#004080;border:1px solid #8080ff;padding:2px;z-index:100010;display:flex;flex-direction:column;min-width:190px;font:11px/18px 'Sub7 Sans',sans-serif;box-shadow:2px 2px #000}.popup-menu button{text-align:left;padding:2px 9px;min-height:21px;background:transparent;border-color:transparent}.popup-menu button:hover{background:#8080ff}.popup-menu hr{width:100%;border:0;border-top:1px solid #8080ff;margin:3px 0}.resize-grip{position:absolute;right:2px;bottom:2px;width:10px;height:10px;cursor:nwse-resize;z-index:20;background:repeating-linear-gradient(135deg,transparent 0 2px,#808080 2px 3px,transparent 3px 4px);clip-path:polygon(100% 0,100% 100%,0 100%)}
+
+
+
+
+
+
+
+
+
+/* DFM fonts keep their own line metrics; SubForm does not dim inactive titles. */
+.retro-window{font-kerning:none;font-variant-ligatures:none;-webkit-font-smoothing:antialiased;font-synthesis:none}.retro-window:focus,.window-titlebar:focus{outline:none}.vcl-check.radio[data-font="sans"]{padding-top:0}.vcl-edit:focus{background:#004080}.xp-dialog{-webkit-font-smoothing:auto}.xp-dialog .window-controls{height:25px}
+
+.retro-window [data-font="courier"],.window-titlebar{-webkit-text-stroke:.15px currentColor}.retro-window [data-font="sans"],.retro-window [data-font="arial"],.xp-dialog .window-titlebar{-webkit-text-stroke:0}
+
+/* Original uses fixed pixel glyphs. Enhanced retains the smooth outline faces. */
+@font-face{font-family:'Sub7 Pixel sans-11';src:url('/projects/subseven/2.2/assets/fonts/sans-11.woff') format('woff');font-weight:400;font-display:block}
+@font-face{font-family:'Sub7 Pixel courier-12';src:url('/projects/subseven/2.2/assets/fonts/courier-12.woff') format('woff');font-weight:400;font-display:block}
+@font-face{font-family:'Sub7 Pixel courier-12';src:url('/projects/subseven/2.2/assets/fonts/courier-12-italic.woff') format('woff');font-weight:400;font-style:italic;font-display:block}
+@font-face{font-family:'Sub7 Pixel courier-13';src:url('/projects/subseven/2.2/assets/fonts/courier-13.woff') format('woff');font-weight:400;font-display:block}
+@font-face{font-family:'Sub7 Pixel courier-19-bold';src:url('/projects/subseven/2.2/assets/fonts/courier-19-bold.woff') format('woff');font-weight:700;font-display:block}
+@font-face{font-family:'Sub7 Pixel arial-11';src:url('/projects/subseven/2.2/assets/fonts/arial-11.woff') format('woff');font-weight:400;font-display:block}
+@font-face{font-family:'Sub7 Pixel arial-12';src:url('/projects/subseven/2.2/assets/fonts/arial-12.woff') format('woff');font-weight:400;font-display:block}
+:root[data-render-mode="original"] :is(.sub7-window,.popup-menu,.sub7-hint){--font-sans-11:'Sub7 Pixel sans-11';--font-courier-12:'Sub7 Pixel courier-12';--font-courier-19-bold:'Sub7 Pixel courier-19-bold';--font-arial-11:'Sub7 Pixel arial-11';--font-arial-12:'Sub7 Pixel arial-12';--retro-letter-spacing:0px}
+[data-render-mode="original"] :is(.sub7-window,.sub7-window *,.popup-menu,.popup-menu *,.sub7-hint,.sub7-hint *){-webkit-font-smoothing:none;-webkit-text-stroke:0}
+[data-render-mode="original"] .sub7-window .window-titlebar{font-family:'Sub7 Pixel courier-13';font-size:13px;line-height:17px;letter-spacing:0}
+[data-render-mode="original"] .sub7-window .window-title{padding-left:7px}
+[data-render-mode="original"] .side-menu.chosen{font-synthesis:none}
+[data-render-mode="original"] .bitmap-caption{display:inline-block;white-space:pre;pointer-events:none}
+[data-render-mode="original"] .side-menu.chosen .bitmap-caption{text-decoration:line-through;text-decoration-thickness:1px}
+[data-render-mode="original"] .sub7-window .list-head,[data-render-mode="original"] .popup-menu{font-family:var(--font-sans-11)}
+/* FlatControls' original glyphs: grey 7 x 7 tick, 10 x 10 ring and
+   a 4 x 4 violet center with one pixel removed at each corner.
+   Every edge follows whole pixels, including the stepped round outlines. */
+[data-render-mode="original"] .vcl-check:not(.radio) input:checked:after{
+ left:1px;top:1px;width:7px;height:7px;border:0;transform:none;background:#808080;
+ clip-path:polygon(0 2px,1px 2px,1px 3px,2px 3px,2px 4px,3px 4px,3px 3px,4px 3px,4px 2px,5px 2px,5px 1px,6px 1px,6px 0,7px 0,7px 3px,6px 3px,6px 4px,5px 4px,5px 5px,4px 5px,4px 6px,3px 6px,3px 7px,2px 7px,2px 6px,1px 6px,1px 5px,0 5px);
+}
+[data-render-mode="original"] .vcl-check.radio input{
+ border:0;border-radius:0;background:#808080;
+ clip-path:polygon(4px 0,6px 0,6px 1px,8px 1px,8px 2px,9px 2px,9px 4px,10px 4px,10px 6px,9px 6px,9px 8px,8px 8px,8px 9px,6px 9px,6px 10px,4px 10px,4px 9px,2px 9px,2px 8px,1px 8px,1px 6px,0 6px,0 4px,1px 4px,1px 2px,2px 2px,2px 1px,4px 1px);
+}
+[data-render-mode="original"] .vcl-check.radio input:before{
+ content:'';position:absolute;inset:1px;background:#000;
+ clip-path:polygon(3px 0,5px 0,5px 1px,7px 1px,7px 3px,8px 3px,8px 5px,7px 5px,7px 7px,5px 7px,5px 8px,3px 8px,3px 7px,1px 7px,1px 5px,0 5px,0 3px,1px 3px,1px 1px,3px 1px);
+}
+[data-render-mode="original"] .vcl-check.radio input:checked:after{
+ left:3px;top:3px;width:4px;height:4px;border:0;border-radius:0;transform:none;background:#8080ff;
+ clip-path:polygon(1px 0,3px 0,3px 1px,4px 1px,4px 3px,3px 3px,3px 4px,1px 4px,1px 3px,0 3px,0 1px,1px 1px);
+}
+.sin-listen span{display:inline-block;white-space:pre;width:max-content}
+[data-render-mode="enhanced"] .sin-listen span{letter-spacing:-.3px}
+.sin-help-button,.sin-help-button:hover,.sin-help-button:active{border:0;background:transparent;box-shadow:none;padding:0}
+.sin-help-button img{position:absolute;left:2px;top:3px}
+.sin-help-button:active img{transform:translateY(1px)}
+[data-render-mode="original"] .sub7-window .system-button.close:before{left:4px;top:3px;width:1px;height:1px;transform:none;box-shadow:8px 0 currentColor,1px 1px currentColor,7px 1px currentColor,1px 2px currentColor,7px 2px currentColor,2px 3px currentColor,6px 3px currentColor,3px 4px currentColor,5px 4px currentColor,4px 5px currentColor,3px 6px currentColor,5px 6px currentColor,2px 7px currentColor,6px 7px currentColor,1px 8px currentColor,7px 8px currentColor,1px 9px currentColor,7px 9px currentColor,0 10px currentColor,8px 10px currentColor}
+[data-render-mode="original"] .sub7-window .system-button.close:after{display:none}
+
+
+/* Keep the shared return control above the XP notification area. */
+
+
+/* Native desktop interaction: selectable fields, never draggable page furniture. */
+
+
+
+.retro-window.blocked:after{touch-action:none;-webkit-user-select:none;user-select:none}
+.side-menu.chosen{font-style:italic;font-synthesis:style;text-decoration:line-through;text-decoration-thickness:1px}
+
+.side-menu,.side-menu:hover,.side-menu:active{background:#000;box-shadow:none}
+.modal-heading{text-align:center;text-decoration:none;border-bottom:1px solid #fff;white-space:nowrap}
+.vcl-spin-input{padding-right:25px;appearance:textfield;-moz-appearance:textfield}
+.vcl-spin-input::-webkit-inner-spin-button,.vcl-spin-input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.vcl-spin-arrows{display:flex;border:1px solid #808080;background:#004080}
+.vcl-spin-step{position:relative;width:50%;height:100%;padding:0;border:0;background:transparent}
+.vcl-spin-step+button{border-left:1px solid #808080}
+.vcl-spin-step:after{content:'';position:absolute;left:2px;top:4px;border-left:3px solid transparent;border-right:3px solid transparent}
+.vcl-spin-step.up:after{border-bottom:4px solid #000}.vcl-spin-step.down:after{border-top:4px solid #000}
+.vcl-spin-step:active{background:#8080ff}
+.vcl-listview .list-row.selected{background:#316ac5;outline:none}
+.vcl-listview .list-row span{text-overflow:ellipsis}
+.vcl-listbox:not(.icon-list) .list-row.selected{background:#316ac5;outline:none}
+[data-form="es"] .vcl-listbox .list-row.selected{background:#004080}
+.retro-window.active :is(.vcl-listbox,.vcl-listview):focus .list-row.selected{outline:1px dotted #ce953a;outline-offset:-1px}
+
+/* The advanced toolbar has blue groups and one-pixel black separators. */
+[data-form="es"] .vcl-panel,[data-form="es"] [data-control="Label2"]{background:#004080}
+[data-form="es"] [data-vcl-class="TToolbarButton97"],
+[data-form="es"] [data-vcl-class="TToolbarButton97"]:hover,
+[data-form="es"] [data-vcl-class="TToolbarButton97"]:active,
+[data-form="es"] [data-vcl-class="TToolbarButton97"].modal-trigger{border:0;background:transparent;box-shadow:none;outline:none;padding:0}
+[data-form="es"] [data-vcl-class="TToolbarButton97"] img{position:absolute;left:3px;top:3px}
+[data-form="es"] [data-vcl-class="TToolbarButton97"]:active img,
+[data-form="es"] [data-vcl-class="TToolbarButton97"].modal-trigger img,
+[data-form="es"] [data-vcl-class="TToolbarButton97"][aria-expanded="true"] img{transform:translate(1px,1px)}
+[data-form="es"] .toolbar-dropdown:after{content:'';position:absolute;left:20px;top:9px;border-left:2px solid transparent;border-right:2px solid transparent;border-top:3px solid #fff;pointer-events:none}
+
+/* Keep the message note readable without changing its original position. */
+[data-form="MsgManager"] [data-control="Label5"]{width:270px!important}
+
+/* XP desktop selection and browser interaction boundaries. */
+.workspace:focus{outline:none}
+
+.retro-window:not(.xp-dialog) .system-button:active:before,.retro-window:not(.xp-dialog) .system-button:active:after{translate:0 1px}
+[data-form="es"] .toolbar-dropdown img{left:2px}
+
+/* S.I.N uses the system popup; Edit Server uses its own black popup skin. */
+.popup-menu{transform-origin:top left;outline:none}
+.popup-menu button{font:inherit}
+.popup-menu button:hover{background:transparent}
+.popup-menu button.menu-active{background:#8080ff;outline:none}
+.popup-menu.menu-sub7{min-width:138px;background:#000;border:2px solid #808080;padding:0;box-shadow:1px 1px #000;font:11px/15px 'Sub7 Sans',sans-serif}
+.popup-menu.menu-sub7 button{min-height:17px;text-align:center;border:0;padding:1px 20px;color:#fff}
+.popup-menu.menu-sub7 button:active{padding-top:2px;padding-bottom:0}
+.popup-menu.menu-sub7 hr{border:0;border-top:2px solid #004080;width:calc(100% - 28px);margin:3px 14px}
+.popup-menu.menu-xp{min-width:84px;background:#fff;border:1px solid #808080;padding:2px;box-shadow:1px 1px 2px #0006;font:11px/15px 'XP Tahoma',sans-serif}
+.popup-menu.menu-xp button{min-height:17px;padding:1px 10px;text-align:center;border:0;color:#000}
+.popup-menu.menu-xp button.menu-active{background:#316ac5;color:#fff}
+.popup-menu.menu-xp button:active{padding-top:2px;padding-bottom:0}
+
+/* Column widths are live control state, independent of the saved simulation. */
+.list-column{position:relative;min-width:16px}
+.list-head .column-resizer{position:absolute;right:0;top:0;width:6px;height:100%;padding:0;border:0;cursor:col-resize;touch-action:none;z-index:2}
+.list-head .column-resizer:focus-visible{outline:1px dotted #000;outline-offset:-2px}
+.vcl-listview .list-row{padding:0}
+.vcl-listview .list-row>span{padding-left:4px}
+/* All edges resize supported windows; anchors keep their content aligned. */
+
+
+
+
+
+
+.retro-window[data-form="help"]>.resize-grip{background:none}

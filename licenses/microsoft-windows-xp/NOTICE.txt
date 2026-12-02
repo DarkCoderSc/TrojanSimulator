@@ -1,0 +1,29 @@
+WINDOWS XP PRESENTATION RESOURCES
+
+Publisher of the original Windows XP visual design: Microsoft Corporation.
+Windows XP-derived shell icons and presentation resources are kept under
+shared/web/windows-xp/. The reviewed high-resolution artwork in its hires/
+folder is retained unchanged from the supplied icon pack; source names and
+hashes are recorded in shared/web/windows-xp/hires/provenance.json.
+The original executable and Task Manager icons remain intentional exceptions.
+NetBus remote message captions explicitly use the supplied high-resolution
+Application Window artwork; this does not replace the classic executable icons.
+
+No general redistribution license was supplied for the graphical artwork.
+The project does not relicense these images or Microsoft trademarks.
+
+The message-box reproductions by WereWolf are grouped separately under
+shared/web/assets/werewolf/windows-xp-msgbox/. The original author notice,
+rights notice and provenance are retained in licenses/werewolf/windows-xp-msgbox/.
+
+Font licenses and sources have separate scope: see licenses/wine-fonts/ in
+the source distribution. This notice does not replace those font terms.
+
+The Windows XP session sounds in shared/web/assets/external/windows-xp/
+session-logoff.mp3 and session-logon.mp3 reproduce Microsoft Windows XP audio.
+They were downloaded unchanged from Myinstants user uploads on 2026-11-27:
+https://www.myinstants.com/en/instant/windows-xp-logon-sound-67928/
+https://www.myinstants.com/en/instant/windows-xp-logoff-80075/
+Exact download URLs, hashes and simulation assignments are recorded in that
+asset folder's session-audio-provenance.json. No redistribution license was
+provided by these uploads; this project does not relicense the audio.

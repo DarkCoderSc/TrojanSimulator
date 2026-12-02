@@ -1,0 +1,88 @@
+/* Luna Metallic / Homestead. All chrome is CSS; native color ramps are kept
+   separately from layout. No project skin is selected by these rules. */
+@import url('./luna-palette.css');
+
+:root[data-desktop-theme=silver]{
+ --xp-frame:#85869b;--xp-menu-border:#7d7e99;--xp-title-shadow:#fff8;
+ --xp-control-edge:#fff;--xp-control-light:#fff9;--xp-control-dark:#5b5d84aa;
+ --xp-task-text:#000;--xp-start-edge:#1d641d;--xp-tray-text:#000;
+ --xp-input-edge:#a5acb2;--xp-button-edge:#003c74;--xp-button-hot:#c1bfd8;
+ --xp-menu-text:#373738;--xp-frame-inactive:#b7b9c5;
+}
+:root[data-desktop-theme=olive]{
+ --xp-frame:#96a168;--xp-menu-border:#75844f;--xp-title-shadow:#41400a;
+ --xp-control-edge:#fff;--xp-control-light:#e7efd2aa;--xp-control-dark:#596937aa;
+ --xp-task-text:#41400a;--xp-start-edge:#36522b;--xp-tray-text:#5b613e;
+ --xp-input-edge:#a4b97f;--xp-button-edge:#376206;--xp-button-hot:#e1bd67;
+ --xp-menu-text:#545f38;--xp-frame-inactive:#c2c7a3;
+}
+:is([data-desktop-theme=silver],[data-desktop-theme=olive]) .workspace{
+ background-image:url('/shared/windows-xp/wallpapers/luna.jpg');
+}
+:is([data-desktop-theme=silver],[data-desktop-theme=olive]) .taskbar{
+ height:30px;border:0;background:var(--xp-taskbar);box-shadow:none;gap:7px;
+}
+:is([data-desktop-theme=silver],[data-desktop-theme=olive]) .start-button{
+ position:relative;display:flex;align-items:center;justify-content:center;gap:4px;
+ flex-basis:99px;width:99px;height:30px;margin:0;padding:0 7px 0 3px;
+ border:0;border-right:1px solid var(--xp-start-edge);border-radius:0 12px 14px 0 / 0 15px 15px 0;
+ background:var(--xp-start);box-shadow:inset -2px 0 2px #fff6,inset 1px 0 #13290e44;
+}
+:is([data-desktop-theme=silver],[data-desktop-theme=olive]) .start-button:hover{background:var(--xp-start-hover)}
+:is([data-desktop-theme=silver],[data-desktop-theme=olive]) .start-button:active,
+:is([data-desktop-theme=silver],[data-desktop-theme=olive]) .start-button[aria-expanded=true]{
+ background:var(--xp-start-pressed);box-shadow:inset 1px 2px 3px #163b1a66,inset -1px 0 #fff6;
+}
+:is([data-desktop-theme=silver],[data-desktop-theme=olive]) .start-button .start-word{
+ display:block;font:bold italic 23px/1 'Franklin Gothic Medium','XP Tahoma',Tahoma,sans-serif;
+ letter-spacing:-.6px;color:#fff;text-shadow:1px 2px 2px #454c10;margin-top:-2px;
+}
+:is([data-desktop-theme=silver],[data-desktop-theme=olive]) .start-button:active>*{translate:1px 1px}
+:is([data-desktop-theme=silver],[data-desktop-theme=olive]) .task{
+ height:25px;border:1px solid var(--xp-menu-border);border-radius:3px;background:var(--xp-task);
+ color:var(--xp-task-text);box-shadow:inset 1px 1px #fff9,inset -1px -1px #59606a44;
+}
+:is([data-desktop-theme=silver],[data-desktop-theme=olive]) .task:hover{background:var(--xp-task-hover)}
+:is([data-desktop-theme=silver],[data-desktop-theme=olive]) .task.active,
+:is([data-desktop-theme=silver],[data-desktop-theme=olive]) .task:active{
+ background:var(--xp-task-active);color:#fff;box-shadow:inset 1px 1px 2px #303b4b99;
+}
+:is([data-desktop-theme=silver],[data-desktop-theme=olive]) .task-clock{
+ border-left:1px solid var(--xp-menu-border);color:var(--xp-tray-text);
+ background:var(--xp-tray);box-shadow:inset 1px 0 #fff8;margin-top:2px;
+}
+:is([data-desktop-theme=silver],[data-desktop-theme=olive]) .xp-start-menu{color:var(--xp-menu-text)}
+:is([data-desktop-theme=silver],[data-desktop-theme=olive]) .start-user{
+ text-shadow:1px 2px 2px #4448;border-bottom:2px solid var(--xp-menu-border);
+ box-shadow:inset 0 1px #fff9;
+}
+:is([data-desktop-theme=silver],[data-desktop-theme=olive]) .start-avatar{
+ background:linear-gradient(#fff,var(--xp-menu-right));box-shadow:1px 1px 3px #5558;
+}
+:is([data-desktop-theme=silver],[data-desktop-theme=olive]) .start-places{border-color:var(--xp-frame)}
+:is([data-desktop-theme=silver],[data-desktop-theme=olive]) .start-places hr{
+ background:linear-gradient(90deg,transparent,var(--xp-shadow),transparent);
+}
+:is([data-desktop-theme=silver],[data-desktop-theme=olive]) .start-footer{
+ color:var(--xp-task-text);border-color:var(--xp-menu-border);
+}
+:is([data-desktop-theme=silver],[data-desktop-theme=olive]) .start-all-list{border-color:var(--xp-menu-border)}
+:is([data-desktop-theme=silver],[data-desktop-theme=olive]) .xp-start-menu[data-navigation="pointer"] button:hover,
+:is([data-desktop-theme=silver],[data-desktop-theme=olive]) .xp-start-menu[data-navigation="keyboard"] button:focus{
+ background:var(--xp-menu-selection);color:var(--xp-selection-text);
+}
+:is([data-desktop-theme=silver],[data-desktop-theme=olive]) :is(.xp-start-menu[data-navigation="pointer"] button:hover,.xp-start-menu[data-navigation="keyboard"] button:focus) small{color:inherit}
+:is([data-desktop-theme=silver],[data-desktop-theme=olive]) .xp-dialog .notepad-menubar{
+ background:var(--xp-menubar);border-color:var(--xp-shadow);
+}
+:is([data-desktop-theme=silver],[data-desktop-theme=olive]) .xp-dialog :is(input,select,.xp-files,.notepad-text){border-color:var(--xp-input-edge)}
+:is([data-desktop-theme=silver],[data-desktop-theme=olive]) .xp-dialog .xp-button{
+ background:linear-gradient(#fff,#faf9f7 55%,var(--xp-face));border-color:var(--xp-button-edge);
+ box-shadow:inset 1px 1px #fff,inset -1px -1px var(--xp-shadow);
+}
+:is([data-desktop-theme=silver],[data-desktop-theme=olive]) .xp-dialog .xp-button:hover{
+ background:linear-gradient(#fff,#f8f7f3);box-shadow:inset 0 0 0 2px var(--xp-button-hot);
+}
+:is([data-desktop-theme=silver],[data-desktop-theme=olive]) .xp-dialog .xp-button:active{
+ background:var(--xp-face);box-shadow:inset 1px 1px var(--xp-shadow),inset -1px -1px #fff;
+}

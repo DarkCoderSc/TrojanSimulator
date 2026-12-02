@@ -1,0 +1,13 @@
+/* Host project navigation follows the shared dark menu, outside desktop themes. */
+.desktop-header .project-switcher{display:flex;align-items:center;gap:7px;min-width:0;max-width:100%;height:30px;padding:3px 7px;border:1px solid transparent;border-radius:5px;background:transparent;color:#eee;font:500 12px/20px Arial,sans-serif;cursor:default}
+.desktop-header .project-switcher:hover,.desktop-header .project-switcher[aria-expanded=true]{background:#29292f;border-color:#414149}
+.desktop-header .project-switcher:focus-visible{outline:2px solid #8988de;outline-offset:-1px}
+.project-switcher-icon{display:block;width:20px;height:20px;flex:0 0 20px;object-fit:contain;image-rendering:auto}
+.project-switcher-label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.project-switcher-arrow{width:6px;height:6px;flex:0 0 6px;margin:0 2px 3px;border-right:1px solid #aaa9b8;border-bottom:1px solid #aaa9b8;transform:rotate(45deg)}
+.desktop-menu.project-switcher-menu{min-width:260px;max-width:calc(100vw - 8px)}
+.desktop-menu.project-switcher-menu>button{display:flex;align-items:center;gap:10px;min-height:38px}
+.project-switcher-menu>button>img{width:24px;height:24px;flex:0 0 24px;object-fit:contain;image-rendering:auto}
+.project-switcher-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.project-switcher-current{width:16px;flex:0 0 16px;color:#b9b8ff;text-align:center}
+.project-switcher-status{margin:5px 9px;color:#aaa9b8;font:12px/18px Arial,sans-serif}

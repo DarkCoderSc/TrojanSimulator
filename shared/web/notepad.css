@@ -1,0 +1,8 @@
+.xp-notepad .window-caption-icon{display:block;width:16px;height:16px;flex:0 0 16px;object-fit:contain;margin-left:3px;image-rendering:auto}
+.xp-notepad .window-titlebar{height:27px;line-height:25px}
+.xp-notepad .window-title{padding-left:4px}
+.xp-notepad .window-content{display:flex;flex-direction:column;padding-top:27px;background:#ece9d8}
+.notepad-menubar{height:20px;flex:0 0 20px;display:flex;align-items:center;gap:0;color:#000;background:#ece9d8;border-bottom:1px solid #aca899;padding:0 2px;font:11px 'XP Tahoma',Tahoma,sans-serif}
+.notepad-menubar span{padding:2px 6px}
+.xp-notepad .notepad-text{flex:1;min-height:0;width:100%;margin:0;background:#fff;color:#000;border:1px solid;border-color:#7f9db9 #fff #fff #7f9db9;border-radius:0;padding:2px;resize:none;outline:none;overflow:auto;white-space:pre;font:13px/15px 'Lucida Console','Courier New',monospace;letter-spacing:0;-webkit-text-stroke:0;tab-size:8}
+.xp-notepad .resize-grip{background:repeating-linear-gradient(135deg,transparent 0 2px,#8a867a 2px 3px,transparent 3px 4px)}

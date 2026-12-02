@@ -1,0 +1,33 @@
+/* Flat Delphi controls, in original DFM pixels; desktop scaling stays external. */
+.sub7-window select.vcl-flat-combo.vcl-edit {
+ appearance:none;-webkit-appearance:none;box-sizing:border-box;border:1px solid var(--flat-border,#808080);border-radius:0;
+ background-color:#000;color:#fff;padding:0 17px 0 2px;box-shadow:inset 1px 1px #000;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 17'%3E%3Cpath d='M1 1v15' fill='none' stroke='%23808080'/%3E%3Cpath d='M5 7h6l-3 4z' fill='%23808080'/%3E%3C/svg%3E");
+ background-size:15px calc(100% - 2px);background-position:right 0 center;background-repeat:no-repeat;outline:none;
+}
+.sub7-window select.vcl-flat-combo.vcl-edit:focus {background-color:var(--flat-focused,#000);border-color:var(--flat-border,#a4a4a4);}
+.sub7-window select.vcl-flat-combo.vcl-edit:disabled {color:#808080;-webkit-text-fill-color:#808080;background-color:#000;border-color:#606060;opacity:1;}
+.vcl-flat-combo-popup {
+ position:fixed;z-index:100010;box-sizing:border-box;transform-origin:top left;
+ background:#000;color:#fff;border:1px solid #808080;border-radius:0;box-shadow:none;
+ overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding:0;user-select:none;
+ scrollbar-width:thin;scrollbar-color:#808080 #000;
+}
+.vcl-flat-combo-option {box-sizing:border-box;min-height:var(--flat-item-height);height:var(--flat-item-height);line-height:var(--flat-item-height);padding:0 2px;white-space:nowrap;overflow:hidden;text-overflow:clip;cursor:default;}
+.vcl-flat-combo-option.active {background:#004080;color:#fff;}
+.vcl-flat-combo-option[aria-disabled="true"] {color:#808080;}
+:root[data-render-mode="original"] .vcl-flat-combo-popup {-webkit-font-smoothing:none;-webkit-text-stroke:0;}
+.sub7-window input.vcl-flat-spin.vcl-edit {appearance:textfield;-moz-appearance:textfield;padding-right:25px;border-radius:0;border-color:var(--flat-border,#808080);}
+.sub7-window input.vcl-flat-spin.vcl-edit:focus {background-color:var(--flat-focused,#004080);border-color:var(--flat-border,#a4a4a4);}
+.sub7-window input.vcl-flat-spin::-webkit-inner-spin-button,.sub7-window input.vcl-flat-spin::-webkit-outer-spin-button {-webkit-appearance:none;margin:0;}
+.sub7-window .vcl-flat-spin-buttons.vcl-spin-arrows {box-sizing:border-box;display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0;border:1px solid var(--flat-border,#808080);background:#004080;}
+.sub7-window .vcl-flat-spin-buttons[hidden] {display:none;}
+.sub7-window .vcl-flat-spin-buttons .vcl-spin-step {box-sizing:border-box;position:relative;width:100%;min-width:0;height:100%;padding:0;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none;outline:0;}
+.sub7-window .vcl-flat-spin-buttons .vcl-spin-step+button {border-left:1px solid var(--flat-border,#808080);}
+.sub7-window .vcl-flat-spin-buttons .vcl-spin-step::after {position:absolute;content:'';left:50%;top:50%;transform:translate(-50%,-50%);width:0;height:0;border-left:3px solid transparent;border-right:3px solid transparent;}
+.sub7-window .vcl-flat-spin-buttons .vcl-spin-step.up::after {border-top:0;border-bottom:4px solid #000;}
+.sub7-window .vcl-flat-spin-buttons .vcl-spin-step.down::after {border-top:4px solid #000;border-bottom:0;}
+.sub7-window .vcl-flat-spin-buttons .vcl-spin-step:hover:not(:disabled) {background:#0b5092;}
+.sub7-window .vcl-flat-spin-buttons .vcl-spin-step:active:not(:disabled) {background:#8080ff;}
+.sub7-window .vcl-flat-spin-buttons .vcl-spin-step:disabled {opacity:1;background:#153b60;}
+.sub7-window .vcl-flat-spin-buttons .vcl-spin-step:disabled::after {filter:opacity(.45);}

@@ -1,0 +1,6 @@
+.shared-input-layout{position:absolute;top:29px;left:0;right:0;height:102px;padding:12px;font:11px/15px 'XP Tahoma',Tahoma,sans-serif;color:#000}
+[data-desktop-theme=classic] .shared-input-layout{top:21px}
+.shared-input-layout>label{display:block;overflow:hidden;white-space:nowrap;height:18px}
+.shared-input-layout>input{display:block;width:100%;height:21px;min-width:0}
+.shared-input-actions{display:flex;justify-content:center;gap:7px;margin-top:14px}
+.shared-input-actions>.xp-button{width:75px;height:23px;padding:2px 8px;font:inherit}

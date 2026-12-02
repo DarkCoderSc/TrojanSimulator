@@ -1,0 +1,136 @@
+/* Original ModPlug body artwork is independent of the emulated project's skin. */
+.modplug-window{font:11px/13px 'XP Tahoma',Tahoma,sans-serif!important;font-synthesis:none;-webkit-font-smoothing:auto}
+.modplug-window .window-content{color:#000}
+/* Only the main player owns a frame; Playlist, About and Setup use the desktop theme. */
+:root[data-desktop-theme] .xp-dialog.modplug-main{border:2px solid;border-color:#eee #404040 #404040 #eee;border-radius:0;background:#787878;box-shadow:inset 1px 1px #aaa,inset -1px -1px #505050;color:#000}
+:root[data-desktop-theme] .xp-dialog.modplug-main:before,
+:root[data-desktop-theme] .xp-dialog.modplug-main.rolled-up:after,
+:root[data-desktop-theme] .xp-dialog.modplug-main>.window-content:after,
+:root[data-desktop-theme] .xp-dialog.modplug-main>.window-titlebar:before{display:none}
+:root[data-desktop-theme] .xp-dialog.modplug-main>.window-content{inset:0}
+:root[data-desktop-theme] .xp-dialog.modplug-main>.window-titlebar{inset:0 0 auto;height:16px;gap:2px;padding:0 1px;border:0;border-radius:0;background:#787878;color:#b8b8b8;box-shadow:inset 0 1px #a8a8a8;font:bold 11px/16px 'XP Tahoma',Tahoma,sans-serif;letter-spacing:0;text-shadow:none;-webkit-text-stroke:0}
+:root[data-desktop-theme] .xp-dialog.modplug-main .window-caption-icon{display:block;flex:0 0 12px;width:12px;height:12px;margin:0;object-fit:contain;image-rendering:pixelated}
+:root[data-desktop-theme] .xp-dialog.modplug-main .window-title{padding:0;margin:0 46px 0 0;white-space:nowrap}
+/* Caption sprites include the original two-level bevel and pixel glyphs. */
+:root[data-desktop-theme] .xp-dialog.modplug-main .window-controls{position:absolute;top:2px;right:1px;height:12px;gap:1px;margin:0}
+:root[data-desktop-theme] .xp-dialog.modplug-main .system-button{appearance:none;flex:0 0 13px;min-width:13px;min-height:12px;width:13px;height:12px;border:0;border-radius:0;margin:0;padding:0;background:#787878 url('./assets/graybuttons-display.png') var(--caption-x) -133px no-repeat;color:#b8b8b8;box-shadow:none;filter:none}
+:root[data-desktop-theme] .xp-dialog.modplug-main .system-button:hover{background-position:var(--caption-x) -133px;box-shadow:none}
+:root[data-desktop-theme] .xp-dialog.modplug-main .system-button:active{background-position:var(--caption-pressed-x) -133px;box-shadow:none}
+:root[data-desktop-theme] .xp-dialog.modplug-main .system-button:before,
+:root[data-desktop-theme] .xp-dialog.modplug-main .system-button:after{display:none}
+:root[data-desktop-theme] .xp-dialog.modplug-main .system-button.minimize{--caption-x:-416px;--caption-pressed-x:-430px}
+:root[data-desktop-theme] .xp-dialog.modplug-main .system-button.close{--caption-x:-444px;--caption-pressed-x:-458px}
+:root[data-desktop-theme] .xp-dialog.modplug-main .system-button.compact-toggle{--caption-x:-472px;--caption-pressed-x:-486px}
+:root[data-desktop-theme] .xp-dialog.modplug-main.rolled-up{height:22px!important}
+.modplug-mini-tools{display:none;position:absolute;right:46px;top:1px;height:14px;align-items:center;gap:2px}
+.modplug-main.compact-mode .modplug-mini-tools{display:flex}
+:root[data-desktop-theme] .xp-dialog.modplug-main.compact-mode .window-title{margin-right:146px}
+.modplug-mini-time{width:28px;box-sizing:border-box;border:1px solid;border-color:#3c3c3c #aaa #aaa #3c3c3c;background:#80b800;color:#000;font:bold 10px/11px 'Courier New',monospace;letter-spacing:-1px;text-align:center}
+.modplug-mini-button{appearance:none;box-sizing:border-box;width:13px;height:11px;padding:0;border:0;border-radius:0;background:#787878 url('./assets/graybuttons-display.png') var(--mini-x) var(--mini-y) no-repeat;box-shadow:none;font-size:0}
+.modplug-mini-button:active,.modplug-mini-button[aria-pressed=true]{background-position:var(--mini-lit-x) -147px}
+.modplug-mini-button[data-mini=stop]{--mini-x:-302px;--mini-y:-157px;--mini-lit-x:-416px}
+.modplug-mini-button[data-mini=play]{--mini-x:-491px;--mini-y:-147px;--mini-lit-x:-476px}
+.modplug-mini-button[data-mini=play][data-playing=true]{--mini-x:-317px;--mini-y:-157px;--mini-lit-x:-431px}
+.modplug-mini-button[data-mini=previous]{--mini-x:-332px;--mini-y:-157px;--mini-lit-x:-446px}
+.modplug-mini-button[data-mini=next]{--mini-x:-347px;--mini-y:-157px;--mini-lit-x:-461px}
+.modplug-body{position:absolute;top:18px;left:0;right:0;bottom:0;overflow:hidden;background:#787878;padding:0 2px 4px;box-sizing:border-box}
+.modplug-main.compact-mode .modplug-body,.modplug-main.spectrum-hidden .modplug-spectrum{display:none}
+.modplug-lcd{position:relative;height:44px;box-sizing:border-box;overflow:hidden;color:#000;background:#80b800;border:1px solid;border-color:#3c3c3c #eee #eee #3c3c3c;font:10px/11px 'Courier New',monospace;white-space:nowrap}
+.modplug-lcd-time{position:absolute;left:1px;top:1px;width:51px;height:32px}
+.modplug-lcd-time>span:first-child{display:block;height:10px;font-size:9px;line-height:10px;letter-spacing:0}
+.modplug-lcd-time .modplug-time{display:block;position:absolute;left:0;top:11px;font:20px/20px 'Courier New',monospace;letter-spacing:-2px}
+.modplug-clock{position:absolute;left:0;top:11px;width:50px;height:20px;image-rendering:pixelated}
+.modplug-lcd-time.bitmap-ready>.modplug-time{visibility:hidden}
+.modplug-clock[hidden]{display:none}
+.modplug-lcd-song-field{position:absolute;left:53px;right:3px;top:0;height:33px;min-width:0;box-sizing:border-box;margin:0;padding:0 2px 1px;border:1px solid #000}
+.modplug-lcd-legend{display:flex;align-items:center;gap:4px;width:100%;height:10px;padding:0;border:0;background:linear-gradient(#000,#000) left center/100% 1px no-repeat;font:9px/10px 'Courier New',monospace;letter-spacing:-.4px}
+.modplug-lcd-legend>span{flex:none;background:#80b800;padding:0 1px;overflow:hidden;white-space:nowrap}
+.modplug-lcd-legend>span:first-child{max-width:60%}
+.modplug-lcd-legend .modplug-order{margin-left:auto}
+.modplug-lcd-song{position:relative;display:flex;height:21px;overflow:hidden;align-items:center;font:20px/20px 'Courier New',monospace;letter-spacing:-1.5px;cursor:default;outline:0}
+.modplug-lcd:focus-visible{outline:1px dotted #203000;outline-offset:-1px}
+.modplug-lcd-song>canvas{position:absolute;inset:0;width:342px;max-width:100%;height:20px;image-rendering:pixelated}
+.modplug-lcd-song>canvas[hidden]{display:none}
+.modplug-lcd-song.bitmap-ready>.modplug-song-title{visibility:hidden}
+.modplug-song-title{flex:1;min-width:0;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:clip;font-size:18px;letter-spacing:-.6px}
+.modplug-lcd-bottom{position:absolute;bottom:0;left:0;right:0;height:10px;display:flex;justify-content:space-between;gap:5px;font-size:9px;line-height:10px;letter-spacing:-.4px;padding:0 1px;white-space:nowrap}
+.modplug-lcd-bottom>span{overflow:hidden}
+.modplug-lcd-bottom>span:first-child{flex:none}
+.modplug-controls{position:relative;width:405px;height:60px;margin-top:0}
+.modplug-controls>.modplug-button,.modplug-controls>.modplug-volume,.modplug-controls>.modplug-seek{position:absolute;box-sizing:border-box}
+.modplug-button{appearance:none;-webkit-appearance:none;box-sizing:border-box;border:1px solid;border-color:#eee #3c3c3c #3c3c3c #eee;border-radius:0;background:#787878;color:#eee;padding:1px 5px;min-height:19px;font:10px/13px 'XP Tahoma',Tahoma,sans-serif;box-shadow:inset 1px 1px #ccc,inset -1px -1px #5a5a5a;cursor:default;white-space:nowrap}
+.modplug-button:active:not(:disabled),.modplug-button[aria-pressed=true]{border-color:#3c3c3c #eee #eee #3c3c3c;box-shadow:inset 1px 1px #5a5a5a;padding-top:2px;padding-bottom:0}
+.modplug-button:focus-visible{outline:1px dotted #000;outline-offset:-4px}
+.modplug-button:disabled{color:#b8b8b8}
+.modplug-controls>.modplug-sprite{min-height:0;padding:0;border:0;box-shadow:none;color:transparent;font-size:0;text-indent:-9999px;overflow:hidden;background:#787878 url('./assets/graybuttons-display.png') var(--sprite-x) var(--sprite-y) no-repeat}
+.modplug-controls>.modplug-sprite:active:not(:disabled),.modplug-controls>.modplug-sprite[aria-pressed=true]{background-position:var(--sprite-x) var(--sprite-down-y);padding:0;border:0;box-shadow:none}
+.modplug-controls>:is(.mp-play,.mp-pause,.mp-stop)[aria-pressed=true]:not(:active){background-position:var(--sprite-x) -48px}
+.modplug-controls>.modplug-sprite:disabled{filter:grayscale(1);opacity:.58}
+:root[data-desktop-theme] .xp-dialog.modplug-main input.modplug-seek{appearance:none;-webkit-appearance:none;left:0;top:42px;width:200px;height:18px;box-sizing:border-box;background:transparent;border:0;padding:0 5px;margin:0;outline:0;cursor:default;box-shadow:none}
+.modplug-seek::-webkit-slider-runnable-track{height:4px;background:#404040;border:1px solid;border-color:#404040 #ccc #ccc #404040;box-shadow:inset 0 1px #333}
+.modplug-seek::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:8px;height:17px;margin-top:-7px;border:1px solid;border-color:#eee #404040 #404040 #eee;background:#808080;box-shadow:inset 1px 1px #aaa,inset -1px -1px #606060}
+.modplug-seek::-moz-range-track{height:3px;background:#404040;border:1px solid;border-color:#404040 #ccc #ccc #404040}
+.modplug-seek::-moz-range-thumb{width:7px;height:16px;border-radius:0;border:1px solid;border-color:#eee #404040 #404040 #eee;background:#808080;box-shadow:inset 1px 1px #aaa,inset -1px -1px #606060}
+:root[data-desktop-theme] .xp-dialog.modplug-main input.modplug-volume{appearance:none;-webkit-appearance:none;writing-mode:vertical-lr;direction:rtl;left:362px;top:2px;width:20px;height:56px;box-sizing:border-box;background:#505050;border:1px solid;border-color:#aaa #ccc #ccc #aaa;padding:2px 0;margin:0;outline:0;cursor:default;box-shadow:inset 1px 1px #303030,inset -1px -1px #808080}
+.modplug-volume::-webkit-slider-runnable-track{width:18px;height:100%;background:transparent;border:0}
+.modplug-volume::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;box-sizing:border-box;width:18px;height:7px;margin:0;border:1px solid;border-color:#eee #404040 #404040 #eee;background:#808080;box-shadow:inset 1px 1px #aaa,inset -1px -1px #606060}
+.modplug-volume::-moz-range-track{width:18px;height:100%;background:transparent;border:0}
+.modplug-volume::-moz-range-thumb{box-sizing:border-box;width:18px;height:7px;border-radius:0;border:1px solid;border-color:#eee #404040 #404040 #eee;background:#808080;box-shadow:inset 1px 1px #aaa,inset -1px -1px #606060}
+.modplug-window input:is(.modplug-volume,.modplug-seek):focus-visible{outline:1px dotted #333;outline-offset:-2px}
+/* Match the original 416px frame: LCD x4–411, meter x389–408,
+   spectrum x6–408. The meter and lower display share their right edge. */
+.modplug-meter{position:absolute;left:385px;top:2px;width:20px;height:56px;box-sizing:border-box;image-rendering:pixelated;border:1px solid;border-color:#3c3c3c #eee #eee #3c3c3c}
+.modplug-spectrum{position:absolute;left:4px;right:5px;top:108px;height:45px;background:#787878;border:0;overflow:hidden;outline:0}
+.modplug-spectrum canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
+.modplug-spectrum canvas[hidden]{display:none}
+.modplug-spectrum-menu{position:fixed;z-index:100010;min-width:125px;padding:2px;border:1px solid;border-color:#fff #404040 #404040 #fff;background:#d4d0c8;box-shadow:1px 1px #000;font:11px 'XP Tahoma',Tahoma,sans-serif;color:#000}
+.modplug-spectrum-menu>.modplug-button{display:block;width:100%;text-align:left;padding:3px 14px 3px 22px;background:transparent;color:#000;border:0;box-shadow:none;font:inherit;position:relative}
+.modplug-spectrum-menu>.modplug-button[aria-checked=true]:before{content:'•';position:absolute;left:7px}
+.modplug-spectrum-menu>.modplug-button:hover,.modplug-spectrum-menu>.modplug-button:focus{background:#0a246a;color:#fff;outline:0}
+.modplug-playlist-body{position:absolute;inset:29px 0 0;background:var(--chrome-face,#ece9d8);padding:7px;display:flex;flex-direction:column;gap:5px;font:11px/16px 'XP Tahoma',Tahoma,sans-serif;box-sizing:border-box}
+.modplug-playlist-search label{display:flex;align-items:center;gap:5px}
+.modplug-playlist-search input{flex:1;min-width:0;height:22px;padding:2px 4px;background:#fff;color:#000;font:11px 'XP Tahoma',Tahoma,sans-serif}
+.modplug-playlist-heading,.modplug-track{display:grid;grid-template-columns:minmax(0,1fr) 44px 66px;align-items:center}
+.modplug-playlist-heading{height:21px;flex-shrink:0;border:1px outset #ddd;background:var(--chrome-face,#ece9d8);padding:0 3px}
+.modplug-playlist-heading>span+span{border-left:1px solid #808080;padding-left:5px}
+.modplug-track-list{flex:1;min-height:0;overflow:auto;background:#fff;border:1px solid;border-color:#808080 #fff #fff #808080;outline:none;color:#000}
+.modplug-track{height:19px;min-height:19px;cursor:default;padding:0 3px;white-space:nowrap}
+.modplug-track>span{overflow:hidden;text-overflow:ellipsis}
+.modplug-track>span+span{padding-left:5px}
+.modplug-track[aria-selected=true]{color:#fff;background:#0a246a}
+.modplug-track-list:focus .modplug-track[aria-selected=true]{outline:1px dotted #fff;outline-offset:-1px}
+.modplug-playlist-footer{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.modplug-playlist-footer>span{flex:1;min-width:120px}
+.modplug-playlist-footer>.xp-button{min-width:30px;height:23px;font-size:11px}
+.modplug-about-body{position:absolute;inset:29px 0 0;padding:12px 8px;background:var(--chrome-face,#ece9d8);display:grid;grid-template-columns:76px minmax(0,1fr) 52px;grid-template-rows:auto auto 1fr;gap:5px 8px;box-sizing:border-box;font:11px/15px 'XP Tahoma',Tahoma,sans-serif}
+[data-desktop-theme=classic] :is(.modplug-playlist-body,.modplug-about-body){top:22px}
+.modplug-about-icon{grid-column:1;grid-row:1;justify-self:center;margin-top:5px;image-rendering:pixelated;object-fit:contain}
+.modplug-about-credits{grid-column:2;grid-row:1;white-space:pre-line}
+.modplug-about-body p{margin:0 0 8px}
+.modplug-about-body>.xp-button{grid-column:3;grid-row:1;height:23px;font-size:11px}
+.modplug-original-url{grid-column:1 / -1;grid-row:2;font-size:10px}
+.modplug-about-simulation{grid-column:1 / -1;grid-row:3;border-top:1px solid #a0a0a0;padding-top:7px;font-size:11px;line-height:14px}
+.modplug-about-simulation p{margin:0 0 5px}
+.modplug-about-simulation a{color:#0000c0;text-decoration:underline}
+.modplug-setup-body{position:absolute;inset:29px 0 0;padding:8px;background:var(--chrome-face,#ece9d8);box-sizing:border-box;font:11px/15px 'XP Tahoma',Tahoma,sans-serif}
+[data-desktop-theme=classic] .modplug-setup-body{top:22px}
+.modplug-setup-tabs{height:22px;display:flex;align-items:flex-end;padding-left:2px}
+.modplug-setup-tabs>[role=tab]{appearance:none;height:23px;min-width:59px;position:relative;z-index:1;margin:0 0 -1px;padding:2px 10px;border:1px solid var(--royale-tab-edge,#919b9c);border-top:3px solid #e9a146;border-bottom:0;border-radius:3px 3px 0 0;background:var(--chrome-face,#ece9d8);color:#000;box-shadow:none;font:inherit}
+.modplug-setup-tabs>[role=tab]:focus-visible{outline:1px dotted #000;outline-offset:-5px}
+.modplug-setup-panel{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border:1px solid var(--royale-panel-edge,#919b9c);box-shadow:inset 0 0 0 1px #fff;background:var(--chrome-face,#ece9d8)}
+[data-desktop-theme=classic] .modplug-setup-tabs>[role=tab]{margin-bottom:-2px;padding:3px 10px;border:2px solid;border-color:#fff #808080 transparent #fff;border-radius:2px 2px 0 0}
+[data-desktop-theme=classic] .modplug-setup-panel{border:2px solid;border-color:#fff #808080 #808080 #fff;box-shadow:inset -1px -1px #404040}
+.modplug-setup-panel>label{display:flex;align-items:center;gap:6px;min-height:15px}
+.modplug-setup-panel>label>input{margin:0}
+.modplug-setup-actions{display:flex;justify-content:flex-end;gap:6px;margin-top:8px}
+.modplug-setup-actions>.xp-button{min-width:70px;height:23px;font:11px 'XP Tahoma',Tahoma,sans-serif}
+/* Task Bar Controls are bare green transport glyphs, like the original tray. */
+.tray-icon.modplug-tray-control{width:18px;padding:0}
+.modplug-tray-glyph{display:flex;align-items:center;justify-content:center;gap:1px;width:16px;height:16px;color:#00ff00;filter:drop-shadow(1px 1px 0 #006000)}
+.modplug-tray-glyph>i{display:block;box-sizing:border-box;width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:6px solid currentColor}
+.modplug-tray-control[data-transport=play] .modplug-tray-glyph>i{border-left-width:8px}
+.modplug-tray-control[data-transport=play] .modplug-tray-glyph>i+i,.modplug-tray-control[data-transport=stop] .modplug-tray-glyph>i+i{display:none}
+.modplug-tray-control[data-transport=stop] .modplug-tray-glyph>i{width:10px;height:10px;border:0;background:currentColor}
+.modplug-tray-control[data-transport=play][data-playing=true] .modplug-tray-glyph{gap:3px}
+.modplug-tray-control[data-transport=play][data-playing=true] .modplug-tray-glyph>i{display:block;width:3px;height:11px;border:0;background:currentColor}
+.modplug-tray-control:disabled .modplug-tray-glyph{color:#808080;filter:none}

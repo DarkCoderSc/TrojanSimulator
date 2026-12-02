@@ -1,0 +1,29 @@
+/* Shared Bonus folder. Applications keep their own isolated renderers. */
+:root[data-desktop-theme] .xp-dialog.bonus-folder>.window-content{display:flex;flex-direction:column;padding-top:29px;font:11px/14px 'XP Tahoma',Tahoma,sans-serif}
+:root[data-desktop-theme=classic] .xp-dialog.bonus-folder>.window-content{padding-top:21px}
+:root[data-desktop-theme] .xp-dialog.bonus-folder.maximized>.window-content{padding-top:25px}
+:root[data-desktop-theme=classic] .xp-dialog.bonus-folder.maximized>.window-content{padding-top:18px}
+.bonus-address{display:flex;align-items:center;gap:9px;padding:5px 7px;background:var(--chrome-menu-face,#d4d0c8);border-bottom:1px solid #aaa}
+.bonus-address>div{display:flex;align-items:center;gap:5px;flex:1;padding:2px 4px;border:1px solid #7f9db9;background:#fff;color:#000}
+.bonus-address img{width:16px;height:16px}
+.bonus-items{flex:1;min-height:0;min-width:0;background:#fff;color:#000;padding:8px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));grid-auto-rows:58px;align-content:start;gap:5px}
+.bonus-item{display:flex;gap:8px;align-items:center;min-width:0;width:100%;height:100%;padding:4px;border:1px solid transparent;background:transparent;color:inherit;text-align:left;border-radius:0;font:11px/15px 'XP Tahoma',Tahoma,sans-serif}
+.bonus-item img{width:32px;height:32px;flex-shrink:0;image-rendering:auto}
+.bonus-item>span{min-width:0}
+.bonus-item strong,.bonus-item small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:inherit}
+.bonus-item small{color:#777}
+.bonus-status{flex:0 0 22px;padding:3px 5px;border-top:1px solid #aaa;background:var(--chrome-menu-face,#d4d0c8)}
+
+/* 282 x 258 reference dialog. No executable, RPC or operating-system action. */
+:root[data-desktop-theme] .xp-dialog.blaster-shutdown{z-index:100000!important}
+:root[data-desktop-theme] .xp-dialog.blaster-shutdown .window-caption-icon{display:none}
+:root[data-desktop-theme] .xp-dialog.blaster-shutdown .window-titlebar{font-weight:400}
+:root[data-desktop-theme] .xp-dialog.blaster-shutdown .system-button:disabled{opacity:.5;pointer-events:none}
+:root[data-desktop-theme] .xp-dialog.blaster-shutdown .window-content{font:11px/13px 'XP Tahoma',Tahoma,sans-serif}
+.blaster-intro{position:absolute;left:50px;top:47px;width:218px;margin:0;white-space:pre;font:inherit}
+.blaster-time{position:absolute;left:50px;top:125px;display:flex;gap:10px;white-space:nowrap;font:inherit}
+.blaster-countdown{font-variant-numeric:tabular-nums}
+.blaster-message{position:absolute;left:44px;top:147px;width:218px;height:94px;margin:0;padding:4px 8px;border:1px solid #aca899;box-shadow:inset 1px 1px #fff,1px 1px #fff;font:inherit}
+.blaster-message legend{padding:0 2px;font:inherit}
+.blaster-message div{white-space:pre;font:inherit}
+.blaster-error-symbol{position:absolute;left:10px;top:49px;width:32px;height:32px;image-rendering:auto}

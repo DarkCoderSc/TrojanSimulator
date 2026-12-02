@@ -1,0 +1,77 @@
+/* XP chrome reconstructed in CSS. Original program-specific skins stay intact. */
+@import url('./royal-black.css');
+@import url('./luna-variants.css');
+@import url('./classic.css');
+@import url('./window-chrome.css');
+@import url('./royale-controls.css');
+@import url('./start-logo.css');
+/* Opt-in shared checkbox: native browser controls must not leak into XP dialogs. */
+:root[data-desktop-theme] input.xp-checkbox[type=checkbox]{
+ --xp-check-edge:#1c5180;--xp-check-shade:#e5e7e8;--xp-check-tick:#229a35;--xp-check-hot:#ffc267;
+ appearance:none;-webkit-appearance:none;position:relative;box-sizing:border-box;display:inline-block;flex:0 0 13px;width:13px;height:13px;min-width:13px;min-height:13px;
+ padding:0;margin:0;border:1px solid var(--xp-check-edge);border-radius:0;background:linear-gradient(135deg,var(--xp-check-shade),#fff 65%);
+ box-shadow:inset 0 0 0 1px #fff,inset 1px 1px 1px #c5cbd0;vertical-align:middle;
+}
+:root[data-desktop-theme] input.xp-checkbox[type=checkbox]:checked:after{content:'';position:absolute;left:2px;top:1px;width:7px;height:8px;background:var(--xp-check-tick);clip-path:polygon(0 35%,30% 60%,100% 0,100% 38%,30% 100%,0 68%)}
+:root[data-desktop-theme] input.xp-checkbox[type=checkbox]:hover:not(:disabled){box-shadow:inset 0 0 0 1px var(--xp-check-hot)}
+:root[data-desktop-theme] input.xp-checkbox[type=checkbox]:active:not(:disabled){background:var(--xp-check-shade);box-shadow:inset 1px 1px #aeb9c2}
+:root[data-desktop-theme] input.xp-checkbox[type=checkbox]:focus-visible{outline:1px dotted #333;outline-offset:3px}
+:root[data-desktop-theme] input.xp-checkbox[type=checkbox]:disabled{opacity:.55}
+:root[data-desktop-theme=olive] input.xp-checkbox[type=checkbox]{--xp-check-edge:#7d8a5b;--xp-check-shade:#c4cdad;--xp-check-tick:#607c39;--xp-check-hot:#ebd8a6}
+:root[data-desktop-theme=silver] input.xp-checkbox[type=checkbox]{--xp-check-edge:#73778c;--xp-check-shade:#d2d4df;--xp-check-tick:#4a5e94;--xp-check-hot:#f5d19e}
+:root[data-desktop-theme=classic] input.xp-checkbox[type=checkbox],
+:root[data-desktop-theme] .retro-window.xp-dialog>.window-content[data-content-theme=classic] input.xp-checkbox[type=checkbox]{--xp-check-tick:#000;background:#fff;border:0;box-shadow:var(--classic-sunken)}
+:root[data-desktop-theme=classic] input.xp-checkbox[type=checkbox]:checked:after,
+:root[data-desktop-theme] .retro-window.xp-dialog>.window-content[data-content-theme=classic] input.xp-checkbox[type=checkbox]:checked:after{left:3px;top:2px}
+:root[data-desktop-theme=classic] input.xp-checkbox[type=checkbox]:hover:not(:disabled),
+:root[data-desktop-theme] .retro-window.xp-dialog>.window-content[data-content-theme=classic] input.xp-checkbox[type=checkbox]:hover:not(:disabled){background:#fff;box-shadow:var(--classic-sunken)}
+:root[data-desktop-theme=classic] input.xp-checkbox[type=checkbox]:active:not(:disabled),
+:root[data-desktop-theme] .retro-window.xp-dialog>.window-content[data-content-theme=classic] input.xp-checkbox[type=checkbox]:active:not(:disabled){background:#d4d0c8;box-shadow:var(--classic-sunken)}
+:root[data-desktop-theme] .retro-window.xp-dialog>.window-content[data-content-theme=classic] input.xp-checkbox[type=checkbox]:before{content:none}
+:root{--xp-caption:linear-gradient(#3590ff,#0054e3 20%,#0054e3 80%,#0038a5);--xp-frame:#0754e8;--xp-menu-top:linear-gradient(#1b64cc,#448ce7);--xp-menu-bottom:linear-gradient(#418aeb,#2066c4);--xp-menu-right:#d3e5fa;--xp-menu-border:#1b55ac}
+:root[data-desktop-theme=royale]{--xp-caption:linear-gradient(#a1bee8 0,#7397cf 8%,#3564ac 16%,#163c78 46%,#14396f 49%,#285899 86%,#2a599c 94%,#1b4074);--xp-frame:#496c9e;--xp-menu-top:linear-gradient(#9fbbe1 0,#7299d0 4%,#3a66a6 13%,#16447f 60%,#285994);--xp-menu-bottom:linear-gradient(#7597c4,#426ca3 12%,#27548e 80%,#193d6e);--xp-menu-right:#d7e4f5;--xp-menu-border:#5278ac}
+[data-desktop-theme=royale] .workspace{background-image:url('/shared/windows-xp/wallpapers/royale.jpg')}
+[data-desktop-theme=luna] .workspace{background-image:url('/shared/windows-xp/wallpapers/luna.jpg')}
+.start-button .start-word,.start-button .start-flag{display:none}
+[data-desktop-theme=royale] .taskbar{height:32px;border-top:1px solid #a7c5ed;background:linear-gradient(#8cabd5 0,#678cbd 6%,#3b67a3 16%,#24518e 43%,#1f4a84 48%,#285591 70%,#305f9b 90%,#1f467e);gap:7px;box-shadow:inset 0 1px #c3d8f188}
+[data-desktop-theme=royale] .start-button{position:relative;display:flex;align-items:center;gap:3px;justify-content:center;flex-basis:102px;width:102px;height:32px;border:1px solid #266035;border-left:0;border-radius:0 14px 14px 0;box-shadow:inset 0 1px #e3f5dd,inset -2px 0 3px #326b22,inset 0 -2px 2px #2a641d;background:linear-gradient(#c3e4ae 0,#b9e1a2 5%,#86c66e 13%,#6bb452 40%,#478d31 48%,#2f7e25 50%,#3a962e 80%,#438d28 94%,#2f6e1f)}
+[data-desktop-theme=royale] .start-word{display:block;font:bold italic 23px/1 'XP Tahoma',Tahoma,sans-serif;letter-spacing:-.5px;color:#fff;text-shadow:1px 2px 2px #31582b;padding-right:5px;margin-top:-2px}
+[data-desktop-theme=royale] .start-button:hover{background:linear-gradient(#dcf2c9 0,#d3efb9 5%,#a1d986 13%,#86c567 40%,#5da343 48%,#459137 50%,#4eaa3e 80%,#57a137 94%,#3d7e29)}
+[data-desktop-theme=royale] .start-button:active,[data-desktop-theme=royale] .start-button[aria-expanded=true]{background:linear-gradient(#3e752b,#619349 8%,#538b3e 42%,#316b24 49%,#2e7324 80%,#3c7c2d);box-shadow:inset 1px 2px 4px #214918,inset -1px -1px #a7d194}
+[data-desktop-theme=royale] .start-button:active>*{translate:1px 1px}
+[data-desktop-theme=royale] .task{height:25px;border-color:#234775;border-radius:3px;background:linear-gradient(#7696c0,#507bad 12%,#456fa6 45%,#37659c 50%,#507bae);box-shadow:inset 1px 1px #a2bbdc,inset -1px -1px #315789}
+[data-desktop-theme=royale] .task:hover{filter:brightness(1.12)}
+[data-desktop-theme=royale] .task.active{background:linear-gradient(#1d3c64,#204573 65%,#28517f);box-shadow:inset 1px 1px 3px #132f52;border-color:#153764}
+[data-desktop-theme=royale] .task-clock{border-left-color:#244d7e;box-shadow:inset 1px 0 #a1bcdf;background:linear-gradient(#a5c0e1,#7096c9 10%,#4a79b5 36%,#436fa9 49%,#5282bc 88%,#345c92)}
+.xp-start-menu{width:384px;border:1px solid var(--xp-menu-border);border-radius:7px 7px 0 0;background:var(--xp-menu-right);box-shadow:3px 3px 7px #0007;overflow:hidden;font:11px/1.3 'XP Tahoma',Tahoma,sans-serif;color:#10284a}
+.start-user{height:65px;padding:8px 10px;display:flex;align-items:center;gap:10px;color:#fff;text-shadow:1px 1px #224675;font-size:17px;background:var(--xp-menu-top);border-bottom:2px solid #f5a657;box-shadow:inset 0 1px #c9dbf9}
+.start-avatar{width:46px;height:46px;border:2px solid #e5ecf7;border-radius:4px;box-shadow:1px 1px 3px #23477b;background:linear-gradient(#fff,#c6ddf4);display:flex;align-items:center;justify-content:center}.start-avatar img{width:40px;height:40px}
+.start-account-picture{display:block;width:40px;height:40px;flex:0 0 40px;border-radius:1px;background-image:url('/shared/windows-xp/user-pictures/xp-accounts.png');background-size:600% 400%;background-repeat:no-repeat}
+.start-columns{display:grid;grid-template-columns:56% 44%;min-height:280px}.start-programs{background:#fff;padding:7px 5px 3px;display:flex;flex-direction:column}.start-places{padding:8px 4px;border-left:1px solid #a4bedf;background:var(--xp-menu-right)}
+.xp-start-menu button{display:flex;align-items:center;width:100%;gap:7px;padding:7px 5px;color:inherit;background:transparent;border:0;font:inherit;text-align:left;border-radius:0}
+.xp-start-menu button>img{width:32px;height:32px;object-fit:contain;flex-shrink:0}.xp-start-menu button strong{font-weight:700;display:block}.xp-start-menu button small{display:block;color:#858585;font-size:10px;margin-top:2px}.xp-start-menu[data-navigation="pointer"] button:hover,.xp-start-menu[data-navigation="keyboard"] button:focus{background:#316ac5;color:#fff;outline:0}.xp-start-menu[data-navigation="pointer"] button:hover small,.xp-start-menu[data-navigation="keyboard"] button:focus small{color:#fff}.xp-start-menu button:active>*{translate:1px 1px}
+.start-project-name{font-size:10px;color:#7c7c7c;padding:4px 6px 7px}.start-places button{padding:8px 4px}.start-places button>img{width:24px;height:24px}.start-places hr{border:0;height:1px;background:linear-gradient(90deg,transparent,#9db9dd,transparent);margin:8px}
+.start-all-programs{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:auto;border-top:1px solid #dadada;padding:10px 0 7px;font-weight:bold;color:#252525}.start-arrow{border-top:8px solid transparent;border-bottom:8px solid transparent;border-left:10px solid #388e29;filter:drop-shadow(1px 0 #133d0f)}
+.start-footer{height:43px;background:var(--xp-menu-bottom);border-top:1px solid #3e70ac;display:flex;justify-content:flex-end;padding:4px 8px;color:#fff}.start-footer button{width:auto;font-size:11px}.start-exit-icon{border:1px solid #fff;border-radius:4px;background:linear-gradient(#f6c978,#d38216);font:bold 21px/22px Arial;color:white;width:24px;height:24px;text-align:center;text-shadow:1px 1px #9e5c0a}
+@media(max-width:430px){.xp-start-menu{width:calc(100vw - 8px)}}
+
+.xp-start-menu{overflow:visible}.start-user{border-radius:6px 6px 0 0}.start-programs{position:relative}
+.xp-start-menu .start-all-programs{justify-content:center;gap:14px;margin-top:auto;border-top:1px solid #dadada;padding:10px 0 7px;font-weight:bold;color:#252525}
+.start-all-list{position:absolute;left:75%;bottom:5px;width:195px;padding:3px;background:#fff;border:1px solid #28528e;box-shadow:2px 2px 4px #0006;z-index:2;color:#111}.start-all-list button>img{width:20px;height:20px}
+@media(max-height:450px){.xp-start-menu{overflow:auto}.start-columns{min-height:190px}.start-user{height:50px}.xp-start-menu button{padding:4px}}
+.xp-dialog .xp-button{background:linear-gradient(#fff,#f4f3ee 80%,#e1dfd2);border-color:#003c74;box-shadow:inset 1px 1px #fff,inset -1px -1px #d5d1c2}
+.xp-dialog .xp-button:hover{box-shadow:inset 0 0 0 2px #f4bd62;background:linear-gradient(#fff,#f5f3eb)}
+.xp-dialog .xp-button:active{background:#e3e1d5;box-shadow:inset 1px 1px #aaa89b,inset -1px -1px #fff;padding-top:2px}
+.xp-dialog .xp-button:focus-visible{outline:1px dotted #111;outline-offset:-4px}
+/* Start's program folders share one recursive menu, including future bonuses. */
+.start-programs>.start-menu-folder{margin-top:auto}
+.start-menu-folder{position:relative}
+.xp-start-menu .start-all-list{position:fixed;left:auto;top:auto;bottom:auto;max-height:calc(100vh - 8px);overflow-y:auto;overflow-x:visible;min-width:195px;width:max-content;max-width:260px;padding:3px;border-color:var(--xp-menu-border,#28528e)}
+.xp-start-menu .start-all-list button{padding:5px 7px;min-height:28px;gap:8px;white-space:nowrap}
+.xp-start-menu .start-all-list button>img{width:20px;height:20px}
+.xp-start-menu .start-all-list strong{font-weight:400}
+.start-submenu-arrow{margin-left:auto;border-top:4px solid transparent;border-bottom:4px solid transparent;border-left:4px solid currentColor}
+.xp-start-menu .start-all-list [aria-expanded=true]{background:#316ac5;color:#fff}
+[data-desktop-theme=classic] .xp-start-menu .start-all-programs{display:flex;font-weight:400}
+[data-desktop-theme=classic] .start-all-list{background:#d4d0c8;border:0;box-shadow:var(--classic-raised)}
+[data-desktop-theme=classic] .xp-start-menu .start-all-list [aria-expanded=true]{background:#0a246a}

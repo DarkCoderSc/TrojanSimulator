@@ -1,0 +1,54 @@
+/* The supplied ICQ skin owns its chrome, regardless of XP theme or Sub7 mode. */
+:root[data-desktop-theme] .retro-window.icq-signin{box-sizing:border-box;background:#e0f3de;color:#000;border:2px solid #c1ddd2;border-radius:2px;box-shadow:0 0 0 1px #2799b0,inset 1px 1px #fafff2,inset -1px -1px #6eafa7;font:11px/14px Arial,sans-serif;letter-spacing:0;text-shadow:none;font-synthesis:none;-webkit-text-stroke:0;-webkit-font-smoothing:auto}
+:root[data-desktop-theme] .icq-signin:before,
+:root[data-desktop-theme] .icq-signin>.window-titlebar:before,
+:root[data-desktop-theme] .icq-signin>.window-content:after{display:none}
+:root[data-desktop-theme] .icq-signin>.window-content{inset:4px;border:1px solid #609d9b;border-radius:0;background:linear-gradient(180deg,#e8f9d7 0,#b8e176 13px,#91d23d 25px,#d5f1af 37px,#edfff3 52px,#edfff3 calc(100% - 10px),#d6efdf 100%);box-shadow:inset 1px 1px #fff,inset -1px 0 #fff;clip-path:polygon(0 0,100% 0,100% 100%,11px 100%,0 calc(100% - 11px));overflow:hidden;font:11px/14px Arial,sans-serif;color:#000}
+:root[data-desktop-theme] .icq-signin:after{content:'';position:absolute;bottom:4px;left:4px;width:12px;height:12px;pointer-events:none;background:linear-gradient(45deg,transparent 46%,#59958f 48%,#86b9ad 53%,transparent 55%)}
+:root[data-desktop-theme] .icq-signin>.window-titlebar{inset:6px 6px auto;height:29px;min-height:0;padding:0 5px;gap:1px;overflow:hidden;box-sizing:border-box;border:0;border-radius:0;background:radial-gradient(ellipse 58px 30px at 26px -8px,#ffffff80 0 70%,transparent 72%),radial-gradient(ellipse 58px 22px at 28px 36px,#e9ffd299 0 72%,transparent 75%);box-shadow:none;font:bold 20px/22px Arial,sans-serif;letter-spacing:-1px;text-shadow:none;color:#151914;-webkit-text-stroke:0}
+:root[data-desktop-theme] .icq-signin .window-caption-icon{display:block;width:21px;height:21px;flex:0 0 21px;object-fit:contain;image-rendering:auto;margin:0;align-self:center}
+:root[data-desktop-theme] .icq-signin .window-title{padding:0;margin:0;align-self:center;font:inherit;letter-spacing:inherit;flex:1}
+:root[data-desktop-theme] .icq-signin .window-controls{position:absolute;right:1px;top:3px;height:13px;gap:3px;margin:0;display:flex;align-items:start}
+:root[data-desktop-theme] .icq-signin .system-button{appearance:none;box-sizing:border-box;position:relative;min-width:13px;min-height:13px;width:13px;height:13px;flex:0 0 13px;margin:0;padding:0;border:1px solid #779a54;border-radius:3px;background:linear-gradient(#eef5cf,#c7df9a 40%,#abd16b 55%,#cce897);box-shadow:inset 0 0 0 1px #e6f4c7,0 1px 1px #71935a55;color:#557534;filter:none}
+:root[data-desktop-theme] .icq-signin .system-button:hover{background:linear-gradient(#fffce7,#e7f4c6 40%,#c7e499 55%,#e6f8b9);box-shadow:inset 0 0 0 1px #fffce4}
+:root[data-desktop-theme] .icq-signin .system-button:active{background:linear-gradient(#a2c369,#dfedbb);box-shadow:inset 1px 1px #82a450}
+:root[data-desktop-theme] .icq-signin .system-button.close{margin:0}
+:root[data-desktop-theme] .icq-signin .system-button.close:before,
+:root[data-desktop-theme] .icq-signin .system-button.close:after{content:'';display:block;position:absolute;left:2px;top:5px;width:7px;height:1px;background:#567339;transform:rotate(45deg);clip-path:none;translate:none}
+:root[data-desktop-theme] .icq-signin .system-button.close:after{transform:rotate(-45deg)}
+:root[data-desktop-theme] .icq-signin .system-button.minimize:before{content:'';position:absolute;left:3px;top:7px;bottom:auto;width:5px;height:1px;background:#567339;transform:none}
+:root[data-desktop-theme] .icq-signin .system-button.minimize:after{display:none}
+:root[data-desktop-theme] .icq-signin.rolled-up{height:39px!important}
+.icq-tabs{position:absolute;top:27px;left:8px;right:20px;height:25px;border-bottom:1px dotted #c5d9c8;display:flex;align-items:center;color:#24787e;font:10px/15px Arial,sans-serif;gap:0}
+.icq-tab-main{width:58px;padding-left:0}
+.icq-tab-contacts{padding-left:4px;border-left:1px solid #bfd8be;height:12px;line-height:12px}
+.icq-avatar-frame{position:absolute;top:99px;left:52px;width:78px;height:56px;box-sizing:border-box;border:2px solid #b2bab4;border-radius:6px;background:linear-gradient(#fff,#eff3f0);box-shadow:inset 0 1px #fff,0 1px #fafffa;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.icq-avatar-frame img{display:block;width:68px;height:48px;object-fit:contain;image-rendering:auto}
+.icq-signin-form{position:absolute;left:33px;top:198px;width:116px;height:258px;margin:0;padding:0;border:0;font:11px/14px Arial,sans-serif;color:#000}
+.icq-signin-form>label{position:absolute;left:0;display:block;margin:0;padding:0;color:#1687a2;font:bold 13px/15px Arial,sans-serif}
+.icq-account-label{top:0;width:116px}
+.icq-password-label{top:76px;width:114px}
+.icq-account-field{position:relative;display:block;width:114px;height:18px;margin:2px 0 0 1px}
+:root[data-desktop-theme] .icq-signin input.icq-account-input,
+:root[data-desktop-theme] .icq-signin input.icq-password-input{appearance:none;box-sizing:border-box;display:block;min-width:0;width:114px;height:18px;padding:1px 3px;margin:2px 0 0;border:1px solid #a5c5c5;border-radius:2px;background:linear-gradient(#f3fcfc,#fff);box-shadow:inset 0 1px 2px #bfdbd333;color:#204c50;font:11px/14px Arial,sans-serif;outline:none;letter-spacing:0;text-shadow:none;-webkit-text-stroke:0}
+:root[data-desktop-theme] .icq-signin input.icq-account-input{padding-right:19px;margin:0}
+.icq-account-arrow{position:absolute;top:0;right:0;width:19px;height:18px;box-sizing:border-box;border:1px solid #83aea0;border-radius:4px;background:linear-gradient(#f3fae6,#d2ebbd 45%,#b0d589 55%,#d4edb7);box-shadow:inset 0 0 0 1px #f5ffe9}
+.icq-account-arrow:after{content:'';position:absolute;left:6px;top:7px;border:3px solid transparent;border-top-color:#437f9f;border-bottom:0}
+:root[data-desktop-theme] .icq-signin .icq-unavailable{appearance:none;position:absolute;left:0;box-sizing:border-box;border:0;border-radius:0;margin:0;padding:0;min-height:0;height:15px;white-space:nowrap;text-align:left;background:none;box-shadow:none;text-shadow:none;color:#a3b5ae;opacity:1;cursor:default;font:11px/15px Arial,sans-serif;text-decoration:underline;-webkit-text-stroke:0}
+:root[data-desktop-theme] .icq-signin .icq-new-account{top:35px;font-weight:bold;font-size:12px}
+:root[data-desktop-theme] .icq-signin .icq-forgot-password{top:108px}
+.icq-options{position:absolute;left:2px;top:136px;right:-10px;display:flex;flex-direction:column;gap:3px}
+.icq-option{display:flex;align-items:center;gap:3px;min-height:14px;margin:0;padding:0;color:#000;white-space:nowrap;font:11px/14px Arial,sans-serif}
+:root[data-desktop-theme] .icq-signin .icq-option input{appearance:none;position:relative;flex:none;box-sizing:border-box;width:13px;height:13px;border:1px solid #a2c6be;border-radius:2px;margin:0;padding:0;background:linear-gradient(#fff,#f4ffff);box-shadow:inset 0 1px 1px #dbefeb;cursor:default}
+:root[data-desktop-theme] .icq-signin .icq-option input:checked:after{content:'';position:absolute;left:2px;top:1px;width:7px;height:4px;border-left:1px solid #287e94;border-bottom:1px solid #287e94;transform:rotate(-45deg)}
+.icq-option.icq-option-disabled{color:#b1c3bb}
+:root[data-desktop-theme] .icq-signin .icq-option input:disabled{border-color:#cce1d8;background:#e9f8ef;box-shadow:none}
+.icq-signin-rule{position:absolute;left:0;right:3px;top:218px;border-top:1px dotted #cadfd4}
+:root[data-desktop-theme] .icq-signin .icq-signin-button{appearance:none;position:absolute;left:3px;top:234px;display:flex;align-items:center;box-sizing:border-box;width:110px;height:22px;min-height:0;border:1px solid #7eaa92;border-radius:4px;margin:0;padding:0;background:linear-gradient(#f7ffee 0,#dcefc4 35%,#b1d793 55%,#d8e9bd 100%);box-shadow:inset 0 0 0 1px #f6ffed;color:#23627b;text-shadow:0 1px #e8f7d5;font:bold 13px/18px Arial,sans-serif;-webkit-text-stroke:0;cursor:default;overflow:hidden}
+:root[data-desktop-theme] .icq-signin .icq-signin-button:hover{background:linear-gradient(#fffef1,#e7f9d6 35%,#c1e6a4 55%,#e4f3c9);box-shadow:inset 0 0 0 1px #fff}
+:root[data-desktop-theme] .icq-signin .icq-signin-button:active{background:linear-gradient(#b8d294,#e7f3ce);box-shadow:inset 1px 1px #84a776}
+.icq-status-badge{display:flex;position:relative;align-items:center;justify-content:start;box-sizing:border-box;width:32px;height:18px;padding-left:2px;border-right:1px solid #8daf97;box-shadow:1px 0 #e9f5da;flex:none}
+.icq-status-badge img{width:18px;height:18px;object-fit:contain;image-rendering:auto}
+.icq-status-arrow{position:absolute;right:2px;top:8px;border:3px solid transparent;border-bottom:0;border-top-color:#5c7c77}
+.icq-signin-label{flex:1;text-align:center;line-height:18px;padding-right:1px}
+:root[data-desktop-theme] .icq-signin :is(button,input):focus-visible{outline:1px dotted #376f71;outline-offset:1px}

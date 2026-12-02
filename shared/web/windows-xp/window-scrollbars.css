@@ -1,0 +1,62 @@
+/* Every simulated window shares native scrollbar chrome, including applications
+   with their own caption skin. Native keyboard/wheel/drag behavior is preserved.
+   Theme values live on the root: WebKit does not reliably match ancestor
+   theme/state selectors
+   while resolving the horizontal and vertical scrollbar pseudo-elements. */
+:root{
+ --xp-scroll-grip-v:repeating-linear-gradient(#fff9 0 1px,#0003 1px 2px,transparent 2px 3px);
+ --xp-scroll-grip-h:repeating-linear-gradient(90deg,#fff9 0 1px,#0003 1px 2px,transparent 2px 3px);
+ --xp-scroll-track-v:linear-gradient(90deg,#e8e7e0,#f7f7f3);
+ --xp-scroll-track-h:linear-gradient(#e8e7e0,#f7f7f3);
+ --xp-scroll-track-size:100% 100%;--xp-scroll-radius:3px;--xp-scroll-border:1px solid #fff;
+ --xp-scroll-shadow:inset 0 0 0 1px var(--chrome-scroll-edge);
+ --xp-scroll-shadow-pressed:var(--xp-scroll-shadow);
+ --xp-arrow-a:linear-gradient(135deg,transparent 35%,var(--chrome-scroll-glyph) 36% 65%,transparent 66%);
+ --xp-arrow-b:linear-gradient(45deg,transparent 35%,var(--chrome-scroll-glyph) 36% 65%,transparent 66%);
+}
+:root[data-desktop-theme=classic]{
+ --xp-scroll-grip-v:linear-gradient(transparent,transparent);--xp-scroll-grip-h:linear-gradient(transparent,transparent);
+ --xp-scroll-track-v:repeating-conic-gradient(#fff 0 25%,#dfdfdf 0 50%);--xp-scroll-track-h:var(--xp-scroll-track-v);
+ --chrome-scroll-normal:linear-gradient(#d4d0c8,#d4d0c8);--chrome-scroll-hot:var(--chrome-scroll-normal);--chrome-scroll-pressed:var(--chrome-scroll-normal);
+ --chrome-scroll-horizontal-normal:var(--chrome-scroll-normal);--chrome-scroll-horizontal-hot:var(--chrome-scroll-normal);--chrome-scroll-horizontal-pressed:var(--chrome-scroll-normal);
+ --chrome-scroll-button-normal:var(--chrome-scroll-normal);--chrome-scroll-button-hot:var(--chrome-scroll-normal);--chrome-scroll-button-pressed:var(--chrome-scroll-normal);
+ --xp-scroll-track-size:2px 2px;--chrome-scroll-glyph:#000;--xp-scroll-radius:0;--xp-scroll-border:0;
+ --xp-scroll-shadow:var(--classic-raised);--xp-scroll-shadow-pressed:var(--classic-sunken);
+}
+.retro-window.retro-window ::-webkit-scrollbar,.xp-scrollable.xp-scrollable::-webkit-scrollbar{width:17px;height:17px;background:var(--chrome-menu-face)}
+.retro-window.retro-window ::-webkit-scrollbar-track,.xp-scrollable.xp-scrollable::-webkit-scrollbar-track{background:var(--xp-scroll-track-v) 0 0/var(--xp-scroll-track-size)}
+.retro-window.retro-window ::-webkit-scrollbar-track:horizontal,.xp-scrollable.xp-scrollable::-webkit-scrollbar-track:horizontal{background-image:var(--xp-scroll-track-h)}
+.retro-window.retro-window ::-webkit-scrollbar-thumb,.xp-scrollable.xp-scrollable::-webkit-scrollbar-thumb{
+ border:var(--xp-scroll-border);border-radius:var(--xp-scroll-radius);box-shadow:var(--xp-scroll-shadow);min-width:20px;min-height:20px;
+ background:var(--xp-scroll-grip-v) center/7px 10px no-repeat,var(--chrome-scroll-normal);
+}
+.retro-window.retro-window ::-webkit-scrollbar-thumb:hover,.xp-scrollable.xp-scrollable::-webkit-scrollbar-thumb:hover{background-image:var(--xp-scroll-grip-v),var(--chrome-scroll-hot)}
+.retro-window.retro-window ::-webkit-scrollbar-thumb:active,.xp-scrollable.xp-scrollable::-webkit-scrollbar-thumb:active{background-image:var(--xp-scroll-grip-v),var(--chrome-scroll-pressed)}
+.retro-window.retro-window ::-webkit-scrollbar-thumb:horizontal,.xp-scrollable.xp-scrollable::-webkit-scrollbar-thumb:horizontal{background:var(--xp-scroll-grip-h) center/10px 7px no-repeat,var(--chrome-scroll-horizontal-normal)}
+.retro-window.retro-window ::-webkit-scrollbar-thumb:horizontal:hover,.xp-scrollable.xp-scrollable::-webkit-scrollbar-thumb:horizontal:hover{background-image:var(--xp-scroll-grip-h),var(--chrome-scroll-horizontal-hot)}
+.retro-window.retro-window ::-webkit-scrollbar-thumb:horizontal:active,.xp-scrollable.xp-scrollable::-webkit-scrollbar-thumb:horizontal:active{background-image:var(--xp-scroll-grip-h),var(--chrome-scroll-horizontal-pressed)}
+.retro-window.retro-window ::-webkit-scrollbar-button,.xp-scrollable.xp-scrollable::-webkit-scrollbar-button{
+ display:none;width:17px;height:17px;border:var(--xp-scroll-border);border-radius:var(--xp-scroll-radius);box-shadow:var(--xp-scroll-shadow);
+ background:var(--xp-arrow-a),var(--xp-arrow-b),var(--chrome-scroll-button-normal);
+ background-repeat:no-repeat;background-size:5px 5px,5px 5px,100% 100%;background-position:4px 5px,8px 5px,center;
+}
+.retro-window.retro-window ::-webkit-scrollbar-button:decrement:start,.xp-scrollable.xp-scrollable::-webkit-scrollbar-button:decrement:start,
+.retro-window.retro-window ::-webkit-scrollbar-button:increment:end,.xp-scrollable.xp-scrollable::-webkit-scrollbar-button:increment:end{display:block}
+.retro-window.retro-window ::-webkit-scrollbar-button:increment,.xp-scrollable.xp-scrollable::-webkit-scrollbar-button:increment{background-image:var(--xp-arrow-b),var(--xp-arrow-a),var(--chrome-scroll-button-normal)}
+.retro-window.retro-window ::-webkit-scrollbar-button:decrement:hover,.xp-scrollable.xp-scrollable::-webkit-scrollbar-button:decrement:hover{background-image:var(--xp-arrow-a),var(--xp-arrow-b),var(--chrome-scroll-button-hot)}
+.retro-window.retro-window ::-webkit-scrollbar-button:increment:hover,.xp-scrollable.xp-scrollable::-webkit-scrollbar-button:increment:hover{background-image:var(--xp-arrow-b),var(--xp-arrow-a),var(--chrome-scroll-button-hot)}
+.retro-window.retro-window ::-webkit-scrollbar-button:decrement:active,.xp-scrollable.xp-scrollable::-webkit-scrollbar-button:decrement:active{background-image:var(--xp-arrow-a),var(--xp-arrow-b),var(--chrome-scroll-button-pressed);box-shadow:var(--xp-scroll-shadow-pressed)}
+.retro-window.retro-window ::-webkit-scrollbar-button:increment:active,.xp-scrollable.xp-scrollable::-webkit-scrollbar-button:increment:active{background-image:var(--xp-arrow-b),var(--xp-arrow-a),var(--chrome-scroll-button-pressed);box-shadow:var(--xp-scroll-shadow-pressed)}
+.retro-window.retro-window ::-webkit-scrollbar-button:horizontal,.xp-scrollable.xp-scrollable::-webkit-scrollbar-button:horizontal{background-position:5px 4px,5px 8px,center}
+.retro-window.retro-window ::-webkit-scrollbar-corner,.xp-scrollable.xp-scrollable::-webkit-scrollbar-corner{background:var(--chrome-menu-face)}
+
+/* Engines with standard scrollbar colors expose the thumb and track only.
+   Use solid theme colors to keep the thumb visible without its painted edge. */
+@supports (scrollbar-color: red white) and (not selector(::-webkit-scrollbar)) {
+ :root[data-desktop-theme=luna]{--xp-scroll-thumb:#8aa3d6}
+ :root[data-desktop-theme=silver]{--xp-scroll-thumb:#9495a2}
+ :root[data-desktop-theme=olive]{--xp-scroll-thumb:#8a9c6f}
+ .retro-window,.xp-scrollable{scrollbar-color:var(--xp-scroll-thumb,#8599b1) #f7f7f3}
+ :root[data-desktop-theme=classic] :is(.retro-window,.xp-scrollable),.retro-window .command-screen{scrollbar-color:#808080 #d4d0c8}
+}
+

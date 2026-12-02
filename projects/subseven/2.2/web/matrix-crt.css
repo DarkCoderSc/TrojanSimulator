@@ -1,0 +1,82 @@
+/* These effects are deliberately independent of the text and action controls.
+   The only animation is a faint, slow vertical retrace band. */
+.matrix-terminal .system-button.maximize:before{
+ content:'';position:absolute;left:4px;top:4px;width:9px;height:8px;
+ border:1px solid currentColor;border-top-width:2px;box-sizing:border-box;
+}
+.matrix-crt-capable .matrix-actions{
+ position:absolute;right:7px;bottom:6px;left:7px;z-index:5;display:flex;
+ justify-content:flex-end;align-items:center;gap:5px;pointer-events:none;
+}
+.matrix-crt-capable .matrix-actions button{
+ position:static;flex:none;min-width:0;min-height:24px;padding:3px 7px;
+ border:1px solid currentColor;border-radius:2px;background:var(--matrix-paper,#000);
+ color:var(--matrix-ink,#00ff00);font:11px/15px 'XP Tahoma',Tahoma,sans-serif;
+ letter-spacing:0;white-space:nowrap;cursor:pointer;pointer-events:auto;
+ text-shadow:none;box-shadow:none;filter:none;
+}
+.matrix-crt-capable .matrix-actions button:hover{filter:brightness(1.25)}
+.matrix-crt-capable .matrix-actions button:active{padding:3px 7px;transform:translateY(1px)}
+.matrix-crt-capable .matrix-actions button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.matrix-crt-capable:not(.matrix-expanded) .matrix-close-toggle{display:none}
+.matrix-crt-capable .matrix-crt-toggle[aria-pressed=true]{box-shadow:inset 0 -2px currentColor}
+.matrix-crt-glass{display:none;pointer-events:none}
+.matrix-crt-capable.matrix-crt{
+ --crt-screen-top:21px;
+ --crt-phosphor:color-mix(in srgb,var(--matrix-ink,#00ff00) 35%,#d9efb0);
+}
+.matrix-crt-capable.matrix-crt .matrix-screen{
+ inset:var(--crt-screen-top) 0 0;z-index:1;
+ padding:12px 10px 44px;border:0;border-radius:0;box-shadow:none;
+ background:
+  radial-gradient(ellipse at 47% 46%,color-mix(in srgb,var(--matrix-ink,#00ff00) 12%,transparent),transparent 90%),
+  linear-gradient(115deg,#13200ce6,#071007cc 70%,#14220be6),var(--matrix-paper,#000);
+ color:var(--crt-phosphor);
+ scrollbar-width:thin;scrollbar-color:#5a6a4c #121810;
+}
+.matrix-crt-capable.matrix-crt .matrix-output,
+.matrix-crt-capable.matrix-crt .matrix-input{
+ /* A sharp phosphor core with soft Gaussian bloom, without a monitor bezel. */
+ filter:blur(.24px);
+ text-shadow:0 0 1px currentColor,0 0 4px color-mix(in srgb,currentColor 60%,transparent),
+  0 0 10px color-mix(in srgb,currentColor 35%,transparent),0 0 22px color-mix(in srgb,currentColor 16%,transparent);
+}
+.matrix-crt-capable.matrix-crt .matrix-input{
+ color:inherit;caret-color:var(--crt-phosphor);
+}
+.matrix-crt-capable.matrix-crt .matrix-crt-glass{
+ display:block;position:absolute;inset:var(--crt-screen-top) 0 0;
+ z-index:3;overflow:hidden;isolation:isolate;border:0;border-radius:0;box-shadow:none;
+}
+.matrix-crt-capable.matrix-crt .matrix-crt-glass:before{
+ content:'';position:absolute;inset:0;z-index:2;
+ background:
+  repeating-linear-gradient(0deg,#0002 0 1px,transparent 1px 3px),
+  radial-gradient(ellipse at 50% 50%,transparent 38%,#0001 72%,#0006 100%),
+  radial-gradient(ellipse at 25% -15%,#d7ecc514 0%,transparent 65%);
+}
+.matrix-crt-capable.matrix-crt .matrix-crt-glass:after{
+ content:'';position:absolute;left:0;right:0;top:-30%;height:28%;z-index:1;
+ background:linear-gradient(transparent,color-mix(in srgb,var(--crt-phosphor) 5%,transparent) 60%,transparent);
+ animation:matrix-crt-retrace 14s linear infinite;
+}
+.matrix-crt-capable.matrix-crt .matrix-crt-grain{
+ position:absolute;inset:0;opacity:.11;mix-blend-mode:screen;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23noise)' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
+}
+.matrix-crt-capable.matrix-crt .matrix-actions button{
+ color:#c7d5b7;background:linear-gradient(#30392b,#171e13);border-color:#7f8e6b;
+ box-shadow:inset 0 1px #b2c39824,0 1px 2px #000a;
+}
+.matrix-crt-capable.matrix-crt .matrix-crt-toggle[aria-pressed=true]{color:#cfffaa;border-color:#b9d795;box-shadow:inset 0 -2px #83b963}
+.matrix-crt-capable.matrix-expanded.matrix-crt{
+ --crt-screen-top:0px;
+}
+.matrix-crt-capable.matrix-expanded.matrix-crt .matrix-screen{
+ padding:16px 14px 58px;font-size:20px;line-height:1.45;
+}
+.matrix-crt-capable.matrix-expanded .matrix-actions{right:16px;left:16px;bottom:12px;gap:8px}
+.matrix-crt-capable.matrix-expanded .matrix-actions button{min-height:28px;padding:5px 12px}
+.matrix-crt-capable.matrix-expanded .matrix-actions button:active{padding:5px 12px}
+@keyframes matrix-crt-retrace{from{transform:translateY(0)}to{transform:translateY(465%)}}
+@media(prefers-reduced-motion:reduce){.matrix-crt-capable.matrix-crt .matrix-crt-glass:after{animation:none;display:none}}

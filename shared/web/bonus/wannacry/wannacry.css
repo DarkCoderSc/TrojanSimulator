@@ -1,0 +1,45 @@
+/* The shared desktop theme owns every caption, frame and system button.
+   WannaCry paints only its red client area below that caption. */
+:root[data-desktop-theme] .xp-dialog.wannacry-frame>.window-content{top:29px;padding:0;background:#8b1010;color:#fff;font:12px 'XP Tahoma',Tahoma,sans-serif}
+:root[data-desktop-theme=classic] .xp-dialog.wannacry-frame>.window-content{top:21px}
+.wana-layout{display:grid;grid-template-columns:28% minmax(0,1fr);gap:7px;height:100%;padding:7px 0 5px 8px}
+.wana-sidebar{display:flex;flex-direction:column;align-items:center;min-height:0;gap:11px;padding-right:0}
+.wana-lock{width:124px;height:124px;flex-shrink:0;image-rendering:auto;margin-bottom:0}
+.wana-countdown{position:relative;width:100%;flex:1;min-height:113px;max-height:137px;border:1px solid #dfc6c6;padding:10px 22px 9px 7px;text-align:center}
+.wana-countdown>strong{font:bold 14px/17px Arial,sans-serif;color:#ffec51;display:block;white-space:nowrap;letter-spacing:-.25px}
+.wana-date{font:bold 12px/16px Arial,sans-serif;margin:12px -10px 0 0}.wana-time-label{font:bold 13px/17px Arial,sans-serif;margin-top:17px}
+.wana-digits{display:block;width:100%;height:25px;object-fit:contain;margin:5px auto 0;image-rendering:pixelated}
+.wana-meter{position:absolute;right:3px;top:33px;bottom:14px;width:15px;border:1px solid #dcccbd;background:linear-gradient(#0cda04,#6dbc00 38%,#b28c00 62%,#f60000)}
+.wana-meter:before{content:'';position:absolute;inset:0 0 auto;height:calc((1 - var(--remaining,1))*100%);background:#720d0d;transition:height .3s linear}
+.wana-links{margin-top:auto;align-self:stretch;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:14px 15px 13px}
+.wana-links .wana-button{font:11px 'XP Tahoma',Tahoma,sans-serif;background:none;color:#ddd;border:0;padding:0;text-decoration:underline;min-height:0}
+.wana-links .wana-button:last-child{font-size:14px;font-weight:bold}
+.wana-main-panel{display:flex;flex-direction:column;gap:8px;min-height:0;min-width:0}
+.wana-heading{display:flex;align-items:center;justify-content:space-between;gap:5px;min-height:24px;flex-shrink:0;padding-right:1px}
+.wana-heading h1{font:bold 19px/23px Arial,sans-serif;margin:0;white-space:nowrap;letter-spacing:-.4px}
+:root[data-desktop-theme] .wannacry-frame .wana-heading select{width:102px;min-width:62px;height:22px;border:1px solid #aaa;background:#eee;color:black;padding:1px;font:11px Arial,sans-serif;flex-shrink:1}
+.wana-main-panel .wana-article{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;background:white;color:#000;border:2px inset #ddd;padding:1px 3px 10px 1px;font:15px/16.8px 'Times New Roman',serif;user-select:text}
+.wana-article h2{font:bold 18px/20px 'Times New Roman',serif;margin:0 0 2px}.wana-article p{margin:0}.wana-article section{margin-bottom:18px}.wana-article .wana-redaction{color:#a52534;margin-top:24px}
+.wana-payment{display:flex;gap:9px;align-items:center;border:1px solid #f1dfdf;padding:7px 6px 6px 0;flex-shrink:0}
+.wana-bitcoin{background:linear-gradient(#ddd,#eee);display:flex;align-items:center;color:#777;padding:3px 4px;flex:0 0 129px;height:51px}
+.wana-bitcoin>b{background:#ffc44b;color:#fff;border-radius:50%;font:bold 33px/34px Georgia,serif;width:33px;text-align:center;margin-right:2px;transform:rotate(12deg)}
+.wana-bitcoin span strong{font:bold italic 27px/27px Arial,sans-serif;letter-spacing:-1px}.wana-bitcoin small{display:block;font:italic 10px/13px Arial,sans-serif;white-space:nowrap}
+.wana-address{flex:1;min-width:0;display:flex;flex-direction:column;gap:9px}.wana-address>strong{color:#ffec51;font:bold 14px/17px Arial,sans-serif}
+.wana-address>div{display:flex;gap:4px;min-width:0}
+:root[data-desktop-theme] .wannacry-frame .wana-address input{background:#8b1010;border:2px inset #ddd;color:white;font:bold 12px Arial,sans-serif;height:28px;min-width:0;flex:1}
+.wana-button{background:linear-gradient(#f1f1f1,#e1e1e1);color:#000;border:1px solid #aaa;border-radius:0;padding:4px 10px;font:12px 'XP Tahoma',Tahoma,sans-serif;min-height:27px}
+.wana-button:hover{background:#e5f1fb;border-color:#0078d7}.wana-button:active{background:#cce4f7;transform:translateY(1px)}
+.wana-actions{display:flex;justify-content:space-between;gap:28px;padding-top:3px;flex-shrink:0}.wana-actions .wana-button{flex:1;font:bold 14px Arial,sans-serif;height:28px}
+.wana-state{font:9px/10px 'XP Tahoma',Tahoma,sans-serif;color:#e1bbbb;min-height:10px;text-align:center}
+:root[data-desktop-theme] .wannacry-frame.wana-contact>.window-content{padding:8px 7px;display:flex;flex-direction:column;gap:20px}
+.wana-contact textarea{flex:1;min-height:0;width:100%;background:white;color:black;border:3px ridge #ddd;padding:3px;resize:none;font:14px Arial,sans-serif;overflow-y:auto}
+.wana-contact .window-content>div{display:flex;justify-content:flex-end;gap:12px}.wana-contact .wana-button{width:118px;font:15px Arial,sans-serif;height:36px}.wana-contact .wana-button:first-child{outline:2px solid #609dcc;outline-offset:-2px}
+:root[data-desktop-theme] .wannacry-frame.wana-info>.window-content{padding:14px;display:flex;flex-direction:column;align-items:flex-end;gap:12px}.wana-info p{margin:0;align-self:stretch;font:12px/17px 'XP Tahoma',Tahoma,sans-serif}.wana-info .wana-button{min-width:75px}
+:root[data-desktop-theme] .wannacry-frame.wana-decrypt>.window-content{padding:10px;display:flex;flex-direction:column;gap:10px}
+.wana-file-log{flex:1;min-height:0;overflow:auto;background:white;border:2px inset #ddd;color:#111;padding:4px;font:11px/16px 'XP Tahoma',Tahoma,sans-serif}.wana-decrypt progress{width:100%;height:18px;accent-color:#169015}.wana-dialog-actions{display:flex;justify-content:flex-end;gap:10px}.wana-dialog-actions .wana-button{min-width:90px}
+.wana-wallpaper{position:absolute;inset:0;background:#000;z-index:0;color:#bd2035;display:flex;flex-direction:column;justify-content:space-evenly;gap:14px;padding:4% 4% 3% 12%;font:clamp(17px,2.5vw,40px)/1.22 'Courier New',monospace;pointer-events:none;text-shadow:0 0 2px #d12045}
+.wana-wallpaper strong{font-size:1.15em}.wana-wallpaper p{margin:0}.wana-wallpaper span{color:#514697}.wana-wallpaper small{font:11px 'XP Tahoma',Tahoma,sans-serif;color:#9b7780;text-shadow:none}.wana-active .desktop-watermark{display:none}
+/* Smaller desktops keep the same composition without clipping the actions. */
+.wana-main{container-type:inline-size}
+@container (max-width:680px){.wana-heading{flex-wrap:wrap}.wana-heading h1{font-size:17px}.wana-heading select{margin-left:auto}.wana-countdown>strong{font-size:12px;white-space:normal}.wana-lock{width:105px;height:105px}.wana-bitcoin{display:none}.wana-countdown{padding-left:4px;padding-right:20px}.wana-date{font-size:10px}.wana-links{padding-left:5px}.wana-heading h1{white-space:normal}.wana-time-label{margin-top:10px}}
+@media(max-height:620px){.wana-links{gap:8px;padding-top:5px;padding-bottom:3px}.wana-lock{width:90px;height:90px}.wana-countdown{min-height:110px}.wana-date{margin-top:5px}.wana-time-label{margin-top:10px}}

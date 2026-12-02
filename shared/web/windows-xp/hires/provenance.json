@@ -1,0 +1,246 @@
+{
+  "date": "2026-11-26",
+  "provenance": "Supplied icon artwork; source basenames, dimensions and original SHA-256 hashes retained. Private acquisition paths omitted.",
+  "icons": [
+    {
+      "source": "CD-R.png",
+      "asset": "cd-r.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "a12fc6d78f52dddbd9e20c783b144e3365ce2442b7d7f59954ccb5201e8e934c",
+      "bytes": 436805
+    },
+    {
+      "source": "Local Disk.png",
+      "asset": "local-disk.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "20cc1709cff66aeb57a68078bd11edfeb4ddf032fc2de470d8d486786388d758",
+      "bytes": 205262
+    },
+    {
+      "source": "Notepad.png",
+      "asset": "notepad.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "2bb6428c90be275676255fd2a0fa5b1eef2c4508b48b1cc09a45f74166f3113a",
+      "bytes": 201860
+    },
+    {
+      "source": "GIF.png",
+      "asset": "gif.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "445ed623f3cb5e2b0dc0531c746942f121a9ba9eefca69ffd1974155e742d2bc",
+      "bytes": 94423
+    },
+    {
+      "source": "Internet Explorer 6.png",
+      "asset": "internet-explorer-6.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "b6b969e82bd0c57836f1fed34bd7bb70f9ea2d25e850cc607379f71ba26f8a1d",
+      "bytes": 346675
+    },
+    {
+      "source": "JPG.png",
+      "asset": "jpg.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "c27211258bbfc4ddfdd392f6a576e9aced2bc9f5ba898fcd404e839868751c5b",
+      "bytes": 177640
+    },
+    {
+      "source": "Command Prompt.png",
+      "asset": "command-prompt.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "ec8898fa7a294a4c40de6678d5dcb2b0ec2df72cadbca39c9e6e36cf6ee205e0",
+      "bytes": 94213
+    },
+    {
+      "source": "Default.png",
+      "asset": "default.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "534934c22364f05e876d36272f42e4c0387dbd86134d7756019979943f6f894a",
+      "bytes": 130530
+    },
+    {
+      "source": "My Computer.png",
+      "asset": "my-computer.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "022f8f441be78f4ebad3c6456a2976a5e3f94df5a72177f77b4acd79b71c2318",
+      "bytes": 677994
+    },
+    {
+      "source": "My Documents.png",
+      "asset": "my-documents.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "32ea5846f14a100f8306e1114a2f3367de197bd79b00ed90b23a04b0f96f1ec3",
+      "bytes": 323488
+    },
+    {
+      "source": "DLL.png",
+      "asset": "dll.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "da77b1e0674c7be33bd1b2f8e6329f32924dc39988e578fb54cb6cfa80bed16d",
+      "bytes": 182174
+    },
+    {
+      "source": "Folder Closed.png",
+      "asset": "folder.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "b8bd937cdb80f19a64e537d179ee6d3923a6a671ae0e2be6d8655f79468b02df",
+      "bytes": 211971
+    },
+    {
+      "source": "Optical Drive.png",
+      "asset": "optical-drive.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "2c26b34aab90ad13c0f2f49f4b8c9ea66d164c58cddfbdc13fe584d5368b8fc3",
+      "bytes": 304220
+    },
+    {
+      "source": "TXT.png",
+      "asset": "txt.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "edaf66c87b014cb47db30c67a55bf46c28b1f2188fb31c29de1733df7500d5ba",
+      "bytes": 95464
+    },
+    {
+      "source": "Network and Internet.png",
+      "asset": "network-places.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "17a5546bd83bab990dcd8d10ccc7a56bc5a9e60fa63dc01e58f7fe5914c9f10c",
+      "bytes": 586228
+    },
+    {
+      "source": "Network Folder.png",
+      "asset": "network-folder.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "aed21c016700896cd7b685dd6f6f4ea82ffa2ba09d710b64c3a8443a7d48b202",
+      "bytes": 312637
+    },
+    {
+      "source": "Shortcut overlay.png",
+      "asset": "shortcut-overlay.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "b20ec75a6c7e2703512421ac3dc9a3be03b2067ca0ee7abc732aca8aaf7d4bee",
+      "bytes": 70530
+    },
+    {
+      "source": "OE Reply.png",
+      "asset": "oe-reply.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "d64bf5d308675284b267eeb44515c50a632ccd18ed45e9940e569eed33171908",
+      "bytes": 396030
+    },
+    {
+      "source": "OE Reply All.png",
+      "asset": "oe-reply-all.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "3281ccfa1117bff4f0f2e550993076851b1027feaf7bab923a4adcc714359e28",
+      "bytes": 482283
+    },
+    {
+      "source": "Go.png",
+      "asset": "go.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "390ed7917352b5eaaa296d7b8715b12501433a232bd13279a334739a3f6cbd94",
+      "bytes": 139480
+    },
+    {
+      "source": "OE Send.png",
+      "asset": "oe-send.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "cad57af3417feb19de86a56436e5003c0a19abd49a49c1f260f4b03ba77fbd94",
+      "bytes": 315852
+    },
+    {
+      "source": "Delete.png",
+      "asset": "delete.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "88b6c228db9df69ecea3bc0ba964b0162bc66ba7023ecc4e06bebe5647c8a257",
+      "bytes": 123669
+    },
+    {
+      "source": "OE Forward.png",
+      "asset": "oe-forward.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "9a11717d331fb49c74a7ce3fbd3b57e06079ee955c14506a4a27a105aa849a73",
+      "bytes": 279341
+    },
+    {
+      "source": "Printer.png",
+      "asset": "printer.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "a6a8a64a204fee798da3e68d5ecc32315501464553850243e5a4d3d6ae50590e",
+      "bytes": 329428
+    },
+    {
+      "source": "Back.png",
+      "asset": "back.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "0ba7add2b515f85782506102987eb844071e27287f1313deefec0dc424bddd61",
+      "bytes": 191127
+    },
+    {
+      "source": "Forward.png",
+      "asset": "forward.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "48be940657cd69cff38312602cbcd80b5fd1622dbbc7c2b34cf5217f6b4ed2dd",
+      "bytes": 188999
+    },
+    {
+      "source": "RTF.png",
+      "asset": "rtf.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "078f42426c757239625d02c35edef0b99ea57631dead7b2ab3e029c92ec4fcb0",
+      "bytes": 477166
+    },
+    {
+      "source": "Calculator.png",
+      "asset": "calculator.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "515d89aba2f0763547fb3f28843278a7bbe286ed88b0676fefbe26d6b82d85b1",
+      "bytes": 203301
+    },
+    {
+      "source": "Application Window.png",
+      "asset": "application-window.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "8cc058eb7c0e1b1c9a6dcc868efb929f5922145b74c5ae95a2421e3332899a43",
+      "bytes": 69743
+    },
+    {
+      "source": "Activation.png",
+      "asset": "activation.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "e175c29f71b4567b56275dadd0fbb42b473792338647b1248e4bdb44aed9d347",
+      "bytes": 256284
+    }
+  ]
+}

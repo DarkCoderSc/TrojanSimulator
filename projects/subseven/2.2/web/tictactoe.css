@@ -1,0 +1,30 @@
+.ttt-client-board{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:1px;padding:1px;background:#000}
+.ttt-client-board .ttt-cell{appearance:none;min-width:0;padding:0;border:0;border-radius:0;background:#fff;color:blue;font:bold 35px/1 'Courier New',monospace;display:grid;place-items:center;text-shadow:none;box-shadow:none}
+.ttt-client-board .ttt-cell[data-mark=O]{color:red}
+.ttt-client-board .ttt-cell.winner{background:#ff0}
+.ttt-cell:focus-visible{outline:1px dotted currentColor;outline-offset:-4px}
+.ttt-terminal.retro-window{background:#000;border:1px solid #414b41;box-shadow:0 3px 12px #0006}
+.ttt-terminal .window-titlebar{height:20px;left:0;right:0;top:0;background:#122412;border:0;color:#b4ceb4;font:11px 'XP Tahoma',Tahoma,sans-serif}
+.ttt-terminal .window-caption-icon{display:none}
+.ttt-terminal .window-controls{gap:2px}
+.ttt-terminal .window-controls button{background:#122412;border:0;color:#b4ceb4}
+.ttt-terminal .window-controls button:active{background:#355435}
+.ttt-screen{position:absolute;inset:21px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px 8px 36px;background:#000;color:#0f0;font:bold 12px/1.2 'Courier New',monospace;container-type:size}
+.ttt-screen h2{margin:0;font:bold 20px/1.2 'Courier New',monospace;flex:none}
+.ttt-server-board{width:min(48cqw,60cqh,210px);aspect-ratio:1;position:relative;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:2px;padding:2px;background:#fff;flex:none}
+.ttt-server-board .ttt-cell{appearance:none;position:relative;min-width:0;padding:0;border:0;border-radius:0;background:#000;color:#fff;box-shadow:none}
+.ttt-server-board .ttt-cell[data-mark=X]:before,.ttt-server-board .ttt-cell[data-mark=X]:after{content:'';position:absolute;width:60%;height:2px;background:red;left:20%;top:calc(50% - 1px);transform:rotate(45deg)}
+.ttt-server-board .ttt-cell[data-mark=X]:after{transform:rotate(-45deg)}
+.ttt-server-board .ttt-cell[data-mark=O]:before{content:'';position:absolute;inset:29%;border:2px solid #ff0;border-radius:50%}
+.ttt-server-board svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ttt-server-status{min-height:2.4em;text-align:center;max-width:100%;flex:none}
+.ttt-size-toggle{position:absolute;right:7px;bottom:6px;z-index:2;border:1px solid #0f0;background:#000;color:#0f0;padding:3px 7px;font:11px 'XP Tahoma',Tahoma,sans-serif}
+.ttt-terminal.ttt-expanded{border:0!important;box-shadow:none!important;border-radius:0!important}
+.ttt-expanded>.window-titlebar,.ttt-expanded>.window-resizer{display:none}
+.ttt-expanded .ttt-screen{inset:0;gap:24px;font-size:14px}
+.ttt-expanded h2{font-size:26px}
+.ttt-expanded .ttt-server-board{width:min(55cqw,50cqh,250px);gap:3px;padding:3px}
+.ttt-expanded .ttt-cell[data-mark=X]:before,.ttt-expanded .ttt-cell[data-mark=X]:after{height:3px}
+.ttt-expanded .ttt-cell[data-mark=O]:before{border-width:3px}
+.ttt-fullscreen :is(.taskbar,.simulation-toast){display:none}
+.ttt-fullscreen .workspace>.retro-window:not(.ttt-expanded){visibility:hidden}

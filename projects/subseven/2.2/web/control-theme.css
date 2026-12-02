@@ -1,0 +1,102 @@
+/* Controls on chrome use a separate palette. These aliases change paint only:
+   DFM geometry, transparent button insets and editor menu components stay put.
+   Do not use every TPanel: several dialogs deliberately paint a page surface. */
+.sub7-window :is(.client-connection,.client-toolbar,.capture-toolbar,.capture-settings,.webcam-toolbar,.blue-panel,.vcl-panel:has(>.client-tool),.vcl-panel:has(>[data-vcl-class=TToolbarButton97])),
+.sub7-window:is([data-form=proxies],[data-form=EditAB],[data-form=Scanner],[data-form=PacketSniffer],[data-form=TTT],[data-form=MainNormal]) [data-control=Panel1],
+.sub7-window[data-form=es] :is([data-control=Panel1],[data-control=Panel2],[data-control=Panel3]),
+:root[data-sub7-design=net-devil] .sub7-window:is([data-form=sinfrm],.sub7-color-preferences) {
+  --sub7-input:var(--sub7-alt-input,#000);
+  --sub7-input-text:var(--sub7-alt-input-text,#fff);
+  --sub7-border:var(--sub7-alt-border,#808080);
+  --sub7-focus:var(--sub7-alt-focus,#004080);
+  --sub7-button-text:var(--sub7-alt-button-text,#fff);
+  --sub7-button-border:var(--sub7-alt-button-border,#8080ff);
+  --sub7-hover:var(--sub7-alt-hover,#000080);
+  --sub7-pressed:var(--sub7-alt-pressed,#8080ff);
+  --sub7-control-hover-ink:var(--sub7-alt-hover-ink,#fff);
+  --sub7-control-pressed-ink:var(--sub7-alt-pressed-ink,#fff);
+  --sub7-native-button-text:var(--sub7-alt-button-text,#000);
+  --sub7-native-button-edge:var(--sub7-alt-button-border,#fff);
+  --sub7-native-button-hover:var(--sub7-alt-hover,#d8d0c8);
+  --sub7-native-button-pressed:var(--sub7-alt-pressed,#d8d0c8);
+}
+
+/* Connection controls share the standard toolbar widgets, but the surrounding
+   band and its labels can have an independent fill and readable foreground. */
+.retro-window.sub7-window .client-connection {
+  --sub7-chrome:var(--sub7-connection,#004080);
+  --sub7-chrome-text:var(--sub7-connection-text,#fff);
+  --sub7-button-text:var(--sub7-connection-button-text,var(--sub7-connection-text,#fff));
+}
+/* Keep the shared hover/pressed inset while allowing a contrasting face.
+   Existing themes inherit the band's color, preserving their original paint. */
+.retro-window.sub7-window .client-connection>.retro-button {
+  background-color:var(--sub7-connection-button,var(--sub7-connection,#004080));
+}
+
+.retro-window.sub7-window .retro-button:where(:not(.client-tool):not(.glyph-button):not(.capture-tool):not(.webcam-toggle):not(.side-menu):not(.sin-help-button):not(.toolbar-dropdown):not(.color-preferences-swatch):not([role^=menuitem])):hover:not(:disabled) {
+  color:var(--sub7-control-hover-ink,var(--sub7-button-text,#fff));
+}
+.retro-window.sub7-window .retro-button:where(:not(.client-tool):not(.glyph-button):not(.capture-tool):not(.webcam-toggle):not(.side-menu):not(.sin-help-button):not(.toolbar-dropdown):not(.color-preferences-swatch):not([role^=menuitem])):is(:active,.pressed,.modal-trigger):not(:disabled) {
+  color:var(--sub7-control-pressed-ink,var(--sub7-button-text,#fff));
+}
+
+/* Match the flat widget's specificity: its recovered blue states previously
+   won over the generic palette. Defaults are the exact existing Fatsie colors.
+   Only triangle edge colors change; their raster geometry is retained. */
+.sub7-window .vcl-flat-spin-buttons.vcl-spin-arrows {
+  background:var(--sub7-spin-background,#004080);
+  border-color:var(--sub7-spin-border,#808080);
+}
+.sub7-window .vcl-flat-spin-buttons .vcl-spin-step+button {border-color:var(--sub7-spin-border,#808080)}
+.sub7-window .vcl-flat-spin-buttons .vcl-spin-step:hover:not(:disabled) {background:var(--sub7-spin-hover,#0b5092)}
+.sub7-window .vcl-flat-spin-buttons .vcl-spin-step:active:not(:disabled) {background:var(--sub7-spin-pressed,#8080ff)}
+.sub7-window .vcl-flat-spin-buttons .vcl-spin-step:disabled {background:var(--sub7-spin-disabled,#153b60)}
+.sub7-window .vcl-flat-spin-buttons .vcl-spin-step.up:after {border-bottom-color:var(--sub7-spin-text,#000)}
+.sub7-window .vcl-flat-spin-buttons .vcl-spin-step.down:after {border-top-color:var(--sub7-spin-text,#000)}
+
+/* MoSucker uses the same dark face as its column headers. Keep the recovered
+   pixel shapes and native input behavior; only their paint changes. Component
+   family survives palette customization, unlike the exact preset identifier. */
+:root[data-sub7-design=mosucker] .sub7-window :is(.vcl-check,.capture-check,.webcam-save) input {
+  --sub7-check-mark:var(--sub7-input-text,#00c000);
+  background-color:var(--sub7-list-header,#002000);
+  border-color:var(--sub7-list-header,#002000);
+}
+:root[data-sub7-design=mosucker] .sub7-window :is(.vcl-check,.capture-check,.webcam-save) input:disabled {
+  --sub7-check-mark:var(--sub7-disabled,#346834);
+  border-color:var(--sub7-disabled,#346834);
+}
+:root[data-sub7-design=mosucker] .sub7-window :is(.vcl-check,.capture-check,.webcam-save) input:checked:after {
+  border-color:var(--sub7-check-mark);
+}
+:root[data-sub7-design=mosucker] .sub7-window .vcl-check.radio input:before {
+  background:var(--sub7-list-header,#002000);
+}
+:root[data-sub7-design=mosucker] .sub7-window .vcl-check.radio input:checked:after {
+  background:var(--sub7-check-mark);
+}
+:root[data-render-mode=original][data-sub7-design=mosucker] .sub7-window .vcl-check.radio input {
+  background:var(--sub7-list-header,#002000);
+}
+:root[data-render-mode=original][data-sub7-design=mosucker] .sub7-window .vcl-check.radio input:disabled {
+  background:var(--sub7-disabled,#346834);
+}
+:root[data-render-mode=original][data-sub7-design=mosucker] .sub7-window .vcl-check:not(.radio) input:checked:after {
+  background:var(--sub7-check-mark);
+}
+
+/* One flat glyph-toolbar component for every palette. Recovered toolbar
+   buttons, capture and webcam keep their own dimensions and placement; action
+   button chrome must not add an outline, fill or padding shift. Glyphs on
+   other controls and Edit Server's dropdown menus retain their own component. */
+:root .retro-window.sub7-window :is(.client-tool,.capture-tool,.webcam-toggle,.glyph-button:where([data-vcl-class=TToolbarButton97]:not(.toolbar-dropdown))) {
+  padding:0;border:0;background:transparent;box-shadow:none;
+}
+/* The dotted keyboard cue remains visible even in views that reset outline. */
+:root .retro-window.sub7-window :is(.client-tool,.capture-tool,.webcam-toggle,.glyph-button:where([data-vcl-class=TToolbarButton97]:not(.toolbar-dropdown))):focus-visible {
+  outline:1px dotted currentColor;outline-offset:-4px;
+}
+:root .retro-window.sub7-window :is(.client-tool,.capture-tool,.webcam-toggle,.glyph-button:where([data-vcl-class=TToolbarButton97]:not(.toolbar-dropdown))):active:not(:disabled) img {
+  translate:1px 1px;
+}

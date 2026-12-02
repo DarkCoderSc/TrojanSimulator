@@ -1,0 +1,136 @@
+{
+  "buttons": {
+    "file": "graybuttons-display.png",
+    "width": 520,
+    "height": 172,
+    "transport": {
+      "height": 24,
+      "normal_y": 0,
+      "pressed_y": 24,
+      "alternate_y": 48,
+      "columns": {
+        "open": [
+          0,
+          40
+        ],
+        "play": [
+          40,
+          80
+        ],
+        "pause": [
+          120,
+          40
+        ],
+        "stop": [
+          160,
+          40
+        ]
+      }
+    },
+    "navigation": {
+      "height": 16,
+      "normal_y": 72,
+      "pressed_y": 88,
+      "columns": {
+        "setup": [
+          0,
+          40
+        ],
+        "rewind": [
+          40,
+          40
+        ],
+        "forward": [
+          80,
+          40
+        ],
+        "previous": [
+          120,
+          40
+        ],
+        "next": [
+          160,
+          40
+        ]
+      }
+    },
+    "commands": {
+      "width": 40,
+      "height": 20,
+      "pressed_y_offset": 20,
+      "positions": {
+        "info": [
+          200,
+          0
+        ],
+        "repeat": [
+          240,
+          0
+        ],
+        "save_as": [
+          280,
+          0
+        ],
+        "delete": [
+          320,
+          0
+        ],
+        "details": [
+          200,
+          40
+        ],
+        "shuffle": [
+          240,
+          40
+        ],
+        "save_list": [
+          280,
+          40
+        ],
+        "clear": [
+          320,
+          40
+        ],
+        "save_wav": [
+          200,
+          80
+        ],
+        "about": [
+          240,
+          80
+        ],
+        "playlist": [
+          280,
+          80
+        ],
+        "remove": [
+          320,
+          80
+        ]
+      }
+    }
+  },
+  "lcd": {
+    "file": "lcdscreen-display.png",
+    "width": 408,
+    "height": 140,
+    "background_rgb": [
+      128,
+      184,
+      0
+    ],
+    "ascii": {
+      "first_code": 32,
+      "last_verified_code": 127,
+      "columns": 32,
+      "cell_width": 10,
+      "cell_height": 20,
+      "origin": [
+        0,
+        60
+      ],
+      "mapping": "x=((code-32)%32)*10; y=60+floor((code-32)/32)*20",
+      "validation": "The title the moon in her hands reproduced from this strip, see lcd-map-probe.png."
+    }
+  }
+}

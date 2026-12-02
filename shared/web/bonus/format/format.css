@@ -1,0 +1,14 @@
+:root[data-desktop-theme] .xp-dialog.format-delete>.window-content{display:flex;flex-direction:column;align-items:center;gap:5px;padding:35px 11px 10px;background:var(--chrome-menu-face,#ece9d8);color:#000;font:11px/15px 'XP Tahoma',Tahoma,sans-serif}
+:root[data-desktop-theme=classic] .xp-dialog.format-delete>.window-content{padding-top:27px}
+.format-animation,.format-path,.format-progress,.format-cancel-lane{box-sizing:border-box;width:272px;max-width:100%;flex:none}
+.format-animation{height:60px;object-fit:contain;image-rendering:pixelated}
+.format-path{white-space:nowrap;overflow:hidden;color:#000;min-height:15px;line-height:15px}
+.format-progress{height:16px;min-height:16px;border:1px solid var(--xp-input-edge,#7f9db9);background:#fff;box-shadow:inset 1px 1px 2px #9997;padding:2px}
+.format-progress-fill{height:100%;width:0;background:repeating-linear-gradient(90deg,var(--format-progress-color,#35b935) 0 6px,transparent 6px 8px)}
+[data-desktop-theme=classic] .format-progress{border:0;background:var(--classic-face);box-shadow:var(--classic-sunken);--format-progress-color:var(--shell-selection)}
+.format-cancel-lane{position:relative;height:23px;margin-top:1px}.format-cancel{position:absolute!important;top:0;left:calc(100% - 75px);width:75px!important;min-width:75px!important;height:23px;transition:none!important;pointer-events:none!important}
+.format-bios{position:absolute;inset:0;z-index:100100;background:#000;color:#ddd;padding:32px;font:16px/16px 'XP Console','Courier New',monospace;font-synthesis:none;font-variant-ligatures:none;letter-spacing:0;overflow:hidden;user-select:none}
+.format-bios-cursor{display:block;animation:format-cursor 1s steps(1) infinite}
+.format-wallpaper-gone .workspace{background:#000!important}.format-wallpaper-gone .desktop-watermark,.format-wallpaper-gone .wana-wallpaper{visibility:hidden!important}
+@keyframes format-cursor{50%{visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.format-bios-cursor{animation:none}}

@@ -1,0 +1,15 @@
+Windows XP MSGBOX Icons — rights and attribution notice
+
+The four PNG images in shared/web/assets/werewolf/windows-xp-msgbox/ were
+reproduced by WereWolf from the original Windows XP messagebox icons. The
+supplied README.txt is preserved unchanged beside this notice and requests
+credit when the images are redistributed.
+
+Reproduction credit: WereWolf
+Original artwork: Microsoft Windows XP
+Author page provided in the source README: http://werewolfdev.deviantart.com/
+
+The supplied material contains no explicit permissive license. This notice
+records the supplied attribution request; it does not grant redistribution
+rights, waive underlying rights, or apply the project code license to these
+images. All applicable rights remain with their respective owners.

@@ -1,0 +1,5 @@
+.client-processes .sub7-process-list{border:0!important;padding:0!important;color:#fff;overflow:auto;white-space:pre;user-select:none;outline:none}
+.sub7-process-row{display:grid;grid-template-columns:150px minmax(0,1fr);height:13px;line-height:13px;width:100%;min-width:0;padding:0 2px;box-sizing:border-box}
+.sub7-process-row span{white-space:pre;overflow:hidden;text-overflow:clip}
+.sub7-process-row.selected{background:#3069c2;color:white}
+.sub7-process-list:focus .sub7-process-row.selected{outline:1px dotted #d9b87b;outline-offset:-1px}

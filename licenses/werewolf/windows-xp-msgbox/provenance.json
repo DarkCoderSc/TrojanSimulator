@@ -1,0 +1,42 @@
+{
+  "collection": "Windows XP MSGBOX Icons",
+  "reproduction_author": "WereWolf",
+  "source": "Supplied original PNG files and accompanying README.txt; copied without modification.",
+  "source_author_page": "http://werewolfdev.deviantart.com/",
+  "dimensions": {
+    "width": 256,
+    "height": 256
+  },
+  "files": [
+    {
+      "file": "Critical.png",
+      "bytes": 31646,
+      "sha256": "7f7e1ee313cd627b5a697fa9c1114ec7fc73b3a2114687accb8a0be98aa09600",
+      "path": "shared/web/assets/werewolf/windows-xp-msgbox/Critical.png"
+    },
+    {
+      "file": "Alert.png",
+      "bytes": 18534,
+      "sha256": "eb08ff77ffc663cf885b2858b485b163fed4bd871037cab2cf3826abacabb9f7",
+      "path": "shared/web/assets/werewolf/windows-xp-msgbox/Alert.png"
+    },
+    {
+      "file": "Information.png",
+      "bytes": 27178,
+      "sha256": "d08f80b522addd5eb6b08c9cb3979cf03cf2ffa39529fd887dc0fbdccb2c6545",
+      "path": "shared/web/assets/werewolf/windows-xp-msgbox/Information.png"
+    },
+    {
+      "file": "Question.png",
+      "bytes": 30322,
+      "sha256": "98bc8bd13c2b9032bb1c59064ffdf0326d799d20a90614411812d2380c692d19",
+      "path": "shared/web/assets/werewolf/windows-xp-msgbox/Question.png"
+    },
+    {
+      "file": "README.txt",
+      "bytes": 490,
+      "sha256": "730c2086bb7be8ec7863bb4c845b2e4bdce5c4dfb1e7a128c60d6f13532cbaa9",
+      "path": "licenses/werewolf/windows-xp-msgbox/README.txt"
+    }
+  ]
+}

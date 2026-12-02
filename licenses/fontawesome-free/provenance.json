@@ -1,0 +1,124 @@
+{
+  "publisher": "Fonticons, Inc.",
+  "collection": "Font Awesome Free, Classic Solid and Brands",
+  "version": "7.3.1",
+  "retrieved": "2026-11-26",
+  "release_url": "https://github.com/FortAwesome/Font-Awesome/releases/tag/7.3.1",
+  "license_source": "https://raw.githubusercontent.com/FortAwesome/Font-Awesome/7.3.1/LICENSE.txt",
+  "license_sha256": "20c6f40715a567c97b80f6944beb8bb325835cab47ea7dcab89ee3b8e077eced",
+  "svg_license": "CC-BY-4.0",
+  "files": [
+    {
+      "name": "gear.svg",
+      "source_url": "https://raw.githubusercontent.com/FortAwesome/Font-Awesome/7.3.1/svgs/solid/gear.svg",
+      "original_path": "licenses/fontawesome-free/source-assets/solid/gear.svg",
+      "original_sha256": "36f00f6b2f6aaf9956d9c79911d7e3695d978cd378692e714e9e5570f3099f63",
+      "runtime_path": "shared/web/assets/fontawesome-free/solid/gear.svg",
+      "runtime_sha256": "83efe0f7f8afe5fdbd655329b724fe0165d5670545907353be6b712ce2bdb994",
+      "modifications": "Expanded the vertical viewBox to include the original path from y=-16 to y=528; path and attribution are unchanged."
+    },
+    {
+      "name": "circle-stop.svg",
+      "source_url": "https://raw.githubusercontent.com/FortAwesome/Font-Awesome/7.3.1/svgs/solid/circle-stop.svg",
+      "original_path": "licenses/fontawesome-free/source-assets/solid/circle-stop.svg",
+      "original_sha256": "f06fd820dff9ab00b488a46c19f066ad119ad15e81341535ede92a17f9746d25",
+      "runtime_path": "shared/web/assets/fontawesome-free/solid/circle-stop.svg",
+      "runtime_sha256": "f06fd820dff9ab00b488a46c19f066ad119ad15e81341535ede92a17f9746d25",
+      "modifications": "None; unchanged upstream SVG."
+    },
+    {
+      "name": "arrow-rotate-left.svg",
+      "source_url": "https://raw.githubusercontent.com/FortAwesome/Font-Awesome/7.3.1/svgs/solid/arrow-rotate-left.svg",
+      "original_path": "licenses/fontawesome-free/source-assets/solid/arrow-rotate-left.svg",
+      "original_sha256": "cb327c84dc92264577dec607ed599adec6b857f701e770d42ccc9cce3ea998b6",
+      "runtime_path": "shared/web/assets/fontawesome-free/solid/arrow-rotate-left.svg",
+      "runtime_sha256": "cb327c84dc92264577dec607ed599adec6b857f701e770d42ccc9cce3ea998b6",
+      "modifications": "None; unchanged upstream SVG."
+    },
+    {
+      "name": "maximize.svg",
+      "source_url": "https://raw.githubusercontent.com/FortAwesome/Font-Awesome/7.3.1/svgs/solid/maximize.svg",
+      "original_path": "licenses/fontawesome-free/source-assets/solid/maximize.svg",
+      "original_sha256": "b5a1d6703907c417d68c236f406e8eb0ddd3154eb38501b06f69be90a897fe7e",
+      "runtime_path": "shared/web/assets/fontawesome-free/solid/maximize.svg",
+      "runtime_sha256": "b5a1d6703907c417d68c236f406e8eb0ddd3154eb38501b06f69be90a897fe7e",
+      "modifications": "None; unchanged upstream SVG."
+    },
+    {
+      "name": "palette.svg",
+      "source_url": "https://raw.githubusercontent.com/FortAwesome/Font-Awesome/7.3.1/svgs/solid/palette.svg",
+      "original_path": "licenses/fontawesome-free/source-assets/solid/palette.svg",
+      "original_sha256": "97116adabe25a8b249818eb26ce381afd5870860a8a92c43b6ae618aa3a20ed0",
+      "runtime_path": "shared/web/assets/fontawesome-free/solid/palette.svg",
+      "runtime_sha256": "97116adabe25a8b249818eb26ce381afd5870860a8a92c43b6ae618aa3a20ed0",
+      "modifications": "None; unchanged upstream SVG."
+    },
+    {
+      "name": "magnifying-glass.svg",
+      "source_url": "https://raw.githubusercontent.com/FortAwesome/Font-Awesome/7.3.1/svgs/solid/magnifying-glass.svg",
+      "original_path": "licenses/fontawesome-free/source-assets/solid/magnifying-glass.svg",
+      "original_sha256": "befe918523d5e9faa53187585ea2b11be51d9f45a398ca805e5a830a1653209b",
+      "runtime_path": "shared/web/assets/fontawesome-free/solid/magnifying-glass.svg",
+      "runtime_sha256": "befe918523d5e9faa53187585ea2b11be51d9f45a398ca805e5a830a1653209b",
+      "modifications": "None; unchanged upstream SVG."
+    },
+    {
+      "name": "wand-magic-sparkles.svg",
+      "source_url": "https://raw.githubusercontent.com/FortAwesome/Font-Awesome/7.3.1/svgs/solid/wand-magic-sparkles.svg",
+      "original_path": "licenses/fontawesome-free/source-assets/solid/wand-magic-sparkles.svg",
+      "original_sha256": "3d9843741a1ca61d9ba39ee4e3b4bd924c4c09cd0dbd1ec794bf4a2bea083766",
+      "runtime_path": "shared/web/assets/fontawesome-free/solid/wand-magic-sparkles.svg",
+      "runtime_sha256": "3d9843741a1ca61d9ba39ee4e3b4bd924c4c09cd0dbd1ec794bf4a2bea083766",
+      "modifications": "None; unchanged upstream SVG."
+    },
+    {
+      "name": "circle-radiation.svg",
+      "source_url": "https://raw.githubusercontent.com/FortAwesome/Font-Awesome/7.3.1/svgs/solid/circle-radiation.svg",
+      "original_path": "licenses/fontawesome-free/source-assets/solid/circle-radiation.svg",
+      "original_sha256": "73100699b63bac1bd4df7de3852d119a6beee38cfcae559235cb28ad532da330",
+      "runtime_path": "shared/web/assets/fontawesome-free/solid/circle-radiation.svg",
+      "runtime_sha256": "73100699b63bac1bd4df7de3852d119a6beee38cfcae559235cb28ad532da330",
+      "modifications": "None; unchanged upstream SVG."
+    },
+    {
+      "name": "power-off.svg",
+      "retrieved": "2026-11-27",
+      "source_url": "https://raw.githubusercontent.com/FortAwesome/Font-Awesome/7.3.1/svgs/solid/power-off.svg",
+      "original_path": "licenses/fontawesome-free/source-assets/solid/power-off.svg",
+      "original_sha256": "20653c862f7233a29637665b84268bc946eeb0d0a8bd8345e1894003937c70ce",
+      "runtime_path": "shared/web/assets/fontawesome-free/solid/power-off.svg",
+      "runtime_sha256": "67dee29bab72315fd2585476917e23fec6453c9d1f67e1322f480d8d98e81176",
+      "modifications": "Expanded the vertical viewBox to include the original path from y=-32 to y=512; path and attribution are unchanged."
+    },
+    {
+      "name": "github.svg",
+      "retrieved": "2026-12-02",
+      "source_url": "https://raw.githubusercontent.com/FortAwesome/Font-Awesome/7.3.1/svgs/brands/github.svg",
+      "original_path": "licenses/fontawesome-free/source-assets/brands/github.svg",
+      "original_sha256": "61092c02fa2e95631eeb472b7fccd5230b0a5da3574847e22fecd974fad496d9",
+      "runtime_path": "shared/web/assets/fontawesome-free/brands/github.svg",
+      "runtime_sha256": "61092c02fa2e95631eeb472b7fccd5230b0a5da3574847e22fecd974fad496d9",
+      "modifications": "None. Original SVG and attribution retained."
+    },
+    {
+      "name": "thumbtack.svg",
+      "retrieved": "2026-12-02",
+      "source_url": "https://raw.githubusercontent.com/FortAwesome/Font-Awesome/7.3.1/svgs/solid/thumbtack.svg",
+      "original_path": "licenses/fontawesome-free/source-assets/solid/thumbtack.svg",
+      "original_sha256": "e8084d8d0af6a598bfe7657abd8fe57488f3138e9b7d3d98d6b79e515d30b7ce",
+      "runtime_path": "shared/web/assets/fontawesome-free/solid/thumbtack.svg",
+      "runtime_sha256": "90b5ca1dff69631dec3b4d8521a3b2979c81135eb9b8da25663908ced180cc1d",
+      "modifications": "Expanded the vertical viewBox to fit the complete glyph. Original path and attribution retained."
+    },
+    {
+      "name": "thumbtack-slash.svg",
+      "retrieved": "2026-12-02",
+      "source_url": "https://raw.githubusercontent.com/FortAwesome/Font-Awesome/7.3.1/svgs/solid/thumbtack-slash.svg",
+      "original_path": "licenses/fontawesome-free/source-assets/solid/thumbtack-slash.svg",
+      "original_sha256": "03b2c16294fba33cd894916c440912500a4c5f7ed56826b46acc3cfa3378084d",
+      "runtime_path": "shared/web/assets/fontawesome-free/solid/thumbtack-slash.svg",
+      "runtime_sha256": "88b0c5b282bc141410a40c0f6022498b819fc8599b02e733b4d595fa107a7e65",
+      "modifications": "Expanded the vertical viewBox to fit the complete glyph. Original path and attribution retained."
+    }
+  ]
+}

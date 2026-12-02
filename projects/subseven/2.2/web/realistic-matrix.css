@@ -1,0 +1,6 @@
+.realistic-matrix-terminal .matrix-screen{padding:12px 10px 44px;cursor:text}
+.realistic-matrix-terminal .realistic-matrix-output{margin:0;min-height:1.3em;line-height:1.4;letter-spacing:.08em}
+.realistic-matrix-terminal.matrix-expanded .matrix-screen{padding:24px 22px 54px;font-size:20px}
+.matrix-block-cursor{display:inline-block;vertical-align:baseline;width:.65em;height:1.1em;background:currentColor;box-shadow:0 0 2px currentColor;animation:matrix-cursor-blink 1.1s steps(1,end) infinite}
+@keyframes matrix-cursor-blink{0%,60%{opacity:1}61%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.matrix-block-cursor{animation:none}}
