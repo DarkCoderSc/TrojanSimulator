@@ -46,23 +46,42 @@ export function createPlayer(options={}){return new ModPlugAudio(options);}
 export function createModPlugAudio(options={}){return createPlayer(options);}
 export class ModPlugAudio {
  constructor({tracks=[],onstate,onState,onEnded,onError}={}){
-  this.catalogue=catalogueEntries(tracks,location.origin);this.notify=onstate||onState;this.onEnded=onEnded;this.onError=onError;
+  this.setCatalogue(tracks);this.notify=onstate||onState;this.onEnded=onEnded;this.onError=onError;
   this.current={status:'idle',trackId:null,position:0,duration:0,title:'',format:'',channels:0,order:0,pattern:0,row:0,bpm:0,error:null,volume:1,sampleRate:0,outputBits:32,renderCPU:0,activeChannels:0,infoText:'',audioStarted:false};
   this.pending=new Map();this.serial=0;this.generation=0;this.loaded=false;this.disposed=false;this.wantPlaying=false;
   this.buffers=new Map();this.prefetchJob=null;this.prefetchId=null;this.prepareSerial=0;this.preparing=null;this.preparedId=null;this.startTimer=null;
   this.spectrumBuffers={left:new Uint8Array(64),right:new Uint8Array(64)};
  }
  get state(){return {...this.current};}
+ setCatalogue(tracks){this.catalogue=catalogueEntries(tracks,location.origin);}
  emit(update){
   if(this.disposed)return;const previous=this.current.status;Object.assign(this.current,update);const state=this.state;
   this.notify?.(state);if(state.status==='ended'&&previous!=='ended')this.onEnded?.(state);if(state.status==='error'&&previous!=='error')this.onError?.(state.error);
  }
- fail(error){if(error?.name==='AbortError'||this.disposed)return;this.wantPlaying=false;this.clearOutputCheck();this.clearStart();this.node?.port.postMessage({type:'pause'});this.emit({status:'error',audioStarted:false,renderCPU:0,error:String(error?.message||error).slice(0,300)});}
+ fail(error){if(error?.name==='AbortError'||this.disposed)return;this.wantPlaying=false;this.outputPrimed=false;this.clearOutputCheck();this.clearStart();this.node?.port.postMessage({type:'pause'});this.emit({status:'error',audioStarted:false,renderCPU:0,error:String(error?.message||error).slice(0,300)});}
  clearStart(){clearTimeout(this.startTimer);this.startTimer=null;this.current.audioStarted=false;}
  clearOutputCheck(){clearTimeout(this.outputCheck);this.outputCheck=null;this.restartOnGesture=false;}
  suspendOutput(){
   const context=this.context;
-  if(context&&context.state!=='closed')void context.suspend().catch(()=>{});
+  if(context&&!this.outputPrimed&&context.state!=='closed')void context.suspend().catch(()=>{});
+ }
+ primeOutput(){
+  if(this.disposed||globalThis.document?.hidden||globalThis.navigator?.userActivation?.isActive===false)return;
+  // The worklet can load later. iOS needs resume() on its actual output
+  // context during the transport gesture, before any catalogue/restore await.
+  if(this.context?.state==='closed'){
+   const bookmarked=this.loaded;
+   this.replace();this.releaseAudio();this.wantPlaying=false;
+   if(bookmarked)this.emit({status:'paused',audioStarted:false});
+  }
+  this.outputPrimed=!this.wantPlaying;
+  this.outputContext();
+  this.wakeOutput(true);
+ }
+ outputContext(){
+  const Audio=globalThis.AudioContext||globalThis.webkitAudioContext;
+  if(!Audio||!globalThis.Worker||!globalThis.AudioWorkletNode)throw Error('This browser does not support local tracker playback.');
+  return this.context??=new Audio({latencyHint:'interactive'});
  }
  wakeOutput(gesture=false){
   const context=this.context;
@@ -156,10 +175,7 @@ export class ModPlugAudio {
  async initialize(resume=false){
   if(this.disposed)throw Error('The music player is closed.');
   if(!this.initializing){
-   const Audio=globalThis.AudioContext||globalThis.webkitAudioContext;
-   if(!Audio||!globalThis.Worker||!globalThis.AudioWorkletNode)throw Error('This browser does not support local tracker playback.');
-   const retained=this.context;
-   const context=this.context=retained||new Audio({latencyHint:'interactive'});
+   const context=this.outputContext();
    context.onstatechange=()=>{
     if(context!==this.context||!this.wantPlaying||isRefreshingAudioRoute(context))return;
     if(context.state!=='running'){
@@ -172,8 +188,9 @@ export class ModPlugAudio {
    };
    this.initializing=(async()=>{
     if(!context.audioWorklet)throw Error('AudioWorklet requires a secure local or HTTPS page.');
-    if(!retained)await context.audioWorklet.addModule(new URL('./audio-worklet.js',import.meta.url));
+    if(!this.workletReady)await context.audioWorklet.addModule(new URL('./audio-worklet.js',import.meta.url));
     if(this.disposed||this.context!==context)throw cancelled();
+    this.workletReady=true;
     this.node=new AudioWorkletNode(context,'modplug-pcm',{numberOfInputs:0,numberOfOutputs:1,outputChannelCount:[2],channelCount:2,channelCountMode:'explicit'});
     this.gain=context.createGain();this.mixer=desktopAudio.bindGain(this.gain,{context,volume:this.current.volume});this.node.connect(this.gain);this.gain.connect(context.destination);
     this.splitter=context.createChannelSplitter(2);this.gain.connect(this.splitter);
@@ -291,6 +308,7 @@ export class ModPlugAudio {
    const startPosition=recoveryPosition??0;
    if(recoveryPosition===null){this.rebuildAttempts=0;this.renderedPCM=false;}
    const track=this.track(value);token=this.replace(this.wantPlaying);this.loaded=false;this.wantPlaying=autoplay;this.abort=new AbortController();
+   if(autoplay)this.outputPrimed=false;
    // Adopt an in-flight speculative request before notifying the UI; its next
    // prefetch choice must not cancel this now-foreground load.
    const verifiedData=this.bufferFor(track);
@@ -326,14 +344,18 @@ export class ModPlugAudio {
   return this.resume();
  }
  async resume(){
-  if(!this.loaded)return this.play(this.current.trackId);this.wantPlaying=true;
+  if(!this.loaded){
+   if(this.current.status==='paused'&&this.current.trackId)return this.loadTrack(this.current.trackId,true,this.current.position);
+   return this.play(this.current.trackId);
+  }
+  this.wantPlaying=true;this.outputPrimed=false;
   if(this.context?.state==='closed')return this.restartOutput();
   const generation=this.generation;
   try{await this.initialize(true);if(this.disposed||generation!==this.generation||!this.wantPlaying)return this.state;this.clearStart();this.node.port.postMessage({type:'resume'});this.emit({status:'playing',audioStarted:false,error:null});this.monitorOutput();return this.state;}catch(error){if(generation===this.generation)this.fail(error);throw error;}
  }
- pause(){this.wantPlaying=false;this.wakeRequest=null;this.clearOutputCheck();this.clearStart();this.node?.port.postMessage({type:'pause'});if(this.loaded)this.emit({status:'paused',audioStarted:false,renderCPU:0});this.suspendOutput();}
+ pause(){this.wantPlaying=false;this.outputPrimed=false;this.wakeRequest=null;this.clearOutputCheck();this.clearStart();this.node?.port.postMessage({type:'pause'});if(this.loaded)this.emit({status:'paused',audioStarted:false,renderCPU:0});this.suspendOutput();}
  stop(){
-  this.wantPlaying=false;this.replace();this.loaded=false;this.prefetch(null);
+  this.wantPlaying=false;this.outputPrimed=false;this.replace();this.loaded=false;this.prefetch(null);
   if(this.worker)this.worker.postMessage({type:'stop',generation:this.generation});
   this.wakeRequest=null;this.suspendOutput();this.emit({status:'stopped',position:0,order:0,pattern:0,row:0,error:null,renderCPU:0,activeChannels:0});
  }
@@ -369,7 +391,7 @@ export class ModPlugAudio {
   if(keepContext)this.node?.port.postMessage({type:'dispose'});
   this.clearStart();this.loaded=false;this.preparing=null;this.preparedId=null;this.rejectRequests();this.worker?.terminate();this.node?.disconnect();this.mixer?.dispose();this.mixer=null;this.gain?.disconnect();this.splitter?.disconnect();this.analysers?.forEach(a=>a.disconnect());
   const context=this.context;this.worker=this.node=this.gain=this.splitter=this.analysers=this.initializing=null;
-  if(!keepContext){this.context=null;if(context){context.onstatechange=null;if(context.state!=='closed')void context.close().catch(()=>{});}}
+  if(!keepContext){this.context=null;this.workletReady=false;if(context){context.onstatechange=null;if(context.state!=='closed')void context.close().catch(()=>{});}}
  }
  dispose(){
   if(this.disposed)return;this.stop();this.prefetch(null);this.buffers.clear();this.disposed=true;this.releaseAudio();

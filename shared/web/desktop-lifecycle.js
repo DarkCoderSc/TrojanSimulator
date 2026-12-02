@@ -27,10 +27,10 @@ export function watchDesktopPage({checkpoint, cache, restore, dispose, recoverAu
  };
  const visible=()=>{if(doc.hidden){hiddenAt??=Date.now();checkpoint();}else foreground();};
  const gesture=event=>{
-  if(event.isTrusted&&!doc.hidden&&!cached&&!closed&&!event.repeat)recoverAudio('gesture');
+  if(event.isTrusted&&!doc.hidden&&!cached&&!closed&&!event.repeat&&win.navigator?.userActivation?.isActive!==false)recoverAudio('gesture');
  };
- // Mouse activation starts on press, touch activation on release. Click also
- // covers assistive technology and browsers that grant playback only on click.
+ // WebKit can grant audio on touchend even when the preceding pointer event
+ // has no transient activation. Click also covers assistive technology.
  const press=event=>{if(event.pointerType==='mouse')gesture(event);};
  const release=event=>{if(event.pointerType!=='mouse')gesture(event);};
  const hide=event=>{
@@ -52,6 +52,7 @@ export function watchDesktopPage({checkpoint, cache, restore, dispose, recoverAu
   win.removeEventListener('pagehide',hide);win.removeEventListener('pageshow',show);
   win.removeEventListener('focus',foreground);
   win.removeEventListener('pointerdown',press,true);win.removeEventListener('pointerup',release,true);win.removeEventListener('click',gesture,true);
+  win.removeEventListener('touchend',gesture,true);
   win.removeEventListener('keydown',gesture,true);
   dispose();
  };
@@ -68,5 +69,6 @@ export function watchDesktopPage({checkpoint, cache, restore, dispose, recoverAu
  win.addEventListener('pagehide',hide);win.addEventListener('pageshow',show);
  win.addEventListener('focus',foreground);
  win.addEventListener('pointerdown',press,true);win.addEventListener('pointerup',release,true);win.addEventListener('click',gesture,true);
+ win.addEventListener('touchend',gesture,{capture:true,passive:true});
  win.addEventListener('keydown',gesture,true);
 }

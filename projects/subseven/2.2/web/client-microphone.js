@@ -1,12 +1,13 @@
 import {MicrophoneRecorder,microphoneSettings,microphoneWavSize} from './microphone-recorder.js';
 import {showMessageBox} from '/shared/message-box.js';
 import {desktopAudio} from '/shared/desktop-audio.js';
+import {acquireMicrophoneSession} from '/shared/audio-session.js';
 
 const COMMANDS=new Set(['rwstartrecord','rwplaywav','rwcalcwavsize']);
 export class ClientMicrophone{
  constructor(client){
   this.client=client;this.views=new Set();this.sequence=0;this.playback=null;this.url=null;this.disposed=false;
-  this.recorder=new MicrophoneRecorder({onState:state=>this.changed(state),onRecording:recording=>{
+  this.recorder=new MicrophoneRecorder({acquireMicrophoneSession,onState:state=>this.changed(state),onRecording:recording=>{
    this.releasePlayback();this.url=URL.createObjectURL(recording.blob);
    client.log(`soundfile.wav received (${recording.bytes.toLocaleString('en-US')} bytes)`);
   },onError:error=>{

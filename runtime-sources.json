@@ -595,6 +595,7 @@
     "shared/web/audio-output-recorder.js",
     "shared/web/audio-output-worklet.js",
     "shared/web/audio-recordings.js",
+    "shared/web/audio-session.js",
     "shared/web/bonus/assets/blaster.svg",
     "shared/web/bonus/assets/twitch-booster-exe.svg",
     "shared/web/bonus/assets/wannacry-exe.svg",

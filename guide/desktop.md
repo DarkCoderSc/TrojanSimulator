@@ -2,6 +2,8 @@
 
 Click the account picture to enter the desktop. Start with **Start → All Programs** to see what the project includes. A single click selects a file, and a double-click opens it. The taskbar brings a covered or minimized window back to the front.
 
+On iPhone or iPad, tapping the account picture activates sound. If the site restores a desktop you already used, tap inside the desktop. Tapping **Play** in ModPlug also activates its music.
+
 ![The open Start menu, All Programs button and project controls on a fresh SubSeven desktop](images/desktop.jpg)
 
 | Control | What it does |

@@ -1,4 +1,5 @@
 import {desktopAudio,isRefreshingAudioRoute,refreshAudioRoute} from './desktop-audio.js';
+import {activatePlaybackSession,isIOSAudioDevice} from './audio-session.js';
 
 // All XP samples play through the same device. Creating a context for each
 // dialog, startup sound and language can exhaust Safari's audio resources.
@@ -70,12 +71,16 @@ function checkClock(delay=CLOCK_CHECK_MS){
  },delay);
 }
 
-// A gesture or foreground event wakes an already prepared device. Hardware
-// route changes and deliberate reconnection can also repair an advancing,
-// silent output, which cannot be detected from the rendering clock alone.
+// On iOS a restored desktop may get its first tap before any sound is prepared.
+// Open the device in that gesture so a later XP cue can use the same output.
 export function recoverSystemAudio(reason){
- if(!sharedContext||globalThis.document?.hidden)return;
+ if(globalThis.document?.hidden)return;
  try{
+  if(reason==='gesture'){
+   activatePlaybackSession();
+   if(!sharedContext&&isIOSAudioDevice())getSoundContext();
+  }
+  if(!sharedContext)return;
   if(reason==='reconnect'||sharedContext.state==='closed'){replaced=false;getSoundContext(true);}
   else if((reason==='devicechange'||reason==='tabreturn')&&sharedContext.state==='running'){
    const context=sharedContext;refreshAudioRoute(context,()=>sharedContext===context&&!globalThis.document?.hidden);

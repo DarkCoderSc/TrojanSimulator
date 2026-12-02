@@ -27,9 +27,9 @@ function requestBrowserMicrophone(constraints){
 // The only real input is explicitly permissioned browser microphone audio.
 // Samples and the WAV remain in memory; no upload, file write, or persistence.
 export class MicrophoneRecorder{
- constructor({getUserMedia=requestBrowserMicrophone,Context=globalThis.AudioContext||globalThis.webkitAudioContext,Node=globalThis.AudioWorkletNode,
+ constructor({getUserMedia=requestBrowserMicrophone,acquireMicrophoneSession,Context=globalThis.AudioContext||globalThis.webkitAudioContext,Node=globalThis.AudioWorkletNode,
   BlobClass=globalThis.Blob,onState=()=>{},onRecording=()=>{},onError=()=>{},schedule=(callback,delay)=>setTimeout(callback,delay),cancel=id=>clearTimeout(id)}={}){
-  Object.assign(this,{getUserMedia,Context,Node,BlobClass,onState,onRecording,onError,schedule,cancel});
+  Object.assign(this,{getUserMedia,acquireMicrophoneSession,Context,Node,BlobClass,onState,onRecording,onError,schedule,cancel});
   this.generation=0;this.state='idle';this.chunks=[];this.samples=0;this.disposed=false;this.recording=null;
  }
  emit(state){this.state=state;if(!this.disposed)this.onState(state);}
@@ -38,10 +38,12 @@ export class MicrophoneRecorder{
   const generation=++this.generation;this.settings=microphoneSettings(options);this.chunks=[];this.samples=0;this.emit('requesting');
   const live=()=>!this.disposed&&generation===this.generation;
   try{
+   if(!live())return false;
    if(!this.Context||!this.Node||typeof this.getUserMedia!=='function')throw Object.assign(Error('Microphone recording is unavailable in this browser.'),{name:'NotSupportedError'});
    // Unlock the empty audio context during the same click as the permission
    // request. Creating/resuming it after the user answers the prompt can leave
    // it suspended indefinitely in browsers that require transient activation.
+   this.releaseAudioSession=this.acquireMicrophoneSession?.();
    const context=this.context=new this.Context({latencyHint:'interactive'});
    if(!context.audioWorklet)throw Object.assign(Error('AudioWorklet is unavailable in this browser.'),{name:'NotSupportedError'});
    const resumed=Promise.resolve(context.resume()).then(()=>null,error=>error);
@@ -72,7 +74,7 @@ export class MicrophoneRecorder{
   if(this.stopping)return this.stopping;
   this.emit('stopping');this.cancel(this.timer);this.timer=null;
   this.stopping=new Promise(resolve=>{this.resolveStop=resolve;});const result=this.stopping,generation=this.generation;
-  for(const track of this.stream?.getTracks()||[]){track.onended=null;track.stop();}
+  this.stopTracks();
   this.node?.port.postMessage({type:'stop'});
   if(this.state==='stopping')this.stopTimer=this.schedule(()=>this.finish(generation),250);return result;
  }
@@ -83,9 +85,13 @@ export class MicrophoneRecorder{
   this.emit(this.recording?'ready':'idle');this.resolveStop?.(this.recording);this.resolveStop=null;this.stopping=null;
  }
  fail(error,generation){if(generation!==this.generation)return;++this.generation;this.release();this.chunks=[];this.samples=0;this.resolveStop?.();this.resolveStop=null;this.stopping=null;this.emit(this.recording?'ready':'idle');this.onError(error);}
+ stopTracks(){
+  for(const track of this.stream?.getTracks()||[]){track.onended=null;track.stop();}this.stream=null;
+  this.releaseAudioSession?.();this.releaseAudioSession=null;
+ }
  release(){
   this.cancel(this.timer);this.cancel(this.stopTimer);this.timer=this.stopTimer=null;
-  for(const track of this.stream?.getTracks()||[]){track.onended=null;track.stop();}this.stream=null;
+  this.stopTracks();
   if(this.node){this.node.port.onmessage=null;this.node.onprocessorerror=null;this.node.disconnect();this.node=null;}
   this.source?.disconnect();this.source=null;const context=this.context;this.context=null;if(context&&context.state!=='closed')void context.close().catch(()=>{});
  }

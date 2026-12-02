@@ -1,4 +1,5 @@
 import {OUTPUT_SAMPLE_RATE,OUTPUT_CHANNELS,encodeOutputWav,outputRecordingSeconds} from './audio-output-recorder.js';
+import {acquireMicrophoneSession} from './audio-session.js';
 
 function requestMicrophone(constraints){
  if(globalThis.isSecureContext===false)throw Error('Microphone access requires a secure browsing context.');
@@ -34,6 +35,7 @@ export class MicrophoneRecording{
   const generation=++this.inputGeneration,live=()=>!this.finished&&generation===this.inputGeneration;
   try{
    if(!this.Context||!this.Node)throw Error('Microphone recording is unavailable in this browser.');
+   this.releaseAudioSession=acquireMicrophoneSession();
    const context=this.context=new this.Context({sampleRate:OUTPUT_SAMPLE_RATE,latencyHint:'interactive'});
    if(!context.audioWorklet)throw Error('AudioWorklet is unavailable.');
    // Unlock audio and issue the permission request in the same explicit click.
@@ -113,7 +115,10 @@ export class MicrophoneRecording{
   if(this.finished)return this.done;
   this.finished=true;this.state='cancelled';this.release();this.chunks=[];this.resolveDone(null);this.notify();return this.done;
  }
- stopTracks(){for(const track of this.stream?.getTracks()||[]){track.onended=null;track.stop();}this.stream=null;}
+ stopTracks(){
+  for(const track of this.stream?.getTracks()||[]){track.onended=null;track.stop();}this.stream=null;
+  this.releaseAudioSession?.();this.releaseAudioSession=null;
+ }
  releaseGraph(){
   this.stopTracks();if(this.node){this.node.port.onmessage=null;this.node.onprocessorerror=null;disconnect(this.node);this.node=null;}
   disconnect(this.source);this.source=null;const context=this.context;this.context=null;

@@ -2465,6 +2465,7 @@
 
 # Reviewed simulator output recording and virtual WAV storage
 !/shared/web/audio-recordings.js
+!/shared/web/audio-session.js
 !/shared/web/audio-output-recorder.js
 !/shared/web/audio-output-worklet.js
 !/projects/netbus/1.70/web/wave-recording.js
