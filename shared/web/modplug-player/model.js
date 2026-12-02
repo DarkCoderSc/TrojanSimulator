@@ -3,11 +3,14 @@ export const PAGE_SIZE=60;
 const clamp=(n,min,max,fallback)=>Number.isFinite(n)?Math.min(max,Math.max(min,n)):fallback;
 
 export function normalizePlayerState(saved,tracks){
- const known=new Set(tracks.map(track=>track.id)),s=saved&&typeof saved==='object'?saved:{};
+ const known=tracks&&new Set(tracks.map(track=>track.id)),s=saved&&typeof saved==='object'?saved:{};
+ // While the catalog is loading, retain bounded bookmarks for later validation.
+ const valid=id=>known?known.has(id):typeof id==='string'&&id.length>0&&id.length<=128;
+ const first=tracks?.[0]?.id??null;
  const spectrum=SPECTRUM_MODES.includes(s.spectrum)?s.spectrum:'stereo';
  return {
-  trackId:known.has(s.trackId)?s.trackId:tracks[0]?.id??null,
-  selectionId:known.has(s.selectionId)?s.selectionId:known.has(s.trackId)?s.trackId:tracks[0]?.id??null,
+  trackId:valid(s.trackId)?s.trackId:first,
+  selectionId:valid(s.selectionId)?s.selectionId:valid(s.trackId)?s.trackId:first,
   position:clamp(s.position,0,86400,0),volume:clamp(s.volume,0,1,.75),
   repeat:s.repeat===true,shuffle:s.shuffle===true,
   // Credits are a temporary LCD view, never a restored player preference.
@@ -17,8 +20,8 @@ export function normalizePlayerState(saved,tracks){
   // Keep the selected channel layout when the analyser is hidden.
   stereoSpectrum:spectrum==='hidden'?s.stereoSpectrum!==false:spectrum==='stereo',
   taskbarControls:s.taskbarControls!==false,
-  query:typeof s.query==='string'?s.query.slice(0,120):'',page:Math.floor(clamp(s.page,0,Math.max(0,Math.ceil(tracks.length/PAGE_SIZE)-1),0)),
-  history:Array.isArray(s.history)?s.history.filter(id=>typeof id==='string'&&known.has(id)).slice(-128):[],
+  query:typeof s.query==='string'?s.query.slice(0,120):'',page:Math.floor(clamp(s.page,0,Math.max(0,Math.ceil((tracks?.length??10000)/PAGE_SIZE)-1),0)),
+  history:Array.isArray(s.history)?s.history.filter(valid).slice(-128):[],
  };
 }
 

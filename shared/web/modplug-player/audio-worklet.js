@@ -4,7 +4,9 @@ class ModPlugPCM extends AudioWorkletProcessor {
  constructor(){
   super();this.queue=[];this.offset=0;this.pending=0;this.generation=0;this.playing=false;this.started=false;this.eof=false;this.position=0;this.ticks=0;this.tracker={};
   this.port.onmessage=({data})=>{
-   if(data.type==='attach'){
+   if(data.type==='dispose'){
+    this.disposed=true;this.queue=[];this.decoder?.close();this.port.close();
+   }else if(data.type==='attach'){
     this.decoder=data.port;this.decoder.onmessage=({data})=>{
      if(data.generation!==this.generation)return;
      if(data.type==='eof'){this.eof=true;this.pending=0;return;}
@@ -30,6 +32,7 @@ class ModPlugPCM extends AudioWorkletProcessor {
  }
  report(type='progress'){this.port.postMessage({type,generation:this.generation,position:this.position,...this.tracker});}
  process(inputs,outputs){
+  if(this.disposed)return false;
   const output=outputs[0],left=output[0],right=output[1];
   if(!this.playing||!left||!right)return true;
   let written=0;

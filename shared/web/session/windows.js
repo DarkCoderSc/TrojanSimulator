@@ -7,7 +7,34 @@ const fields=w=>[...w.content.querySelectorAll('input:not([type=file]),textarea,
 // Read-only logs/documents still never become restored input fields.
 const persistedField=n=>n.dataset?.sessionExclude!=='true'&&(!n.readOnly||(n.tagName==='INPUT'&&n.type==='number'&&n.classList.contains('vcl-flat-spin')));
 const fieldKey=(node,index)=>[index,node.tagName,node.dataset?.simulatedPassword==='true'?'password':node.type||'',node.closest('[data-control]')?.dataset.control||node.id||node.getAttribute('aria-label')||''].join(':');
-export function captureWindows(wm){
+const scrollHistory=new WeakMap();
+function captureScroll(root,periodic){
+ let history=scrollHistory.get(root);
+ if(!history&&root.addEventListener){
+  history={targets:new WeakSet(),active:false};
+  root.addEventListener('scroll',event=>{
+   if(event.target===root)return;
+   history.targets.add(event.target);history.active=true;
+  },true);
+  scrollHistory.set(root,history);
+  periodic=false; // Seed the window, including elements scrolled before the first checkpoint.
+ }
+ if(periodic&&history&&!history.active)return [];
+ const candidates=periodic&&history?history.targets:null,points=[],targets=new WeakSet();
+ const nodes=root.querySelectorAll('*');
+ for(let i=0;i<nodes.length;i++){
+  const node=nodes[i];
+  if(candidates&&!candidates.has(node))continue;
+  const x=node.scrollLeft,y=node.scrollTop;
+  if(x||y){
+   targets.add(node);
+   if(points.length<128)points.push({i,x,y});
+  }
+ }
+ if(history){history.targets=targets;history.active=points.length>0;}
+ return points;
+}
+export function captureWindows(wm,{periodic=false}={}){
  if(wm.windows.size>MAX_SAVED_WINDOWS)throw Error('Too many open windows to save');
  return [...wm.windows.values()].map(w=>{
   const snapshot={id:w.id,parent:w.parent,form:w.form,
@@ -19,7 +46,7 @@ export function captureWindows(wm){
   focusedField:focused>=0?fieldKey(controls[focused],focused):undefined,
   fields:controls.slice(0,512).flatMap((n,index)=>persistedField(n)?[{key:fieldKey(n,index),value:n.type==='checkbox'||n.type==='radio'?n.checked:text(n.value,65536),
    caret:typeof n.selectionStart==='number'?{start:n.selectionStart,end:n.selectionEnd,direction:n.selectionDirection}:undefined}]:[]),
-  scroll:[...w.content.querySelectorAll('*')].map((n,i)=>({i,x:n.scrollLeft,y:n.scrollTop})).filter(n=>n.x||n.y).slice(0,128),
+  scroll:captureScroll(w.content,periodic),
   selections:[...w.content.querySelectorAll('.vcl-listview,.vcl-listbox')].map(n=>({name:n.dataset.control,rows:[...(n.selection||[])]})),
   columns:[...w.content.querySelectorAll('.vcl-listview')].map(n=>({name:n.dataset.control,state:n.columnState?.()})),
   tabs:[...w.content.querySelectorAll('[role=tab]')].flatMap((n,i)=>n.getAttribute('aria-selected')==='true'?[i]:[])
@@ -35,7 +62,8 @@ export async function restoreWindows(wm,saved,open,active){
   pending.splice(pending.indexOf(s),1);
   try{if(!wm.windows.has(s.id))await open(s);}catch{continue;}
   const w=wm.windows.get(s.id);if(!w)continue;
-  await w.ready;
+  // Some windows build all their controls synchronously, then load media.
+  if(!w.sessionFieldsReady)await w.ready;
   const tabs=[...w.content.querySelectorAll('[role=tab]')];for(const i of list(s.tabs,20))if(Number.isInteger(i))tabs[i]?.click();
   const controls=fields(w),byKey=new Map(controls.map((n,i)=>[fieldKey(n,i),n]));
   for(const item of list(s.fields,512)){
@@ -45,7 +73,7 @@ export async function restoreWindows(wm,saved,open,active){
    n.dispatchEvent(new Event('input',{bubbles:true}));n.dispatchEvent(new Event('change',{bubbles:true}));
    if(typeof n.selectionStart==='number'&&item.caret){const caret=record(item.caret);n.setSelectionRange(number(caret.start,0,n.value.length),number(caret.end,0,n.value.length),caret.direction==='backward'?'backward':'forward');}
   }
-  w.sessionRestore?.(record(s.data));
+  w.sessionRestore?.(record(s.data),list(s.scroll,128));
   for(const item of list(s.selections,128)){
    const n=[...w.content.querySelectorAll('[data-control]')].find(n=>n.dataset.control===item?.name);if(!n?.selection)continue;
    n.selection.clear();for(const row of n.querySelectorAll('.list-row.selected')){row.classList.remove('selected');row.setAttribute('aria-selected','false');}

@@ -37,9 +37,9 @@ const brand=()=>el('div',{class:'power-brand','aria-label':'Microsoft Windows XP
 // Application teardown or preservation belongs to the shared desktop owner.
 export function createDesktopPower({machine,viewport,taskbar,onRestart=()=>{},onResume=()=>{},onShutdown=()=>{},onChange=()=>{}}) {
  const sound=createSystemSound('/shared/assets/external/windows-xp/shutdown.mp3');
- const startupSound=createSystemSound('/shared/windows-xp/boot/windows-khr.mp3');
+ const startupSound=createSystemSound('/shared/windows-xp/boot/windows-khr.mp3',{startupCue:true});
  const logoffSound=createSystemSound('/shared/assets/external/windows-xp/session-logoff.mp3');
- const logonSound=createSystemSound('/shared/assets/external/windows-xp/session-logon.mp3');
+ const logonSound=createSystemSound('/shared/assets/external/windows-xp/session-logon.mp3',{startupCue:true});
  const loaderImage=prepareBootImage('windows-xp-loader.png','Microsoft Windows XP');
  let overlay,timer,messageTimer,soundDeadline,action=null,phase=null,animationEnds=0,previousInert,pendingBootRemaining=0,bootGeneration=0;
  const reset=()=>{

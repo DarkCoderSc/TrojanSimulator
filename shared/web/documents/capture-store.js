@@ -1,3 +1,5 @@
+import {createMediaDatabase} from '../filesystem/media-database.js';
+
 // PNG captures belong to the fictional Documents library. Keep binary data in
 // IndexedDB rather than expanding the bounded desktop-session JSON envelope.
 export const CAPTURE_LIMITS={count:20,fileBytes:4*1024*1024,totalBytes:32*1024*1024};
@@ -15,29 +17,11 @@ export async function prepareCapture({blob,name,capturedAt=Date.now(),destinatio
  return {id,name:cleanName(name),destination:destination==='desktop'?'desktop':'pictures',blob,capturedAt:Number.isFinite(stamp)?stamp:Date.now(),size:blob.size,width,height};
 }
 export function createCaptureStore({indexedDB=globalThis.indexedDB,scope='default',isWritable=()=>true}={}){
- let opening,generation=0;
- const scopedDatabase=databaseName+':'+encodeURIComponent(String(scope).slice(0,128));
- const open=()=>{
-  if(!indexedDB)return Promise.reject(Error('Browser storage is unavailable. The capture could not be saved.'));
-  if(opening)return opening;
-  const pending=new Promise((resolve,reject)=>{
-   const request=indexedDB.open(scopedDatabase,1);
-   let blocked=false;
-   request.onupgradeneeded=()=>request.result.createObjectStore(storeName,{keyPath:'id'});
-   request.onblocked=()=>{blocked=true;reject(Error('Capture storage is in use in another tab.'));};
-   request.onsuccess=()=>{
-    const db=request.result;
-    if(blocked){db.close();return;}
-    db.onversionchange=()=>{db.close();if(opening===pending)opening=null;};resolve(db);
-   };
-   request.onerror=()=>reject(Error('Browser storage is unavailable. The capture could not be saved.'));
-  });
-  opening=pending;
-  pending.catch(()=>{if(opening===pending)opening=null;});
-  return pending;
- };
+ let generation=0;
+ const connection=createMediaDatabase({indexedDB,name:databaseName+':'+encodeURIComponent(String(scope).slice(0,128)),store:storeName,
+  unavailable:()=>Error('Browser storage is unavailable. The capture could not be saved.'),blocked:()=>Error('Capture storage is in use in another tab.')});
  const transact=async(mode,work,check=()=>{})=>{
-  const db=await open();check();return new Promise((resolve,reject)=>{
+  const db=await connection.open();check();return new Promise((resolve,reject)=>{
    const tx=db.transaction(storeName,mode),store=tx.objectStore(storeName);let result,error;
    tx.oncomplete=()=>resolve(result);
    tx.onerror=tx.onabort=()=>reject(error||Error('Browser storage is full or unavailable. The capture could not be saved.'));
@@ -46,7 +30,7 @@ export function createCaptureStore({indexedDB=globalThis.indexedDB,scope='defaul
  };
  return {
   async list(){
-   const rows=await transact('readonly',(store,done)=>{const request=store.getAll();request.onsuccess=()=>done(request.result);});
+   const rows=await connection.readAll();
    const result=[];let total=0;
    for(const row of rows.slice(0,CAPTURE_LIMITS.count))try{
     if(typeof row.id!=='string'||!/^capture-[a-z0-9-]{1,100}$/.test(row.id))continue;

@@ -35,7 +35,7 @@ export class WaveFixturePlayer{
  startAudio(fixture,position){
   const generation=this.generation;
   this.audio=this.audioFactory();this.path=fixture.path;this.playing=true;
-  const audio=this.audio;audio.preload='auto';this.binding=this.mixer.bindMedia(audio,{channel:'wave'});
+  const audio=this.audio;audio.preload='auto';this.binding=this.mixer.bindMedia(audio,{channel:'wave',wantsPlayback:()=>this.playing&&!this.suspended});
   const valid=()=>!this.disposed&&generation===this.generation&&this.audio===audio;
   audio.onloadedmetadata=()=>{if(valid()&&position>0)audio.currentTime=Math.min(position,Number.isFinite(audio.duration)?audio.duration:position);};
   audio.onended=()=>{if(valid()){this.playing=false;this.onChange();}};

@@ -686,6 +686,7 @@
     "shared/web/explorer/selection-tint.js",
     "shared/web/explorer/selection.css",
     "shared/web/explorer/selection.js",
+    "shared/web/filesystem/media-database.js",
     "shared/web/filesystem/model.js",
     "shared/web/filesystem/network-shares.js",
     "shared/web/filesystem/search.js",

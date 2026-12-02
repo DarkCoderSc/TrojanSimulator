@@ -13,7 +13,7 @@ const boundedTracks=data=>(Array.isArray(data)?data:data?.tracks||[]).slice(0,10
  typeof track.name==='string'&&['XM','MOD','IT','S3M'].includes(String(track.format).toUpperCase()));
 
 export function createModPlugPlayer({wm,tray,tracks:providedTracks,manifestUrl='/shared/modplug-player/tracks.json',icon=DEFAULT_ICON}={}){
- let tracks=[],state=normalizePlayerState({},[]),pendingRestore=null,engine=null,engineState={status:'idle',position:0,duration:0},loadPromise=null,restoration=null;
+ let tracks=[],state=normalizePlayerState({},[]),engine=null,engineState={status:'idle',position:0,duration:0},loadPromise=null,restoration=null;
  let view=null,listView=null,frame=0,lastPaint=0,lastSave=0,contextMenu=null,disposed=false,handlingEnd=false,restorePositionPending=false,lifecycle=0,playIntent=0;
  const left=new Uint8Array(64),right=new Uint8Array(64),waveLeft=new Float32Array(2048),waveRight=new Float32Array(2048);
  let infoStarted=0,infoText='',infoLines=[],meterLevel=0,prefetchTarget=null,prefetchFrom=null,prefetchShuffle=false;
@@ -25,7 +25,7 @@ export function createModPlugPlayer({wm,tray,tracks:providedTracks,manifestUrl='
   loadPromise??=(async()=>{
    const source=providedTracks??await fetch(manifestUrl,{credentials:'same-origin'}).then(response=>{if(!response.ok)throw Error('The music library could not be opened.');return response.json();});
    tracks=boundedTracks(source);if(!tracks.length)throw Error('The music library is empty.');
-   state=normalizePlayerState(pendingRestore||state,tracks);pendingRestore=null;
+   state=normalizePlayerState(state,tracks);
   })().catch(error=>{loadPromise=null;engineState={...engineState,status:'error',error:String(error.message||error)};paint();throw error;});
   await loadPromise;return tracks;
  };
@@ -41,9 +41,12 @@ export function createModPlugPlayer({wm,tray,tracks:providedTracks,manifestUrl='
   task.promise=(async()=>{
    await ensureTracks();if(!alive(epoch))return;const position=state.position,id=state.trackId;
    const audio=await ensureAudio(epoch);if(!restorePositionPending||!audio||!alive(epoch))return;
-   restorePositionPending=false;await audio.load(id);if(!alive(epoch)||engine!==audio)return;
-   await audio.seek(position);if(alive(epoch)&&engine===audio)audio.setVolume(state.volume);
-  })().catch(()=>{}).finally(()=>{if(restoration===task)restoration=null;if(alive(epoch)){paint();paintPlaylist();}});
+   restorePositionPending=false;task.loading=true;await audio.load(id);if(!task.loading||!alive(epoch)||engine!==audio)return;
+   const result=await audio.seek(position);
+   if(task.loading&&alive(epoch)&&engine===audio){
+    state.position=result.position;task.loading=false;audio.setVolume(state.volume);
+   }
+  })().catch(()=>{if(task.loading&&alive(epoch))restorePositionPending=true;}).finally(()=>{if(restoration===task)restoration=null;if(alive(epoch)){paint();paintPlaylist();}});
   return task.promise;
  }
  function audioState(next){
@@ -51,7 +54,7 @@ export function createModPlugPlayer({wm,tray,tracks:providedTracks,manifestUrl='
   if(next.trackId&&next.trackId!==state.trackId)resetInformation();
   if(!next.audioStarted)meterLevel=0;
   if(next.trackId&&tracks.some(track=>track.id===next.trackId))state.trackId=next.trackId;
-  if(next.trackId===state.trackId&&Number.isFinite(next.position))state.position=next.position;
+  if(!restoration?.loading&&next.trackId===state.trackId&&Number.isFinite(next.position))state.position=next.position;
   paint();
   if(next.status==='ended'&&before!=='ended'&&!handlingEnd){handlingEnd=true;advance(1,true).finally(()=>{handlingEnd=false;});}
   if(before!==next.status)changed();
@@ -59,16 +62,16 @@ export function createModPlugPlayer({wm,tray,tracks:providedTracks,manifestUrl='
  }
  function warmNextTrack(){
   if(!engine?.loaded||!tracks.length)return;
-  if(prefetchFrom!==state.trackId||prefetchShuffle!==state.shuffle){
-   prefetchFrom=state.trackId;prefetchShuffle=state.shuffle;
-   prefetchTarget=nextTrackId(tracks,state.trackId,{shuffle:state.shuffle});
-  }
+  if(prefetchFrom===state.trackId&&prefetchShuffle===state.shuffle)return;
+  prefetchFrom=state.trackId;prefetchShuffle=state.shuffle;
+  prefetchTarget=nextTrackId(tracks,state.trackId,{shuffle:state.shuffle});
   engine.prefetch?.(prefetchTarget);
  }
  async function playTrack(id=state.trackId,{remember=true,epoch=lifecycle,intent=++playIntent}={}){
   try{const audio=await ensureAudio(epoch,intent);if(!audio||!alive(epoch,intent))return;const track=tracks.find(item=>item.id===id)||selected();if(!track)return;
    resetInformation();
    if(remember&&state.trackId!==track.id){state.history.push(state.trackId);state.history=state.history.filter(Boolean).slice(-128);}
+   if(restoration)restoration.loading=false;restorePositionPending=false;
    state.trackId=state.selectionId=track.id;state.position=0;await audio.play(track.id);if(alive(epoch)&&engine===audio){paintPlaylistSelection();changed();}
   }catch(error){if(error?.name==='AbortError'||!alive(epoch,intent))return;engineState={...engineState,status:'error',error:String(error.message||error)};paint();}
  }
@@ -90,8 +93,8 @@ export function createModPlugPlayer({wm,tray,tracks:providedTracks,manifestUrl='
  }
  function pausePlayback(){++playIntent;engine?.pause();if(view&&!engine){engineState={...engineState,status:'paused'};paint();}changed();}
  function pause(){if(engineState.status==='playing')pausePlayback();else if(['paused','ready'].includes(engineState.status))play();}
- function stop(){++playIntent;restorePositionPending=false;resetInformation();engine?.stop();state.position=0;paint();changed();}
- function seek(seconds){if(!engine||!Number.isFinite(seconds))return;Promise.resolve(engine.seek(Math.max(0,Math.min(engineState.duration||0,seconds)))).catch(()=>{});changed();}
+ function stop(){++playIntent;restorePositionPending=false;if(restoration)restoration.loading=false;prefetchFrom=null;resetInformation();engine?.stop();state.position=0;paint();changed();}
+ function seek(seconds){if(!engine||!Number.isFinite(seconds))return;if(restoration)restoration.loading=false;Promise.resolve(engine.seek(Math.max(0,Math.min(engineState.duration||0,seconds)))).catch(()=>{});changed();}
  function toggle(name){state[name]=!state[name];warmNextTrack();paint();changed();}
  function setSpectrum(mode){if(!SPECTRUM_MODES.includes(mode))return;state.spectrum=mode;if(mode!=='hidden')state.stereoSpectrum=mode==='stereo';paint();changed();}
  function removeTrayControls(){for(const control of trayControls.values())control.remove();trayControls.clear();}
@@ -106,7 +109,7 @@ export function createModPlugPlayer({wm,tray,tracks:providedTracks,manifestUrl='
     button.querySelector('img')?.remove();button.append(el('span',{class:'modplug-tray-glyph','aria-hidden':'true'},el('i'),el('i')));
     trayControls.set(kind,control);
    }
-   const button=tray.get(id);button.disabled=!tracks.length||(kind==='play'&&busy);button.dataset.playing=String(playing);
+   const button=tray.get(id);button.disabled=(!tracks.length||(kind==='play'&&busy))&&!(kind==='play'&&restoration);button.dataset.playing=String(playing);
    tray.update(id,{label:'ModPlug Player: '+label});
   }
  }
@@ -151,13 +154,13 @@ export function createModPlugPlayer({wm,tray,tracks:providedTracks,manifestUrl='
   if(wm.windows.has(PLAYER)){wm.restore(PLAYER);return wm.windows.get(PLAYER);}
   resetInformation();
   const epoch=++lifecycle,intent=++playIntent;
-  if(!restoring){restorePositionPending=false;state.position=0;if(pendingRestore)pendingRestore={...pendingRestore,position:0};}
+  if(!restoring){restorePositionPending=false;state.position=0;}
   const w=wm.open({id:PLAYER,title:'ModPlug Player',width:416,height:state.compact?22:state.spectrum==='hidden'?130:178,className:'xp-dialog modplug-window modplug-main',icon,captionIcon:icon,processId:PLAYER,processName:'ModPlug.exe',processMemory:12400,onClose:()=>{
    ++lifecycle;++playIntent;view=null;restoration=null;restorePositionPending=false;handlingEnd=false;resetInformation();cancelAnimationFrame(frame);closeMenu();removeTrayControls();
    const previous=engine;engine=null;previous?.dispose();prefetchTarget=prefetchFrom=null;engineState={status:'stopped',position:0,duration:0};state.position=0;
-   if(pendingRestore)pendingRestore={...pendingRestore,position:0};for(const id of [PLAYLIST,ABOUT,SETUP])if(wm.windows.has(id))wm.close(id);
+   for(const id of [PLAYLIST,ABOUT,SETUP])if(wm.windows.has(id))wm.close(id);
   }});
-  w.sessionRecipe={type:'modplug-player'};
+  w.sessionRecipe={type:'modplug-player'};w.sessionFieldsReady=true;
   const captionControls=w.chrome.querySelector('.window-controls'),compactButton=el('button',{class:'system-button compact-toggle','aria-label':'Compact ModPlug Player',onclick:()=>toggle('compact')});captionControls.insertBefore(compactButton,captionControls.querySelector('.close'));
   const miniTime=el('span',{class:'modplug-mini-time',text:'00:00'}),miniButtons={};
   const miniTools=el('div',{class:'modplug-mini-tools'},miniTime);
@@ -166,6 +169,8 @@ export function createModPlugPlayer({wm,tray,tracks:providedTracks,manifestUrl='
   const body=el('div',{class:'modplug-body',tabIndex:0,oncontextmenu:spectrumMenu}),lcd=el('div',{class:'modplug-lcd',role:'button',tabIndex:0,'aria-label':'Song information','aria-pressed':String(state.showInfo),'data-hint':'Double-click to scroll song information',ondblclick:()=>{if(!(performance.now()<w.draggedUntil))toggleInformation();}});
   const songCount=el('span'),order=el('span',{class:'modplug-order'}),elapsed=el('span',{class:'modplug-time',text:'00:00'}),title=el('span',{class:'modplug-song-title',text:'ModPlug Player'}),length=el('span',{text:'00:00'}),details=el('span'),format=el('span',{class:'modplug-format'});
   const seekbar=el('input',{type:'range',min:0,max:1,step:.1,value:0,class:'modplug-seek','aria-label':'Track position',disabled:true});
+  // The player bookmark owns this asynchronous control, including old sessions.
+  seekbar.dataset.sessionExclude='true';
   seekbar.addEventListener('input',()=>seek(Number(seekbar.value)));
   const lcdCanvas=el('canvas',{width:342,height:20,hidden:true,'aria-hidden':'true'}),clockCanvas=el('canvas',{class:'modplug-clock',width:50,height:20,hidden:true,'aria-hidden':'true'}),songLine=el('div',{class:'modplug-lcd-song'},title,lcdCanvas);
   const timePanel=el('div',{class:'modplug-lcd-time'},el('span',{text:'MIN SEC'}),elapsed,clockCanvas);
@@ -204,7 +209,7 @@ export function createModPlugPlayer({wm,tray,tracks:providedTracks,manifestUrl='
   view.details.textContent=((engineState.sampleRate||48000)/1000).toFixed(1).replace(/\.0$/,'')+'kHz '+(engineState.outputBits||32)+'Bit Stereo CPU:'+Math.round(engineState.renderCPU||0)+'%';
   view.details.dataset.hint='Audio output configuration and tracker decoder CPU load';
   view.format.textContent=String(engineState.activeChannels||0).padStart(2,'0')+'/'+String(engineState.channels||track?.channels||0).padStart(2,'0')+'Chn '+(engineState.format||track?.format||'');
-  for(const name of ['play','pause'])view.buttons[name].disabled=!tracks.length||busy;
+  view.buttons.pause.disabled=!tracks.length||busy;view.buttons.play.disabled=view.buttons.pause.disabled&&!restoration;
   for(const name of ['stop','previous','next'])view.buttons[name].disabled=!tracks.length;
   view.buttons.pause.setAttribute('aria-pressed',String(engineState.status==='paused'));view.buttons.play.setAttribute('aria-pressed',String(engineState.status==='playing'));
   view.buttons.stop.setAttribute('aria-pressed',String(engineState.status==='stopped'));
@@ -216,7 +221,7 @@ export function createModPlugPlayer({wm,tray,tracks:providedTracks,manifestUrl='
   view.miniTime.textContent=clockText(state.position);view.miniButtons.play.dataset.playing=String(engineState.status==='playing');view.miniButtons.play.dataset.hint=(engineState.status==='playing'?'Pause':'Play')+' (compact)';view.miniButtons.play.setAttribute('aria-label',view.miniButtons.play.dataset.hint);
   for(const key of ['play','stop'])view.miniButtons[key].setAttribute('aria-pressed',String(key==='play'?engineState.status==='playing':engineState.status==='stopped'));
   for(const button of Object.values(view.miniButtons))button.disabled=!tracks.length;
-  view.miniButtons.play.disabled=!tracks.length||busy;
+  view.miniButtons.play.disabled=view.buttons.play.disabled;
   applyLayout();
   const caption='ModPlug Player'+(track?' - '+track.name:'');if(view.w.title!==caption)wm.setTitle(PLAYER,caption);
   view.w.chrome.querySelector('.window-title').textContent=state.compact?engineState.title||track?.title||track?.name||'ModPlug Player':caption;
@@ -244,36 +249,46 @@ export function createModPlugPlayer({wm,tray,tracks:providedTracks,manifestUrl='
  function playlist(options){
   launch(options);if(wm.windows.has(PLAYLIST)){wm.restore(PLAYLIST);return wm.windows.get(PLAYLIST);}
   const w=wm.open({id:PLAYLIST,title:'ModPlug Player Playlist - Xylitol_xylibox.mol',width:530,height:410,minWidth:350,minHeight:240,className:'xp-dialog modplug-window modplug-playlist',icon,captionIcon:icon,processId:PLAYER,processName:'ModPlug.exe',resizable:true,onClose:()=>{listView=null;}});
-  w.sessionRecipe={type:'modplug-playlist'};
+  w.sessionRecipe={type:'modplug-playlist'};w.sessionFieldsReady=true;
   const search=el('input',{type:'search',value:state.query,maxLength:120,'aria-label':'Search playlist',placeholder:'Find a song…'}),header=el('div',{class:'modplug-playlist-heading'},el('span',{text:'Song'}),el('span',{text:'Type'}),el('span',{text:'Size'}));
   const rows=el('div',{class:'modplug-track-list',role:'listbox','aria-label':'Music playlist',tabIndex:0}),count=el('span'),previous=desktopButton('◀','Previous playlist page',()=>{state.page--;paintPlaylist();changed();}),next=desktopButton('▶','Next playlist page',()=>{state.page++;paintPlaylist();changed();});
   const body=el('div',{class:'modplug-playlist-body'},el('div',{class:'modplug-playlist-search'},el('label',{text:'Playlist: '},search)),header,rows,el('div',{class:'modplug-playlist-footer'},count,previous,next,desktopButton('Play','Play selected song',()=>playTrack(state.selectionId)),desktopButton('Close','Close playlist',()=>wm.close(PLAYLIST))));
-  search.addEventListener('input',()=>{const query=search.value.slice(0,120);if(query!==state.query)state.page=0;state.query=query;paintPlaylist();changed();});
+  search.addEventListener('input',()=>{const query=search.value.slice(0,120);if(query!==state.query){state.page=0;listView.pendingScroll=null;}state.query=query;paintPlaylist();changed();});
   rows.addEventListener('keydown',event=>{const entries=[...rows.children],current=entries.findIndex(row=>row.dataset.trackId===state.selectionId);let index;
    if(event.key==='ArrowDown')index=Math.min(entries.length-1,current+1);if(event.key==='ArrowUp')index=Math.max(0,current-1);if(event.key==='Home')index=0;if(event.key==='End')index=entries.length-1;
    if(index!==undefined&&entries[index]){event.preventDefault();entries[index].click();entries[index].scrollIntoView({block:'nearest'});}if(event.key==='Enter'){event.preventDefault();playTrack(state.selectionId);}
   });
-  w.content.append(body);listView={w,search,rows,count,previous,next};w.ready=ensureTracks().then(paintPlaylist).catch(()=>{});paintPlaylist();return w;
+  w.content.append(body);listView={w,search,rows,count,previous,next};w.ready=ensureTracks().then(paintPlaylist).catch(()=>{});
+  w.sessionCapture=()=>({scrollTop:listView?.pendingScroll?.top??rows.scrollTop});
+  w.sessionRestore=(data,scroll)=>{
+   const index=[...w.content.querySelectorAll('*')].indexOf(rows);
+   const top=data.scrollTop??scroll?.find(item=>item?.i===index)?.y;
+   if(Number.isFinite(top)&&top>0){if(tracks.length)rows.scrollTop=top;else listView.pendingScroll={top,query:state.query,page:state.page};}
+  };
+  paintPlaylist();return w;
  }
  function paintPlaylist(){
-  if(!listView)return;const page=visibleTracks(tracks,state.query,state.page);state.page=page.page;
+  if(!listView)return;const page=visibleTracks(tracks,state.query,state.page);
+  if(tracks.length)state.page=page.page;
   if(document.activeElement!==listView.search)listView.search.value=state.query;
   listView.rows.replaceChildren(...page.tracks.map(track=>{
    const row=el('div',{class:'modplug-track',role:'option','data-track-id':track.id,'aria-selected':String(track.id===state.selectionId)},el('span',{text:track.name,'data-hint':track.name}),el('span',{text:track.format}),el('span',{text:Math.ceil(track.bytes/1024)+' KB'}));
    row.addEventListener('click',()=>{state.selectionId=track.id;listView.rows.focus({preventScroll:true});paintPlaylistSelection();changed();});row.addEventListener('dblclick',()=>playTrack(track.id));return row;
   }));
   listView.count.textContent=page.count?`${page.offset+1}–${page.offset+page.tracks.length} of ${page.count} songs`:'No songs found';listView.previous.disabled=page.page===0;listView.next.disabled=page.page===page.pages-1;
+  const pending=listView.pendingScroll;
+  if(pending&&tracks.length){if(pending.query===state.query&&pending.page===page.page)listView.rows.scrollTop=pending.top;listView.pendingScroll=null;}
  }
  function paintPlaylistSelection(){if(listView)for(const row of listView.rows.children)row.setAttribute('aria-selected',String(row.dataset.trackId===state.selectionId));}
  function setup(options){
   launch(options);if(wm.windows.has(SETUP)){wm.restore(SETUP);return wm.windows.get(SETUP);}
   const w=wm.open({id:SETUP,title:'ModPlug Player Setup',width:318,height:192,owner:PLAYER,minimize:false,taskbar:false,className:'xp-dialog modplug-window modplug-setup',icon,captionIcon:icon,processId:PLAYER,processName:'ModPlug.exe'});
-  w.sessionRecipe={type:SETUP};
+  w.sessionRecipe={type:SETUP};w.sessionFieldsReady=true;
   const initial=snapshot();let edited=false;
   const show=el('input',{type:'checkbox',class:'xp-checkbox',id:'modplug-show-spectrum',checked:initial.spectrum!=='hidden'}),stereo=el('input',{type:'checkbox',class:'xp-checkbox',id:'modplug-stereo-spectrum',checked:initial.stereoSpectrum}),taskbar=el('input',{type:'checkbox',class:'xp-checkbox',id:'modplug-taskbar-controls',checked:initial.taskbarControls});
   const pending=()=>show.checked!==(state.spectrum!=='hidden')||stereo.checked!==state.stereoSpectrum||taskbar.checked!==state.taskbarControls;
   const refresh=()=>{stereo.disabled=!show.checked;apply.disabled=!pending();};
-  const commit=()=>{edited=true;const options={stereoSpectrum:stereo.checked,spectrum:show.checked?(stereo.checked?'stereo':'mono'):'hidden',taskbarControls:taskbar.checked};Object.assign(state,options);if(pendingRestore)pendingRestore={...pendingRestore,...options};paint();refresh();changed();};
+  const commit=()=>{edited=true;const options={stereoSpectrum:stereo.checked,spectrum:show.checked?(stereo.checked?'stereo':'mono'):'hidden',taskbarControls:taskbar.checked};Object.assign(state,options);paint();refresh();changed();};
   const apply=desktopButton('Apply','Apply ModPlug Player Setup',commit);
   const body=el('div',{class:'modplug-setup-body'},el('div',{class:'modplug-setup-tabs',role:'tablist','aria-label':'ModPlug Player Setup'},el('button',{type:'button',role:'tab','aria-selected':'true','aria-controls':'modplug-display-settings',text:'Display'})),
    el('div',{class:'modplug-setup-panel',id:'modplug-display-settings',role:'tabpanel','aria-label':'Display'},el('label',{},show,'Show Spectrum Analyser'),el('label',{},stereo,'Stereo Spectrum'),el('label',{},taskbar,'Task Bar Controls')),
@@ -296,16 +311,14 @@ export function createModPlugPlayer({wm,tray,tracks:providedTracks,manifestUrl='
  }
  function restore(saved){
   if(!saved||typeof saved!=='object')return;
-  pendingRestore=saved;restorePositionPending=true;
-  if(tracks.length){state=normalizePlayerState(saved,tracks);pendingRestore=null;}
+  state=normalizePlayerState(saved,tracks.length?tracks:null);restorePositionPending=true;
   if(view)view.w.ready=applyRestoredState().catch(()=>{});
  }
  function snapshot(){
-  if(pendingRestore&&!tracks.length){const candidates=[pendingRestore.trackId,pendingRestore.selectionId].filter(id=>typeof id==='string'&&id.length<=128).map(id=>({id}));return normalizePlayerState(pendingRestore,candidates);}
-  return normalizePlayerState(state,tracks);
+  return normalizePlayerState(state,tracks.length?tracks:null);
  }
  function restoreWindow(saved){const id=typeof saved==='string'?saved:saved?.id||saved?.recipe?.type,options={restoring:true};if(id===PLAYLIST)return playlist(options);if(id===ABOUT)return about(options);if(id===SETUP)return setup(options);return launch(options);}
- function reset(){for(const id of [ABOUT,PLAYLIST,SETUP,PLAYER])if(wm.windows.has(id))wm.close(id);removeTrayControls();engine?.dispose();engine=null;state=normalizePlayerState({},tracks);pendingRestore=null;restorePositionPending=false;changed();}
+ function reset(){for(const id of [ABOUT,PLAYLIST,SETUP,PLAYER])if(wm.windows.has(id))wm.close(id);removeTrayControls();engine?.dispose();engine=null;state=normalizePlayerState({},tracks);restorePositionPending=false;changed();}
  function dispose(){reset();disposed=true;engine?.dispose();cancelAnimationFrame(frame);closeMenu();removeTrayControls();}
  return {entry:{id:PLAYER,name:'ModPlug Player',label:'ModPlug Player',file:'ModPlug.exe',icon,launch,desktopCell:{column:0,row:1}},launch,playlist,about,setup,pausePlayback,resumePlayback:play,
   recoverAudio:reason=>engine?.recoverAudio(reason),snapshot,restore,restoreWindow,reset,dispose,get state(){return {...state,...engineState};}};

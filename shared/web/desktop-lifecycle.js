@@ -3,8 +3,29 @@ import {retainDesktopInputs} from './dom.js';
 // A history-cached document retains its desktop. Only an actual departure owns teardown.
 export function watchDesktopPage({checkpoint, cache, restore, dispose, recoverAudio}, win=window, doc=document){
  let cached=false,closed=false,restoreInputs=null,inputTimer;
- const foreground=()=>{if(!cached&&!closed&&!doc.hidden)recoverAudio('foreground');};
- const visible=()=>{if(doc.hidden)checkpoint();else foreground();};
+ const devices=win.navigator?.mediaDevices, audioSession=win.navigator?.audioSession;
+ let routeChanged=false,routeTimer,interrupted=false,hiddenAt=null;
+ const foreground=()=>{
+  if(cached||closed||doc.hidden)return;
+  win.clearTimeout(routeTimer);
+  // Safari can return from other media with a running graph and a silent
+  // speaker route. A routine focus inside the visible desktop needs no reset.
+  const longReturn=hiddenAt!==null&&Date.now()-hiddenAt>=15000&&win.navigator?.vendor==='Apple Computer, Inc.';
+  const reason=routeChanged?'devicechange':longReturn?'tabreturn':'foreground';
+  routeChanged=false;hiddenAt=null;
+  recoverAudio(reason);
+ };
+ // Device notifications can arrive in a burst while a Bluetooth output switches.
+ // Defer a background change until the desktop is visible again.
+ const route=()=>{
+  routeChanged=true;win.clearTimeout(routeTimer);
+  if(!doc.hidden&&!cached&&!closed)routeTimer=win.setTimeout(foreground,250);
+ };
+ const sessionChanged=()=>{
+  if(audioSession.state==='interrupted')interrupted=true;
+  else if(interrupted&&audioSession.state==='active'){interrupted=false;route();}
+ };
+ const visible=()=>{if(doc.hidden){hiddenAt??=Date.now();checkpoint();}else foreground();};
  const gesture=event=>{
   if(event.isTrusted&&!doc.hidden&&!cached&&!closed&&!event.repeat)recoverAudio('gesture');
  };
@@ -24,7 +45,9 @@ export function watchDesktopPage({checkpoint, cache, restore, dispose, recoverAu
    return;
   }
   closed=true;
-  win.clearTimeout(inputTimer);restoreInputs=null;
+  win.clearTimeout(routeTimer);win.clearTimeout(inputTimer);restoreInputs=null;
+  devices?.removeEventListener('devicechange',route);
+  audioSession?.removeEventListener('statechange',sessionChanged);
   doc.removeEventListener('visibilitychange',visible);
   win.removeEventListener('pagehide',hide);win.removeEventListener('pageshow',show);
   win.removeEventListener('focus',foreground);
@@ -40,6 +63,8 @@ export function watchDesktopPage({checkpoint, cache, restore, dispose, recoverAu
   foreground();
  };
  doc.addEventListener('visibilitychange',visible);
+ devices?.addEventListener('devicechange',route);
+ audioSession?.addEventListener('statechange',sessionChanged);
  win.addEventListener('pagehide',hide);win.addEventListener('pageshow',show);
  win.addEventListener('focus',foreground);
  win.addEventListener('pointerdown',press,true);win.addEventListener('pointerup',release,true);win.addEventListener('click',gesture,true);

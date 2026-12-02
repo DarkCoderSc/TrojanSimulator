@@ -95,7 +95,8 @@ export class SoundRecorder{
   if(!this.blob||this.recording||this.pending||this.loading||this.suspended||this.disposed)return false;
   this.stopPlayback();if(this.position>=(this.wave?.duration||0))this.position=0;
   let player;try{
-   player=this.player=new this.AudioClass();this.objectURL=this.url.createObjectURL(this.blob);player.src=this.objectURL;this.binding=this.audio.bindMedia(player);
+   player=this.player=new this.AudioClass();this.objectURL=this.url.createObjectURL(this.blob);player.src=this.objectURL;
+   this.binding=this.audio.bindMedia(player,{wantsPlayback:()=>this.playing&&!this.suspended});
    player.ontimeupdate=()=>{if(this.player===player){this.position=seconds(player.currentTime);this.changed();}};
    player.onended=()=>{if(this.player===player){this.position=this.wave?.duration||0;this.stopPlayback();this.changed();}};
    player.onerror=()=>{if(this.player===player){this.stopPlayback();this.error(Error('The sound could not be played.'));}};

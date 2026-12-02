@@ -20,7 +20,7 @@ export function positionVolumePopup(node,anchor,geometry=desktopMenuGeometry(anc
  node.style.left=position.left+'px';node.style.top=position.top+'px';
 }
 
-export function createDesktopVolume({wm,tray}){
+export function createDesktopVolume({wm,tray,onReconnect}){
  let popup=null,windowFields=null,disposed=false;
  const slider=(channel,label)=>el('input',{class:'xp-volume-slider',type:'range',min:0,max:channel==='master'?100:255,step:1,
   'aria-label':label,'aria-orientation':'vertical',oninput:event=>desktopAudio.set({[channel]:Number(event.target.value)/(channel==='master'?100:1)})});
@@ -69,7 +69,8 @@ export function createDesktopVolume({wm,tray}){
   synchronize();return w;
  };
  const removeTray=tray.add({id:'desktop-volume',label:'Volume',icon,activate:openPopup,
-  actions:[{label:'Open Volume Control',run:launch},{label:'Mute / Unmute',run:()=>desktopAudio.set({muted:!desktopAudio.snapshot().muted})}]});
+  actions:[{label:'Open Volume Control',run:launch},{label:'Mute / Unmute',run:()=>desktopAudio.set({muted:!desktopAudio.snapshot().muted})},
+   {label:'Reconnect audio',run:onReconnect}]});
  const anchor=tray.node.querySelector('[aria-label="Volume"]');
  anchor?.setAttribute('data-volume-control','true');
  anchor?.addEventListener('dblclick',launch);

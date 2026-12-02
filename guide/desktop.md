@@ -13,6 +13,7 @@ Click the account picture to enter the desktop. Start with **Start → All Progr
 | Full screen | The pin keeps the action bar visible. Unpin it to hide the bar three seconds after the pointer leaves. Click the small tab at the top right to bring it back. |
 | Power | Offers Shutdown, Reboot and Reset Environment. |
 | Start → Close all windows | Clears the desktop of open windows. Background programs can keep running. |
+| Speaker beside the clock | Click to adjust volume. If playback goes silent, right-click the speaker and choose **Reconnect audio** to restore the sound in your current session. |
 
 ## Try a small experiment
 

@@ -1,3 +1,4 @@
+import {createMediaDatabase} from './filesystem/media-database.js';
 import {DESKTOP_PATH,normalizePath} from './filesystem/model.js';
 
 // Recorded audio belongs only to its simulated desktop. Binary data stays in
@@ -35,7 +36,7 @@ export async function validateRecordedWave(blob){
 }
 
 export function createAudioRecordings({fileSystem,scope='default',isWritable=()=>true,onChange=()=>{},onError=()=>{},indexedDB=globalThis.indexedDB}={}){
- let generation=0,disposed=false,opening=null,database=null,rowsReady=null,queue=Promise.resolve();
+ let generation=0,disposed=false,rowsReady=null,queue=Promise.resolve();
  const rows=new Map(),transactions=new Set();
  const name='trojan-simulator-audio-v1:'+encodeURIComponent(String(scope).slice(0,128));
  const current=epoch=>!disposed&&epoch===generation&&isWritable();
@@ -45,25 +46,10 @@ export function createAudioRecordings({fileSystem,scope='default',isWritable=()=
    sessionId:row.id,recordingId:row.id,size:row.size,modified:new Date(row.createdAt).toISOString()})));
  };
  const report=error=>{try{onError(error);}catch{}return error;};
- const open=()=>{
-  if(disposed)return Promise.reject(staleError());
-  if(!indexedDB)return Promise.reject(storageError());
-  if(opening)return opening;
-  const pending=new Promise((resolve,reject)=>{
-   const request=indexedDB.open(name,1);let failed=false;
-   request.onupgradeneeded=()=>request.result.createObjectStore(storeName,{keyPath:'id'});
-   request.onerror=request.onblocked=()=>{failed=true;reject(storageError());};
-   request.onsuccess=()=>{
-    const db=request.result;if(disposed||failed){db.close();reject(staleError());return;}
-    database=db;db.onversionchange=()=>{db.close();if(database===db){database=null;opening=null;}};resolve(db);
-   };
-  });
-  opening=pending;
-  pending.catch(()=>{if(opening===pending)opening=null;});
-  return pending;
- };
+ const connection=createMediaDatabase({indexedDB,name,store:storeName,unavailable:storageError});
  const transact=async(mode,work,epoch=null)=>{
-  const db=await open();if(epoch!==null)guard(epoch);
+  if(disposed)throw staleError();
+  const db=await connection.open();if(epoch!==null)guard(epoch);
   return new Promise((resolve,reject)=>{
    let tx,result,reason;
    try{tx=db.transaction(storeName,mode);transactions.add(tx);
@@ -76,7 +62,8 @@ export function createAudioRecordings({fileSystem,scope='default',isWritable=()=
  };
  const run=work=>{const next=queue.then(work);queue=next.catch(()=>{});return next;};
  const readRows=async epoch=>{
-  const saved=await transact('readonly',(store,done)=>{const request=store.getAll();request.onsuccess=()=>done(request.result);});
+  if(disposed||epoch!==generation)return;
+  const saved=await connection.readAll(transactions);
   let total=0;const accepted=[];
   for(const row of saved.slice(0,RECORDING_LIMITS.count))try{
    if(!validId(row?.id)||!Number.isFinite(row.createdAt)||!Number.isFinite(new Date(row.createdAt).getTime()))continue;
@@ -204,6 +191,6 @@ export function createAudioRecordings({fileSystem,scope='default',isWritable=()=
  };
  return {get ready(){return whenReady();},save,saveAt,resolve,putDraft,resolveDraft,resolveDraftIntent,deleteDraft,reset,dispose(){
   disposed=true;generation++;rows.clear();for(const tx of transactions)try{tx.abort();}catch{}
-  transactions.clear();database?.close();database=null;opening=null;
+  transactions.clear();connection.close();
  }};
 }

@@ -13,7 +13,7 @@ export function createBlaPage(wm) {
   if(!page.audio){
    page.audio=new Audio(BLA_SOUND);
    page.audio.loop=true;
-   page.volume=desktopAudio.bindMedia(page.audio);
+   page.volume=desktopAudio.bindMedia(page.audio,{wantsPlayback:()=>current===page&&!suspended});
   }
   if(page.audio.paused)void page.audio.play().catch(()=>{});
  }
