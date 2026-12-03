@@ -1,3 +1,4 @@
+@import url('/shared/host-settings.css');
 /* Minimal standalone routing and recovery chrome. Project styles stay isolated. */
 :root{color-scheme:dark;--canvas:#111113;--surface:#1b1b20;--border:#303038;--text:#f2f2f6;--muted:#a4a4b1;--accent:#8d8fff;--font:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
 *{box-sizing:border-box}html{height:100%}body{margin:0;background:var(--canvas);color:var(--text);font:14px/1.5 var(--font)}

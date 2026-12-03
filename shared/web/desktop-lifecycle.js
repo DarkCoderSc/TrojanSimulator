@@ -1,5 +1,19 @@
 import {retainDesktopInputs} from './dom.js';
 
+export function showDesktopLoadError(root, projectName, error) {
+ const doc = root.ownerDocument;
+ const message = doc.createElement('p');
+ message.className = 'loading';
+ message.setAttribute('role', 'alert');
+ message.textContent = projectName + ' could not be loaded. ' + (error?.message || 'Please try again.');
+
+ const retry = doc.createElement('button');
+ retry.type = 'button';
+ retry.textContent = 'Reload desktop';
+ retry.onclick = () => doc.defaultView.location.reload();
+ root.replaceChildren(message, retry);
+}
+
 // A history-cached document retains its desktop. Only an actual departure owns teardown.
 export function watchDesktopPage({checkpoint, cache, restore, dispose, recoverAudio}, win=window, doc=document){
  let cached=false,closed=false,restoreInputs=null,inputTimer;

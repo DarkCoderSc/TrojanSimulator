@@ -2,7 +2,15 @@
 // storage process stops responding. A deadline must never abort a saved write.
 const READ_TIMEOUT=3000;
 
-export function createMediaDatabase({indexedDB,name,store,unavailable,blocked=unavailable}){
+export function nextNumberedMediaName(extension,isTaken){
+ for(let number=1;;number++){
+  const name='temp'+number+'.'+extension;
+  if(!isTaken(name))return name;
+ }
+}
+
+export function createMediaDatabase({indexedDB,name,scope,store,unavailable,blocked=unavailable,writeError=unavailable}){
+ const databaseName=scope===undefined?name:name+':'+encodeURIComponent(String(scope).slice(0,128));
  let opening=null,database=null;
  const forget=db=>{if(database===db){database=null;opening=null;}};
  const release=db=>{forget(db);db.close();};
@@ -10,7 +18,7 @@ export function createMediaDatabase({indexedDB,name,store,unavailable,blocked=un
   if(opening)return opening;
   if(!indexedDB)return Promise.reject(unavailable());
   const pending=new Promise((resolve,reject)=>{
-   const request=indexedDB.open(name,1);
+   const request=indexedDB.open(databaseName,1);
    let abandoned=false;
    const fail=error=>{abandoned=true;clearTimeout(timer);reject(error);};
    const timer=setTimeout(()=>fail(unavailable()),READ_TIMEOUT);
@@ -48,5 +56,35 @@ export function createMediaDatabase({indexedDB,name,store,unavailable,blocked=un
    tx.onerror=tx.onabort=()=>{if(!finished){cleanup();reject(unavailable());}};
   });
  };
- return {open,readAll,close(){opening=null;if(database)release(database);}};
+ const write=async(work,check,transactions)=>{
+  const db=await open();
+  check?.();
+  return new Promise((resolve,reject)=>{
+   let tx,result,reason;
+   try{
+    tx=db.transaction(store,'readwrite');
+    transactions?.add(tx);
+    tx.oncomplete=()=>{
+     transactions?.delete(tx);
+     resolve(result);
+    };
+    tx.onerror=tx.onabort=()=>{
+     transactions?.delete(tx);
+     reject(reason||writeError());
+    };
+    const fail=error=>{
+     reason=error;
+     try{tx.abort();}catch{reject(error);}
+    };
+    work(tx.objectStore(store),value=>{result=value;},fail);
+   }catch(error){
+    if(tx){
+     transactions?.delete(tx);
+     try{tx.abort();}catch{}
+    }
+    reject(error);
+   }
+  });
+ };
+ return {open,readAll,write,close(){opening=null;if(database)release(database);}};
 }

@@ -1,19 +1,20 @@
 import {XP_DIRECTORIES} from './xp-directories.js';
 import {XP_FILES,XP_FOLDERS} from './xp-files.js';
 import {fileIcon} from '../windows-xp/file-icons.js';
-import {NETWORK_FILES,NETWORK_SHARES} from './network-shares.js';
+import {NETWORK_FILES,NETWORK_SHARES,storedSharePath,displayedSharePath} from './network-shares.js';
 
-export const DESKTOP_PATH='C:\\Documents and Settings\\Administrator\\Desktop';
-export const DOCUMENTS_PATH='C:\\Documents and Settings\\Administrator\\My Documents';
+// Renaming this existing XP account keeps its installed profile directory.
+export const PROFILE_PATH='C:\\Documents and Settings\\Administrator';
+export const DESKTOP_PATH=PROFILE_PATH+'\\Desktop';
+export const DOCUMENTS_PATH=PROFILE_PATH+'\\My Documents';
 export const OPTICAL_PATH='D:\\';
-export function normalizePath(path){
+function normalizeStoredPath(path){
  const input=String(path).replaceAll('/','\\');let root,rest;
  if(input.startsWith('\\\\')){
   const match=/^\\\\([^\\]+)\\([^\\]+)(?:\\(.*))?$/.exec(input);
   if(!match||[match[1],match[2]].some(part=>part==='.'||part==='..'||/[<>:"|?*\x00-\x1f]/.test(part)))throw new Error('Enter a valid simulated network share path.');
-  const host=match[1].toUpperCase()==='ARCHIVE-PC'?'TROJAN-PC':match[1];
-  root='\\\\'+host+'\\'+match[2];rest=match[3]||'';
-  if(host.toUpperCase()==='TROJAN-PC'&&match[2].toLowerCase()==='shareddocs')rest=rest.replace(/^Archive(?=\\|$)/i,'History');
+  root=storedSharePath('\\\\'+match[1]+'\\'+match[2]);rest=match[3]||'';
+  if(root.toLowerCase()==='\\\\trojan-pc\\shareddocs')rest=rest.replace(/^Archive(?=\\|$)/i,'History');
  }else{
   const match=/^([a-z]):(.*)$/i.exec(input);if(!match)throw new Error('Only simulated drive and network paths are available.');
   root=match[1].toUpperCase()+':\\';rest=match[2];
@@ -23,10 +24,11 @@ export function normalizePath(path){
   if(/[<>:"|?*\x00-\x1f]/.test(part))throw new Error('Invalid simulated path.');clean.push(part);}
  return root+(clean.length?(root.endsWith('\\')?'':'\\')+clean.join('\\'):'');
 }
+export const normalizePath=path=>displayedSharePath(normalizeStoredPath(path));
 export const rootPath=path=>{path=normalizePath(path);return path.startsWith('\\\\')?path.split('\\').slice(0,4).join('\\'):path.slice(0,3);};
-const key=path=>normalizePath(path).toLowerCase();
+const key=path=>normalizeStoredPath(path).toLowerCase();
 export const parentPath=path=>{path=normalizePath(path);const root=rootPath(path);if(path===root)return null;const index=path.lastIndexOf('\\');return index<root.length?root:path.slice(0,index);};
-const record=entry=>{const path=normalizePath(entry.path);return {...entry,path,name:path==='C:\\'?'Local Disk (C:)':path.slice(path.lastIndexOf('\\')+1)||path.slice(0,2),parent:parentPath(path)};};
+const record=entry=>{const path=normalizeStoredPath(entry.path);return {...entry,path,name:path==='C:\\'?'Local Disk (C:)':path.slice(path.lastIndexOf('\\')+1)||path.slice(0,2),parent:storedSharePath(parentPath(path))};};
 const beneath=(path,folder)=>key(path)===key(folder)||key(path).startsWith(key(folder)+'\\');
 const validName=name=>typeof name==='string'&&name.length>0&&name.length<=255&&!/[\\/<>:"|?*\x00-\x1f]/.test(name)&&!/[. ]$/.test(name)&&!/^\s*$/.test(name)&&!/^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(name);
 const localAsset=value=>typeof value==='string'&&value.length<=512&&/^\/(?:shared|projects)\//.test(value)&&!value.includes('..')&&!/[\x00-\x1f\\]/.test(value)?value:undefined;
@@ -75,7 +77,7 @@ class DirectoryReader{
   return view;
  }
  resolvePath(path){
-  path=normalizePath(path);const root=rootPath(path);
+  path=normalizeStoredPath(path);const root=rootPath(path);
   if(root===OPTICAL_PATH){if(!this.discInserted)throw noDisk();return path;}
   if(root.startsWith('\\\\')||root==='C:\\')return path;
   const share=this.mounts.get(root.slice(0,2));if(!share)throw Error('The specified drive is not mapped.');
@@ -86,13 +88,17 @@ class DirectoryReader{
   if(!root.startsWith('\\\\')&&root!=='C:\\'&&root!==OPTICAL_PATH){
    const mapped=this.mounts.get(root.slice(0,2)),relative=entry.path.slice(mapped.length).replace(/^\\/,'');
    return record({...entry,path:root+relative});
-  }return entry;
+  }
+  if(root.startsWith('\\\\')){
+   return {...entry,path:displayedSharePath(entry.path),parent:displayedSharePath(entry.parent)};
+  }
+  return entry;
  }
  stat(path){return this.displayEntry(this.entries.get(key(this.resolvePath(path)))||null,path);}
  drives(){return [{path:'C:\\',label:'C:\\ (fixed)',kind:'fixed'},
   {path:OPTICAL_PATH,label:'D:\\ (CD-ROM)',kind:'optical',name:'CD-RW Drive (D:)',volumeLabel:this.discInserted?'Backup':'',inserted:this.discInserted},
   ...this.mappings().map(m=>({path:m.drive+'\\',label:m.drive+'\\ (network)',kind:'network',share:m.path}))];}
- mappings(){return [...this.mounts].sort(([a],[b])=>a.localeCompare(b)).map(([drive,path])=>({drive,path}));}
+ mappings(){return [...this.mounts].sort(([a],[b])=>a.localeCompare(b)).map(([drive,path])=>({drive,path:displayedSharePath(path)}));}
  list(path='C:\\'){
   const resolved=this.resolvePath(path),folderKey=resolved.toLowerCase();
   if(this.entries.get(folderKey)?.kind!=='directory')return [];
@@ -110,7 +116,7 @@ class DirectoryReader{
    for(const children of this.#childrenByParent.values())children.sort(directoryOrder);
   }
   const children=this.#childrenByParent.get(folderKey)||[];
-  return rootPath(path)===rootPath(resolved)?children.slice():children.map(entry=>this.displayEntry(entry,path));
+  return /^[CD]:/i.test(path)?children.slice():children.map(entry=>this.displayEntry(entry,path));
  }
 }
 
@@ -238,7 +244,7 @@ export class VirtualFileSystem extends DirectoryReader{
   if(drive==='D:'||this.mounts.has(drive))throw Error('That drive letter is already in use.');
   path=normalizePath(path);const share=NETWORK_SHARES.find(s=>s.kind==='disk'&&key(s.path)===key(path));
   if(!share)throw Error('The specified network share is unavailable.');
-  this.mounts.set(drive,share.path);for(const fn of this.listeners)fn();return {drive,path:share.path};
+  this.mounts.set(drive,share.id);for(const fn of this.listeners)fn();return {drive,path:share.path};
  }
  unmapDrive(letter){const drive=String(letter).toUpperCase().replace(/\\$/,'');if(!this.mounts.delete(drive))throw Error('The selected drive is not mapped.');for(const fn of this.listeners)fn();return true;}
  readText(path){const entry=this.stat(path);return entry&&!entry.locked&&typeof entry.content==='string'?entry.content:null;}
@@ -259,6 +265,10 @@ export class VirtualFileSystem extends DirectoryReader{
   return path;
  }
  commit(change){if(rootPath(change.path)===OPTICAL_PATH){this.resolvePath(change.path);throw writeProtected();}if(this.changes.length>=MAX_CHANGES)throw Error('This session has too many file changes. Reset the desktop to start again.');
+  change={...change,path:storedSharePath(change.path)};
+  if(change.to)change.to=storedSharePath(change.to);
+  if(change.origin)change.origin=storedSharePath(change.origin);
+  if(change.entry?.originPath)change.entry={...change.entry,originPath:storedSharePath(change.entry.originPath)};
   this.assertMutable(change.path);if(change.to)this.assertMutable(change.to);
   this.assertNotInUse(change.path);if(change.to)this.assertNotInUse(change.to);
   if(change.type==='put'&&change.entry?.kind==='directory'&&this.stat(parentPath(change.path))?.immutable)throw immutableError();
@@ -291,10 +301,10 @@ export class VirtualFileSystem extends DirectoryReader{
   const entry=this.stat(this.resolvePath(path));if(entry?.kind!=='file'||entry.image||entry.recordingId||entry.locked||entry.readOnly)throw Error('This file cannot be edited.');
   this.assertMutable(entry.path);
   this.assertNotInUse(entry.path);
-  const content=String(value).slice(0,65536),change={type:'put',path:entry.path,entry:{...entry,content,size:new TextEncoder().encode(content).length,modified:new Date().toISOString()}};
+  const content=String(value).slice(0,65536),change={type:'put',path:storedSharePath(entry.path),entry:{...entry,content,size:new TextEncoder().encode(content).length,modified:new Date().toISOString()}};
   const last=this.changes.at(-1);if(last?.type==='put'&&key(last.path)===key(entry.path)){this.changes[this.changes.length-1]=change;this.rebuild();return this.stat(entry.path);}return this.commit(change);
  }
- snapshot(){return [...this.changes.map(change=>({...change,...(change.entry?{entry:{...change.entry}}:{})})),...(this.mounts.size?[{type:'network-mounts',mounts:this.mappings()}]:[]),
+ snapshot(){return [...this.changes.map(change=>({...change,...(change.entry?{entry:{...change.entry}}:{})})),...(this.mounts.size?[{type:'network-mounts',mounts:[...this.mounts].map(([drive,path])=>({drive,path}))}]:[]),
   {type:'optical-disc',inserted:this.discInserted,initialized:this.discInitialized,entries:[...this.disc.values()].filter(entry=>entry.path!==OPTICAL_PATH).map(entry=>({...entry}))}];}
  restore(saved){
   const changes=[];this.mounts.clear();
@@ -310,17 +320,17 @@ export class VirtualFileSystem extends DirectoryReader{
    }catch{}}
    break;
   }
-  for(const raw of Array.isArray(saved)?saved:[])if(raw?.type==='network-mounts'&&Array.isArray(raw.mounts)){for(const mount of raw.mounts.slice(0,23)){try{const drive=String(mount.drive),path=normalizePath(mount.path),share=NETWORK_SHARES.find(s=>s.kind==='disk'&&key(s.path)===key(path));if(/^[E-Z]:$/.test(drive)&&share&&!this.mounts.has(drive))this.mounts.set(drive,share.path);}catch{}}break;}
+  for(const raw of Array.isArray(saved)?saved:[])if(raw?.type==='network-mounts'&&Array.isArray(raw.mounts)){for(const mount of raw.mounts.slice(0,23)){try{const drive=String(mount.drive),path=normalizePath(mount.path),share=NETWORK_SHARES.find(s=>s.kind==='disk'&&key(s.path)===key(path));if(/^[E-Z]:$/.test(drive)&&share&&!this.mounts.has(drive))this.mounts.set(drive,share.id);}catch{}}break;}
   for(const raw of Array.isArray(saved)?saved.slice(0,MAX_CHANGES):[]){try{
    if(!raw||typeof raw!=='object'||typeof raw.path!=='string'||raw.path.length>4096)continue;
-   const path=normalizePath(raw.path);if(parentPath(path)===null)continue;
+   const path=normalizeStoredPath(raw.path);if(parentPath(path)===null)continue;
    const root=rootPath(path);if(root!=='C:\\'&&!NETWORK_SHARES.some(s=>s.kind==='disk'&&key(s.path)===key(root)))continue;
    // The retired TREE placeholder may be present in older session copies.
    // Keep the directory seed, but do not bring its generated text file back.
    if([path,raw.origin,raw.entry?.originPath].some(p=>typeof p==='string'&&key(p)==='c:\\filetree.txt'))continue;
    const id=typeof raw.id==='string'?raw.id.slice(0,200):null;
    if(raw.type==='remove')changes.push({type:'remove',path,id});
-   else if(raw.type==='rename'&&typeof raw.to==='string'&&raw.to.length<=4096){const to=normalizePath(raw.to);if(parentPath(to)!==parentPath(path)||!validName(to.slice(to.lastIndexOf('\\')+1)))continue;changes.push({type:'rename',path,to,id});}
+   else if(raw.type==='rename'&&typeof raw.to==='string'&&raw.to.length<=4096){const to=normalizeStoredPath(raw.to);if(parentPath(to)!==parentPath(path)||!validName(to.slice(to.lastIndexOf('\\')+1)))continue;changes.push({type:'rename',path,to,id});}
    else if(raw.type==='put'&&['file','directory'].includes(raw.entry?.kind)){
     const e=raw.entry,entry={kind:e.kind,source:'session',userGenerated:e.userGenerated===true||(e.userGenerated!==false&&typeof e.sessionId==='string'&&!this.base.has(key(path))),...(typeof e.sessionId==='string'?{sessionId:e.sessionId.slice(0,200)}:typeof e.documentId==='string'?{}:{sessionId:'session-file-'+changes.length}),
      size:typeof e.size==='number'&&Number.isFinite(e.size)?Math.max(0,Math.min(1e12,e.size)):0,locked:e.locked===true,readOnly:e.readOnly===true};
@@ -328,10 +338,10 @@ export class VirtualFileSystem extends DirectoryReader{
     if(typeof e.recordingId==='string'&&/^recording-[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(e.recordingId))entry.recordingId=e.recordingId;
     if(typeof e.originId==='string')entry.originId=e.originId.slice(0,200);
     if(typeof e.documentId==='string')entry.documentId=e.documentId.slice(0,200);
-    if(typeof e.originPath==='string'&&e.originPath.length<=4096)entry.originPath=normalizePath(e.originPath);
+    if(typeof e.originPath==='string'&&e.originPath.length<=4096)entry.originPath=normalizeStoredPath(e.originPath);
     if(typeof e.content==='string')entry.content=e.content.slice(0,65536);if(e.executable===true)entry.executable=true;
     if(typeof e.modified==='string'&&Number.isFinite(Date.parse(e.modified)))entry.modified=e.modified;
-    const origin=typeof raw.origin==='string'&&raw.origin.length<=4096?normalizePath(raw.origin):path;
+    const origin=typeof raw.origin==='string'&&raw.origin.length<=4096?normalizeStoredPath(raw.origin):path;
     changes.push({type:'put',path,entry,origin,originId:typeof raw.originId==='string'?raw.originId.slice(0,200):null,imageFromOrigin:raw.imageFromOrigin===true,contentFromOrigin:raw.contentFromOrigin===true});
    }
   }catch{}}

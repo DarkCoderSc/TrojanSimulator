@@ -111,6 +111,16 @@ export function retainDesktopInputs(doc) {
  return () => { for (const repair of repairs) repair(); };
 }
 
+export function setControlBounds(node, x, y, width, height){
+ Object.assign(node.style,{left:x+'px',top:y+'px',width:width+'px',height:height+'px'});
+ return node;
+}
+
+export function placeControl(node, x, y, width, height){
+ node.style.position='absolute';
+ return setControlBounds(node,x,y,width,height);
+}
+
 export function el(tag,attrs={},...children){
  const n=document.createElement(tag);
  if(tag==='input'&&attrs.type==='password')setSimulatedPassword(n);

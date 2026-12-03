@@ -15,7 +15,7 @@ const numbers={PID:row=>row.pid,MEMUSAGE:row=>row.memory,SESSION:()=>0};
 function account(row){
  const user=row.user||'N/A';
  if(user.includes('\\')||user==='N/A')return user;
- const domain=['SYSTEM','NETWORK SERVICE','LOCAL SERVICE'].includes(user.toUpperCase())?'NT AUTHORITY':NETWORK_IDENTITY.host;
+ const domain=!row.currentUser&&['SYSTEM','NETWORK SERVICE','LOCAL SERVICE'].includes(user.toUpperCase())?'NT AUTHORITY':NETWORK_IDENTITY.host;
  return domain+'\\'+user;
 }
 const status=row=>row.status||(row.windowTitle?'Running':'Unknown');

@@ -1,4 +1,4 @@
-import {createMediaDatabase} from './filesystem/media-database.js';
+import {createMediaDatabase,nextNumberedMediaName} from './filesystem/media-database.js';
 import {DESKTOP_PATH,normalizePath} from './filesystem/model.js';
 
 // Recorded audio belongs only to its simulated desktop. Binary data stays in
@@ -9,6 +9,13 @@ const validId=value=>typeof value==='string'&&/^recording-[a-f0-9]{8}-(?:[a-f0-9
 const validIntent=value=>typeof value==='string'&&/^take-[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(value);
 const storageError=()=>Error('Browser storage is full or unavailable. The recording could not be saved.');
 const staleError=()=>Error('The desktop changed before the recording could be saved.');
+
+function checkRecordingCapacity(saved,size){
+ const total=saved.reduce((sum,item)=>sum+(item.blob instanceof Blob?item.blob.size:RECORDING_LIMITS.fileBytes),0);
+ if(saved.length>=RECORDING_LIMITS.count||total+size>RECORDING_LIMITS.totalBytes){
+  throw Error('Recording storage is full. Up to 20 recordings (64 MB total) can be saved. Reset the environment to clear them.');
+ }
+}
 
 export async function validateRecordedWave(blob){
  const invalid=()=>Error('The recording is not a supported PCM WAV file.');
@@ -38,7 +45,6 @@ export async function validateRecordedWave(blob){
 export function createAudioRecordings({fileSystem,scope='default',isWritable=()=>true,onChange=()=>{},onError=()=>{},indexedDB=globalThis.indexedDB}={}){
  let generation=0,disposed=false,rowsReady=null,queue=Promise.resolve();
  const rows=new Map(),transactions=new Set();
- const name='trojan-simulator-audio-v1:'+encodeURIComponent(String(scope).slice(0,128));
  const current=epoch=>!disposed&&epoch===generation&&isWritable();
  const guard=epoch=>{if(!current(epoch))throw staleError();};
  const refresh=()=>{
@@ -46,19 +52,10 @@ export function createAudioRecordings({fileSystem,scope='default',isWritable=()=
    sessionId:row.id,recordingId:row.id,size:row.size,modified:new Date(row.createdAt).toISOString()})));
  };
  const report=error=>{try{onError(error);}catch{}return error;};
- const connection=createMediaDatabase({indexedDB,name,store:storeName,unavailable:storageError});
- const transact=async(mode,work,epoch=null)=>{
-  if(disposed)throw staleError();
-  const db=await connection.open();if(epoch!==null)guard(epoch);
-  return new Promise((resolve,reject)=>{
-   let tx,result,reason;
-   try{tx=db.transaction(storeName,mode);transactions.add(tx);
-    const fail=error=>{reason=error;try{tx.abort();}catch{}};
-    tx.oncomplete=()=>{transactions.delete(tx);resolve(result);};
-    tx.onerror=tx.onabort=()=>{transactions.delete(tx);reject(reason||storageError());};
-    work(tx.objectStore(storeName),value=>{result=value;},fail);
-   }catch(error){if(tx)transactions.delete(tx);reject(error);}
-  });
+ const connection=createMediaDatabase({indexedDB,name:'trojan-simulator-audio-v1',scope,store:storeName,unavailable:storageError});
+ const writeTransaction=(work,epoch=null)=>{
+  if(disposed)return Promise.reject(staleError());
+  return connection.write(work,epoch===null?undefined:()=>guard(epoch),transactions);
  };
  const run=work=>{const next=queue.then(work);queue=next.catch(()=>{});return next;};
  const readRows=async epoch=>{
@@ -99,14 +96,13 @@ export function createAudioRecordings({fileSystem,scope='default',isWritable=()=
    guard(epoch);await loadRows();guard(epoch);
    const info=await validateRecordedWave(input?.blob);guard(epoch);
    const row={...info,blob:input.blob,id:'recording-'+crypto.randomUUID(),createdAt:Date.now()};
-   await transact('readwrite',(store,done,fail)=>{
+   await writeTransaction((store,done,fail)=>{
     const request=store.getAll();request.onsuccess=()=>{try{
      guard(epoch);const saved=request.result;
-     const total=saved.reduce((sum,item)=>sum+(item.blob instanceof Blob?item.blob.size:RECORDING_LIMITS.fileBytes),0);
-     if(saved.length>=RECORDING_LIMITS.count||total+row.size>RECORDING_LIMITS.totalBytes)throw Error('Recording storage is full. Up to 20 recordings (64 MB total) can be saved. Reset the environment to clear them.');
-     const names=new Set(saved.map(item=>String(item.name).toLowerCase()));let number=1;
-     while(names.has('temp'+number+'.wav')||fileSystem.stat(DESKTOP_PATH+'\\temp'+number+'.wav'))number++;
-     row.name='temp'+number+'.wav';fileSystem.destination(DESKTOP_PATH+'\\'+row.name);
+     checkRecordingCapacity(saved,row.size);
+     const names=new Set(saved.map(item=>String(item.name).toLowerCase()));
+     row.name=nextNumberedMediaName('wav',name=>names.has(name)||fileSystem.stat(DESKTOP_PATH+'\\'+name));
+     fileSystem.destination(DESKTOP_PATH+'\\'+row.name);
      const added=store.add(row);added.onsuccess=()=>{try{guard(epoch);done(row);}catch(error){fail(error);}};
     }catch(error){fail(error);}};
    },epoch);
@@ -117,7 +113,7 @@ export function createAudioRecordings({fileSystem,scope='default',isWritable=()=
     const destination=fileSystem.destination(DESKTOP_PATH+'\\'+row.name);
     if(fileSystem.stat(destination))throw staleError();
    }catch(error){
-    if(!disposed)await transact('readwrite',(store,done)=>{store.delete(row.id);done();}).catch(()=>{});
+    if(!disposed)await writeTransaction((store,done)=>{store.delete(row.id);done();}).catch(()=>{});
     throw error;
    }
    rows.set(row.id,row);refresh();onChange();
@@ -150,11 +146,10 @@ export function createAudioRecordings({fileSystem,scope='default',isWritable=()=
    const row={...info,blob:input.blob,id:'recording-'+crypto.randomUUID(),createdAt:Date.now(),
     ...(draft?{draft:true,name:'Sound.wav',...(validIntent(intent)?{intent}:{})}:{path:destination,name:destination.split('\\').pop()})};
    const replaced=validId(replaceDraftId)&&rows.get(replaceDraftId)?.draft===true?rows.get(replaceDraftId):null;
-   await transact('readwrite',(store,done,fail)=>{
+   await writeTransaction((store,done,fail)=>{
     const request=store.getAll();request.onsuccess=()=>{try{
      guard(epoch);const saved=request.result.filter(item=>item.id!==replaced?.id);
-     const total=saved.reduce((sum,item)=>sum+(item.blob instanceof Blob?item.blob.size:RECORDING_LIMITS.fileBytes),0);
-     if(saved.length>=RECORDING_LIMITS.count||total+row.size>RECORDING_LIMITS.totalBytes)throw Error('Recording storage is full. Up to 20 recordings (64 MB total) can be saved. Reset the environment to clear them.');
+     checkRecordingCapacity(saved,row.size);
      if(replaced)store.delete(replaced.id);const added=store.add(row);
      added.onsuccess=()=>{try{guard(epoch);done();}catch(error){fail(error);}};
     }catch(error){fail(error);}};
@@ -166,7 +161,7 @@ export function createAudioRecordings({fileSystem,scope='default',isWritable=()=
     refresh();
    }catch(error){
     const retain=current(epoch);rows.delete(row.id);if(retain&&replaced)rows.set(replaced.id,replaced);refresh();
-    if(!disposed)await transact('readwrite',(store,done)=>{store.delete(row.id);if(retain&&replaced)store.add(replaced);done();}).catch(()=>{});
+    if(!disposed)await writeTransaction((store,done)=>{store.delete(row.id);if(retain&&replaced)store.add(replaced);done();}).catch(()=>{});
     throw error;
    }
    onChange();return {id:row.id,name:row.name,...(!draft?{path:destination}:{})};
@@ -177,7 +172,7 @@ export function createAudioRecordings({fileSystem,scope='default',isWritable=()=
  const resolveDraftIntent=async intent=>{const epoch=generation;if(!validIntent(intent)||!await readable(epoch))return null;const row=[...rows.values()].filter(row=>row.draft===true&&row.intent===intent).sort((a,b)=>b.createdAt-a.createdAt)[0];return row?{blob:row.blob,id:row.id}:null;};
  const deleteDraft=id=>{
   const epoch=generation;return run(async()=>{guard(epoch);await loadRows();guard(epoch);if(!validId(id)||rows.get(id)?.draft!==true)return false;
-   await transact('readwrite',(store,done,fail)=>{const deleted=store.delete(id);deleted.onsuccess=()=>{try{guard(epoch);done();}catch(error){fail(error);}};},epoch);guard(epoch);rows.delete(id);onChange();return true;
+   await writeTransaction((store,done,fail)=>{const deleted=store.delete(id);deleted.onsuccess=()=>{try{guard(epoch);done();}catch(error){fail(error);}};},epoch);guard(epoch);rows.delete(id);onChange();return true;
   });
  };
  const reset=()=>{
@@ -185,7 +180,7 @@ export function createAudioRecordings({fileSystem,scope='default',isWritable=()=
   if(!isWritable())return Promise.reject(report(staleError()));
   generation++;for(const tx of transactions)try{tx.abort();}catch{}
   rows.clear();const epoch=generation;
-  rowsReady=run(()=>transact('readwrite',(store,done,fail)=>{const cleared=store.clear();cleared.onsuccess=()=>{try{guard(epoch);done();}catch(error){fail(error);}};},epoch)).catch(error=>{if(epoch===generation)rowsReady=null;throw report(error);});
+  rowsReady=run(()=>writeTransaction((store,done,fail)=>{const cleared=store.clear();cleared.onsuccess=()=>{try{guard(epoch);done();}catch(error){fail(error);}};},epoch)).catch(error=>{if(epoch===generation)rowsReady=null;throw report(error);});
   refresh();
   return rowsReady;
  };

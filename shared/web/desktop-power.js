@@ -101,13 +101,12 @@ export function createDesktopPower({machine,viewport,taskbar,onRestart=()=>{},on
   const screen=overlay,generation=++bootGeneration;
   const isCurrent=()=>overlay===screen&&phase==='welcome'&&generation===bootGeneration;
   overlay.className='desktop-power-overlay power-welcome';overlay.setAttribute('aria-label','Windows XP welcome screen');
-  const account=(name,picture)=>el('button',{class:'power-account',onclick:()=>{
+  const user=el('button',{class:'power-account',onclick:()=>{
    if(!isCurrent())return;
-   (action==='logoff'?logonSound:startupSound).prepare();returnToDesktop(false,name);
+   (action==='logoff'?logonSound:startupSound).prepare();returnToDesktop(false,DESKTOP_ACCOUNT.name);
   }},
-   el('span',{class:'power-account-frame','aria-hidden':'true'},el('img',{class:'power-account-picture',src:picture,alt:'',draggable:false})),
-   el('span',{class:'power-account-name',text:name}));
-  const user=account(DESKTOP_ACCOUNT.name,DESKTOP_ACCOUNT.avatar);
+   el('span',{class:'power-account-frame','aria-hidden':'true'},el('img',{class:'power-account-picture',src:DESKTOP_ACCOUNT.avatar,alt:'',draggable:false})),
+   el('span',{class:'power-account-name',text:DESKTOP_ACCOUNT.name}));
   const shutdownButton=el('button',{class:'power-welcome-shutdown',onclick:()=>{if(!isCurrent())return;reset();onShutdown();}},
    el('img',{class:'power-shutdown-icon',src:'/shared/windows-xp/hires/power.png',alt:'',draggable:false}),el('span',{text:'Shutdown'}));
   overlay.replaceChildren(el('div',{class:'power-welcome-top','aria-hidden':'true'}),
@@ -172,5 +171,10 @@ export function createDesktopPower({machine,viewport,taskbar,onRestart=()=>{},on
   const phaseDuration=savedPhase==='bios'?BIOS_MS:savedPhase==='loader'?LOADER_MS:TRANSITION_MS;
   transition(savedAction,{phase:savedPhase,remaining:number(s.remaining,0,phaseDuration,phaseDuration),restoring:true});
  };
- return {transition,shutdown,boot,reset,snapshot,restore,prepareSound:(action='shutdown')=>{(action==='logoff'?logoffSound:sound).prepare();},get active(){return Boolean(overlay);}};
+ const refreshAccount=()=>{
+  if(phase!=='welcome')return;
+  overlay.querySelector('.power-account-name').textContent=DESKTOP_ACCOUNT.name;
+  overlay.querySelector('.power-account-picture').src=DESKTOP_ACCOUNT.avatar;
+ };
+ return {transition,shutdown,boot,reset,snapshot,restore,refreshAccount,prepareSound:(action='shutdown')=>{(action==='logoff'?logoffSound:sound).prepare();},get active(){return Boolean(overlay);}};
 }

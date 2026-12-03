@@ -1,4 +1,5 @@
 // XP-like process accounting for this simulated desktop only. No OS APIs.
+import {DESKTOP_ACCOUNT} from '../desktop-account.js';
 import {number,list,record} from '../session/data.js';
 export const RAM_KB=2048*1024,COMMIT_LIMIT_KB=4096*1024;
 const SYSTEM_PROCESSES=[
@@ -10,9 +11,9 @@ const SYSTEM_PROCESSES=[
  ['svchost-4','svchost.exe','SYSTEM',27256,844],['svchost-5','svchost.exe','NETWORK SERVICE',3644,908],
  ['svchost-6','svchost.exe','LOCAL SERVICE',3852,972],['spoolsv','spoolsv.exe','SYSTEM',5496,1036],
  ['alg','alg.exe','LOCAL SERVICE',3636,1100],['wmiprvse','wmiprvse.exe','NETWORK SERVICE',9152,1164],
- ['wscntfy','wscntfy.exe','Administrator',2824,1228],['ctfmon','ctfmon.exe','Administrator',3944,1292],
- ['explorer','explorer.exe','Administrator',12336,1356],['vmtools-system','vmtoolsd.exe','SYSTEM',15520,1420],
- ['vmtools-user','vmtoolsd.exe','Administrator',12476,1484],['vmacthlp','vmacthlp.exe','SYSTEM',2568,1548],
+ ['wscntfy','wscntfy.exe',null,2824,1228],['ctfmon','ctfmon.exe',null,3944,1292],
+ ['explorer','explorer.exe',null,12336,1356],['vmtools-system','vmtoolsd.exe','SYSTEM',15520,1420],
+ ['vmtools-user','vmtoolsd.exe',null,12476,1484],['vmacthlp','vmacthlp.exe','SYSTEM',2568,1548],
  ['vgauth','VGAuthService.exe','SYSTEM',9196,1612],['wuauclt','wuauclt.exe','SYSTEM',4856,1676]
 ];
 export class ProcessModel{
@@ -83,12 +84,13 @@ export class ProcessModel{
   const active=this.dynamic.size,load=Math.min(35,2+active*1.3);
   const cores=[0,1].map((_,i)=>Math.round(Math.min(100,Math.max(0,load+(this.random()-.45)*8+(this.tick%13===i?12:0)))));
   this.cpu=Math.round((cores[0]+cores[1])/2);
+  const accountName=DESKTOP_ACCOUNT.name;
   this.rows=SYSTEM_PROCESSES.filter(([id])=>!this.endedSystem.has(id)).map(([id,name,user,memory,pid])=>({
-   id,name,user,pid:id==='explorer'?this.explorerPid:pid,memory,cpu:id==='idle'?100-this.cpu:0,
+   id,name,user:user??accountName,currentUser:user===null,pid:id==='explorer'?this.explorerPid:pid,memory,cpu:id==='idle'?100-this.cpu:0,
    system:true,canTerminate:id==='lsass'||id==='explorer',critical:id==='lsass'
   }));
   for(const [id,record] of this.dynamic){const group=this.currentGroups.get(id);this.rows.push({
-   id,name:group.name,path:group.path,user:group.user||'Administrator',pid:record.pid,memory:record.baseMemory+Math.floor(this.random()*12)*4,
+   id,name:group.name,path:group.path,user:group.user||accountName,currentUser:!group.user,pid:record.pid,memory:record.baseMemory+Math.floor(this.random()*12)*4,
    cpu:0,system:false,canTerminate:group.protected!==true,protected:group.protected===true
   });}
   // Account for exactly the non-idle CPU shown in the status bar.

@@ -165,9 +165,9 @@ export function createTaskManager({wm,processes,programs,launchProgram,startup,c
    if(!wm.windows.has(id))return;
    const apps=processes.applications(),rows=processes.rows;
    if(!apps.some(app=>app.id===selectedApp))selectedApp=null;
-   if(!rows.some(p=>p.id===selectedProcess&&(showAll||p.user==='Administrator')))selectedProcess=null;
+   if(!rows.some(p=>p.id===selectedProcess&&(showAll||p.currentUser)))selectedProcess=null;
    if(tab==='Applications')applications.update(apps.map(a=>({...a,cells:[a.title,a.status]})),selectedApp,key=>{selectedApp=key;refresh();},switchTask);
-   if(tab==='Processes')processTable.update(rows.filter(p=>showAll||p.user==='Administrator').map(p=>({...p,cells:[p.name,p.user,String(p.cpu).padStart(2,'0'),kb(p.memory)]})),selectedProcess,key=>{selectedProcess=key;refresh();});
+   if(tab==='Processes')processTable.update(rows.filter(p=>showAll||p.currentUser).map(p=>({...p,cells:[p.name,p.user,String(p.cpu).padStart(2,'0'),kb(p.memory)]})),selectedProcess,key=>{selectedProcess=key;refresh();});
    const startups=startup?.rows||[];
    if(!startups.some(row=>row.id===selectedStartup))selectedStartup=null;
    const selectedEntry=startups.find(row=>row.id===selectedStartup);

@@ -11,8 +11,9 @@ On iPhone or iPad, tapping the account picture activates sound. If the site rest
 | Project name, top left | Switches between SubSeven and NetBus. Each project has its own files, open windows and saved session. |
 | Enhanced / Original | Changes the reconstruction’s rendering. Try Original to see the older typography and spacing. |
 | Desktop scale | Enlarges the simulated controls and their text. |
-| Desktop theme | Changes the Windows frame, controls and taskbar. Individual programs can have their own internal skins. |
+| Desktop theme | Changes the Windows frame, controls and taskbar. **TrojanSim** adds walnut grain to the amber window frames and taskbar. Its Start button and centered wallpaper feature the Trojan horse. Individual programs can have their own internal skins. |
 | Full screen | The pin keeps the action bar visible. Unpin it to hide the bar three seconds after the pointer leaves. Click the small tab at the top right to bring it back. |
+| Settings (gear) | Choose the **Default Windows theme** for new desktops or show and hide the watermark. A fresh installation starts with **Windows XP** (blue Luna). Each saved project keeps its own theme. Under **User Account**, choose the Windows user name, machine name and account picture. |
 | Power | Offers Shutdown, Reboot and Reset Environment. |
 | Start → Close all windows | Clears the desktop of open windows. Background programs can keep running. |
 | Speaker beside the clock | Click to adjust volume. If playback goes silent, right-click the speaker and choose **Reconnect audio** to restore the sound in your current session. |

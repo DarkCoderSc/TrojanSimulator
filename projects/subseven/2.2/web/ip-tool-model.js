@@ -19,7 +19,6 @@ export class IPToolModel {
   const host=hostKey(value),literal=ipv4(host)||localAddress(host);
   if(literal)return literal;
   if(!validHost(host)||/^[\d.]+$/.test(host))return null;
-  if(['localhost',NETWORK_IDENTITY.host.toLowerCase()].includes(host))return '127.0.0.1';
   const ip=this.hosts.get(host)||this.remember(this.hosts,host,this.generated('host:'+host));
   if(!this.reverse.has(ip))this.remember(this.reverse,ip,host);return ip;
  }

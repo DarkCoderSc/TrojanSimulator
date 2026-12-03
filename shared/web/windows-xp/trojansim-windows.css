@@ -1,0 +1,169 @@
+/* The shared XP renderer owns frame geometry, glyphs and interaction states. */
+:root[data-desktop-theme=trojansim] {
+  --chrome-face: #f6ead1;
+  --chrome-menu-face: #f8edd6;
+  --chrome-caption-text: #fffaf0;
+  --chrome-caption-text-inactive: #fff6e6;
+  --chrome-caption-shadow: #4c240d;
+  --chrome-caption-active: var(--ts-wood-grain),
+    linear-gradient(#684015, #ffdb88 5%, #e8a34d 13%, #bc7028 29%, #955018 57%, #8a4512 85%, #69330a 97%, #472409);
+  --chrome-caption-inactive: var(--ts-wood-grain),
+    linear-gradient(#7e6952, #daccb6 6%, #ac9578 17%, #8d745a 45%, #776049 78%, #604b39);
+  --chrome-frame-outline-active: #572f12;
+  --chrome-frameleft-active: linear-gradient(90deg, #572f12, #eab15c 34%, #b97934 67%, #8c4c1b);
+  --chrome-frameright-active: linear-gradient(90deg, #8c4c1b, #b97934 34%, #eab15c 67%, #572f12);
+  --chrome-framebottom-active: linear-gradient(#8c4c1b, #b97934 34%, #d89e50 67%, #572f12);
+  --chrome-frame-outline-inactive: #604b39;
+  --chrome-frameleft-inactive: linear-gradient(90deg, #604b39, #c0a789 35%, #92795e 70%, #7a634c);
+  --chrome-frameright-inactive: linear-gradient(90deg, #7a634c, #92795e 35%, #c0a789 70%, #604b39);
+  --chrome-framebottom-inactive: linear-gradient(#7a634c, #92795e 35%, #b1997e 70%, #604b39);
+
+  --chrome-control-glyph-active: #fff;
+  --chrome-control-glyph-inactive: #fff6e6;
+  --chrome-control-normal: linear-gradient(#e9a850, #bc711e 45%, #9a5410 52%, #ad651c);
+  --chrome-control-normal-edge: #66340c;
+  --chrome-control-normal-inset: inset 1px 1px #ffdc8d, inset -1px -1px #713909;
+  --chrome-control-normal-light: linear-gradient(120deg, #fff4, transparent 56%);
+  --chrome-control-hot: linear-gradient(#ffc168, #d6872b 45%, #b96918 52%, #c97b27);
+  --chrome-control-hot-edge: var(--chrome-control-normal-edge);
+  --chrome-control-hot-inset: inset 1px 1px #fff0b4, inset -1px -1px #84450e;
+  --chrome-control-hot-light: var(--chrome-control-normal-light);
+  --chrome-control-pressed: linear-gradient(#79420e, #965315 60%, #ad6b2a);
+  --chrome-control-pressed-edge: #512908;
+  --chrome-control-pressed-inset: inset 1px 1px 2px #67360c, inset -1px -1px #d2954a;
+  --chrome-control-pressed-light: none;
+  --chrome-control-inactive: linear-gradient(#bb9d76, #856d54 53%, #91765b);
+  --chrome-control-inactive-edge: #6a533e;
+  --chrome-control-inactive-inset: inset 1px 1px #d6c3a7, inset -1px -1px #735b42;
+  --chrome-control-inactive-light: var(--chrome-control-normal-light);
+  --chrome-control-inactive-hot: var(--chrome-control-hot);
+  --chrome-control-inactive-hot-edge: var(--chrome-control-hot-edge);
+  --chrome-control-inactive-hot-inset: var(--chrome-control-hot-inset);
+  --chrome-control-inactive-hot-light: var(--chrome-control-hot-light);
+  --chrome-control-inactive-pressed: var(--chrome-control-pressed);
+  --chrome-control-inactive-pressed-edge: var(--chrome-control-pressed-edge);
+  --chrome-control-inactive-pressed-inset: var(--chrome-control-pressed-inset);
+  --chrome-control-inactive-pressed-light: var(--chrome-control-pressed-light);
+
+  --chrome-close-glyph-active: #fff;
+  --chrome-close-glyph-inactive: var(--chrome-control-glyph-inactive);
+  --chrome-close-normal: linear-gradient(#f58150, #ce4a25 46%, #aa3219 55%, #c34823);
+  --chrome-close-normal-edge: #6a2a12;
+  --chrome-close-normal-inset: inset 1px 1px #ffcf96, inset -1px -1px #892b12;
+  --chrome-close-normal-light: var(--chrome-control-normal-light);
+  --chrome-close-hot: linear-gradient(#ffa471, #e95b32 46%, #c73c20 55%, #db512b);
+  --chrome-close-hot-edge: var(--chrome-close-normal-edge);
+  --chrome-close-hot-inset: inset 1px 1px #ffe2b2, inset -1px -1px #953115;
+  --chrome-close-hot-light: var(--chrome-close-normal-light);
+  --chrome-close-pressed: linear-gradient(#97361b, #a7371a 56%, #bc522c);
+  --chrome-close-pressed-edge: #60240e;
+  --chrome-close-pressed-inset: inset 1px 1px 2px #792711, inset -1px -1px #e69561;
+  --chrome-close-pressed-light: none;
+  --chrome-close-inactive: linear-gradient(#d09d84, #a16d56 53%, #af795e);
+  --chrome-close-inactive-edge: var(--chrome-control-inactive-edge);
+  --chrome-close-inactive-inset: var(--chrome-control-inactive-inset);
+  --chrome-close-inactive-light: var(--chrome-close-normal-light);
+  --chrome-close-inactive-hot: var(--chrome-close-hot);
+  --chrome-close-inactive-hot-edge: var(--chrome-close-hot-edge);
+  --chrome-close-inactive-hot-inset: var(--chrome-close-hot-inset);
+  --chrome-close-inactive-hot-light: var(--chrome-close-hot-light);
+  --chrome-close-inactive-pressed: var(--chrome-close-pressed);
+  --chrome-close-inactive-pressed-edge: var(--chrome-close-pressed-edge);
+  --chrome-close-inactive-pressed-inset: var(--chrome-close-pressed-inset);
+  --chrome-close-inactive-pressed-light: var(--chrome-close-pressed-light);
+
+  --chrome-scroll-edge: #a58554;
+  --chrome-scroll-glyph: #583413;
+  --chrome-scroll-normal: linear-gradient(90deg, #fff1cf, #ead09c 68%, #d9b477);
+  --chrome-scroll-horizontal-normal: linear-gradient(#fff1cf, #ead09c 68%, #d9b477);
+  --chrome-scroll-hot: linear-gradient(90deg, #fff6d8, #f8dda0 68%, #e9ba68);
+  --chrome-scroll-horizontal-hot: linear-gradient(#fff6d8, #f8dda0 68%, #e9ba68);
+  --chrome-scroll-pressed: linear-gradient(90deg, #c49a5e, #e1bb7e);
+  --chrome-scroll-horizontal-pressed: linear-gradient(#c49a5e, #e1bb7e);
+  --chrome-scroll-button-normal: var(--chrome-scroll-horizontal-normal);
+  --chrome-scroll-button-hot: var(--chrome-scroll-horizontal-hot);
+  --chrome-scroll-button-pressed: var(--chrome-scroll-horizontal-pressed);
+  --xp-scroll-track-v: linear-gradient(90deg, #eee0c4, #fff7e6);
+  --xp-scroll-track-h: linear-gradient(#eee0c4, #fff7e6);
+  --xp-scroll-thumb: #b79662;
+
+  --xp-input-edge: #ac8b5c;
+  --chrome-input-edge: var(--xp-input-edge);
+  --xp-control: var(--chrome-scroll-horizontal-normal);
+  --shell-selection: #995712;
+  --xp-menu-selection: var(--shell-selection);
+  --xp-selection-text: #fff;
+  --royale-panel-edge: #c4a570;
+  --royale-tab-edge: var(--xp-input-edge);
+  --tm-check-edge: #895b2f;
+  --tm-check-shade: #e7d4b0;
+  --tm-check-tick: #81531d;
+  --tm-check-hot: #ffce75;
+  --tm-tab-accent: #cd8229;
+}
+
+:root[data-desktop-theme=trojansim] .xp-dialog>.window-content:not([data-content-theme=classic]) {
+  accent-color: var(--shell-selection);
+}
+:root[data-desktop-theme=trojansim] .xp-dialog :is(.xp-files, .notepad-text, select, input:not([type]), input[type=text], input[type=password]) {
+  border-color: var(--xp-input-edge);
+}
+:root[data-desktop-theme=trojansim] body input.xp-checkbox[type=checkbox] {
+  --xp-check-edge: var(--tm-check-edge);
+  --xp-check-shade: var(--tm-check-shade);
+  --xp-check-hot: var(--tm-check-hot);
+  --xp-check-tick: var(--tm-check-tick);
+}
+:root[data-desktop-theme=trojansim] :is(.xp-dialog .xp-button, .twitch-logoff-close) {
+  border-color: #835b2c;
+  background: linear-gradient(#fffdf6, #fff5e0 48%, #f5e4bd 54%, #edd3a2);
+  box-shadow: inset 1px 1px #fff, inset -1px -1px #caa976;
+}
+:root[data-desktop-theme=trojansim] :is(.xp-dialog .xp-button, .twitch-logoff-close):hover:not(:disabled) {
+  background: linear-gradient(#fffef8, #fff0ce);
+  box-shadow: inset 0 0 0 1px #fff4d8, inset 0 0 0 3px #f0bc65;
+}
+:root[data-desktop-theme=trojansim] :is(.xp-dialog .xp-button, .twitch-logoff-close):active:not(:disabled) {
+  background: linear-gradient(#e7cda0, #f6e5c4);
+  box-shadow: inset 1px 1px 2px #a38153, inset -1px -1px #fff5da;
+}
+
+:root[data-desktop-theme=trojansim] :is(.explorer-navigation, .bonus-address, .offline-browser-tools, .offline-browser-address, .offline-browser-favorites) {
+  border-bottom-color: #c8ae84;
+}
+:root[data-desktop-theme=trojansim] :is(.bonus-status, .document-status, .offline-browser-status, .taskmgr-status) {
+  background: var(--chrome-menu-face);
+  border-top-color: #c8ae84;
+}
+:root[data-desktop-theme=trojansim] :is(.bonus-address>div, .autoplay-actions) {
+  border-color: var(--xp-input-edge);
+}
+:root[data-desktop-theme=trojansim] :is(.explorer-nav-button, .explorer-nav-history):hover:not(:disabled),
+:root[data-desktop-theme=trojansim] .explorer-nav-history[aria-expanded=true],
+:root[data-desktop-theme=trojansim] .autoplay-option.selected {
+  background: #fae3b4;
+  border-color: #c59a59;
+}
+:root[data-desktop-theme=trojansim] :is(.explorer-nav-button, .explorer-nav-history):active:not(:disabled) {
+  background: #ecd09d;
+  border-color: #ab8148;
+  box-shadow: inset 1px 1px #d3b282;
+}
+:root[data-desktop-theme=trojansim] .taskmgr-tabs button {
+  border-color: var(--royale-tab-edge);
+  background: linear-gradient(#fffaf0, #ecd7ad);
+}
+:root[data-desktop-theme=trojansim] .taskmgr-tabs button[aria-selected=true] {
+  border-top-color: var(--tm-tab-accent);
+  background: var(--chrome-face);
+}
+:root[data-desktop-theme=trojansim] .taskmgr-panel {
+  border-color: var(--royale-panel-edge);
+}
+:root[data-desktop-theme=trojansim] .taskmgr-table tr.selected td {
+  background: var(--shell-selection);
+}
+:root[data-desktop-theme=trojansim] .twitch-logoff-overlay {
+  --logoff-background: #78441e;
+  --logoff-heading-shadow: 1px 2px 1px #4c280e;
+}

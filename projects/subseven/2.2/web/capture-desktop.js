@@ -1,3 +1,5 @@
+import {DESKTOP_ACCOUNT} from '../../../../shared/desktop-account.js';
+
 // The remote capture is a separate, fictional computer. Only fixed local assets
 // and this bounded model are drawn; no browser/OS screen-reading API is used.
 export const CAPTURE_WIDTH=800;
@@ -18,12 +20,20 @@ const assetPaths={
  flag:'/shared/windows-xp/png/windows-flag.png',
  postcard:'/shared/documents/assets/postcard.svg',
 };
+function loadImage(src){
+ return new Promise(resolve=>{
+  const image=new Image();image.onload=()=>resolve(image);image.onerror=()=>resolve(null);image.src=src;
+ });
+}
 let assetsPromise;
 function assets(){
- if(!assetsPromise)assetsPromise=Promise.all(Object.entries(assetPaths).map(([name,path])=>new Promise(resolve=>{
-  const image=new Image();image.onload=()=>resolve([name,image]);image.onerror=()=>resolve([name,null]);image.src=path;
- }))).then(Object.fromEntries);
+ assetsPromise??=Promise.all(Object.entries(assetPaths).map(async([name,path])=>[name,await loadImage(path)])).then(Object.fromEntries);
  return assetsPromise;
+}
+let avatarSource,avatarPromise;
+function loadAvatar(src){
+ if(src!==avatarSource){avatarSource=src;avatarPromise=loadImage(src);}
+ return avatarPromise;
 }
 
 const int=(value,fallback,max=9999)=>Number.isInteger(value)&&value>=0&&value<=max?value:fallback;
@@ -187,7 +197,8 @@ export class CaptureDesktop {
   return before!==JSON.stringify(s);
  }
  async draw(canvas){
-  const state=this.snapshot(),images=await assets();
+  const state=this.snapshot(),accountName=DESKTOP_ACCOUNT.name;
+  const [images,avatar]=await Promise.all([assets(),state.startMenu?loadAvatar(DESKTOP_ACCOUNT.avatar):null]);
   if(canvas.width!==CAPTURE_WIDTH)canvas.width=CAPTURE_WIDTH;
   if(canvas.height!==CAPTURE_HEIGHT)canvas.height=CAPTURE_HEIGHT;
   const c=canvas.getContext('2d');if(!c)throw Error('Canvas rendering is unavailable.');
@@ -198,7 +209,7 @@ export class CaptureDesktop {
   drawIcons(c,images,state);
   for(const id of order(state))drawWindow(c,images,state,id);
   drawTaskbar(c,images,state);
-  if(state.startMenu)drawStart(c,images);
+  if(state.startMenu)drawStart(c,images,accountName,avatar);
   c.restore();return canvas;
  }
 }
@@ -328,9 +339,10 @@ function drawTaskbar(c,images,state){
  }
  gradient(c,704,572,96,28,'#1bace9','#0981d1');text(c,'13:37',758,590,{color:'#fff',size:12,align:'center'});
 }
-function drawStart(c,images){
+function drawStart(c,images,accountName,avatar){
  c.fillStyle='#1c5dd0';c.fillRect(0,310,270,260);gradient(c,2,312,266,48,'#599cfa','#1460d4');
- text(c,'Administrator',17,343,{color:'#fff',size:17,bold:true});
+ if(avatar){c.fillStyle='#fff';c.fillRect(9,318,37,37);c.drawImage(avatar,11,320,33,33);}
+ clippedText(c,accountName,avatar?54:17,343,avatar?208:240,{color:'#fff',size:17,bold:true});
  c.fillStyle='#fff';c.fillRect(2,362,266,172);
  [['notepad','Notepad'],['documents','My Documents'],['computer','My Computer']].forEach(([asset,label],index)=>{
   icon(c,images[asset],14,370+index*45,26);text(c,label,54,389+index*45,{size:14});

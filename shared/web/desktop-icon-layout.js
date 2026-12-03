@@ -165,7 +165,7 @@ export function installIconLayout(stage,icons,getItems){
   const first=items[0],style=typeof getComputedStyle==='function'?getComputedStyle(icons):null;
   grid=desktopGrid(icons.clientWidth,icons.clientHeight,{iconWidth:first?.offsetWidth||86,iconHeight:74,gapX:parseFloat(style?.columnGap)||20,gapY:parseFloat(style?.rowGap)||20});
   const watermark=stage.querySelector?.('.desktop-watermark');
-  if(watermark){
+  if(watermark&&!watermark.hidden){
    const area=icons.getBoundingClientRect(),mark=watermark.getBoundingClientRect();
    const sx=area.width/icons.clientWidth||1,sy=area.height/icons.clientHeight||1;
    if([mark.left,mark.top,mark.width,mark.height,area.left,area.top].every(Number.isFinite))grid.watermark={x:(mark.left-area.left)/sx,y:(mark.top-area.top)/sy,width:mark.width/sx,height:mark.height/sy};

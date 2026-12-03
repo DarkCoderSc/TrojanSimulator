@@ -1,4 +1,5 @@
 import {createDesktop} from '/shared/desktop.js';
+import {showDesktopLoadError} from '/shared/desktop-lifecycle.js';
 import {Notepad} from '/shared/notepad.js';
 import {showMessageBox} from '/shared/message-box.js';
 import {DESKTOP_PATH} from '/shared/filesystem/model.js';
@@ -50,8 +51,5 @@ async function start(){
  await desktop.ready;
 }
 try{await start();}catch(error){
- const message=document.createElement('p');message.className='loading';message.setAttribute('role','alert');
- message.textContent='NetBus 1.70 could not be loaded. '+(error?.message||'Please try again.');
- const retry=document.createElement('button');retry.type='button';retry.textContent='Reload desktop';retry.onclick=()=>location.reload();
- document.querySelector('#app').replaceChildren(message,retry);
+ showDesktopLoadError(document.querySelector('#app'), 'NetBus 1.70', error);
 }

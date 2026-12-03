@@ -1,9 +1,11 @@
 import {el} from '../dom.js';
+import {NETWORK_IDENTITY} from '../network-identity.js';
+import {DESKTOP_PATH} from '../filesystem/model.js';
 import {createBlaPage} from './bla-page.js';
 
 const ID='shared-offline-browser',AUTH=ID+'-auth';
 const HOME='about:home';
-const BLA='file:///C:/Documents%20and%20Settings/Administrator/Desktop/Bonus/bla.htm';
+const BLA=encodeURI('file:///'+DESKTOP_PATH.replaceAll('\\','/')+'/Bonus/bla.htm');
 const assets='/shared/internet-explorer/assets/external/';
 const icon='/shared/windows-xp/hires/internet-explorer-6.png';
 const title='Page unavailable offline - Microsoft Internet Explorer';
@@ -15,7 +17,8 @@ function normalizeAddress(value){
  // otherwise left alone and can only select one of the local renderers.
  if(/^\/\/[^\s<>]+$/.test(address))return addressText('http:'+address);
  const host=/^(?:localhost\.?|[a-z\d][a-z\d.-]*\.[a-z\d.-]+|\[[a-f\d:.]+\])(?::\d+)?(?:[/?#][^\s<>]*)?$/i;
- if(host.test(address))return addressText('http://'+address);
+ const machine=/^([a-z\d-]+)\.?(?::\d+)?(?:[/?#][^\s<>]*)?$/i.exec(address);
+ if(host.test(address)||machine?.[1].toLowerCase()===NETWORK_IDENTITY.host.toLowerCase())return addressText('http://'+address);
  return address;
 }
 function historyEntry(value){

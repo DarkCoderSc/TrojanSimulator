@@ -1,6 +1,9 @@
+import {DESKTOP_ACCOUNT} from '../../../../shared/desktop-account.js';
+import {PROFILE_PATH} from '../../../../shared/filesystem/model.js';
+
 // Report layouts recovered from the server and s7moreinfo plugin. All machine
-// properties below are fictional; only the simulator's clock/display are inputs.
-export const PC_IDENTITY=Object.freeze({computer:'TROJAN-PC',user:'DarkCoderSc',owner:'Phrozen'});
+// properties come from the simulated account, clock, and display.
+export const PC_IDENTITY=Object.freeze({get computer(){return DESKTOP_ACCOUNT.machineName;},get user(){return DESKTOP_ACCOUNT.name;},owner:'Phrozen'});
 // Browser geolocation supplies coordinates, not a postal address. Keep the
 // result transient: callers display this text without logging or saving it.
 export function homeLocationStatus(position){
@@ -52,17 +55,17 @@ Time Zone: Local time
 
 Windows Folder: C:\\WINDOWS
 System Folder: C:\\WINDOWS\\system32
-Temp Folder: C:\\DOCUME~1\\DARKCO~1\\LOCALS~1\\Temp\\
+Temp Folder: ${PROFILE_PATH}\\Local Settings\\Temp\\
 
 Environment:
 =C:=C:\\
 ALLUSERSPROFILE=C:\\Documents and Settings\\All Users
-APPDATA=C:\\Documents and Settings\\${user}\\Application Data
+APPDATA=${PROFILE_PATH}\\Application Data
 CommonProgramFiles=C:\\Program Files\\Common Files
 COMPUTERNAME=${computer}
 ComSpec=C:\\WINDOWS\\system32\\cmd.exe
 HOMEDRIVE=C:
-HOMEPATH=\\Documents and Settings\\${user}
+HOMEPATH=${PROFILE_PATH.slice(2)}
 LOGONSERVER=\\\\${computer}
 NUMBER_OF_PROCESSORS=2
 OS=Windows_NT
@@ -74,8 +77,8 @@ ProgramFiles=C:\\Program Files
 SESSIONNAME=Console
 SystemDrive=C:
 SystemRoot=C:\\WINDOWS
-TEMP=C:\\DOCUME~1\\DARKCO~1\\LOCALS~1\\Temp
-TMP=C:\\DOCUME~1\\DARKCO~1\\LOCALS~1\\Temp
+TEMP=${PROFILE_PATH}\\Local Settings\\Temp
+TMP=${PROFILE_PATH}\\Local Settings\\Temp
 USERDOMAIN=${computer}
 USERNAME=${user}
 
@@ -264,7 +267,7 @@ Microsoft Software Synthesizer
 Drives
 ------
 C: [SYSTEM] - Fixed
-UNC: C:\\Documents and Settings\\${user}\\Desktop
+UNC: ${PROFILE_PATH}\\Desktop
 Serial Number: 2002-0022
 Capacity: 64 424 509 440 bytes
 Free space: 56 525 111 296 bytes

@@ -48,6 +48,6 @@ The long-term goal is to recreate the **experience of using the computer around 
 
 ## Credits and rights
 
-The in-desktop **About.exe** contains the project credits. The music, fonts, artwork, sounds and historical interfaces have separate attribution and licensing histories. The project’s use notice and the component notices describe their scope. Several materials still have unresolved public redistribution rights.
+Open **Start → About.exe** for the project credits or **Start → license.txt** for the use notice. Both entries sit below **GitHub** on the right side of the Start menu. The music, fonts, artwork, sounds and historical interfaces have separate attribution and licensing histories. The project’s use notice and the component notices describe their scope. Several materials still have unresolved public redistribution rights.
 
 [Project notice](shared/web/license.txt) · [Component notices and provenance](licenses/)

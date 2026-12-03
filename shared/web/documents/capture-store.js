@@ -1,4 +1,4 @@
-import {createMediaDatabase} from '../filesystem/media-database.js';
+import {createMediaDatabase,nextNumberedMediaName} from '../filesystem/media-database.js';
 
 // PNG captures belong to the fictional Documents library. Keep binary data in
 // IndexedDB rather than expanding the bounded desktop-session JSON envelope.
@@ -18,16 +18,9 @@ export async function prepareCapture({blob,name,capturedAt=Date.now(),destinatio
 }
 export function createCaptureStore({indexedDB=globalThis.indexedDB,scope='default',isWritable=()=>true}={}){
  let generation=0;
- const connection=createMediaDatabase({indexedDB,name:databaseName+':'+encodeURIComponent(String(scope).slice(0,128)),store:storeName,
-  unavailable:()=>Error('Browser storage is unavailable. The capture could not be saved.'),blocked:()=>Error('Capture storage is in use in another tab.')});
- const transact=async(mode,work,check=()=>{})=>{
-  const db=await connection.open();check();return new Promise((resolve,reject)=>{
-   const tx=db.transaction(storeName,mode),store=tx.objectStore(storeName);let result,error;
-   tx.oncomplete=()=>resolve(result);
-   tx.onerror=tx.onabort=()=>reject(error||Error('Browser storage is full or unavailable. The capture could not be saved.'));
-   work(store,value=>{result=value;},reason=>{error=reason;tx.abort();});
-  });
- };
+ const connection=createMediaDatabase({indexedDB,name:databaseName,scope,store:storeName,
+  unavailable:()=>Error('Browser storage is unavailable. The capture could not be saved.'),blocked:()=>Error('Capture storage is in use in another tab.'),
+  writeError:()=>Error('Browser storage is full or unavailable. The capture could not be saved.')});
  return {
   async list(){
    const rows=await connection.readAll();
@@ -44,23 +37,23 @@ export function createCaptureStore({indexedDB=globalThis.indexedDB,scope='defaul
    check();
    const capture=await prepareCapture(input,'capture-'+crypto.randomUUID());
    check();
-   return transact('readwrite',(store,done,fail)=>{
+   return connection.write((store,done,fail)=>{
     const request=store.getAll();request.onsuccess=()=>{
      try{check();}catch(error){fail(error);return;}
      const rows=request.result;
      if(rows.length>=CAPTURE_LIMITS.count||rows.reduce((sum,r)=>sum+(Number(r.size)||0),0)+capture.size>CAPTURE_LIMITS.totalBytes){fail(Error('My Pictures is full. Up to 20 captures (32 MB total) can be saved.'));return;}
      const names=new Set([...rows.filter(r=>(r.destination||'pictures')===capture.destination).map(r=>String(r.name).toLowerCase()),...(Array.isArray(input.existingNames)?input.existingNames.slice(0,10000).map(n=>String(n).toLowerCase()):[])]),stem=capture.name.replace(/\.png$/i,'');let suffix=2;
-     if(input.numbered===true){suffix=1;while(names.has('temp'+suffix+'.png'))suffix++;capture.name='temp'+suffix+'.png';}
+     if(input.numbered===true)capture.name=nextNumberedMediaName('png',name=>names.has(name));
      else while(names.has(capture.name.toLowerCase()))capture.name=stem+' ('+(suffix++)+').png';
      const added=store.add(capture);added.onsuccess=()=>{try{check();done(capture);}catch(error){fail(error);}};
     };
    },check);
   },
-  remove(id){return transact('readwrite',(store,done)=>{store.delete(id);done();});},
+  remove(id){return connection.write((store,done)=>{store.delete(id);done();});},
   clear(){
    const check=()=>{if(!isWritable())throw Error('Reload this tab before resetting captures changed in another tab.');};
    try{check();}catch(error){return Promise.reject(error);}generation++;
-   return transact('readwrite',(store,done,fail)=>{const cleared=store.clear();cleared.onsuccess=()=>{try{check();done();}catch(error){fail(error);}};},check);
+   return connection.write((store,done,fail)=>{const cleared=store.clear();cleared.onsuccess=()=>{try{check();done();}catch(error){fail(error);}};},check);
   }
  };
 }

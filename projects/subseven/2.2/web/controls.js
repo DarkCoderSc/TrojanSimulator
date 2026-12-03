@@ -1,10 +1,10 @@
-import {el} from '/shared/dom.js';
+import {el,placeControl} from '/shared/dom.js';
 import {installListColumns} from './list-columns.js';
 import {setHint} from './hints.js';
 import {enhanceFlatCombo,enhanceFlatSpin} from './flat-controls.js';
 export {setHint};
 export {el};
-export function place(n,x,y,w,h){Object.assign(n.style,{position:'absolute',left:x+'px',top:y+'px',width:w+'px',height:h+'px'});return n;}
+export const place=placeControl;
 // One outer frame pixel plus two inner separator pixels. The caption's
 // bottom stroke supplies one of the two pixels above the content.
 export function frameArea(width,height){

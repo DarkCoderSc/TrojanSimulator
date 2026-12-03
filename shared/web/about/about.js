@@ -10,7 +10,7 @@ const linkedText=text=>text.split(/(DarkCoderSc|@Dimillian)/g).map(part=>profile
 // Shared desktop application. It has no dependencies on an emulated project.
 export function createAbout({wm}){
  let activeMusic=null;
- const entry={id,name:'About',file:'About.exe',icon,desktopPosition:'watermark',desktopSlot:1,desktopLocked:true};
+ const entry={id,name:'About',file:'About.exe',icon,desktop:false};
  const launch=()=>{
   if(wm.windows.has(id)){wm.restore(id);return;}
   const w=wm.open({id,title:'About Trojan Simulator',width:Math.min(520,wm.stage.clientWidth-20),height:Math.min(545,wm.stage.clientHeight-20),

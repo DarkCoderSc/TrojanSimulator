@@ -1,8 +1,10 @@
+import {DOCUMENTS_PATH} from '../../../../shared/filesystem/model.js';
+
 // Fictional demonstration results, deliberately independent of the editable
 // registry. Original RGS files contain hive\key\value-name\value-data lines.
 const examples=[
  ['HKEY_LOCAL_MACHINE','SOFTWARE\\Microsoft\\Windows\\CurrentVersion','ProductName','Microsoft Windows XP Professional'],
- ['HKEY_CURRENT_USER','Software\\Microsoft\\Windows\\CurrentVersion\\Explorer','RecentDocument','C:\\Documents and Settings\\DarkCoderSc\\My Documents'],
+ ['HKEY_CURRENT_USER','Software\\Microsoft\\Windows\\CurrentVersion\\Explorer','RecentDocument',DOCUMENTS_PATH],
  ['HKEY_CLASSES_ROOT','Applications\\notepad.exe\\shell\\open\\command','(Default)','C:\\WINDOWS\\system32\\notepad.exe'],
  ['HKEY_CURRENT_USER','Software\\TrojanSimulator\\Desktop','Theme','Windows Classic'],
  ['HKEY_USERS','.DEFAULT\\Control Panel\\Desktop','Wallpaper','C:\\WINDOWS\\Web\\Wallpaper\\Bliss.bmp'],

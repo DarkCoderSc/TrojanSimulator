@@ -8,7 +8,8 @@ The supplied PNG is retained unchanged, including its content-credentials
 metadata. No additional third-party author credit or separate license grant
 was supplied with the image. This notice records its provenance and does not
 apply a license to any other resource. The project uses the same local image
-for catalog branding, home navigation and the desktop action-bar breadcrumb.
+for catalog branding, home navigation, the desktop action-bar breadcrumb
+and the TrojanSim theme's Start button.
 
 See provenance.json for dimensions, byte count and the original SHA-256.
 
@@ -22,3 +23,27 @@ supplied. GitHub is a trademark of GitHub, Inc.
 Runtime file: shared/web/assets/trojan-simulator/github.png
 Source SHA-256: 2776a630233cf838ea819b062f60d4e2b2852d24942e5a9c89bf1f0de11048ba
 Runtime SHA-256: 830ee90d6a5e6322808a0595737b8938fed231ca253170af1c0227584cb49929
+
+Default Windows account picture
+
+The supplied golden chess pieces image is stored locally as a square 384 px
+WebP for the welcome screen, Start menu and account settings.
+
+Runtime file: shared/web/windows-xp/user-pictures/chess.webp
+Source SHA-256: f43afcdef48673e9bbea35c0e454099fe43d7f4d4318ab05963e4eecb4280415
+Runtime SHA-256: b5e8f899632fc8da46431e33ccc61c96c0205e5b0190bf8970cce033faf93733
+
+TrojanSim wallpaper and shell texture
+
+Original generated walnut and carved horse artwork based on the supplied
+Trojan Simulator application logo. The centered composition is packaged
+locally as a 1600 × 900 WebP.
+
+Runtime file: shared/web/windows-xp/wallpapers/trojansim.webp
+Runtime SHA-256: 618a1b6d77cf64fdb242dd20eaf3779e5434216bd718f44c26626706d3fe1bfb
+
+The repeating 768 × 192 grayscale walnut texture was generated for the
+TrojanSim taskbar, Start menu and window captions.
+
+Runtime file: shared/web/windows-xp/wallpapers/walnut-grain.webp
+Runtime SHA-256: 20fe178e96c026b805dca0c84d16f20129627988b7af031f3f406ca4eb4476aa

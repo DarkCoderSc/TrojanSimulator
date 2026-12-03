@@ -4,19 +4,18 @@ import {Notepad} from '/shared/notepad.js';
 import {WordPad} from '/shared/wordpad.js';
 import {createDocumentLibrary} from './model.js';
 import {fileIcon} from '/shared/windows-xp/file-icons.js';
-import {createExplorerNavigation} from '/shared/explorer/navigation.js';
+import {createExplorerWindowIds,createExplorerNavigation,explorerFileItem,explorerAddressBar,explorerWindowKeydown} from '/shared/explorer/navigation.js';
 import {createExplorerSelection} from '/shared/explorer/selection.js';
 import {createCaptureStore} from './capture-store.js';
 import {DOCUMENTS_PATH,DESKTOP_PATH} from '../filesystem/model.js';
 
 const base='/shared/windows-xp/hires/',id='shared-documents';
 export function createDocuments({wm,onExplore=()=>{},captureScope='default',isWritable=()=>true,captureStore=createCaptureStore({scope:captureScope,isWritable}),openWave=null}){
- const model=createDocumentLibrary(),entry={id,name:'My Documents',file:'Personal documents',directory:true,desktopPath:'C:\\Documents and Settings\\Administrator\\My Documents',icon:base+'my-documents.png',desktopCell:{column:0,row:0}};
+ const model=createDocumentLibrary(),entry={id,name:'My Documents',file:'Personal documents',directory:true,desktopPath:DOCUMENTS_PATH,icon:base+'my-documents.png',desktopCell:{column:0,row:0}};
  const initialFiles=model.snapshot();
- let legacyFolder='root',onLocked=()=>{},fileSystem,nextWindow=1;
+ let legacyFolder='root',onLocked=()=>{},fileSystem;
  const explorers=new Map();
- const explorerId=value=>typeof value==='string'&&/^shared-documents(?:-[2-9]\d*|-1\d+)?$/.test(value);
- const allocateId=()=>{let value;do{value=nextWindow===1?id:id+'-'+nextWindow;nextWindow++;}while(wm.windows.has(value));return value;};
+ const ids=createExplorerWindowIds(wm,id);
  // The shell and SubSeven browse the same in-memory namespace. The original
  // document library remains the source for editable text and scenario effects.
  const library=()=>{
@@ -85,7 +84,7 @@ export function createDocuments({wm,onExplore=()=>{},captureScope='default',isWr
  const launch=({restoring=false,target='root',windowId}={})=>{
   onExplore();
   void loadCaptures().catch(()=>{});
-  const instanceId=explorerId(windowId)?windowId:allocateId();
+  const instanceId=ids.matches(windowId)?windowId:ids.next();
   if(wm.windows.has(instanceId)){wm.restore(instanceId);return wm.windows.get(instanceId);}
   const requested=restoring?legacyFolder:target;
   let folder='root';
@@ -94,7 +93,7 @@ export function createDocuments({wm,onExplore=()=>{},captureScope='default',isWr
   const list=el('div',{class:'document-files','aria-label':'Documents'}),address=el('span'),status=el('div',{class:'document-status',role:'status'});
   const selection=createExplorerSelection(list);
   const navigation=createExplorerNavigation({initialFolder:'root',getFolder:id=>library().folders.find(f=>f.id===id),onNavigate:next=>{folder=next;legacyFolder=next;render();wm.changed();}});
-  const item=(name,image,detail,action,key)=>el('button',{class:'document-file','data-file':key,'aria-label':name,'data-help-style':'file','data-help':[name,detail].filter(Boolean).join('\n'),ondblclick:action,onkeydown:e=>{if(e.key==='Enter'&&!e.repeat){e.preventDefault();action();}}},el('img',{src:image,alt:'',draggable:false}),el('span',{},el('span',{class:'document-filename',text:name}),el('small',{text:detail})));
+  const item=(name,image,detail,open,key)=>explorerFileItem(name,el('img',{src:image,alt:'',draggable:false}),detail,open,key);
   const render=()=>{
    const focus=w.node.contains(document.activeElement)?document.activeElement.dataset.file:null;
    const data=library();if(!data.folders.some(f=>f.id===folder)){folder='root';navigation.reset(folder);return;}
@@ -106,12 +105,9 @@ export function createDocuments({wm,onExplore=()=>{},captureScope='default',isWr
    selection.reconcile(folder,focus);
    status.textContent=(folders.length+files.length)+' objects'+(model.lockedCount?' · '+model.lockedCount+' files renamed by WannaCry':'');
   };
-  w.content.append(navigation.node,el('div',{class:'bonus-address'},el('span',{text:'Address'}),el('div',{},el('img',{src:base+'my-documents.png',alt:''}),address)),
+  w.content.append(navigation.node,explorerAddressBar(el('img',{src:base+'my-documents.png',alt:''}),address),
    el('div',{class:'document-explorer-body'},list),status);
-  w.node.addEventListener('keydown',event=>{
-   if(event.ctrlKey&&!event.altKey&&!event.metaKey&&event.key.toLowerCase()==='n'){event.preventDefault();event.stopPropagation();if(!event.repeat)launch({target:folder});return;}
-   navigation.keydown(event);
-  });
+  w.node.addEventListener('keydown',explorerWindowKeydown(()=>launch({target:folder}),navigation.keydown));
   w.sessionCapture=()=>({history:navigation.snapshot()});
   w.sessionRestore=saved=>navigation.restore(saved?.history);
   let unsubscribe=()=>{};
@@ -141,7 +137,7 @@ export function createDocuments({wm,onExplore=()=>{},captureScope='default',isWr
   },
   snapshot:()=>({files:model.snapshot(),folder:legacyFolder}),
   restore(saved={}){model.restore(saved.files);if(typeof saved.folder==='string')legacyFolder=saved.folder;},
-  restoreWindow(saved){if(explorerId(saved.id)){const w=launch({restoring:true,windowId:saved.id});w.sessionRestore(saved.data);}else{const show=()=>{const f=library().files.find(f=>'shared-document-'+f.id===saved.id);if(f)openFile(f);};if(saved.id.startsWith('shared-document-capture-'))return loadCaptures().catch(()=>{}).then(show);show();}},
+  restoreWindow(saved){if(ids.matches(saved.id)){const w=launch({restoring:true,windowId:saved.id});w.sessionRestore(saved.data);}else{const show=()=>{const f=library().files.find(f=>'shared-document-'+f.id===saved.id);if(f)openFile(f);};if(saved.id.startsWith('shared-document-capture-'))return loadCaptures().catch(()=>{}).then(show);show();}},
   setLockedHandler:handler=>{onLocked=handler;},reset:(fresh=false)=>{
    legacyFolder='root';for(const explorer of explorers.values())explorer.navigation.reset('root');
    if(fresh){

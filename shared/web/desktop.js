@@ -35,6 +35,7 @@ import {VirtualFTP} from './virtual-ftp.js';
 import {VirtualTelnet} from './virtual-telnet.js';
 import {createCommandPrompt} from './command-prompt/command-prompt.js';
 import {createDesktopEffects} from './desktop-effects.js';
+import {DESKTOP_THEME_OPTIONS,DESKTOP_THEMES} from './desktop-effects-model.js';
 import {createModPlugPlayer} from './modplug-player/player.js';
 import {desktopAudio} from './desktop-audio.js';
 import {recoverSystemAudio} from './system-sound.js';
@@ -43,6 +44,7 @@ import {desktopClock} from './desktop-clock.js';
 import {createDesktopDisplay} from './desktop-display.js';
 import {createOfflineBrowser} from './internet-explorer/offline-window.js';
 import {BUILD} from './build-info.js';
+import {getDesktopSettings,subscribeDesktopSettings} from './desktop-account.js';
 import {createDesktopResolution} from './desktop-resolution.js';
 import {desktopFilePath,desktopFileLabel,generatedDesktopFiles,desktopDeletionPlan,deleteDesktopFiles} from './desktop-files.js';
 import {fileIcon} from './windows-xp/file-icons.js';
@@ -56,9 +58,10 @@ import {createFormatSession} from './format-session.js';
 import {createProjectSwitcher} from './project-switcher.js';
 import {installHostHelp} from './host-help.js';
 import {installFullscreenToolbar} from './fullscreen-toolbar.js';
+import {createSettingsButton,hostSelectGroup} from './host-settings.js';
 import {watchDesktopPage} from './desktop-lifecycle.js';
 
-const renderKey='trojan-simulator-render-mode-v1',themeKey='trojan-simulator-desktop-theme-v1';
+const renderKey='trojan-simulator-render-mode-v1';
 const sourceCodeUrl='https://github.com/DarkCoderSc/TrojanSimulator';
 const saved=(key,fallback)=>readPreference(key,'-trojan-emulator-'+key.replace('trojan-simulator-',''),fallback);
 const save=(key,value)=>{try{localStorage.setItem(key,value);}catch{}};
@@ -74,14 +77,13 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
  const render=select('Project rendering',[['enhanced','Enhanced'],['original','Original']],saved(projectRenderKey,saved(renderKey,'enhanced')));
  render.hidden=!projectRendering;
  const zoom=select('Desktop scale',[['1','100 %'],['1.25','125 %'],['1.5','150 %'],['2','200 %']],'1');
- const theme=select('Desktop theme',[['luna','Windows XP'],['classic','Windows Classic'],['silver','XP Silver'],['olive','XP Olive Green'],['royale','Royale Blue'],['royal-black','Royal Black']],saved(themeKey,'royale'));
- const controlGroup=(control,icon,help)=>el('label',{class:'desktop-control-group','data-help':help},
-  el('span',{class:'desktop-control-addon','aria-hidden':'true'},el('img',{class:'desktop-control-icon',src:'/shared/assets/fontawesome-free/solid/'+icon+'.svg',alt:'',width:16,height:16,draggable:false})),control);
- const renderControl=controlGroup(render,'wand-magic-sparkles','Choose Enhanced rendering for clearer interfaces or Original rendering for their historical appearance.');
+ const theme=select('Desktop theme',DESKTOP_THEME_OPTIONS,getDesktopSettings().defaultTheme);
+ const renderControl=hostSelectGroup(render,'wand-magic-sparkles','Choose Enhanced rendering for clearer interfaces or Original rendering for their historical appearance.');
  renderControl.hidden=!projectRendering;
- const zoomControl=controlGroup(zoom,'magnifying-glass','Change the scale of the simulated desktop and its windows.');
- const themeControl=controlGroup(theme,'palette','Choose the Windows theme used by the simulated desktop.');
- const actions=el('div',{class:'desktop-actions'},renderControl,zoomControl,themeControl);
+ const zoomControl=hostSelectGroup(zoom,'magnifying-glass','Change the scale of the simulated desktop and its windows.');
+ const themeControl=hostSelectGroup(theme,'palette','Choose the Windows theme used by the simulated desktop.');
+ const settingsControl=createSettingsButton(shell);
+ const actions=el('div',{class:'desktop-actions'},renderControl,zoomControl,themeControl,settingsControl.button);
  const projectSwitcher=createProjectSwitcher({projectId,title,icon:projectIcon||programs[0]?.icon,beforeNavigate:async()=>{
   await ready;if(!await recoverForHostAction())return false;return flush();
  }});
@@ -91,13 +93,9 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
   el('span',{class:'desktop-breadcrumb-separator','aria-hidden':'true',text:'/'}),projectSwitcher.node),actions);
  shell.append(header);
  const viewport=el('div',{class:'desktop-viewport'}),stage=el('div',{class:'workspace'}),icons=el('div',{class:'desktop-icons'});
- const mark=el('div',{class:'desktop-watermark'},el('strong',{text:title}),
+ const mark=el('div',{class:'desktop-watermark',hidden:!getDesktopSettings().showWatermark},el('strong',{text:title}),
   el('span',{class:'watermark-product',text:'Trojan Simulator'}),el('span',{text:BUILD.version}),
-  el('span',{text:BUILD.date+' · Build '+BUILD.number}),
-  el('span',{onpointerdown:event=>event.stopPropagation()},
-   el('a',{class:'watermark-author',href:'https://twitter.com/DarkCoderSc',target:'_blank',rel:'noopener noreferrer',text:BUILD.author}),
-   el('span',{'aria-hidden':'true',text:' | '}),
-   el('a',{class:'watermark-source',href:sourceCodeUrl,target:'_blank',rel:'noopener noreferrer',text:'Source Code'})));
+  el('span',{text:BUILD.date+' · Build '+BUILD.number}));
  stage.append(icons,mark);viewport.append(stage);
  const tasks=el('div',{class:'task-buttons'}),start=el('button',{class:'start-button','aria-label':'Start','aria-haspopup':'menu'},el('span',{class:'start-flag','aria-hidden':'true'}),el('span',{class:'start-word',text:'start'}));
  const tray=createSystemTray();
@@ -118,9 +116,13 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
  const store=createSessionStore(projectId,{onError:notify}),savedSession=store.read();
  let saving=false,disposed=false,historyCached=false,saveTimer,soundRecorder;
  const power=createDesktopPower({machine,viewport,taskbar,
-  onRestart:()=>{mark.hidden=false;notifications.resume();bonus.resume();criticalShutdown.resume();session.resume?.();soundRecorder?.resume();balloons.prepareSound();launchStartupFiles(startup,{fileSystem,servers});flush();},
+  onRestart:()=>{notifications.resume();bonus.resume();criticalShutdown.resume();session.resume?.();soundRecorder?.resume();balloons.prepareSound();launchStartupFiles(startup,{fileSystem,servers});flush();},
   onResume:()=>{notifications.resume();bonus.resume();criticalShutdown.resume();session.resume?.();soundRecorder?.resume();bonus.afterRestore();flush();},
   onShutdown:()=>performPower('shutdown'),onChange:()=>{syncMachine();refreshRecovery();if(saving&&!disposed)flush();}});
+ const unsubscribeSettings=subscribeDesktopSettings(settings=>{
+  mark.hidden=!settings.showWatermark;
+  power.refreshAccount();
+ });
  const environment=createDesktopDisplay({machine,surface,icons,start,taskbar,clock:tray.node.querySelector('time'),sharedRecovery:true,onChange:state=>{
   if(!state.taskManagerEnabled)for(const id of ['shared-task-manager-run','shared-task-manager-confirm','shared-task-manager'])wm.close(id);
   syncMachine();resize();schedule();refreshRecovery();
@@ -154,7 +156,7 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
   }else{
    effects.reset();environment.reset();resolution.reset();bonus.reset();criticalShutdown.reset();servers.stopAll();
    soundRecorder?.reset();wm.reset();ftp.reset();telnet.reset();socks.reset();processes.reset();session.dispose?.();
-   session=createSession({wm,notify,reset,servers,fileSystem,processes,ftp,effects,powerActions,desktopServices});refreshScenarios();mark.hidden=false;
+   session=createSession({wm,notify,reset,servers,fileSystem,processes,ftp,effects,powerActions,desktopServices});refreshScenarios();
   }
   power.transition(action);flush();
  };
@@ -182,6 +184,7 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
   }});
  const about=createAbout({wm});
  const license=createLicense({wm});
+ const fixedStartPrograms=[license.entry,about.entry];
  const changelog=createChangelog({wm});
  const notepad=new Notepad(wm,{id:'shared-notepad',title:'Untitled - Notepad',content:'',icon:'/shared/windows-xp/hires/notepad.png'});
  notepad.entry={id:'shared-notepad',name:'Notepad',file:'notepad.exe',icon:'/shared/windows-xp/hires/notepad.png',desktop:false};
@@ -198,7 +201,7 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
  desktopServices.launchTelnetClient=()=>{const w=commandPrompt.launch();w.submitCommand('telnet');return w;};
  desktopServices.launchTelnet=(host,port)=>commandPrompt.launchTelnet(host,port);
  const modplug=createModPlugPlayer({wm,tray});
- const taskManager=createTaskManager({wm,processes,startup,programs:()=>[...desktopPrograms,notepad.entry,wordpad.entry,calculator.entry,soundRecorder.entry,commandPrompt.entry,offlineBrowser.entry],launchProgram:id=>launch(id),
+ const taskManager=createTaskManager({wm,processes,startup,programs:()=>[...desktopPrograms,...fixedStartPrograms,notepad.entry,wordpad.entry,calculator.entry,soundRecorder.entry,commandPrompt.entry,offlineBrowser.entry],launchProgram:id=>launch(id),
   canOpen:()=>environment.snapshot().taskManagerEnabled,
   onBlocked:()=>showMessageBox(wm,{id:'shared-task-manager-disabled',title:'Task Manager',message:'Task Manager has been disabled on this computer. Enable CtrlAltDel in SubSeven to open it again.',kind:'error',buttons:['OK']})});
  const sharedApps=new Map([documents,myComputer,myComputer.networkPlaces,bonus,taskManager,about,changelog,license,notepad,wordpad,calculator,soundRecorder,commandPrompt,modplug,offlineBrowser].map(app=>[app.entry.id,app]));
@@ -263,7 +266,7 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
   effects.reset();resolution.reset();balloons.reset();notifications.reset();
   document.querySelector('.desktop-menu')?.dismiss();volumeControl.closePopup();bonus.reset();criticalShutdown.reset();documents.reset(clearProject);power.reset();environment.reset();desktopAudio.reset();desktopClock.reset();wm.reset();ftp.reset();telnet.reset();socks.reset();modplug.reset();
   if(clearProject){offlineBrowser.reset();fileSystem.reset();servers.reset();startup.reset();session.reset?.();}else servers.stopAll();
-  processes.reset();session.dispose?.();session=createSession({wm,notify,reset,servers,fileSystem,processes,ftp,effects,powerActions,desktopServices});refreshScenarios();mark.hidden=false;
+  processes.reset();session.dispose?.();session=createSession({wm,notify,reset,servers,fileSystem,processes,ftp,effects,powerActions,desktopServices});refreshScenarios();
  };
  const reset=()=>{if(formatSession?.active){void formatSession.rollback();return;}if(!store.writable)return notify('Reload this tab before resetting the environment changed in another tab.');saving=false;resetSession(true);selection?.restore([]);selection?.resetLayout();saving=true;flush();notify('Environment reset.');};
  session=createSession({wm,notify,reset,servers,fileSystem,processes,ftp,effects,powerActions,desktopServices});
@@ -368,9 +371,10 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
   el('button',{class:'desktop-icon-action optional','aria-label':'Full screen','data-help':'Enter or leave full screen for the simulated desktop.',onclick:()=>{if(document.fullscreenElement)document.exitFullscreen();else shell.requestFullscreen?.().catch(()=>notify('Full screen is unavailable in this browser.'));}},
    el('img',{class:'desktop-control-icon',src:'/shared/assets/fontawesome-free/solid/maximize.svg',alt:'','aria-hidden':'true',width:16,height:16,draggable:false})));
  start.onclick=()=>startMenu(start,{
-  programs:[...desktopPrograms.filter(p=>p.allPrograms!==false&&p!==documents.entry&&p!==license.entry&&p!==changelog.entry).map(p=>p===bonus.entry?{...p,children:bonus.menuItems}:p),
+  programs:[...desktopPrograms.filter(p=>p.allPrograms!==false&&p!==documents.entry&&p!==changelog.entry).map(p=>p===bonus.entry?{...p,children:bonus.menuItems}:p),
    notepad.entry,wordpad.entry,calculator.entry,soundRecorder.entry,commandPrompt.entry,offlineBrowser.entry],
-  pinnedPrograms:[...programs.filter(p=>p.startPinned!==false),...desktopPrograms.filter(p=>p.startPinned),documents.entry,about.entry,bonus.entry],
+  pinnedPrograms:[...programs.filter(p=>p.startPinned!==false),...desktopPrograms.filter(p=>p.startPinned),documents.entry,bonus.entry],
+  fixedPrograms:fixedStartPrograms.map(p=>({id:p.id,name:desktopFileLabel(p),icon:p.icon})),
   launch:launchFromExplorer,projectTitle:title,reset:requestReset,
   closeAll:()=>{session.cancelLaunches?.();for(const w of [...wm.windows.values()])if(w.closable!==false&&!wm.ownerOf(w)?.blockUserClose)wm.requestClose(w.id);},
   switchProject:()=>{
@@ -398,7 +402,7 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
  const display=()=>{document.documentElement.dataset.renderMode=projectRendering?render.value:'enhanced';};
  render.onchange=()=>{save(projectRenderKey,render.value);display();};zoom.onchange=resize;
  const applyTheme=()=>{document.documentElement.dataset.desktopTheme=theme.value;document.querySelector('.desktop-menu')?.dismiss();resize();};
- theme.onchange=()=>{effects.colors.clear(false);save(themeKey,theme.value);applyTheme();};window.addEventListener('resize',resize);applyTheme();display();
+ theme.onchange=()=>{effects.colors.clear(false);applyTheme();};window.addEventListener('resize',resize);applyTheme();display();
  const capture=options=>({desktop:{render:render.value,zoom:zoom.value,theme:theme.value,effects:effects.snapshot(),resolution:resolution.snapshot(),accountPicture:getAccountPicture(),selected:selection.snapshot(),iconPositions:selection.layoutSnapshot(),iconLayoutVersion:DESKTOP_ICON_LAYOUT_VERSION},startup:startup.snapshot(),
   project:session.snapshot?.(),browser:offlineBrowser.snapshot(),soundRecorder:soundRecorder.snapshot(),notifications:notifications.snapshot(),windows:captureWindows(wm,options),active:wm.active,documents:documents.snapshot(),fileSystem:fileSystem.snapshot(),servers:servers.snapshot(),serverSequence:servers.model.sequence,ftp:ftp.snapshot(),telnet:telnet.snapshot(),socks:socks.snapshot(),network:ftp.network.snapshot(),bonus:bonus.snapshot(),critical:criticalShutdown.snapshot(),power:power.snapshot(),processes:processes.snapshot?.(),modplug:modplug.snapshot(),audio:desktopAudio.snapshot(),clock:desktopClock.snapshot(),display:environment.snapshot()});
  let captureFailed=false;
@@ -428,7 +432,7 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
  };
  const applySnapshot=async input=>{
    const saved=record(input),prefs=record(saved.desktop);
-   render.value=choice(prefs.render,['enhanced','original']);zoom.value=choice(prefs.zoom,['1','1.25','1.5','2']);theme.value=choice(prefs.theme,['luna','classic','silver','olive','royale','royal-black'],'royale');setAccountPicture(prefs.accountPicture);applyTheme();display();
+   render.value=choice(prefs.render,['enhanced','original']);zoom.value=choice(prefs.zoom,['1','1.25','1.5','2']);theme.value=choice(prefs.theme,DESKTOP_THEMES,getDesktopSettings().defaultTheme);setAccountPicture(prefs.accountPicture);applyTheme();display();
    resolution.restore(prefs.resolution);
    desktopAudio.restore(saved.audio);desktopClock.restore(saved.clock);notifications.restore(saved.notifications);environment.restore(saved.display);
    effects.restore(prefs.effects);documents.restore(record(saved.documents));servers.restore(saved.servers);
@@ -483,8 +487,8 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
   },
   recoverAudio,
   dispose(){
-   disposed=true;clearInterval(checkpoint);clearTimeout(saveTimer);watermarkObserver.disconnect();
-   fullscreenToolbar.dispose();hostHelp.dispose();projectSwitcher.dispose();scenarioMenu?.dismiss();unsubscribeScenarios();
+   disposed=true;clearInterval(checkpoint);clearTimeout(saveTimer);watermarkObserver.disconnect();unsubscribeSettings();
+   settingsControl.dispose();fullscreenToolbar.dispose();hostHelp.dispose();projectSwitcher.dispose();scenarioMenu?.dismiss();unsubscribeScenarios();
    balloons.dispose();notifications.dispose();formatSession.dispose();volumeControl.dispose();bonus.reset();criticalShutdown.reset();
    about.reset();modplug.dispose();power.reset();effects.dispose();soundRecorder.dispose();session.dispose?.();
    unsubscribeRecovery();refreshRecovery=()=>{};unsubscribeProcesses();unsubscribeServers();unsubscribeDesktopFiles();

@@ -5,26 +5,26 @@ import {WordPad} from '../wordpad.js';
 import {fileIcon} from '../windows-xp/file-icons.js';
 import {shellIcon} from '../windows-xp/shell-icon.js';
 import {normalizePath,parentPath,rootPath} from '../filesystem/model.js';
-import {NETWORK_SHARES} from '../filesystem/network-shares.js';
-import {createExplorerNavigation} from '../explorer/navigation.js';
+import {DESKTOP_ACCOUNT,subscribeDesktopSettings} from '../desktop-account.js';
+import {NETWORK_SHARES,storedSharePath,displayedSharePath} from '../filesystem/network-shares.js';
+import {createExplorerWindowIds,createExplorerNavigation,explorerFileItem,explorerAddressBar,explorerWindowKeydown} from '../explorer/navigation.js';
 import {createExplorerSelection} from '../explorer/selection.js';
 import {focusSimulatedControl} from '../desktop-menu.js';
 
 const id='shared-my-computer',home='computer',icons='/shared/windows-xp/hires/';
 const noDiskId=id+'-no-disk',autoplayId=id+'-autoplay',networkId='shared-network-places',networkHome='network';
-const explorerId=value=>/^(?:shared-my-computer|shared-network-places)(?:-[2-9]\d*|-1\d+)?$/.test(value);
 export function createMyComputer({wm,getFileSystem,onExplore=()=>{},explorerRunning=()=>true,openProgram=()=>{},openWave=null}){
  const entry={id,name:'My Computer',file:'Local and removable drives',directory:true,startPinned:true,icon:icons+'my-computer.png',desktopCell:{column:0,row:0}};
  const networkEntry={id:networkId,name:'My Network Places',file:'Shared network folders',directory:true,startPinned:true,icon:icons+'network-places.png',desktopCell:{column:0,row:1}};
- const sequences=new Map();
- const newWindowId=base=>{let number=sequences.get(base)||0,value;do{number++;value=base+(number===1?'':'-'+number);}while(wm.windows.has(value));sequences.set(base,number);return value;};
+ const computerIds=createExplorerWindowIds(wm,id);
+ const networkIds=createExplorerWindowIds(wm,networkId);
  const isNetwork=path=>path===networkHome||path.startsWith('\\\\');
  const fs=()=>getFileSystem();
  const describe=path=>{
   if(path===home)return {name:'My Computer',parent:null};
   if(path===networkHome)return {name:'My Network Places',parent:null};
   try{const file=fs().stat(path);if(file?.kind!=='directory')return null;
-   return {...file,name:path==='C:\\'?'Local Disk (C:)':path==='D:\\'?'Backup (D:)':file.name,parent:parentPath(path)||(isNetwork(path)?networkHome:home)};
+   return {...file,name:path==='C:\\'?'Local Disk (C:)':path==='D:\\'?'Backup (D:)':file.name,parent:storedSharePath(parentPath(path))||(isNetwork(path)?networkHome:home)};
   }catch{return null;}
  };
  const error=message=>showMessageBox(wm,{id:id+'-error',processId:'explorer',title:'Windows Explorer',kind:'error',message});
@@ -44,7 +44,7 @@ export function createMyComputer({wm,getFileSystem,onExplore=()=>{},explorerRunn
   if(file.locked)return error('The file cannot be opened because it has been renamed by the WannaCry simulation.');
   if(openWave&&/\.wav$/i.test(file.name))return openWave(file.path);
   if(file.bonusId||file.executable||file.programId&&/\.exe$/i.test(file.name))return openProgram(file.path);
-  const windowId=id+'-file-'+encodeURIComponent(file.path.toLowerCase());
+  const filePath=storedSharePath(file.path),windowId=id+'-file-'+encodeURIComponent(filePath.toLowerCase());
   if(wm.windows.has(windowId)){wm.restore(windowId);return wm.windows.get(windowId);}
   let w;
   if(file.image){
@@ -53,12 +53,12 @@ export function createMyComputer({wm,getFileSystem,onExplore=()=>{},explorerRunn
   }else if(typeof file.content==='string'||file.sourceUrl){
    const readOnly=file.readOnly===true||rootPath(file.path)==='D:\\'||typeof file.content!=='string';
    const richText=/\.rtf$/i.test(file.name),Viewer=richText?WordPad:Notepad;
-   const save=value=>{if(readOnly)return;try{fs().writeText(file.path,value);}catch(e){error(e.message);}};
+   const save=value=>{if(readOnly)return;try{fs().writeText(filePath,value);}catch(e){error(e.message);}};
    w=new Viewer(wm,{id:windowId,title:file.name+(richText?' - WordPad':' - Notepad'),content:file.content,richText:file.richText,source:file.sourceUrl,readOnly,icon:icons+(richText?'rtf.png':'notepad.png'),onChange:save}).launch();
    if(!richText&&!readOnly)w.ready.then(()=>{w.content.querySelector('textarea')?.addEventListener('input',event=>save(event.target.value));});
   }else return error('Windows cannot open this file:\n\n'+file.name+'\n\nNo preview is available for this simulated file.');
-  w.sessionRecipe={type:'computer-file',path:file.path};
-  const unsubscribe=fs().subscribe(()=>{try{if(!fs().stat(file.path))wm.close(windowId);}catch{wm.close(windowId);}});
+  w.sessionRecipe={type:'computer-file',path:filePath};
+  const unsubscribe=fs().subscribe(()=>{try{if(!fs().stat(filePath))wm.close(windowId);}catch{wm.close(windowId);}});
   (w.disposers??=[]).push(unsubscribe);return w;
  };
  const launch=({path=home,windowId,restoring=false}={})=>{
@@ -66,21 +66,21 @@ export function createMyComputer({wm,getFileSystem,onExplore=()=>{},explorerRunn
   if(![home,networkHome].includes(path)){try{path=normalizePath(path);if(fs().stat(path)?.kind!=='directory')return error('The specified folder does not exist.');}
    catch(e){if(e.code==='NO_DISK')return noDisk(()=>launch({path}));return error(e.message);}}
   const network=windowId?.startsWith(networkId)??isNetwork(path),origin=network?networkHome:home,appEntry=network?networkEntry:entry;
-  windowId=restoring&&explorerId(windowId)?windowId:newWindowId(appEntry.id);
+  const ids=network?networkIds:computerIds;
+  windowId=restoring&&ids.matches(windowId)?windowId:ids.next();
   if(wm.windows.has(windowId))return wm.windows.get(windowId);
   let folder=origin,render=()=>{};
   const w=wm.open({id:windowId,title:appEntry.name,processId:'explorer',processName:'explorer.exe',width:Math.min(700,wm.stage.clientWidth-20),height:Math.min(480,wm.stage.clientHeight-24),minWidth:380,minHeight:260,className:'xp-dialog document-explorer computer-explorer',icon:appEntry.icon,resizable:true,maximize:true});
   const list=el('div',{class:'document-files computer-files','aria-label':network?'Network files and folders':'Files and drives'}),address=el('span'),addressIcon=el('img',{src:appEntry.icon,alt:''}),status=el('div',{class:'document-status',role:'status'});
   const selection=createExplorerSelection(list);
   const navigation=createExplorerNavigation({initialFolder:origin,getFolder:describe,onNavigate:path=>{folder=path;render();wm.changed();}});
-  const visit=path=>{if([home,networkHome].includes(path))return navigation.visit(path);try{if(fs().stat(path)?.kind!=='directory')return error('The specified folder does not exist.');navigation.visit(path);}
+  const visit=path=>{if([home,networkHome].includes(path))return navigation.visit(path);try{if(fs().stat(path)?.kind!=='directory')return error('The specified folder does not exist.');navigation.visit(storedSharePath(path));}
    catch(e){if(e.code==='NO_DISK')noDisk(()=>visit(path));else error(e.message);}};
-  const item=(name,icon,detail,action,key,shortcut=false)=>el('button',{class:'document-file','data-file':key,'aria-label':name,'data-help-style':'file','data-help':[name,detail].filter(Boolean).join('\n'),ondblclick:action,
-   onkeydown:event=>{if(event.key==='Enter'&&!event.repeat){event.preventDefault();action();}}},shellIcon(icon,shortcut),el('span',{},el('span',{class:'document-filename',text:name}),el('small',{text:detail})));
+  const item=(name,icon,detail,open,key,shortcut=false)=>explorerFileItem(name,shellIcon(icon,shortcut),detail,open,key);
   render=()=>{
    if(!describe(folder)){folder=origin;navigation.reset(origin);return;}
    const focus=w.node.contains(document.activeElement)?document.activeElement.dataset.file:null;
-   const current=describe(folder);wm.setTitle(windowId,current.name);address.textContent=folder===home?'My Computer':folder===networkHome?'My Network Places':folder;
+   const current=describe(folder);wm.setTitle(windowId,current.name);address.textContent=folder===home?'My Computer':folder===networkHome?'My Network Places':displayedSharePath(folder);
    addressIcon.src=folder===home?entry.icon:folder===networkHome?networkEntry.icon:folder==='C:\\'?icons+'local-disk.png':folder==='D:\\'?icons+'cd-r.png':fileIcon(current);
    navigation.reconcile();
    list.classList.toggle('computer-drives',folder===home||folder===networkHome);
@@ -101,10 +101,16 @@ export function createMyComputer({wm,getFileSystem,onExplore=()=>{},explorerRunn
   };
   // The shell follows filesystem events; only projects expose CD tray controls.
   list.addEventListener('contextmenu',event=>event.preventDefault());
-  w.content.append(navigation.node,el('div',{class:'bonus-address'},el('span',{text:'Address'}),el('div',{},addressIcon,address)),el('div',{class:'document-explorer-body'},list),status);
-  w.node.addEventListener('keydown',event=>{if(event.ctrlKey&&!event.altKey&&!event.metaKey&&event.key.toLowerCase()==='n'){event.preventDefault();event.stopPropagation();if(!event.repeat)launch({path:folder});}else navigation.keydown(event);});
+  w.content.append(navigation.node,explorerAddressBar(addressIcon,address),el('div',{class:'document-explorer-body'},list),status);
+  w.node.addEventListener('keydown',explorerWindowKeydown(()=>launch({path:folder}),navigation.keydown));
   w.sessionCapture=()=>({history:navigation.snapshot()});w.sessionRestore=saved=>navigation.restore(saved.history);
-  w.disposers=[fs().subscribe(render),navigation.dispose,selection.dispose];
+  let machineName=DESKTOP_ACCOUNT.machineName;
+  const accountSubscription=subscribeDesktopSettings(settings=>{
+   if(settings.machineName===machineName)return;
+   machineName=settings.machineName;
+   if(isNetwork(folder))render();
+  });
+  w.disposers=[fs().subscribe(render),accountSubscription,navigation.dispose,selection.dispose];
   render();if(!restoring)focusSimulatedControl(list,wm.stage);
   if(path!==origin)visit(path);return w;
  };
@@ -135,5 +141,5 @@ export function createMyComputer({wm,getFileSystem,onExplore=()=>{},explorerRunn
  };
  const networkPlaces={entry:networkEntry,launch:()=>launch({path:networkHome})};
  return {entry,networkPlaces,launch,openFile,setTrayOpen,showNoDisk:noDisk,
-  restoreWindow(saved){if(explorerId(saved.id))launch({path:saved.id.startsWith(networkId)?networkHome:home,windowId:saved.id,restoring:true});else if(saved.id===noDiskId&&!fs().opticalInserted)noDisk(()=>launch({path:'D:\\'}));else if(saved.id===autoplayId)autoplay();else if(saved.recipe?.type==='computer-file'&&typeof saved.recipe.path==='string')openFile(saved.recipe.path);}};
+  restoreWindow(saved){if(computerIds.matches(saved.id)||networkIds.matches(saved.id))launch({path:saved.id.startsWith(networkId)?networkHome:home,windowId:saved.id,restoring:true});else if(saved.id===noDiskId&&!fs().opticalInserted)noDisk(()=>launch({path:'D:\\'}));else if(saved.id===autoplayId)autoplay();else if(saved.recipe?.type==='computer-file'&&typeof saved.recipe.path==='string')openFile(saved.recipe.path);}};
 }

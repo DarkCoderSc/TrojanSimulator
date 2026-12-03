@@ -1,5 +1,7 @@
+import {DESKTOP_ACCOUNT} from './desktop-account.js';
+
 // One fictional adapter shared by every desktop service. Never inspects the host.
-export const NETWORK_IDENTITY=Object.freeze({host:'TROJAN-PC',ip:'192.168.1.100',mask:'255.255.255.0',gateway:'192.168.1.1',mac:'00-0C-29-7A-22-01',adapter:'Local Area Connection',description:'Intel(R) PRO/1000 MT Network Connection'});
+export const NETWORK_IDENTITY=Object.freeze({get host(){return DESKTOP_ACCOUNT.machineName;},ip:'192.168.1.100',mask:'255.255.255.0',gateway:'192.168.1.1',mac:'00-0C-29-7A-22-01',adapter:'Local Area Connection',description:'Intel(R) PRO/1000 MT Network Connection'});
 
 export function canonicalAddress(value){
  const host=String(value??'').trim().toLowerCase();
@@ -23,8 +25,12 @@ export function isLoopback(value){
  const mapped=/^\[::ffff:([0-9a-f]{1,4}):([0-9a-f]{1,4})\]$/.exec(address);
  return !!mapped&&(parseInt(mapped[1],16)>>>8)===127;
 }
-export const isLocalHost=value=>isLoopback(value)||canonicalAddress(value)===NETWORK_IDENTITY.ip;
-export const localAddress=value=>isLoopback(value)?'127.0.0.1':canonicalAddress(value)===NETWORK_IDENTITY.ip?NETWORK_IDENTITY.ip:null;
+export function localAddress(value){
+ if(isLoopback(value))return '127.0.0.1';
+ const host=String(value??'').trim().toLowerCase().replace(/\.$/,'');
+ return host===NETWORK_IDENTITY.host.toLowerCase()||canonicalAddress(value)===NETWORK_IDENTITY.ip?NETWORK_IDENTITY.ip:null;
+}
+export const isLocalHost=value=>localAddress(value)!==null;
 export function formatIpconfig(all=false){
  const n=NETWORK_IDENTITY;
  return 'Windows IP Configuration\n\n'+(all?'        Host Name . . . . . . . . . . . . : '+n.host+'\n        Primary Dns Suffix  . . . . . . . :\n        Node Type . . . . . . . . . . . . : Hybrid\n        IP Routing Enabled. . . . . . . . : No\n        WINS Proxy Enabled. . . . . . . . : No\n\n':'')+

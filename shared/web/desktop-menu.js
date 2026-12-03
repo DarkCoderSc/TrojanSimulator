@@ -1,5 +1,5 @@
 import {el} from './dom.js';
-import {DESKTOP_ACCOUNT} from './desktop-account.js';
+import {DESKTOP_ACCOUNT,subscribeDesktopSettings} from './desktop-account.js';
 
 // Retain the session API for older snapshots; this desktop now has one account.
 export const getAccountPicture=()=>DESKTOP_ACCOUNT.name;
@@ -113,7 +113,7 @@ export function openDesktopMenu(anchor, content, className='simulator-menu',{poi
  document.addEventListener('pointerdown',outside,true);document.addEventListener('keydown',keydown,true);document.addEventListener('fullscreenchange',dismiss);window.addEventListener('resize',dismiss);node.focus({preventScroll:true});return node;
 }
 export function simulatorMenu(anchor,items){return openDesktopMenu(anchor,items.map(item=>item==='-'?el('hr'):el('button',{role:'menuitem',text:item.label,onclick:item.action})));}
-export function startMenu(anchor,{programs,pinnedPrograms=programs,launch,closeAll,reset,switchProject,openSource,projectTitle}){
+export function startMenu(anchor,{programs,pinnedPrograms=programs,fixedPrograms=[],launch,closeAll,reset,switchProject,openSource,projectTitle}){
  const icon=src=>el('img',{src,alt:'',draggable:false});
  const item=(label,src,action,detail)=>el('button',{role:'menuitem',onclick:action},icon(src),el('span',{},el('strong',{text:label}),detail?el('small',{text:detail}):null));
  const branches=new Map(),open=[];
@@ -144,17 +144,23 @@ export function startMenu(anchor,{programs,pinnedPrograms=programs,launch,closeA
  const allButton=el('button',{class:'start-all-programs'},el('span',{text:'All Programs'}),el('span',{class:'start-arrow','aria-hidden':'true'}));
  const all=folder(allButton,programs,0);
  const pinned=pinnedPrograms.map(p=>{const button=item(p.name,p.icon,()=>launch(p.id),p.file);button.addEventListener('pointerenter',()=>closeFrom(0));return button;});
+ const picture=accountPicture(),accountLabel=el('strong',{text:DESKTOP_ACCOUNT.name});
+ let unsubscribeAccount;
  const node=openDesktopMenu(anchor,[
-  el('header',{class:'start-user'},el('span',{class:'start-avatar'},accountPicture()),el('strong',{text:DESKTOP_ACCOUNT.name})),
+  el('header',{class:'start-user'},el('span',{class:'start-avatar'},picture),accountLabel),
   el('div',{class:'start-columns'},
    el('div',{class:'start-programs'},el('div',{class:'start-project-name',text:projectTitle}),...pinned,all),
    el('div',{class:'start-places'},
     item('Switch project','/shared/windows-xp/hires/folder.png',switchProject),el('hr'),
     item('Close all windows','/shared/windows-xp/close-all-windows.svg',closeAll),
     item('Reset Environment','/shared/windows-xp/png/reset-environment.png',reset),el('hr'),
-    item('Source Code','/shared/assets/trojan-simulator/github.png',openSource))),
+    item('GitHub','/shared/assets/trojan-simulator/github.png',openSource),
+    ...fixedPrograms.map(p=>item(p.name,p.icon,()=>launch(p.id))))),
   el('footer',{class:'start-footer','aria-hidden':'true'})
- ],'xp-start-menu');
+ ],'xp-start-menu',{onDismiss:()=>unsubscribeAccount?.()});
+ if(node)unsubscribeAccount=subscribeDesktopSettings(({name,avatar})=>{
+  accountLabel.textContent=name;picture.src=avatar;picture.alt='User account picture: '+name;
+ });
  if(node)node.handleMenuKey=e=>{
   const branch=branches.get(document.activeElement);
   if(e.key==='ArrowRight'&&branch){reveal(branch,true);return true;}

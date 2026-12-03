@@ -2,6 +2,48 @@ import {el} from '../dom.js';
 import {openDesktopMenu} from '../desktop-menu.js';
 import {FolderHistory} from './history.js';
 
+export function createExplorerWindowIds(wm, base) {
+ let sequence = 0;
+ return {
+  matches(id) {
+   return id === base || (typeof id === 'string' && id.startsWith(base) &&
+    /^-(?:[2-9]\d*|1\d+)$/.test(id.slice(base.length)));
+  },
+  next() {
+   let id;
+   do {
+    sequence++;
+    id = sequence === 1 ? base : base + '-' + sequence;
+   } while (wm.windows.has(id));
+   return id;
+  }
+ };
+}
+
+export function explorerFileItem(name, icon, detail, open, key){
+ return el('button',{
+  class:'document-file', 'data-file':key, 'aria-label':name,
+  'data-help-style':'file', 'data-help':[name, detail].filter(Boolean).join('\n'),
+  ondblclick:open,
+  onkeydown(event){
+   if(event.key==='Enter'&&!event.repeat){event.preventDefault();open();}
+  }
+ }, icon, el('span',{},el('span',{class:'document-filename',text:name}),el('small',{text:detail})));
+}
+
+export function explorerAddressBar(icon, address){
+ return el('div',{class:'bonus-address'},el('span',{text:'Address'}),el('div',{},icon,address));
+}
+
+export function explorerWindowKeydown(openWindow, navigate){
+ return event=>{
+  if(event.ctrlKey&&!event.altKey&&!event.metaKey&&event.key.toLowerCase()==='n'){
+   event.preventDefault();event.stopPropagation();
+   if(!event.repeat)openWindow();
+  }else navigate?.(event);
+ };
+}
+
 export function createExplorerNavigation({initialFolder,getFolder,onNavigate}){
  const history=new FolderHistory(initialFolder);
  let popup;

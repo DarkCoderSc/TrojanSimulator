@@ -2311,11 +2311,16 @@
 !/shared/web/windows-xp/shell-icon.js
 !/shared/web/windows-xp/start-logo.css
 !/shared/web/windows-xp/themes.css
+!/shared/web/windows-xp/trojansim-windows.css
+!/shared/web/windows-xp/trojansim.css
 !/shared/web/windows-xp/user-pictures/darkcodersc.png
+!/shared/web/windows-xp/user-pictures/chess.webp
 !/shared/web/windows-xp/user-pictures/xp-accounts.png
 !/shared/web/windows-xp/wallpapers/luna.jpg
 !/shared/web/windows-xp/wallpapers/royal-black.jpg
 !/shared/web/windows-xp/wallpapers/royale.jpg
+!/shared/web/windows-xp/wallpapers/trojansim.webp
+!/shared/web/windows-xp/wallpapers/walnut-grain.webp
 !/shared/web/windows-xp/window-chrome.css
 !/shared/web/windows-xp/window-palette.css
 !/shared/web/windows-xp/window-scrollbars.css
@@ -2408,8 +2413,10 @@
 !/licenses/fontawesome-free/source-assets/solid/wand-magic-sparkles.svg
 !/licenses/fontawesome-free/source-assets/solid/circle-radiation.svg
 !/shared/web/host-help.js
+!/shared/web/host-settings.js
 !/shared/web/fullscreen-toolbar.js
 !/shared/web/host-help.css
+!/shared/web/host-settings.css
 !/shared/web/project-switcher.js
 !/shared/web/project-switcher.css
 !/licenses/fontawesome-free/source-assets/solid/power-off.svg

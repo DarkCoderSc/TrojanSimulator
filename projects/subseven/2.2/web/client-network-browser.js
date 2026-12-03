@@ -1,17 +1,22 @@
 import {el,renderForm,place,frameArea} from './controls.js';
 import {NETWORK_SHARES} from '/shared/filesystem/network-shares.js';
 
-const hosts=[...new Set(NETWORK_SHARES.map(share=>share.host))];
+const hosts=new Map();
+for(const share of NETWORK_SHARES){
+ const id=share.id.split('\\')[2];
+ if(!hosts.has(id))hosts.set(id,{id,get name(){return '\\\\'+share.host;},icon:4,children:[]});
+ hosts.get(id).children.push({id:share.id,name:share.name,kind:share.kind,get path(){return share.path;},icon:share.kind==='printer'?8:7});
+}
 const nodes=[
  {id:'vmware',name:'VMware Shared Folders',icon:2,children:[]},
  {id:'terminal',name:'Microsoft Terminal Services',icon:2,children:[]},
  {id:'windows',name:'Microsoft Windows Network',icon:2,children:[
-  {id:'mshome',name:'MSHOME',icon:9,children:hosts.map(host=>({id:host,name:'\\\\'+host,icon:4,children:NETWORK_SHARES.filter(s=>s.host===host).map(s=>({...s,id:s.path,icon:s.kind==='printer'?8:7}))}))}
+  {id:'mshome',name:'MSHOME',icon:9,children:[...hosts.values()]}
  ]},
  {id:'web',name:'Web Client Network',icon:2,children:[]}
 ];
 const index=new Map();
-const indexNodes=(items,parent=null)=>items.forEach(item=>{index.set(item.id,{...item,parent});if(item.children)indexNodes(item.children,item.id);});indexNodes(nodes);
+const indexNodes=(items,parent=null)=>items.forEach(item=>{item.parent=parent;index.set(item.id,item);if(item.children)indexNodes(item.children,item.id);});indexNodes(nodes);
 const owner='client-window-network';
 
 // The geometry and icons come from network / MapNetworkDrive / DisconnectDrive

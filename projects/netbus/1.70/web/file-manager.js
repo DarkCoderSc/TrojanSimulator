@@ -1,4 +1,4 @@
-import {el} from '/shared/dom.js';
+import {el,setControlBounds as place} from '/shared/dom.js';
 import {DESKTOP_PATH,DOCUMENTS_PATH,normalizePath,parentPath} from '/shared/filesystem/model.js';
 import {virtualFilePicker} from '/shared/virtual-file-picker.js';
 import {showMessageBox} from '/shared/message-box.js';
@@ -11,7 +11,6 @@ const beneath=(path,folder)=>key(path)===key(folder)||key(path).startsWith(key(f
 const sizeOf=value=>Number.isFinite(value)?Math.max(0,Math.min(1e12,value)):0;
 const summary=file=>({path:file.path,name:file.path===ROOT?'C:':file.name,kind:file.kind,size:sizeOf(file.size)});
 const duration=size=>Math.min(6000,600+sizeOf(size)/131072*1000);
-const place=(node,x,y,width,height)=>{Object.assign(node.style,{left:x+'px',top:y+'px',width:width+'px',height:height+'px'});return node;};
 function fingerprint(file){
  const value=JSON.stringify([file.path,file.kind,file.size,file.modified,file.sessionId,file.documentId,file.originId,file.recordingId,file.programId,file.image,file.sourceUrl,file.content]);
  let hash=2166136261;for(let i=0;i<value.length;i++)hash=Math.imul(hash^value.charCodeAt(i),16777619);

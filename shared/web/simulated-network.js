@@ -1,5 +1,5 @@
 import {desktopClock} from './desktop-clock.js';
-import {isLocalHost,localAddress} from './network-identity.js';
+import {isLocalHost,localAddress,NETWORK_IDENTITY} from './network-identity.js';
 // An in-memory wire model for the simulated desktop. Never opens a socket,
 // fetches a URL or reads host/browser traffic. Sequence numbers are relative.
 const encoder=new TextEncoder(),decoder=new TextDecoder();
@@ -82,7 +82,7 @@ export function backgroundTraffic(network,tick){
  const round=Math.floor(tick/8),step=tick%8,http='background-http',tls='background-https';
  if(step===0){network.close(http);network.open(http,'HTTP',80,'192.0.2.80');}
  if(step===1)network.send(http,0,`GET /news/bulletin-${round%4+1}.txt HTTP/1.1\r\nHost: news.example.test\r\nUser-Agent: Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)\r\nAccept: text/plain\r\nConnection: close\r\n\r\n`);
- if(step===2){const body=['TROJAN-PC: nightly backup complete.','Tyrell records: replication report filed.','X-Files: case notes updated.','Zion terminal: message queue empty.'][round%4]+'\r\n';network.send(http,1,`HTTP/1.1 200 OK\r\nDate: ${desktopClock.now().toUTCString()}\r\nServer: TrojanSimulator/1.0\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: ${encoder.encode(body).length}\r\nConnection: close\r\n\r\n${body}`);}
+ if(step===2){const body=[NETWORK_IDENTITY.host+': nightly backup complete.','Tyrell records: replication report filed.','X-Files: case notes updated.','Zion terminal: message queue empty.'][round%4]+'\r\n';network.send(http,1,`HTTP/1.1 200 OK\r\nDate: ${desktopClock.now().toUTCString()}\r\nServer: TrojanSimulator/1.0\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: ${encoder.encode(body).length}\r\nConnection: close\r\n\r\n${body}`);}
  if(step===3)network.close(http);
  if(step===4){network.close(tls);network.open(tls,'HTTPS',443,'198.51.100.43');tlsResume(network,tls,round);}
  if(step===5||step===6){const bytes=new Uint8Array(165);bytes.set([23,3,1,0,160]);let seed=(round+1)*137+step;for(let i=5;i<bytes.length;i++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;bytes[i]=seed>>>24;}network.send(tls,step===5?0:1,bytes,{binary:true});}

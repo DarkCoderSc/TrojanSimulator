@@ -1,4 +1,9 @@
-export const DESKTOP_THEMES=['luna','classic','silver','olive','royale','royal-black'];
+export const DESKTOP_THEME_OPTIONS=[
+ ['luna','Windows XP'],['classic','Windows Classic'],['silver','XP Silver'],
+ ['olive','XP Olive Green'],['royale','Royale Blue'],['royal-black','Royal Black'],
+ ['trojansim','TrojanSim']
+];
+export const DESKTOP_THEMES=DESKTOP_THEME_OPTIONS.map(([value])=>value);
 export const validColor=value=>typeof value==='string'&&/^#[0-9a-f]{6}$/i.test(value);
 export function colorSettings(value){return value&&['menu','face','window'].every(key=>validColor(value[key]))?{menu:value.menu,face:value.face,window:value.window}:null;}
 export function colorInk(color){const rgb=color.slice(1).match(/../g).map(hex=>parseInt(hex,16));return rgb[0]*.299+rgb[1]*.587+rgb[2]*.114>145?'#000000':'#ffffff';}

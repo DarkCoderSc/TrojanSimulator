@@ -5,6 +5,8 @@
 @import url('./window-chrome.css');
 @import url('./royale-controls.css');
 @import url('./start-logo.css');
+@import url('./trojansim.css');
+@import url('./trojansim-windows.css');
 /* Opt-in shared checkbox: native browser controls must not leak into XP dialogs. */
 :root[data-desktop-theme] input.xp-checkbox[type=checkbox]{
  --xp-check-edge:#1c5180;--xp-check-shade:#e5e7e8;--xp-check-tick:#229a35;--xp-check-hot:#ffc267;

@@ -1,7 +1,7 @@
 import {text,list,record,choice,localIcon,plainData} from './session/data.js';
 import {DESKTOP_PATH,normalizePath} from './filesystem/model.js';
 import {SimulatedListeners} from './simulated-listeners.js';
-import {isLocalHost} from './network-identity.js';
+import {isLocalHost,NETWORK_IDENTITY} from './network-identity.js';
 import {STARTUP_METHODS} from './startup-model.js';
 export const SERVER_INSTALL_DIRECTORY='C:\\WINDOWS\\system32';
 const executableName=value=>typeof value==='string'&&value.length>0&&value.length<=200&&/\.exe$/i.test(value)&&!/[\\/<>:"|?*\x00-\x1f]/.test(value)&&!/[. ]$/.test(value)&&!/^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(value);
@@ -41,7 +41,7 @@ export class SimulatedServers {
   // A runnable scenario endpoint, deliberately not a generated desktop file.
   const id='scenario-server-subseven';
   let r=this.records.get(id);
-  if(!r)r={id,name:'SubSeven scenario',port:27374,password:'',label:'TROJAN-PC',icon:'',settings:{},startupMessage:null,runtimePlugins:null,ephemeral:true};
+  if(!r)r={id,name:'SubSeven scenario',port:27374,password:'',get label(){return NETWORK_IDENTITY.host;},icon:'',settings:{},startupMessage:null,runtimePlugins:null,ephemeral:true};
   this.reserve(r,port??r.port);if(port!==undefined)r.port=Number(port);if(!r.running){r.processGeneration=(r.processGeneration||0)+1;r.runtimePlugins=null;}r.running=true;r.firewall='allowed';this.records.set(id,r);this.changed();return r;
  }
  removeScenario(){this.ports.release('sub7:scenario-server-subseven');if(this.records.delete('scenario-server-subseven'))this.changed();}
@@ -143,7 +143,7 @@ export class SimulatedServers {
   for(const input of list(saved,128)){
    const r=record(input),match=/^generated-server-([1-9]\d{0,5})$/.exec(r.id);
    if(r.id==='scenario-server-subseven'&&r.ephemeral===true&&r.running===true){
-    this.records.set(r.id,{id:r.id,name:'SubSeven scenario',port:Number.isInteger(r.port)&&r.port>=1&&r.port<=65535?r.port:27374,password:text(r.password,1024),label:'TROJAN-PC',icon:'',settings:{},startupMessage:null,processGeneration:Number.isSafeInteger(r.processGeneration)&&r.processGeneration>0?r.processGeneration:1,runtimePlugins:runtimePlugins(r.runtimePlugins),ephemeral:true,running:true,firewall:'allowed'});continue;
+    this.records.set(r.id,{id:r.id,name:'SubSeven scenario',port:Number.isInteger(r.port)&&r.port>=1&&r.port<=65535?r.port:27374,password:text(r.password,1024),get label(){return NETWORK_IDENTITY.host;},icon:'',settings:{},startupMessage:null,processGeneration:Number.isSafeInteger(r.processGeneration)&&r.processGeneration>0?r.processGeneration:1,runtimePlugins:runtimePlugins(r.runtimePlugins),ephemeral:true,running:true,firewall:'allowed'});continue;
    }
    if(!match||this.records.has(r.id)||!executableName(r.name)||!Number.isInteger(r.port)||r.port<1||r.port>65535)continue;
    const m=record(r.startupMessage),startupMessage=r.startupMessage?{title:text(m.title,200),message:text(m.message,12000),kind:choice(m.kind,['error','warning','info','question','[none]']),buttons:choice(m.buttons,['OK','Abort, Retry, Ignore','OK, Cancel','Retry, Cancel','Yes, No','Yes, No, Cancel'])}:null;

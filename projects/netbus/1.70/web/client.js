@@ -1,4 +1,4 @@
-import {el} from '/shared/dom.js';
+import {el,setControlBounds as place} from '/shared/dom.js';
 import {showMessageBox} from '/shared/message-box.js';
 import {MAIN_FORM,BUTTONS,FIELDS,LABELS} from './main-form.js';
 import {freshState,restoreState,addHost} from './state.js';
@@ -7,7 +7,6 @@ export const CLIENT_ID='netbus-client';
 export const CLIENT_ICON='/projects/netbus/1.70/assets/cf/netbus.png';
 const keys={HostBox:'host',PortEdit:'port',IntervalBox:'interval',IntervalEdit:'seconds',DelayEdit:'delay',MouseXEdit:'mouseX',MouseYEdit:'mouseY'};
 const CREDITS_HEIGHT=129,CREDITS_LINE_HEIGHT=15,CREDITS_BOTTOM_MARGIN=5,CREDITS_STEP_MS=50;
-const place=(node,x,y,width,height)=>{Object.assign(node.style,{left:x+'px',top:y+'px',width:width+'px',height:height+'px'});return node;};
 export const frameSize=(width,height)=>document.documentElement.dataset.desktopTheme==='classic'?{width:width+6,height:height+24}:{width:width+8,height:height+33};
 export function keepClientSize(wm,w,width,height){
  const observer=new MutationObserver(()=>wm.setBounds(w,{x:w.x,y:w.y,...frameSize(width,height)}));

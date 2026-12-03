@@ -1,6 +1,7 @@
 import {createSubSevenNotifications} from './notifications.js';
 import {readPreference} from '/shared/preferences.js';
 import {createDesktop} from '/shared/desktop.js';
+import {showDesktopLoadError} from '/shared/desktop-lifecycle.js';
 import {WindowManager} from './window-manager.js';
 import {loadState,freshState,persist} from './state.js';
 import {Editor} from './editor.js';
@@ -65,8 +66,5 @@ await desktop.ready;
 }
 
 try{await start();}catch(error){
- const message=document.createElement('p');message.className='loading';message.setAttribute('role','alert');
- message.textContent='SubSeven 2.2 could not be loaded. '+(error?.message||'Please try again.');
- const retry=document.createElement('button');retry.type='button';retry.textContent='Reload desktop';retry.onclick=()=>location.reload();
- document.querySelector('#app').replaceChildren(message,retry);
+ showDesktopLoadError(document.querySelector('#app'), 'SubSeven 2.2', error);
 }

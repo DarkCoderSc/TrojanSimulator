@@ -1,4 +1,5 @@
-import {el} from '/shared/dom.js';
+import {DESKTOP_ACCOUNT} from '/shared/desktop-account.js';
+import {el,setControlBounds as place} from '/shared/dom.js';
 import {showMessageBox} from '/shared/message-box.js';
 import {showInputDialog} from '/shared/input-dialog.js';
 import {openDesktopMenu} from '/shared/desktop-menu.js';
@@ -51,7 +52,6 @@ export function restoreFeatureState(value){
   messageSequence:Number.isSafeInteger(input.messageSequence)?Math.max(0,Math.min(1e9,input.messageSequence)):0,
   receivedAnswers:(Array.isArray(input.receivedAnswers)?input.receivedAnswers:[]).slice(0,MAX_SAVED_WINDOWS).filter(item=>typeof item?.answer==='string'&&item.respond===true&&Number.isSafeInteger(item.generation)).map(item=>({answer:clean(item.answer),respond:true,generation:item.generation}))};
 }
-const place=(node,x,y,width,height)=>{Object.assign(node.style,{left:x+'px',top:y+'px',width:width+'px',height:height+'px'});return node;};
 const routes={AdminButton:'admin',PortRedirBtn:'port',AppRedirBtn:'app',MessageButton:'message',ExitButton:'shutdown',ActiveButton:'active',KeyButton:'keyboard',ListenButton:'listen',SoundButton:'sound',FileMgrButton:'files',ScanButton:'scan'};
 const inputActions={StartAppButton:'application',TextButton:'text',URLButton:'url',PlayButton:'sound'};
 
@@ -372,7 +372,7 @@ export class NetBusFeatures{
  info(){this.command('Get info',{},()=>{
   const process=this.runtime.processes().find(item=>item.id==='netbus-patch-process');
   return showMessageBox(this.wm,{id:'netbus-info',parent:this.clientId,modalScope:'application',title:'Info',icon:this.clientIcon,captionIcon:null,contentTheme:'classic',kind:'warning',
-   message:'Program Path: '+(process?.path||'')+'\nRestart persistent: '+(this.runtime.restartPersistent===true?'Yes':'No')+'\nLogin ID: Administrator\nClients connected to this host: '+(this.runtime.connected&&this.runtime.connection?1:0)});
+   message:'Program Path: '+(process?.path||'')+'\nRestart persistent: '+(this.runtime.restartPersistent===true?'Yes':'No')+'\nLogin ID: '+DESKTOP_ACCOUNT.name+'\nClients connected to this host: '+(this.runtime.connected&&this.runtime.connection?1:0)});
  });}
  sound(){return this.form('sound','Remote Sound System',252,181,w=>{
   const audio=this.services.desktopServices.audio,mixer=audio.snapshot();
