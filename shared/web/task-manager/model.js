@@ -19,17 +19,43 @@ export class ProcessModel{
  constructor({windows=()=>[],backgrounds=()=>[],closeWindow=()=>{},requestClose=closeWindow,onCriticalExit=()=>{},onExplorerChange=()=>{},random=Math.random}={}){
   Object.assign(this,{windows,backgrounds,closeWindow,requestClose,onCriticalExit,onExplorerChange,random});this.reset();
  }
- reset(){const restoreExplorer=this.endedSystem?.has('explorer');this.endedSystem=new Set();this.explorerPid=1356;this.dynamic=new Map();this.nextPid=2000;this.tick=0;this.peak=0;this.cpuHistory=[Array(60).fill(0),Array(60).fill(0)];this.memoryHistory=Array(60).fill(0);this.sample();if(restoreExplorer)this.onExplorerChange(true);}
+ reset(){const restoreExplorer=this.endedSystem?.has('explorer');this.endedSystem=new Set();this.explorerPid=1356;this.explorerParentPid=undefined;this.dynamic=new Map();this.nextPid=2000;this.tick=0;this.peak=0;this.cpuHistory=[Array(60).fill(0),Array(60).fill(0)];this.memoryHistory=Array(60).fill(0);this.sample();if(restoreExplorer)this.onExplorerChange(true);}
  get explorerRunning(){return !this.endedSystem.has('explorer');}
- launchExplorer(){
+ launchExplorer(parentId){
   if(!this.endedSystem.delete('explorer'))return;
+  this.sync();this.explorerParentPid=this.dynamic.get(parentId)?.pid;
   this.explorerPid=this.nextPid+=4;this.sample();this.onExplorerChange(true);
  }
- snapshot(){return {lsassEnded:this.endedSystem.has('lsass'),explorerEnded:!this.explorerRunning,explorerPid:this.explorerPid,dynamic:[...this.dynamic].map(([id,value])=>({id,...value})),nextPid:this.nextPid,tick:this.tick,peak:this.peak,cpuHistory:this.cpuHistory,memoryHistory:this.memoryHistory};}
+ launchFrom(parentId,launch){
+  this.sync();
+  const parentPid=parentId==='explorer'&&this.explorerRunning?this.explorerPid:this.dynamic.get(parentId)?.pid;
+  if(parentPid===undefined)return launch();
+  const lastPid=this.nextPid,opened=launch();
+  this.sync();
+  // Only attribute the returned window or an unambiguous synchronous start.
+  // A later asynchronous launch or restoration does not inherit this parent.
+  const children=[];
+  for(const [id,process] of this.dynamic){
+   if(process.pid<=lastPid)continue;
+   if(opened?.id&&!this.currentGroups.get(id)?.windows.includes(opened.id))continue;
+   children.push(process);
+  }
+  if(children.length===1)children[0].parentPid??=parentPid;
+  return opened;
+ }
+ snapshot(){return {lsassEnded:this.endedSystem.has('lsass'),explorerEnded:!this.explorerRunning,explorerPid:this.explorerPid,explorerParentPid:this.explorerParentPid,dynamic:[...this.dynamic].map(([id,value])=>({id,...value})),nextPid:this.nextPid,tick:this.tick,peak:this.peak,cpuHistory:this.cpuHistory,memoryHistory:this.memoryHistory};}
  restore(value){const data=record(value);this.sync();if(data.lsassEnded===true)this.endedSystem.add('lsass');this.nextPid=Math.floor(number(data.nextPid,2000,1e7,2000));
   if(data.explorerEnded===true)this.terminate('explorer');else if(this.endedSystem.delete('explorer'))this.onExplorerChange(true);
   this.explorerPid=Number.isInteger(data.explorerPid)&&data.explorerPid>=2004&&data.explorerPid<=this.nextPid?data.explorerPid:1356;
-  for(const r of list(data.dynamic,256))if(this.dynamic.has(r?.id))this.dynamic.set(r.id,{pid:Math.floor(number(r.pid,2000,1e7)),baseMemory:number(r.baseMemory,0,RAM_KB)});
+  // PIDs increase on creation. A stored parent must predate its child,
+  // including when a previous shell or Task Manager has already exited.
+  const parentOf=(parent,pid)=>Number.isInteger(parent)&&parent>0&&parent<pid?parent:undefined;
+  this.explorerParentPid=parentOf(data.explorerParentPid,this.explorerPid);
+  for(const r of list(data.dynamic,256))if(this.dynamic.has(r?.id)){
+   const pid=Math.floor(number(r.pid,2000,1e7));
+   this.dynamic.set(r.id,{pid,baseMemory:number(r.baseMemory,0,RAM_KB),parentPid:parentOf(r.parentPid,pid)});
+   this.nextPid=Math.max(this.nextPid,pid);
+  }
   this.tick=Math.floor(number(data.tick));this.peak=number(data.peak,0,COMMIT_LIMIT_KB);
   const history=values=>{const out=list(values,60).map(v=>number(v,0,100));return [...Array(60-out.length).fill(0),...out];};
   this.cpuHistory=[history(data.cpuHistory?.[0]),history(data.cpuHistory?.[1])];this.memoryHistory=history(data.memoryHistory);this.sample();
@@ -79,6 +105,26 @@ export class ProcessModel{
   return this.stats;
  }
  applications(){this.sync();return [...this.currentGroups.values()].flatMap(group=>group.applications);}
+ listProcesses(){
+  this.sample();
+  return this.rows.map(row=>{
+   const windowTitles=this.currentGroups.get(row.id)?.applications.map(app=>app.title)||[];
+   const parentPid=row.id==='explorer'?this.explorerParentPid:this.dynamic.get(row.id)?.parentPid;
+   return {...row,parentPid,windowTitle:windowTitles[0]||'',windowTitles};
+  });
+ }
+ endProcess(row,{force=false}={}){
+  this.sync();
+  const group=this.currentGroups.get(row.id),system=this.rows.find(p=>p.system&&p.id===row.id);
+  const pid=system?.pid??this.dynamic.get(row.id)?.pid;
+  if(pid===undefined||pid!==row.pid)return 'missing';
+  if(group?.protected||system&&!system.canTerminate)return 'denied';
+  if(force)return this.terminate(row.id)?'terminated':'missing';
+  if(!group?.applications.length)return 'force-required';
+  // A normal close can be declined by the application, as with End Task.
+  for(const app of group.applications)this.requestClose(app.id);
+  this.sample();return 'requested';
+ }
  terminate(id){
   if(id==='lsass'&&!this.endedSystem.has(id)){this.endedSystem.add(id);this.onCriticalExit();this.sample();return true;}
   if(id==='explorer'&&this.explorerRunning){

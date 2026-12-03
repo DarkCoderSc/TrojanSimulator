@@ -1,12 +1,14 @@
 import {normalizePath,rootPath} from '../filesystem/model.js';
 import {netstatRows,formatCommandNetstat} from '../network-status.js';
 import {formatIpconfig} from '../network-identity.js';
+import {runTaskCommand,TASK_HELP} from './task-commands.js';
 
 export const CMD_VERSION='Microsoft Windows XP [Version 5.1.2600]\n(C) Copyright 1985-2001 Microsoft Corp.';
 const DEFAULT_COLOR='07';
 const COLOR_PALETTE=['#000000','#000080','#008000','#008080','#800000','#800080','#808000','#c0c0c0','#808080','#0000ff','#00ff00','#00ffff','#ff0000','#ff00ff','#ffff00','#ffffff'];
 const savedColor=value=>typeof value==='string'&&/^[0-9a-f]{2}$/i.test(value)&&value[0].toUpperCase()!==value[1].toUpperCase()?value.toUpperCase():DEFAULT_COLOR;
 const HELP={
+ ...TASK_HELP,
  ipconfig:'IPCONFIG [/ALL]       Show the simulated LAN adapter and IP address.',
  help:'HELP [command]        Show this list, or help for one command.',
  cd:'CD [/D] [path]        Show or change directory. CD . stays here; CD .. goes up.\n                     CD \\ returns to the current drive or share root.\n                     Quotes allow spaces in paths; Z: switches to a mapped drive.',
@@ -23,6 +25,7 @@ const HELP={
 };
 const FTP_HELP='Commands available in this simulated FTP client:\n\nopen <host> [port]  Connect to localhost, loopback or the IPCONFIG LAN address (default port: 21).\nuser <name>        Log in with any username and the SubSeven FTP password.\npwd                Show the remote directory.\ncd <folder>        Change remote directory; cd .. goes up.\ndir [path/mask]    List remote files; ls lists names only.\nlcd [folder]       Show or change the local directory.\nstatus             Show connection status.\nclose              Disconnect, staying in FTP.\nbye / quit         Leave FTP and return to Command Prompt.\nhelp / ?           Show this help.\n\nFirst enable FTP in SubSeven. Its folder becomes the FTP root (/).\nAfter OPEN, enter a username (for example anonymous), then the configured\nFTP password. If no password was set, just press Enter at Password:.\n';
 const tokens=text=>text.match(/"[^"]*"|[^\s]+/g)?.map(s=>s.replace(/^"|"$/g,''))||[];
+const taskUtility=name=>/^(?:(?:c:\\windows|%systemroot%|%windir%)\\system32\\)?(tasklist|taskkill)(?:\.exe)?$/i.exec(name)?.[1].toLowerCase();
 export function wildcard(mask){
  if(mask==='*.*')mask='*';
  mask=mask.toLowerCase();
@@ -45,7 +48,7 @@ const STARTUP=CMD_VERSION+'\n\nType HELP for available commands, or HELP <comman
 const TELNET_HELP='open <host> [port]  Connect to a local listener or registered simulated website (default: 23).\nclose              Close the current connection.\nquit / q           Return to Command Prompt.\nstatus             Show connection status.\nhelp / ?           Show this help.\n\nCTRL+] returns here from a connection; Enter resumes it.\nFTP: USER, PASS, PWD, STAT, HELP. PASV/EPSV opens a separate data port.\nHTTP: GET /path HTTP/1.0 followed by an empty line.\nSubSeven and binary system services do not answer text commands.';
 
 export class CommandModel {
- constructor(fs,ftp,id,telnet=null,remoteShell=false,networkStatus=()=>({})){this.networkStatus=networkStatus;this.fs=fs;this.ftp=ftp;this.id=id;this.telnet=telnet;this.remoteShell=remoteShell;this.telnetShell=null;this.telnetConnected=false;this.telnetControl=false;this.cwd='C:\\Documents and Settings\\Administrator';this.mode='cmd';this.login=null;this.host='';this.username='';this.output=STARTUP;this.history=[];this.pages=[];this.color=DEFAULT_COLOR;this.errorLevel=0;}
+ constructor(fs,ftp,id,telnet=null,remoteShell=false,networkStatus=()=>({}),processCommands=null){this.processCommands=processCommands;this.networkStatus=networkStatus;this.fs=fs;this.ftp=ftp;this.id=id;this.telnet=telnet;this.remoteShell=remoteShell;this.telnetShell=null;this.telnetConnected=false;this.telnetControl=false;this.cwd='C:\\Documents and Settings\\Administrator';this.mode='cmd';this.login=null;this.host='';this.username='';this.output=STARTUP;this.history=[];this.pages=[];this.color=DEFAULT_COLOR;this.errorLevel=0;}
  write(text){this.output=(this.output+text+'\n').slice(-65536);}
  get colors(){const color=this.mode==='telnet'&&this.telnetShell&&!this.telnetControl?this.telnetShell.color:this.color;return {background:COLOR_PALETTE[parseInt(color[0],16)],foreground:COLOR_PALETTE[parseInt(color[1],16)]};}
  get prompt(){if(this.mode==='telnet')return this.telnetConnected&&!this.telnetControl?(this.telnetShell?.prompt||''):'Microsoft Telnet> ';return this.pages.length?'Press any key to continue . . .':this.login==='user'?`User (${this.host}:(none)): `:this.login==='password'?'Password:':this.mode==='ftp'?'ftp> ':this.cwd+'>';}
@@ -53,8 +56,16 @@ export class CommandModel {
  get paging(){return this.mode==='telnet'&&this.telnetShell&&!this.telnetControl?this.telnetShell.pages.length:this.pages.length;}
  resolve(path){path=path.trim().replace(/^"|"$/g,'');if(!path)return this.cwd;if(/^[a-z]:$/i.test(path))return this.cwd.slice(0,2).toLowerCase()===path.toLowerCase()?this.cwd:path+'\\';return normalizePath(/^[a-z]:/i.test(path)?path.slice(0,2)+'\\'+path.slice(2):path.startsWith('\\\\')?path:path.startsWith('\\')||path.startsWith('/')?rootPath(this.cwd)+'\\'+path:this.cwd+'\\'+path);}
  directory(path){const entry=this.fs.stat(this.resolve(path));if(entry?.kind!=='directory')throw Error('The system cannot find the path specified.');return entry.path;}
+ displayLine(line){
+  if(this.mode!=='cmd'&&!(this.mode==='telnet'&&this.telnetShell&&!this.telnetControl))return line;
+  const [name,...args]=tokens(line);
+  // Remote credentials are unsupported. Keep them out of echoes, history,
+  // simulated traffic and saved console drafts.
+  return taskUtility(name)&&args.some(arg=>arg.toLowerCase()==='/p')?name+' /P ********':line;
+ }
  submit(line){
   line=String(line).slice(0,4096);this.checkConnection();if(this.paging){this.nextPage();return;}
+  line=this.displayLine(line);
   if(this.mode==='telnet'&&this.telnetConnected&&!this.telnetControl){
    if(this.telnetShell){if(line.trim())this.history=[...this.history,line].slice(-64);return this.remoteCommand(line);}
    return this.rawCommand(line);
@@ -69,7 +80,16 @@ export class CommandModel {
   const parsed=/^\s*(cd|chdir)(?=\s|\.|\\|\/|$)(.*)$/i.exec(line),t=tokens(line);
   const name=(parsed?parsed[1]:t.shift()||'').toLowerCase(),rest=parsed?parsed[2].trim():t.join(' ');
   if(!name)return;
-  if(name==='help'||rest==='/?'){const subject=(name==='help'?t[0]:name)?.toLowerCase(),available=Object.fromEntries(Object.entries(HELP).filter(([key])=>!this.remoteShell||!['ftp','telnet'].includes(key)));this.write(subject?available[subject==='chdir'?'cd':subject]||'This command is not simulated.':Object.values(available).map(value=>value.split('\n')[0]).join('\n'));return;}
+  const task=taskUtility(name);
+  if(task){
+   const result=runTaskCommand(task,t,this.processCommands);
+   this.errorLevel=result.errorLevel;this.write(result.lines.join('\n'));return;
+  }
+  if(name==='help'||rest==='/?'){
+   const subject=(name==='help'?t[0]:name)?.toLowerCase();
+   const available=Object.fromEntries(Object.entries(HELP).filter(([key])=>!this.remoteShell||!['ftp','telnet'].includes(key)));
+   this.write(subject?available[taskUtility(subject)||(subject==='chdir'?'cd':subject)]||'This command is not simulated.':Object.values(available).map(value=>value.split('\n')[0]).join('\n'));return;
+  }
   if(name==='cd'||name==='chdir'){if(!rest)this.write(this.cwd);else this.cwd=this.directory(rest.replace(/^\/d(?:\s+|$)/i,''));return;}
   if(/^[a-z]:$/.test(name)){this.cwd=this.directory(name+'\\');return;}
   if(name==='dir'){this.dir(t);return;}
@@ -164,7 +184,7 @@ export class CommandModel {
   this.telnetConnected=true;this.telnetControl=false;
   this.write('Connected to '+result.session.host+'.\n');
   if(!result.session.kind||result.session.kind==='shell'){
-   this.telnetShell=new CommandModel(this.fs,this.ftp,this.id+'-remote',null,true,this.networkStatus);
+   this.telnetShell=new CommandModel(this.fs,this.ftp,this.id+'-remote',null,true,this.networkStatus,this.processCommands);
    this.output=(this.output+this.telnetShell.output).slice(-65536);
    this.telnet.exchange(this.id,null,this.telnetShell.output+this.telnetShell.prompt);
   }else if(result.reply)this.write(result.reply);
@@ -268,7 +288,7 @@ export class CommandModel {
    const connection=s?.telnetConnection;
    if(connection&&(connection.kind&&connection.kind!=='shell'||s?.telnetShell)&&this.telnet.restoreSession(this.id,connection)){
     this.telnetConnected=true;this.telnetControl=!!s.telnetControl;
-    if(!connection.kind||connection.kind==='shell'){this.telnetShell=new CommandModel(this.fs,this.ftp,this.id+'-remote',null,true,this.networkStatus);this.telnetShell.restore(s.telnetShell);}
+    if(!connection.kind||connection.kind==='shell'){this.telnetShell=new CommandModel(this.fs,this.ftp,this.id+'-remote',null,true,this.networkStatus,this.processCommands);this.telnetShell.restore(s.telnetShell);}
    }else if(s?.telnetConnection)this.write('Connection to host lost. Use OPEN to reconnect.');
   }
   if(!this.telnetConnected)this.telnet?.discardRestoredSession(this.id);

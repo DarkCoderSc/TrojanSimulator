@@ -23,7 +23,7 @@ Both project desktops include the same everyday programs. Open **Start → All P
 | **WordPad** | Open **NetBus.rtf** on the NetBus desktop to see the manual’s original headings, alignment and lists. |
 | **Calculator** | Try the standard keypad, memory buttons and arithmetic. |
 | **Task Manager** | Open a program, then find its window or process. Inspect startup entries to see what the simulated desktop launches at login. |
-| **Command Prompt** | Type `HELP` to see the commands the virtual console knows. Paths and connections belong to the simulation. |
+| **Command Prompt** | Type `HELP` to see the available commands. Open Calculator, then run `tasklist /FI "IMAGENAME eq calc.exe"` to find its process ID. Use that number in `taskkill /PID 1234` to close it. |
 | **About.exe** | Read the project credits and explore its music and artwork. |
 
 [See the manual in WordPad](netbus.md#explore-the-three-files)

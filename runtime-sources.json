@@ -645,6 +645,7 @@
     "shared/web/command-prompt/command-prompt.css",
     "shared/web/command-prompt/command-prompt.js",
     "shared/web/command-prompt/model.js",
+    "shared/web/command-prompt/task-commands.js",
     "shared/web/desktop-account.js",
     "shared/web/desktop-audio.js",
     "shared/web/desktop-bios.js",

@@ -189,7 +189,7 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
  wordpad.entry={id:'shared-wordpad',name:'WordPad',file:'wordpad.exe',icon:'/shared/windows-xp/hires/rtf.png',desktop:false};
  const calculator=createCalculator({wm});
  soundRecorder=createSoundRecorder({wm,fileSystem:()=>fileSystem,recordings:()=>desktopServices.recordings,audio:desktopAudio,notify});
- const commandPrompt=createCommandPrompt({wm,fileSystem:()=>fileSystem,ftp:()=>ftp,telnet:()=>telnet,networkStatus:()=>({ports:ports.snapshot(),servers:servers.model.records,ftp:ftp.configs,telnet:telnet?.configs,socks:socks?.config,flows:ftp.network.flows,sin:wm.windows.has('sin')?session?.apps?.sin?.state?.sin:null})});
+ const commandPrompt=createCommandPrompt({wm,processCommands:processes,fileSystem:()=>fileSystem,ftp:()=>ftp,telnet:()=>telnet,networkStatus:()=>({ports:ports.snapshot(),servers:servers.model.records,ftp:ftp.configs,telnet:telnet?.configs,socks:socks?.config,flows:ftp.network.flows,sin:wm.windows.has('sin')?session?.apps?.sin?.state?.sin:null})});
  desktopServices.launchNotepad=()=>notepad.launch();
  desktopServices.launchWordPad=()=>wordpad.launch();
  desktopServices.launchCalculator=()=>launch(calculator.entry.id);
@@ -220,11 +220,12 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
   const file=resolveApplicationFile(fileSystem,path);
   return sharedApps.has(file.programId)?launch(file.programId):session.openFile?.(file.path);
  };
+ const launchFromExplorer=id=>processes.launchFrom('explorer',()=>launch(id));
  let selection;
  const iconFor=p=>{
   const icon=el('button',{class:'desktop-icon','data-program':p.id,'data-position':p.desktopPosition,
    'data-default-column':p.desktopCell?.column,'data-default-row':p.desktopCell?.row,'data-locked':p.desktopLocked?'true':undefined,
-   'aria-label':p.name+' — '+p.file,'data-help-style':'file','data-help':p.shortcutTarget?'Shortcut to '+p.shortcutTarget:p.file,ondblclick:()=>launch(p.id)},shellIcon(p.icon,!!p.shortcutTarget),el('span',{text:desktopFileLabel(p)}));
+   'aria-label':p.name+' — '+p.file,'data-help-style':'file','data-help':p.shortcutTarget?'Shortcut to '+p.shortcutTarget:p.file,ondblclick:()=>launchFromExplorer(p.id)},shellIcon(p.icon,!!p.shortcutTarget),el('span',{text:desktopFileLabel(p)}));
   if(p.desktopPosition)icon.style.setProperty('--desktop-slot',String(p.desktopSlot??0));
   return icon;
  };
@@ -301,7 +302,7 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
  };
  refreshDesktopIcons();
  const unsubscribeDesktopFiles=fileSystem.subscribe(()=>{refreshDesktopIcons();startup.sync();});
- selection=installDesktopSelection(stage,icons,launch,{enabled:()=>processes.explorerRunning,onLayoutChange:()=>schedule(),onDelete:deleteSelected,onContextMenu:({item,ids,event})=>{
+ selection=installDesktopSelection(stage,icons,launchFromExplorer,{enabled:()=>processes.explorerRunning,onLayoutChange:()=>schedule(),onDelete:deleteSelected,onContextMenu:({item,ids,event})=>{
   document.querySelector('.desktop-menu')?.dismiss();
   const paths=ids.map(id=>visiblePrograms.get(id)?.desktopPath);
   if(paths.some(path=>!path))return;
@@ -370,7 +371,7 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
   programs:[...desktopPrograms.filter(p=>p.allPrograms!==false&&p!==documents.entry&&p!==license.entry&&p!==changelog.entry).map(p=>p===bonus.entry?{...p,children:bonus.menuItems}:p),
    notepad.entry,wordpad.entry,calculator.entry,soundRecorder.entry,commandPrompt.entry,offlineBrowser.entry],
   pinnedPrograms:[...programs.filter(p=>p.startPinned!==false),...desktopPrograms.filter(p=>p.startPinned),documents.entry,about.entry,bonus.entry],
-  launch,projectTitle:title,reset:requestReset,
+  launch:launchFromExplorer,projectTitle:title,reset:requestReset,
   closeAll:()=>{session.cancelLaunches?.();for(const w of [...wm.windows.values()])if(w.closable!==false&&!wm.ownerOf(w)?.blockUserClose)wm.requestClose(w.id);},
   switchProject:()=>{
    const wasHidden=header.inert;
@@ -379,7 +380,7 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
   },
   openSource:()=>window.open(sourceCodeUrl,'_blank','noopener,noreferrer')
  });
- taskbar.addEventListener('contextmenu',event=>{event.preventDefault();if(!event.target.closest('.tray-icon'))openDesktopMenu(taskbar,[el('button',{role:'menuitem',text:'Task Manager',onclick:taskManager.launch})],'tray-menu',{point:{x:event.clientX,y:event.clientY}});});
+ taskbar.addEventListener('contextmenu',event=>{event.preventDefault();if(!event.target.closest('.tray-icon'))openDesktopMenu(taskbar,[el('button',{role:'menuitem',text:'Task Manager',onclick:()=>launchFromExplorer(taskManager.entry.id)})],'tray-menu',{point:{x:event.clientX,y:event.clientY}});});
  const taskShortcut=event=>{if(!desktopHostControl(event.target,shell)&&event.ctrlKey&&(event.shiftKey&&event.key==='Escape'||event.altKey&&event.key==='Delete')&&!power.active&&environment.snapshot().monitorOn){event.preventDefault();event.stopImmediatePropagation();taskManager.launch();}};
  document.addEventListener('keydown',taskShortcut,true);
  const resize=()=>{

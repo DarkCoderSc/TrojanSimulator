@@ -103,7 +103,12 @@ export function createTaskManager({wm,processes,programs,launchProgram,startup,c
    const choices=[...programs()];
    if(!processes.explorerRunning)choices.unshift({id:'explorer',name:'Windows Explorer',file:'explorer.exe'});
    const input=el('select',{'aria-label':'Open'},...choices.map(p=>el('option',{value:p.id,text:p.name+(p.file?.endsWith('.exe')?' ('+p.file+')':'')})));
-   dialog.content.append(el('p',{text:'Select a program or folder to open.'}),el('label',{},'Open: ',input),el('div',{},action('OK',()=>{wm.close(dialog.id);if(input.value==='explorer')processes.launchExplorer();else launchProgram(input.value);}),action('Cancel',()=>wm.close(dialog.id))));input.focus();
+   const run=()=>{
+    wm.close(dialog.id);
+    if(input.value==='explorer')processes.launchExplorer('window:'+id);
+    else processes.launchFrom('window:'+id,()=>launchProgram(input.value));
+   };
+   dialog.content.append(el('p',{text:'Select a program or folder to open.'}),el('label',{},'Open: ',input),el('div',{},action('OK',run),action('Cancel',()=>wm.close(dialog.id))));input.focus();
   };
   panels.Applications.append(applications.node,el('div',{class:'taskmgr-actions'},endTask,switchTo,action('New Task…',newTask)));
   const processTable=table([['Image Name',155],['User Name',130],['CPU',45],['Mem Usage',92]],'Running processes');

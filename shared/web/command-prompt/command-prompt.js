@@ -9,13 +9,13 @@ export function commandRestoreOrder(windows){
  const data=window=>window?.data?.telnetConnection?.kind==='ftp-data',bounded=windows.slice(0,64);
  return [...bounded.filter(window=>!data(window)),...bounded.filter(data)];
 }
-export function createCommandPrompt({wm,fileSystem,ftp,telnet=()=>null,networkStatus=()=>({})}){
+export function createCommandPrompt({wm,fileSystem,ftp,telnet=()=>null,networkStatus=()=>({}),processCommands}){
  let sequence=0;
  const entry={id:base,name:'Command Prompt',file:'cmd.exe',icon,desktop:false};
  const launch=(id=base+'-'+ ++sequence)=>{
   if(wm.windows.has(id))return wm.restore(id);
   sequence=Math.max(sequence,Number(id.slice(base.length+1))||0);
-  const model=new CommandModel(fileSystem(),ftp(),id,telnet(),false,networkStatus);
+  const model=new CommandModel(fileSystem(),ftp(),id,telnet(),false,networkStatus,processCommands);
   const w=wm.open({id,title:'C:\\WINDOWS\\system32\\cmd.exe',width:660,height:410,minWidth:310,minHeight:180,
    icon,captionIcon:icon,className:'xp-dialog command-prompt',processName:'cmd.exe',processMemory:2048,
    resizable:true,maximize:true,onClose:()=>model.close()});
@@ -54,7 +54,7 @@ export function createCommandPrompt({wm,fileSystem,ftp,telnet=()=>null,networkSt
   });
   // Send Keys and the desktop key-remapping adapter dispatch the same events.
   screen.addEventListener('click',()=>{if(!getSelection()?.toString())input.focus();});
-  w.content.append(screen);w.sessionCapture=()=>({...model.snapshot(),draft:model.secret?'':input.value.slice(0,4096)});
+  w.content.append(screen);w.sessionCapture=()=>({...model.snapshot(),draft:model.secret?'':model.displayLine(input.value.slice(0,4096))});
   w.sessionRestore=s=>{model.restore(s);refresh(false);input.value=!model.secret&&typeof s.draft==='string'?s.draft.slice(0,4096):'';historyIndex=model.history.length;};
   w.disposers??=[];w.disposers.push(model.ftp.subscribe(()=>{model.checkConnection();refresh();}));
   if(model.telnet)w.disposers.push(model.telnet.subscribe(()=>{model.checkConnection();refresh();}));

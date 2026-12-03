@@ -1,5 +1,7 @@
 # Trojan Simulator
 
+<a href="https://trojansimulator.com/"><img src="guide/images/launch-simulator.svg" width="314" height="58" alt="Launch Trojan Simulator in your browser"></a>
+
 Open the Start menu, put a tracker tune on ModPlug Player and double-click the SubSeven icon. The machine on the other end of the connection lives in the same browser tab. Open a message box in the client and it appears on the desktop. Launch a program and you can find it in Task Manager.
 
 **Trojan Simulator** is DarkCoderSc’s interactive reconstruction of the Windows utilities, pranks and remote-access trojans people remember from the dial-up era. It is for anyone curious about computer history, anyone teaching it, and anyone who remembers what an unexpected Windows shutdown countdown felt like. The beta includes **SubSeven 2.2**, **NetBus 1.70** and **five bonus simulations**.
