@@ -275,8 +275,8 @@ export function createOfflineBrowser({wm,socks=()=>null,http=()=>null,ftp=()=>nu
    if(site){
     const service=typeof http==='function'?http():http;
     const result=site.http?service?.request(address,{emit:!restoring}):null;
-    if(site.http&&result?.response?.status!==200){offline(w);wm.changed();return;}
-    setTitle(w,site.title+' - Microsoft Internet Explorer');
+    if(site.http&&result?.response?.status!==200&&!site.rendersError?.(result?.response)){offline(w);wm.changed();return;}
+    setTitle(w,(site.pageTitle?.(result?.response?.page)||site.title)+' - Microsoft Internet Explorer');
     w.refs.get('page').replaceChildren(site.render(result?.response?.page));
     w.refs.get('zone').textContent='Local intranet';w.refs.get('status').textContent='Done';wm.changed();return;
    }

@@ -13,7 +13,7 @@ export function lockBoosterDesktop({wm,prefix}){
  const isMessage=id=>id===prefix+'-installed'||id.startsWith(prefix+'-popup-');
  const sync=()=>{
   for(const node of originals.keys())if(!node.isConnected)originals.delete(node);
-  for(const node of shell.querySelectorAll('.taskbar,.desktop-icons'))inert(node);
+  for(const node of shell.querySelectorAll('.taskbar,.desktop-icons,.crystal-dock'))inert(node);
   for(const w of wm.windows.values()){
    if(isMessage(w.id)){inert(w.chrome.querySelector('.window-controls'));for(const grip of w.node.querySelectorAll('.window-resizer'))inert(grip);}
    else inert(w.node);

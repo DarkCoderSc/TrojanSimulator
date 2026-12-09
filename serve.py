@@ -144,10 +144,11 @@ class AssetStore:
             self.files, self.manifest_stamp = files, self._stamp(after)
             return files
 
-    def _open(self, relative):
+    def _open(self, relative, *, root=None):
         # Descriptor-relative traversal prevents directory/symlink swaps on POSIX.
+        root = self.dist if root is None else root
         if os.open in os.supports_dir_fd and hasattr(os, "O_NOFOLLOW"):
-            directory = os.open(str(self.dist), os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+            directory = os.open(str(root), os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
             try:
                 parts = relative.split("/")
                 for part in parts[:-1]:
@@ -161,12 +162,12 @@ class AssetStore:
             stream = os.fdopen(descriptor, "rb")
         else:
             # Portable fallback still rejects symlinks and verifies all served bytes.
-            candidate = self.dist
+            candidate = root
             for part in relative.split("/"):
                 candidate = candidate / part
                 if candidate.is_symlink():
                     raise ValueError("Symlink assets are forbidden")
-            candidate.resolve(strict=True).relative_to(self.dist.resolve(strict=True))
+            candidate.resolve(strict=True).relative_to(root.resolve(strict=True))
             descriptor = os.open(str(candidate), os.O_RDONLY | getattr(os, "O_NONBLOCK", 0))
             stream = os.fdopen(descriptor, "rb")
         if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
@@ -205,6 +206,116 @@ class AssetStore:
     def verify(self):
         for relative, metadata in self.refresh().items():
             self.read(relative, metadata)
+
+
+class LocalProjectStore:
+    """Append explicitly installed desktops to this loopback reader's catalog."""
+
+    def __init__(self, public):
+        self.public = public
+        self.lock = threading.Lock()
+        self.public_files = None
+        self.refresh()
+
+    def _installed_projects(self, public_files):
+        from tools import build_static as builder
+        projects = []
+        local = {}
+        registry = self.public.root / "projects.local.json"
+        if not registry.exists() and not registry.is_symlink():
+            return projects, local
+        slugs = builder.project_slugs(self._json("projects.local.json"), allow_empty=True)
+        for slug in slugs:
+            base = "projects/" + slug + "/"
+            spec = self._json(base + "runtime-local.json")
+            if not isinstance(spec, dict) or spec.get("schema_version") != 1 or not isinstance(spec.get("files"), list):
+                raise ValueError("Invalid local runtime inventory: " + slug)
+            for name in spec["files"]:
+                if (not safe_relative(name) or Path(name).suffix.lower() not in builder.EXTENSIONS
+                        or Path(name).name in builder.EXCLUDED or name.endswith("provenance.json")):
+                    raise ValueError("Invalid local runtime file: " + repr(name))
+                target = base + ("desktop/index.html" if name == "index.html" else name)
+                if target in local or name == "project.json":
+                    raise ValueError("Duplicate local runtime file: " + target)
+                payload = self._source(base + "web/" + name)
+                builder.validate_runtime_content(name, payload)
+                if name.endswith(".html"):
+                    payload = builder.secure_html(payload, desktop=name == "index.html")
+                local[target] = self._entry(payload)
+            if base + "desktop/index.html" not in local:
+                raise ValueError("Missing local desktop: " + slug)
+            metadata = self._source(base + "project.json")
+            project = json.loads(metadata, object_pairs_hook=unique_object)
+            if (not isinstance(project, dict) or not isinstance(project.get("programs"), list)
+                    or not all(isinstance(project.get(key), str) and project[key] for key in ("name", "version", "icon"))):
+                raise ValueError("Invalid local project metadata: " + slug)
+            local[base + "project.json"] = self._entry(metadata)
+            project.update(id=slug, url="/" + base, desktop_url="/" + base + "desktop/", browser_permissions=[])
+            for item in [project, *project["programs"]]:
+                icon = item.get("icon") if isinstance(item, dict) else None
+                if not isinstance(icon, str):
+                    raise ValueError("Missing local project icon: " + slug)
+                if icon.startswith("/shared/") and icon[1:] in public_files:
+                    continue
+                if not safe_relative(icon) or base + icon not in local:
+                    raise ValueError("Unlisted local project icon: " + repr(icon))
+                item["icon"] = "/" + base + icon
+            projects.append(project)
+        return projects, local
+
+    def _source(self, name):
+        with self.public._open(name, root=self.public.root) as stream:
+            return stream.read()
+
+    def _json(self, name):
+        return json.loads(self._source(name), object_pairs_hook=unique_object)
+
+    @staticmethod
+    def _entry(payload):
+        return {"sha256": hashlib.sha256(payload).hexdigest(), "bytes": len(payload), "local_data": payload}
+
+    def refresh(self):
+        from string import Template
+        from tools.build_static import secure_html, shell_page
+        with self.lock:
+            public = self.public.refresh()
+            if self.public_files is not public:
+                # Adopt the reviewed local sources alongside each completed public build.
+                projects, overlay = self._installed_projects(public)
+                if not projects:
+                    self.public_files = self.files = public
+                    return self.files
+                catalog = json.loads(self.public.read("catalog.json", public["catalog.json"]))
+                installed = {project["id"].casefold() for project in catalog["projects"]}
+                if any(project["id"].casefold() in installed for project in projects) or public.keys() & overlay.keys():
+                    raise ValueError("A local project conflicts with an existing project")
+                catalog["projects"].extend(projects)
+                overlay["catalog.json"] = self._entry(json.dumps(catalog).encode())
+                template = Template(secure_html(self._source("web/index.html")).decode())
+                for selected in [None, *catalog["projects"]]:
+                    route = selected["url"].strip("/") + "/index.html" if selected else "index.html"
+                    overlay[route] = self._entry(shell_page(template, catalog["projects"], selected))
+                self.files = collections.ChainMap(overlay, public)
+                self.public_files = public
+            return self.files
+
+    def read(self, relative, metadata=None):
+        metadata = self.refresh()[relative] if metadata is None else metadata
+        if "local_data" in metadata:
+            return metadata["local_data"]
+        return self.public.read(relative, metadata)
+
+    def verify(self):
+        self.public.verify()
+        self.refresh()
+
+
+def reader_assets(root):
+    public = AssetStore(root)
+    registry = public.root / "projects.local.json"
+    if not registry.exists() and not registry.is_symlink():
+        return public
+    return LocalProjectStore(public)
 
 
 def byte_range(value, size):
@@ -342,6 +453,9 @@ class ReaderHandler(http.server.BaseHTTPRequestHandler):
             return
         etag = '"' + metadata["sha256"] + '"'
         headers = {"ETag": etag, "Cache-Control": "public, max-age=0, must-revalidate", "Accept-Ranges": "bytes"}
+        if "local_data" in metadata:
+            headers.update({"Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow",
+                            "Cross-Origin-Resource-Policy": "same-origin"})
         condition = self.headers.get("If-None-Match", "")
         if any(item.strip().removeprefix("W/") in (etag, "*") for item in condition.split(",")):
             self._respond(304, headers=headers)
@@ -518,10 +632,10 @@ def main(argv=None):
     for signum in (signal.SIGTERM, signal.SIGHUP, signal.SIGINT):
         signal.signal(signum, stop)
     try:
-        assets = AssetStore(ROOT)
+        assets = reader_assets(ROOT)
         assets.verify()
         if args.check:
-            print("Verified {} public files; no reader was started or stopped.".format(len(assets.files)))
+            print("Verified {} reader assets; no reader was started or stopped.".format(len(assets.refresh())))
             return 0
         os.chdir(str(ROOT))
         instance = InstanceLock(ROOT, args.port)

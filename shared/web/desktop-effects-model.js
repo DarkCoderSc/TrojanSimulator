@@ -1,7 +1,7 @@
 export const DESKTOP_THEME_OPTIONS=[
  ['luna','Windows XP'],['classic','Windows Classic'],['silver','XP Silver'],
  ['olive','XP Olive Green'],['royale','Royale Blue'],['royal-black','Royal Black'],
- ['trojansim','TrojanSim']
+ ['trojansim','TrojanSim'],['crystal-clear','Crystal Clear']
 ];
 export const DESKTOP_THEMES=DESKTOP_THEME_OPTIONS.map(([value])=>value);
 export const validColor=value=>typeof value==='string'&&/^#[0-9a-f]{6}$/i.test(value);

@@ -1,9 +1,9 @@
-import {createMediaDatabase,nextNumberedMediaName} from '../filesystem/media-database.js';
+import {createMediaDatabase,nextNumberedMediaName,PICTURE_DATABASE} from '../filesystem/media-database.js';
 
 // PNG captures belong to the fictional Documents library. Keep binary data in
 // IndexedDB rather than expanding the bounded desktop-session JSON envelope.
 export const CAPTURE_LIMITS={count:20,fileBytes:4*1024*1024,totalBytes:32*1024*1024};
-const databaseName='trojan-simulator-pictures-v1',storeName='captures';
+const storeName='captures';
 const cleanName=value=>{
  const name=String(value||'capture.png').replace(/[\\/:*?"<>|\x00-\x1f]/g,'_').trim().slice(0,100).replace(/\.+$/,'');
  return (/\.png$/i.test(name)?name:name+'.png')||'capture.png';
@@ -18,7 +18,7 @@ export async function prepareCapture({blob,name,capturedAt=Date.now(),destinatio
 }
 export function createCaptureStore({indexedDB=globalThis.indexedDB,scope='default',isWritable=()=>true}={}){
  let generation=0;
- const connection=createMediaDatabase({indexedDB,name:databaseName,scope,store:storeName,
+ const connection=createMediaDatabase({indexedDB,name:PICTURE_DATABASE,scope,store:storeName,
   unavailable:()=>Error('Browser storage is unavailable. The capture could not be saved.'),blocked:()=>Error('Capture storage is in use in another tab.'),
   writeError:()=>Error('Browser storage is full or unavailable. The capture could not be saved.')});
  return {

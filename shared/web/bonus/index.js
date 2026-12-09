@@ -1,3 +1,4 @@
+import {shellIconImage} from '../windows-xp/shell-icon.js';
 import {createExplorerWindowIds,explorerAddressBar,explorerWindowKeydown} from '../explorer/navigation.js';
 import {el} from '/shared/dom.js';
 import {BlasterSimulation} from './blaster.js';
@@ -109,7 +110,7 @@ export function createBonus({wm,browser,tray,prepareSound,onShutdown,onRestart,o
   const items=el('div',{class:'bonus-items','aria-label':'Shared simulations'},...simulations.map(item=>el('button',{
    class:'bonus-item','data-file':item.id,'aria-label':(item.processName||item.file)+' ('+(item.description||item.name)+')',ondblclick:()=>apps.get(item.id).launch(),
    onkeydown:event=>{if(event.key==='Enter'&&!event.repeat){event.preventDefault();apps.get(item.id).launch();}}},
-   el('img',{src:item.icon,alt:'',draggable:false}),el('span',{},el('strong',{text:item.processName||item.file}),el('small',{text:item.description||item.name})))));
+   shellIconImage(item.icon),el('span',{},el('strong',{text:item.processName||item.file}),el('small',{text:item.description||item.name})))));
   const selection=createExplorerSelection(items);selection.reconcile(folderId);
   const status=el('div',{class:'bonus-status',role:'status'});statuses.set(instanceId,status);
   (w.disposers??=[]).push(()=>statuses.delete(instanceId),selection.dispose);

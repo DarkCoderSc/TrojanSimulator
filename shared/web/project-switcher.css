@@ -6,8 +6,9 @@
 .project-switcher-label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .project-switcher-arrow{width:6px;height:6px;flex:0 0 6px;margin:0 2px 3px;border-right:1px solid #aaa9b8;border-bottom:1px solid #aaa9b8;transform:rotate(45deg)}
 .desktop-menu.project-switcher-menu{min-width:260px;max-width:calc(100vw - 8px)}
-.desktop-menu.project-switcher-menu>button{display:flex;align-items:center;gap:10px;min-height:38px}
+.desktop-menu.desktop-picker-menu{min-width:150px;max-width:calc(100vw - 8px)}
+.desktop-menu:is(.project-switcher-menu,.desktop-picker-menu)>button{display:flex;align-items:center;gap:10px;min-height:38px}
 .project-switcher-menu>button>img{width:24px;height:24px;flex:0 0 24px;object-fit:contain;image-rendering:auto}
-.project-switcher-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.project-switcher-current{width:16px;flex:0 0 16px;color:#b9b8ff;text-align:center}
+.project-switcher-name,.desktop-picker-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.project-switcher-current,.desktop-picker-current{width:16px;flex:0 0 16px;color:#b9b8ff;text-align:center}
 .project-switcher-status{margin:5px 9px;color:#aaa9b8;font:12px/18px Arial,sans-serif}

@@ -14,12 +14,12 @@
 .color-preferences-row{display:grid;grid-template-columns:minmax(0,1fr) 79px;align-items:center;gap:3px;min-height:22px}
 .color-preferences-row>span:first-child{min-width:0;white-space:normal;overflow-wrap:anywhere}
 .color-preferences-width{position:relative;display:block;width:79px;height:19px;flex:none}
-.color-preferences-swatch{display:flex;align-items:center;gap:4px;box-sizing:border-box;flex:none;height:19px;width:79px;padding:1px 3px;border:1px solid var(--sub7-border,#808080);background:var(--sub7-input,#000);color:var(--sub7-input-text,#fff);font:10px 'Courier New',monospace;cursor:pointer}
+.color-preferences-swatch{display:flex;align-items:center;gap:4px;box-sizing:border-box;flex:none;height:19px;width:79px;padding:1px 3px;border:1px solid var(--sub7-border,#808080);background:var(--sub7-input,#000);color:var(--sub7-input-text,#fff);font:10px 'Courier New',monospace;cursor:var(--desktop-cursor-pointer,pointer)}
 .color-preferences-swatch:not(:disabled):hover{outline:1px solid var(--sub7-button-border,#8080ff)}
 .color-preferences-swatch:focus-visible{outline:1px dotted var(--sub7-text,#fff);outline-offset:1px}
 .color-preferences-gradient{position:static;display:flex;align-items:center;gap:5px;min-height:22px;padding:0}
 .sub7-color-preferences .color-preferences-gradient input{position:relative;left:auto;top:auto}
-.color-preferences-swatch:disabled{opacity:.5;cursor:default}
+.color-preferences-swatch:disabled{opacity:.5;cursor:var(--desktop-cursor-default,default)}
 .color-swatch-chip{width:14px;height:13px;flex:none;border:1px solid var(--sub7-detail-border,#808080)}
 .color-preferences-actions{position:absolute;bottom:12px;left:14px;right:14px;display:flex;align-items:center;gap:8px}
 .color-preferences-actions button{width:68px;height:25px;flex:none}

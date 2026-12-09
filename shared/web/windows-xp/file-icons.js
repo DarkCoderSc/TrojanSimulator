@@ -35,6 +35,7 @@ export function fileIcon(file,size=32){
  const extension=String(file.name||file.path||'').split('.').pop().toLowerCase();
  if(['gif','png'].includes(extension))return HIRES_ICONS+'gif.png';
  if(['jpg','jpeg','jpe'].includes(extension))return HIRES_ICONS+'jpg.png';
+ if(extension==='bmp'||file.bitmap)return '/shared/documents/assets/picture-file.svg';
  if(extension==='dll')return HIRES_ICONS+'dll.png';
  if(file.icon){
   const icon=upgradeFileIcon(file.icon,size);

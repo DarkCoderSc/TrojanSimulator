@@ -3,10 +3,12 @@ import {showMessageBox} from '../message-box.js';
 import {Notepad} from '../notepad.js';
 import {WordPad} from '../wordpad.js';
 import {fileIcon} from '../windows-xp/file-icons.js';
-import {shellIcon} from '../windows-xp/shell-icon.js';
-import {normalizePath,parentPath,rootPath} from '../filesystem/model.js';
+import {frameChanged,openPicture,pictureType} from '../documents/picture-viewer.js';
+import {isDesktopVideo,openDesktopVideo} from '../documents/video-viewer.js';
+import {shellIcon,shellIconImage} from '../windows-xp/shell-icon.js';
+import {isNotepadTextFile,normalizePath,parentPath,rootPath} from '../filesystem/model.js';
 import {DESKTOP_ACCOUNT,subscribeDesktopSettings} from '../desktop-account.js';
-import {NETWORK_SHARES,storedSharePath,displayedSharePath} from '../filesystem/network-shares.js';
+import {storedSharePath,displayedSharePath} from '../filesystem/network-shares.js';
 import {createExplorerWindowIds,createExplorerNavigation,explorerFileItem,explorerAddressBar,explorerWindowKeydown} from '../explorer/navigation.js';
 import {createExplorerSelection} from '../explorer/selection.js';
 import {focusSimulatedControl} from '../desktop-menu.js';
@@ -47,18 +49,40 @@ export function createMyComputer({wm,getFileSystem,onExplore=()=>{},explorerRunn
   const filePath=storedSharePath(file.path),windowId=id+'-file-'+encodeURIComponent(filePath.toLowerCase());
   if(wm.windows.has(windowId)){wm.restore(windowId);return wm.windows.get(windowId);}
   let w;
-  if(file.image){
-   w=wm.open({id:windowId,title:file.name+' - Windows Picture and Fax Viewer',width:Math.min(660,wm.stage.clientWidth-24),height:Math.min(470,wm.stage.clientHeight-24),minWidth:300,minHeight:200,className:'xp-dialog document-picture',processName:'rundll32.exe',icon:fileIcon(file),resizable:true,maximize:true});
-   w.content.append(el('div',{class:'document-picture-canvas'},el('img',{src:file.image,alt:file.name,draggable:false})),el('div',{class:'document-picture-caption',text:file.name}));
+  const video=isDesktopVideo(file);
+  if(video){
+   w=openDesktopVideo(wm,windowId,file);
+  }else if(pictureType(file)){
+   w=openPicture(wm,windowId,file);
   }else if(typeof file.content==='string'||file.sourceUrl){
-   const readOnly=file.readOnly===true||rootPath(file.path)==='D:\\'||typeof file.content!=='string';
    const richText=/\.rtf$/i.test(file.name),Viewer=richText?WordPad:Notepad;
-   const save=value=>{if(readOnly)return;try{fs().writeText(filePath,value);}catch(e){error(e.message);}};
+   const readOnly=file.readOnly===true||rootPath(file.path)==='D:\\'||typeof file.content!=='string'||(!richText&&!isNotepadTextFile(file));
+   const save=value=>{
+    if(readOnly)return;
+    try{
+     if(richText)fs().writeText(filePath,value);
+     else fs().writeNotepadText(filePath,value,file.sessionId);
+    }catch(e){
+     const text=w.content.querySelector('textarea');
+     if(text)text.value=fs().readText(filePath)??'';
+     error(e.message);
+    }
+   };
    w=new Viewer(wm,{id:windowId,title:file.name+(richText?' - WordPad':' - Notepad'),content:file.content,richText:file.richText,source:file.sourceUrl,readOnly,icon:icons+(richText?'rtf.png':'notepad.png'),onChange:save}).launch();
-   if(!richText&&!readOnly)w.ready.then(()=>{w.content.querySelector('textarea')?.addEventListener('input',event=>save(event.target.value));});
+   if(!richText&&!readOnly)w.ready.then(()=>{
+    const text=w.content.querySelector('textarea');
+    text.dataset.sessionExclude='true';
+    text.addEventListener('input',()=>save(text.value));
+   });
   }else return error('Windows cannot open this file:\n\n'+file.name+'\n\nNo preview is available for this simulated file.');
   w.sessionRecipe={type:'computer-file',path:filePath};
-  const unsubscribe=fs().subscribe(()=>{try{if(!fs().stat(filePath))wm.close(windowId);}catch{wm.close(windowId);}});
+  const unsubscribe=fs().subscribe(()=>{
+   try{
+    const latest=fs().stat(filePath);
+    if(!latest||latest.sessionId!==file.sessionId||isNotepadTextFile(latest)!==isNotepadTextFile(file)||
+     frameChanged(file,latest)||(video&&file.content!==latest.content))wm.close(windowId);
+   }catch{wm.close(windowId);}
+  });
   (w.disposers??=[]).push(unsubscribe);return w;
  };
  const launch=({path=home,windowId,restoring=false}={})=>{
@@ -71,7 +95,7 @@ export function createMyComputer({wm,getFileSystem,onExplore=()=>{},explorerRunn
   if(wm.windows.has(windowId))return wm.windows.get(windowId);
   let folder=origin,render=()=>{};
   const w=wm.open({id:windowId,title:appEntry.name,processId:'explorer',processName:'explorer.exe',width:Math.min(700,wm.stage.clientWidth-20),height:Math.min(480,wm.stage.clientHeight-24),minWidth:380,minHeight:260,className:'xp-dialog document-explorer computer-explorer',icon:appEntry.icon,resizable:true,maximize:true});
-  const list=el('div',{class:'document-files computer-files','aria-label':network?'Network files and folders':'Files and drives'}),address=el('span'),addressIcon=el('img',{src:appEntry.icon,alt:''}),status=el('div',{class:'document-status',role:'status'});
+  const list=el('div',{class:'document-files computer-files','aria-label':network?'Network files and folders':'Files and drives'}),address=el('span'),addressIcon=shellIconImage(appEntry.icon),status=el('div',{class:'document-status',role:'status'});
   const selection=createExplorerSelection(list);
   const navigation=createExplorerNavigation({initialFolder:origin,getFolder:describe,onNavigate:path=>{folder=path;render();wm.changed();}});
   const visit=path=>{if([home,networkHome].includes(path))return navigation.visit(path);try{if(fs().stat(path)?.kind!=='directory')return error('The specified folder does not exist.');navigation.visit(storedSharePath(path));}
@@ -89,12 +113,15 @@ export function createMyComputer({wm,getFileSystem,onExplore=()=>{},explorerRunn
      item('CD-RW Drive (D:)',icons+(fs().opticalInserted?'cd-r.png':'optical-drive.png'),fs().opticalInserted?'Backup':'CD-RW Drive',()=>visit('D:\\'),'D:\\'));
     status.textContent='2 objects';
    }else if(folder===networkHome){
-    const shares=NETWORK_SHARES.filter(share=>share.kind==='disk'&&fs().stat(share.path)?.kind==='directory');
-    list.replaceChildren(...shares.map(share=>item(share.name+' on '+share.host,icons+'network-folder.png',share.path,()=>visit(share.path),share.path)));
+    const shares=fs().networkShares.filter(share=>{
+     if(share.kind!=='disk')return false;
+     try{return fs().stat(share.folder||share.path)?.kind==='directory';}catch{return false;}
+    });
+    list.replaceChildren(...shares.map(share=>item(share.name+' on '+share.host,icons+'network-folder.png',share.path,()=>visit(share.folder||share.path),share.path)));
     status.textContent=shares.length+' shared folders';
    }else{
     const files=fs().list(folder);
-    list.replaceChildren(...files.map(file=>item(file.name,fileIcon(file),file.kind==='directory'?'File Folder':file.shortcutTarget?'Shortcut':file.image?(/\.gif$/i.test(file.name)?'GIF image':/\.png$/i.test(file.name)?'PNG image':'JPEG image'):Math.max(1,Math.ceil((file.size||0)/1024))+' KB',()=>file.kind==='directory'?visit(file.path):openFile(file.path),file.path,!!file.shortcutTarget)));
+    list.replaceChildren(...files.map(file=>item(file.name,fileIcon(file),file.kind==='directory'?'File Folder':file.shortcutTarget?'Shortcut':isDesktopVideo(file)?'Video clip':pictureType(file)||Math.max(1,Math.ceil((file.size||0)/1024))+' KB',()=>file.kind==='directory'?visit(file.path):openFile(file.path),file.path,!!file.shortcutTarget)));
     status.textContent=files.length+' objects'+(rootPath(folder)==='D:\\'?' · Backup — Read-only':'');
    }
    selection.reconcile(folder,focus);

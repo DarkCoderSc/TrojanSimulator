@@ -84,7 +84,7 @@ export class SoundRecorder{
  }
  fileMenu(anchor){
   const item=(label,action,disabled=false)=>el('button',{role:'menuitem',text:label,disabled,onclick:action});
-  this.menu=openDesktopMenu(anchor,[item('New',()=>void this.newDocument(),!!this.pending),item('Open...',()=>void this.openDialog(),!!this.pending),item('Save',()=>void this.save(),!this.blob||!!this.pending||!!this.recording),item('Save As...',()=>void this.save(true),!this.blob||!!this.pending||!!this.recording),el('hr'),item('Quit',()=>this.wm.close(id))],'tray-menu');
+  this.menu=openDesktopMenu(anchor,[item('New',()=>void this.newDocument(),!!this.pending),item('Open...',()=>void this.openDialog(),!!this.pending),item('Save',()=>void this.save(),!this.blob||!!this.pending||!!this.recording),item('Save As...',()=>void this.save(true),!this.blob||!!this.pending||!!this.recording),el('hr'),item('Quit',()=>this.wm.close(id))],'tray-menu',{placement:'menubar'});
  }
  seek(value){if(this.recording||this.pending)return;this.position=Math.min(this.wave?.duration||0,seconds(value));if(this.player)try{this.player.currentTime=this.position;}catch{}this.changed();}
  stopPlayback(){

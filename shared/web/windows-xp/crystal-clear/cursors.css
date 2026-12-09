@@ -1,0 +1,42 @@
+/* The Win Flag scheme from Crystal Clear 1.0. Coordinates are the hotspots
+   stored in the original CUR files, measured on their 32px canvases. */
+:root[data-desktop-theme="crystal-clear"] :is(.desktop-machine, .desktop-menu:not(.simulator-menu), .popup-menu, .vcl-flat-combo-popup, .modplug-spectrum-menu) {
+  --cc-arrow: url("/shared/windows-xp/crystal-clear/cursors/arrow.png");
+  --desktop-cursor-default: var(--cc-arrow) 3 3, default;
+  --desktop-cursor-pointer: url("/shared/windows-xp/crystal-clear/cursors/pointer.png") 11 7, pointer;
+  --desktop-cursor-text: url("/shared/windows-xp/crystal-clear/cursors/text.png") 5 11, text;
+  --desktop-cursor-crosshair: url("/shared/windows-xp/crystal-clear/cursors/crosshair.png") 11 11, crosshair;
+  --desktop-cursor-move: url("/shared/windows-xp/crystal-clear/cursors/move.png") 13 14, move;
+  --desktop-cursor-ew-resize: url("/shared/windows-xp/crystal-clear/cursors/size-we-1.png") 12 7, ew-resize;
+  --desktop-cursor-ns-resize: url("/shared/windows-xp/crystal-clear/cursors/size-ns-1.png") 7 12, ns-resize;
+  --desktop-cursor-nwse-resize: url("/shared/windows-xp/crystal-clear/cursors/size-nwse-1.png") 10 11, nwse-resize;
+  --desktop-cursor-nesw-resize: url("/shared/windows-xp/crystal-clear/cursors/size-nesw-1.png") 22 10, nesw-resize;
+  --desktop-cursor-col-resize: var(--desktop-cursor-ew-resize);
+  --desktop-cursor-row-resize: var(--desktop-cursor-ns-resize);
+  cursor: var(--desktop-cursor-default);
+}
+
+:root[data-desktop-theme="crystal-clear"] .desktop-machine :where(a[href]) {
+  cursor: var(--desktop-cursor-pointer);
+}
+:root[data-desktop-theme="crystal-clear"] .desktop-machine :where(textarea:enabled, input:enabled:is(:not([type]), [type="text"], [type="number"], [type="search"], [type="email"], [type="password"], [type="url"], [type="tel"]), [contenteditable="true"]) {
+  cursor: var(--desktop-cursor-text);
+}
+:root[data-desktop-theme="crystal-clear"] .desktop-machine :where(select, input:is([type="checkbox"], [type="radio"], [type="range"], [type="button"], [type="color"])) {
+  cursor: var(--desktop-cursor-default);
+}
+
+/* The modeled arrow shares the native artwork. JavaScript sets transform to
+   the pointer coordinates for both the trail and the positioned cursor. */
+:root[data-desktop-theme="crystal-clear"] .desktop-machine .mouse-trail-cursor {
+  width: 32px;
+  height: 32px;
+  left: -3px;
+  top: -3px;
+  background: var(--cc-arrow) no-repeat;
+  clip-path: none;
+  filter: none;
+}
+:root[data-desktop-theme="crystal-clear"] .mouse-trail-cursor::after {
+  content: none;
+}

@@ -138,7 +138,10 @@ export async function renderDesktopSurface(surface,{width,height,size,signal,exc
   }else if(name==='textarea'){
    target=doc.createElement('div');target.textContent=source.value;target.style.whiteSpace='pre-wrap';
   }else if(name==='img'){
-   const sourceURL=source.currentSrc||source.src;jobs.push(resource(sourceURL).then(url=>{target.src=url;}));
+   // Theme styles can replace the displayed icon without changing img.src.
+   const replacement=/^url\((["']?)(.*?)\1\)$/.exec(style.content);
+   const sourceURL=replacement?replacement[2]:source.currentSrc||source.src;
+   jobs.push(resource(sourceURL).then(url=>{target.src=url;}));
   }else if(name==='input'&&!choice){
    target.setAttribute('value',source.value);if(source.checked)target.setAttribute('checked','');else target.removeAttribute('checked');
   }else if(name==='option'){
@@ -154,7 +157,10 @@ export async function renderDesktopSurface(surface,{width,height,size,signal,exc
   return target;
  };
  const clone=cloneNode(surface);
- Object.assign(clone.style,{position:'relative',left:'0',top:'0',right:'auto',bottom:'auto',width:width+'px',height:height+'px',minWidth:'0',minHeight:'0',maxWidth:'none',maxHeight:'none',margin:'0',transform:'none',overflow:'hidden'});
+ // Keep layout in desktop coordinates and apply the raster scale on the HTML.
+ // WebKit can paint positioned foreignObject descendants unscaled when only
+ // the surrounding SVG viewBox supplies the transform.
+ Object.assign(clone.style,{position:'relative',left:'0',top:'0',right:'auto',bottom:'auto',width:width+'px',height:height+'px',minWidth:'0',minHeight:'0',maxWidth:'none',maxHeight:'none',margin:'0',transformOrigin:'0 0',transform:`scale(${size.width/width}, ${size.height/height})`,overflow:'hidden'});
  // SVG images cannot load linked fonts; embed only the font faces used here.
  const fonts=fontRules(doc).filter(rule=>[...families].some(family=>family?.includes(rule.style.fontFamily.replace(/["']/g,''))));
  const fontJob=Promise.all(fonts.map(async({style,base})=>`@font-face{font-family:${style.fontFamily};font-weight:${style.fontWeight||'400'};font-style:${style.fontStyle||'normal'};src:${await inline(style.src,base)}}`));
@@ -162,7 +168,7 @@ export async function renderDesktopSurface(surface,{width,height,size,signal,exc
  const serializer=new view.XMLSerializer(),definitions=[...filters.values()].map(filter=>serializer.serializeToString(filter)).join('');
  const markup=serializer.serializeToString(clone);
  const css=fontCSS.join('').replace(/</g,'\\3c ');
- const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${size.width}" height="${size.height}" viewBox="0 0 ${width} ${height}"><defs>${definitions}</defs><style>${css}</style><foreignObject width="100%" height="100%">${markup}</foreignObject></svg>`;
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${size.width}" height="${size.height}"><defs>${definitions}</defs><style>${css}</style><foreignObject width="${size.width}" height="${size.height}">${markup}</foreignObject></svg>`;
  if(svg.length>48*1024*1024)throw Error('The desktop capture is too large.');
  return loadImage('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg),signal,view);
 }

@@ -1,40 +1,37 @@
 # The Bonus folder
 
-Open **Bonus** on either project’s desktop and double-click an entry. Each program tells its story through the Windows interface. These simulations include sudden sounds, flashing dialogs and timed effects. You can turn down the simulated volume before starting.
+Open **Bonus** on the simulated desktop and double-click an entry. Some of these five programs play sudden sounds or flash dialogs, so set your device volume before you start. The **Stop Infection** button in the lower right ends all active Bonus effects on the current desktop, even when closing a window leaves a countdown or music running.
 
-![The Bonus folder with Format.exe, msblast.exe, WanaDecryptor.exe and Twitch Booster.exe](images/bonuses.jpg)
+<img src="images/bonuses.jpg" width="440" alt="The Bonus folder with five entries for Format, Blaster, WannaCry, Twitch Booster and the bla.htm dancing hamster">
 
-| Program | What you will see | What to try |
-| --- | --- | --- |
-| **Format 1.0** | A fake deletion dialog works through the virtual drive until the desktop itself disappears into a BIOS error. | Click **Stop Infection** to bring back the desktop and files from before the prank. |
-| **Blaster Worm** | After a short delay, the familiar System Shutdown dialog counts down for one minute. | Watch the clock, then stop the scenario or let the virtual machine power down. |
-| **WannaCry** | The fictional documents change state, a note appears on the desktop, and Wana Decrypt0r 2.0 shows its clocks and file-recovery controls. | Open **My Documents** before starting. Compare the files, then use **Decrypt** in the reconstruction to restore them. |
-| **Twitch Booster** | A French-language installer leads into a spoken announcement, music, a melting desktop and cascading error boxes. An English option is available. | Close individual dialogs, or use **Stop Infection** to stop the sound and recover the desktop. |
-| **bla.htm** | A dancing hamster, a looping tune and 100 successive Internet Explorer alerts. | Choose **Français** for the original or **English** for the translation. Acknowledge the alerts in order, or end the virtual browser process early. |
+## Format 1.0
 
-![The reconstructed WannaCry window, fictional payment display and visible Stop Infection control](images/wannacry.jpg)
+Format asks if you're sure you want to erase the virtual drive. Both buttons say **Yes**. Pick either one and watch the filenames scroll past, then move your pointer toward **Cancel** and see where it goes. Let the prank run and even the taskbar disappears, leaving a black screen that reads “Operating System not found.” **Stop Infection** brings back the desktop and files you had when you opened Format.
 
-<details>
-<summary>See Blaster, Format and Twitch Booster in action</summary>
+![The Format deletion dialog shows a GIF filename above its progress bar, with the Cancel button at the right](images/format.jpg)
 
-**Blaster Worm** gives you a minute to react when its shutdown warning appears.
+## Blaster Worm
 
-![Blaster's System Shutdown countdown on the virtual desktop](images/blaster.jpg)
+Look beside the taskbar clock after you launch **msblast.exe**. A little worm icon counts down for 20 seconds before the Windows **System Shutdown** dialog interrupts you. Its message says the Remote Procedure Call service has stopped, and a second timer gives you one minute to save your work. Try **Stop Infection** to cancel the countdown, or let it reach zero to see the virtual machine power down.
 
-**Format 1.0** displays a changing file path and progress bar as it works through the virtual drive.
+![Blaster’s System Shutdown dialog reports a Remote Procedure Call error with 31 seconds left](images/blaster.jpg)
 
-![The Format 1.0 deletion dialog running above the Bonus folder](images/format.jpg)
+## WannaCry
 
-**Twitch Booster** fills the desktop with error messages. Its French warning banner runs across the middle of the screen.
+Open **My Documents** before you launch WannaCry and watch the fictional files pick up a `.WNCRY` extension. A ransom note appears on the desktop, and the red **Wana Decrypt0r 2.0** window starts two clocks, one for a price increase and one for the threatened loss of the files. Use the gear beside **Stop Infection** to advance the story by a day or reopen the decryptor. Choose **Decrypt → Start** to watch the filenames return to normal without paying.
 
-![Twitch Booster's cascading message boxes and logoff banner with Stop Infection still visible](images/twitch-booster.jpg)
+![Wana Decrypt0r 2.0 shows two countdowns, a redacted payment address and the Decrypt button](images/wannacry.jpg)
 
-</details>
+## Twitch Booster
 
-![An original French bla.htm alert over the dancing hamsters in simulated Internet Explorer 6](images/bla.jpg)
+The installer promises a smoother Twitch stream. Leave the French option checked for the original voice and captions, or uncheck it for English. Once you accept, a spoken announcement gives way to music, the desktop starts to melt, and error boxes pile up behind a sign-out warning. Try dismissing a few, then use **Stop Infection** to quiet the desktop.
 
-While **bla.htm** is showing alerts, the rest of the virtual desktop still works. To close Internet Explorer early, open **Task Manager → Processes**, select **iexplore.exe**, and choose **End Process**. The browser’s close button and **Applications → End Task** become available for normal closing after the last alert.
+![Twitch Booster’s French sign-out banner stretches across a melting desktop filled with error boxes](images/twitch-booster.jpg)
 
-**Stop Infection** ends all active Bonus effects in the current project. Closing a program’s window may leave its countdown or other effects running. During WannaCry, the gear beside the recovery button also lets you reopen the decryptor or advance its simulated timeline by one day.
+## bla.htm
+
+Choose **Français** for the original page or **English** for the translation. Internet Explorer opens on rows of dancing hamsters, a looping tune and a polite request to click **OK**. There are 99 more alerts after that first one. The rest of the desktop stays usable, so you can open **Task Manager → Processes**, select **iexplore.exe** and choose **End Process** to leave early. After the last alert you can close the browser normally.
+
+![An Internet Explorer alert asks in French for a click on OK, with rows of dancing hamsters behind it](images/bla.jpg)
 
 [Desktop controls and recovery](desktop.md) · [Back to the README](../README.md)

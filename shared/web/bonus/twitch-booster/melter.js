@@ -30,15 +30,14 @@ export function startMelter(stage,{saved={},paused=()=>false}={}){
  if(bar){bar.className='twitch-melter-taskbar';bar.setAttribute('aria-hidden','true');bar.width=buffer.width;bar.height=buffer.height-split;}
  const ctx=buffer.getContext('2d'),view=canvas.getContext('2d'),barView=bar?.getContext('2d');
  let stopped=false,frame=0,last=0;
- const fit=()=>{
-  // The overlay is a child of the already-zoomed stage. Only its local
-  // zoom matters here; an outer resolution transform also affects the tray.
-  const unzoomedWidth=parseFloat(getComputedStyle(stage).width)||stage.clientWidth;
-  const zoom=viewport.clientWidth/unzoomedWidth||1;
-  canvas.style.width=width/zoom+'px';canvas.style.height=desktopHeight/zoom+'px';
-  if(bar){bar.style.top=-(parseFloat(getComputedStyle(taskbar).borderTopWidth)||0)+'px';bar.style.width=width+'px';bar.style.height=height-desktopHeight+'px';}
+ // Both canvas views fill their current parent via CSS. The taskbar view also
+ // covers the top border, outside the absolute child's containing block.
+ const fitBar=()=>{
+  bar.style.top=-taskbar.clientTop+'px';
+  bar.style.height=taskbar.offsetHeight+'px';
  };
- const observer=new ResizeObserver(fit);observer.observe(viewport);observer.observe(stage);if(taskbar)observer.observe(taskbar);
+ const observer=bar?new ResizeObserver(fitBar):null;
+ if(bar){fitBar();observer.observe(taskbar);}
  const present=(x=0,w=buffer.width)=>{
   if(split)view.drawImage(buffer,x,0,w,split,x,0,w,split);
   if(bar?.height)barView.drawImage(buffer,x,split,w,bar.height,x,0,w,bar.height);
@@ -117,9 +116,9 @@ export function startMelter(stage,{saved={},paused=()=>false}={}){
    if(stopped)return;
    const count=Math.min(100,remaining);for(let i=0;i<count;i++)strip();remaining-=count;
    if(remaining){frame=requestAnimationFrame(restore);return;}
-   fit();present();stage.append(canvas);if(bar)taskbar.append(bar);last=performance.now();frame=requestAnimationFrame(draw);
+   present();stage.append(canvas);if(bar)taskbar.append(bar);last=performance.now();frame=requestAnimationFrame(draw);
   };restore();
  });
- const stop=()=>{stopped=true;controller.abort();cancelAnimationFrame(frame);observer.disconnect();canvas.remove();bar?.remove();};
+ const stop=()=>{stopped=true;controller.abort();cancelAnimationFrame(frame);observer?.disconnect();canvas.remove();bar?.remove();};
  stop.snapshot=sequence.snapshot;return stop;
 }

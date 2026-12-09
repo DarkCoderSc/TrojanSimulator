@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 48 48">
+  <title>Shortcut Overlay</title>
+  <desc>Editable reconstruction of the Crystal Clear Windows icon artwork. See the theme LICENSE.txt and provenance.json.</desc>
+  <defs/>
+  <path d="M1.5,32.5 H14.5 V46.5 H1.5Z" fill="#fff" stroke="#878787" stroke-width="0.8" stroke-linejoin="round"/>
+  <path d="M2.1,32.9H14.1V33.5H2.1Z" fill="#d4d4d4"/>
+  <path d="M4.4,44C3.85,41.08 4.66,37.91 8.67,36.16L8.35,34.49 11.88,36.55 10.33,40.31 9.58,38.85Q6.3,38.83 5.46,43.72Z" fill="#b6bac8"/>
+  <path d="M5.12,43.65C4.1,40.03 5.45,36.85 8.5,35.65L8.26,34.48 11.24,36.25 9.83,39.27 9.19,38.07C6.33,38.57 5.79,40.97 5.12,43.65Z" fill="#1020aa" stroke="#13155d" stroke-width="0.36" stroke-linejoin="round"/>
+  <path d="M5.29,41.67Q5.31,37.7 8.92,36.19L8.67,35.35 10.11,36.22 9.02,36.79Q6.36,37.53 5.29,41.67Z" fill="#344dff"/>
+</svg>

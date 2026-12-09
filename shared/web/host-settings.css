@@ -13,6 +13,20 @@
 .desktop-control-group>select:hover{background-color:#303036}
 .desktop-control-group>select:focus-visible{outline:none}
 
+.desktop-toolbar-picker{display:inline-grid;flex:none}
+.desktop-toolbar-picker>*{grid-area:1/1}
+.desktop-toolbar-picker>select{
+ visibility:hidden;pointer-events:none;appearance:none;margin:0;padding:0 28px 0 42px;border:0;
+ font:12px/20px Arial,sans-serif;
+}
+.desktop-actions .desktop-picker-trigger{position:relative;display:flex;align-items:stretch;padding:0}
+.desktop-picker-caption{display:flex;align-items:center;padding:0 28px 0 10px;white-space:nowrap}
+.desktop-picker-trigger::after{
+ content:'';position:absolute;right:10px;top:50%;margin-top:-2px;
+ border:4px solid transparent;border-bottom:0;border-top-color:#bcbacb;
+}
+.desktop-picker-trigger:disabled{opacity:.55}
+
 .desktop-host-dialog{box-sizing:border-box;width:420px;max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);padding:22px;border:1px solid #3e3e46;border-radius:9px;background:#232326;color:#dfdee8;box-shadow:0 10px 30px #0006;font:13px/1.6 Arial,sans-serif}
 .desktop-host-dialog::backdrop{background:#0007}
 .desktop-host-dialog h2{margin:0 0 12px;font:600 18px/1.3 Arial,sans-serif;color:#f3f2f7}
@@ -53,3 +67,10 @@
 .host-settings-dialog .host-settings-save{background:#474664;border-color:#7674a3;color:#fff}
 .host-settings-dialog .host-settings-save:hover{background:#545273}
 .host-settings-dialog .host-settings-save:disabled{opacity:.5;cursor:default}
+.host-settings-form-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:inherit;margin-inline-start:auto}
+.host-settings-dialog .host-settings-reset{margin-inline-end:auto}
+.host-settings-dialog .host-settings-reset,.host-settings-dialog>dialog .desktop-host-dialog-actions button:last-child{
+ min-height:32px;padding:4px 12px;border:1px solid #96535c;border-radius:6px;background:#47292e;color:#ffc4c8;font:inherit;cursor:pointer
+}
+.host-settings-dialog .host-settings-reset:hover,.host-settings-dialog>dialog .desktop-host-dialog-actions button:last-child:hover{border-color:#be707a;background:#5a3038;color:#ffe5e7}
+.host-settings-dialog>dialog{margin:auto;overflow:auto}

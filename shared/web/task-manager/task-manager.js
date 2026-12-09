@@ -1,3 +1,4 @@
+import {shellIconImage} from '../windows-xp/shell-icon.js';
 import {el} from '/shared/dom.js';
 import {graph,meter} from './graphs.js';
 import {RAM_KB} from './model.js';
@@ -69,7 +70,7 @@ function table(headers,label){
    let row=rows.get(item.id);
    if(!row){row=el('tr',{id:rowIdPrefix+(++nextRowId),'data-id':item.id,onclick:()=>{focus();onSelect(item.id);},ondblclick:()=>onOpen?.(item.id)},...headers.map(()=>el('td')),el('td',{'aria-hidden':'true'}));rows.set(item.id,row);}
    item.cells.forEach((value,i)=>{const cell=row.children[i];if(cell.textContent!==String(value))cell.textContent=value;});
-   if(item.icon){const cell=row.children[0];let image=cell.querySelector('img');if(!image){image=el('img',{alt:'',draggable:false});cell.prepend(image);}image.src=item.icon;}
+   if(item.icon){const cell=row.children[0];let image=cell.querySelector('img');if(!image){image=shellIconImage();cell.prepend(image);}image.src=item.icon;}
    row.classList.toggle('selected',item.id===selected);row.setAttribute('aria-selected',String(item.id===selected));
    if(body.children[index]!==row)body.insertBefore(row,body.children[index]||null);
   });

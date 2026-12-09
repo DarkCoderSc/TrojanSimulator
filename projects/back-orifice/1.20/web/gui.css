@@ -1,0 +1,108 @@
+/* The original client paints its picture in the client area and a separate
+   187 × 135 illustration immediately outside the left frame. The workspace
+   clips the latter at the simulated screen edge. */
+.retro-window.bo-gui{overflow:visible}
+.bo-window{
+ --bo-caption-height:29px;
+ /* This list retains the desktop scrollbar in the original classic client. */
+ --bo-scroll-normal:var(--chrome-scroll-button-normal);--bo-scroll-hot:var(--chrome-scroll-button-hot);--bo-scroll-down:var(--chrome-scroll-button-pressed);
+ --bo-thumb-normal:var(--chrome-scroll-normal);--bo-thumb-hot:var(--chrome-scroll-hot);--bo-thumb-down:var(--chrome-scroll-pressed);
+ --bo-grip:var(--xp-scroll-grip-v);--bo-track:var(--xp-scroll-track-v);--bo-track-size:var(--xp-scroll-track-size);
+ --bo-scroll-radius:var(--xp-scroll-radius);--bo-scroll-border:var(--xp-scroll-border);--bo-scroll-edge:var(--xp-scroll-shadow);--bo-scroll-edge-down:var(--xp-scroll-shadow-pressed);
+ --bo-arrow-a:var(--xp-arrow-a);--bo-arrow-b:var(--xp-arrow-b);
+}
+[data-desktop-theme=classic] .bo-window{--bo-caption-height:21px}
+.bo-window.maximized{--bo-caption-height:25px}
+[data-desktop-theme=classic] .bo-window.maximized{--bo-caption-height:18px}
+.bo-window .bo-surface{position:absolute;inset:var(--bo-caption-height) 0 0;overflow:hidden;color:#000}
+.bo-speech{position:absolute;right:100%;top:0;width:187px;height:135px;pointer-events:none;user-select:none;image-rendering:pixelated}
+.bo-gui:not(.active)>.bo-speech{visibility:hidden}
+.bo-window .bo-system-menu{position:relative;display:grid;place-items:center;flex:0 0 16px;width:16px;height:18px;padding:0;margin:0;background:transparent;border:0;box-shadow:none;color:inherit}
+.bo-window .bo-system-menu img{pointer-events:none}
+.bo-window .bo-system-menu:focus-visible{outline:1px dotted currentColor;outline-offset:0}
+.bo-client{
+ container-type:size;
+ --bo-field-height:max(19px,6.666667cqh);
+ --bo-arguments-top:calc(2 * var(--bo-field-height) + 10px);
+ --bo-output-top:calc(3 * var(--bo-field-height) + 31px);
+ background-color:#000;background-repeat:repeat;background-position:0 0;font:700 14px/16px Arial,'XP Tahoma',Tahoma,sans-serif;
+}
+@supports (height:round(down,1px,1px)){
+ .bo-client{--bo-field-height:max(19px,round(down,6.666667cqh,1px))}
+}
+.bo-client>button,.bo-client>select,.bo-client>input,.bo-client>.bo-group,.bo-client>.bo-log-toggle,.bo-client>.bo-colon,.bo-client>.bo-wordmark{position:absolute}
+.bo-client>button,.bo-ping-list>button{margin:0;padding:0 2px;min-width:0;min-height:0}
+.bo-client>input,.bo-client>select,.bo-ping-list>input{margin:0;padding:2px 3px;min-width:0}
+.bo-wordmark{left:0;top:calc(6.666667% + 20px);width:42.857143%;height:6.25%;top:calc(round(down,6.666667%,1px) + 20px);width:round(down,42.857143%,1px);height:round(down,6.25%,1px);pointer-events:none;image-rendering:pixelated}
+.bo-window .bo-group{min-inline-size:0;margin:0;padding:0 4px;pointer-events:none;border:2px groove #eee;background:none}
+.bo-window .bo-group legend{padding:0 2px;color:#000;line-height:1;background:var(--classic-face,#ece9d8)}
+/* The target and command groups each use three sevenths of the width.
+   The buttons occupy the remaining seventh. Gutters keep their pixel sizes. */
+.bo-client .bo-target-group{left:5px;top:0;width:calc(300% / 7);height:calc(var(--bo-field-height) + 20px)}
+.bo-client #bo-host{left:10px;top:15px;width:calc(200% / 7 - 10px)}
+.bo-client .bo-colon{left:calc(200% / 7);top:15px;width:10px;height:var(--bo-field-height);text-align:center;background:var(--classic-face,#ece9d8)}
+.bo-client #bo-port{left:calc(200% / 7 + 10px);top:15px;width:calc(100% / 7 - 10px)}
+.bo-client .bo-command-group{left:calc(300% / 7 + 5px);right:calc(100% / 7);top:0;height:var(--bo-arguments-top)}
+.bo-client #bo-command-viewport{position:absolute;left:calc(300% / 7 + 10px);top:15px;width:calc(300% / 7 - 15px);height:calc(2 * var(--bo-field-height) - 6px);
+ overflow-x:hidden;overflow-y:scroll;overscroll-behavior:contain;border:2px inset #ece9d8;background:white;scrollbar-width:auto;
+ --chrome-scroll-button-normal:var(--bo-scroll-normal);--chrome-scroll-button-hot:var(--bo-scroll-hot);--chrome-scroll-button-pressed:var(--bo-scroll-down);
+ --chrome-scroll-normal:var(--bo-thumb-normal);--chrome-scroll-hot:var(--bo-thumb-hot);--chrome-scroll-pressed:var(--bo-thumb-down);
+ --xp-scroll-grip-v:var(--bo-grip);--xp-scroll-track-v:var(--bo-track);--xp-scroll-track-size:var(--bo-track-size);
+ --xp-scroll-radius:var(--bo-scroll-radius);--xp-scroll-border:var(--bo-scroll-border);--xp-scroll-shadow:var(--bo-scroll-edge);--xp-scroll-shadow-pressed:var(--bo-scroll-edge-down);
+ --xp-arrow-a:var(--bo-arrow-a);--xp-arrow-b:var(--bo-arrow-b);
+ /* Keep a draggable thumb between the arrows even in the two-row layout. */
+ --xp-scroll-button-height:clamp(10px,calc(var(--bo-field-height) - 12px),17px);
+ --xp-scroll-arrow-y:center;
+ --xp-scroll-min-thumb-height:clamp(7px,calc(var(--bo-field-height) - 11px),20px);
+}
+.bo-client #bo-command-viewport::-webkit-scrollbar-thumb:vertical{height:var(--xp-scroll-min-thumb-height)}
+.bo-client #bo-command{display:block;width:100%;height:auto;margin:0;padding:0;border:0;box-shadow:none;background:white;line-height:16px;overflow:hidden;scrollbar-width:none}
+.bo-client #bo-command::-webkit-scrollbar{display:none}
+.bo-client option{font:inherit}
+.bo-client #bo-command option{padding:0 2px;min-height:16px}
+.bo-client #bo-command option:checked,.bo-client #bo-output option:checked{background:linear-gradient(#316ac5,#316ac5);color:white}
+.bo-client #bo-send,.bo-client #bo-exit{right:5px;width:calc(100% / 7 - 10px);height:var(--bo-field-height)}
+.bo-client #bo-send{top:5px}
+.bo-client #bo-exit{top:calc(var(--bo-field-height) + 10px)}
+.bo-client .bo-arg-group-1,.bo-client .bo-arg-group-2{top:var(--bo-arguments-top);width:calc(50% - 10px);height:calc(var(--bo-field-height) + 20px)}
+.bo-client .bo-arg-group-1{left:5px}
+.bo-client .bo-arg-group-2{right:5px}
+.bo-client #bo-arg-1,.bo-client #bo-arg-2{top:calc(var(--bo-arguments-top) + 15px);width:calc(50% - 20px)}
+.bo-client #bo-arg-1{left:10px}
+.bo-client #bo-arg-2{right:10px}
+.bo-client #bo-output{left:5px;top:var(--bo-output-top);width:calc(100% - 10px);height:calc(100% - var(--bo-output-top) - var(--bo-field-height) - 26px);padding:2px;white-space:pre;overflow:auto}
+.bo-client #bo-output option{min-height:16px;padding:0 2px;line-height:16px}
+.bo-client #bo-clear,.bo-client #bo-copy,.bo-client #bo-ping{bottom:10px;width:calc(100% / 9);height:var(--bo-field-height)}
+.bo-client #bo-clear{left:5px}
+.bo-client #bo-copy{left:calc(100% / 9 + 5px)}
+.bo-client #bo-ping{left:calc(200% / 9 + 5px)}
+.bo-client .bo-password-group{left:calc(100% / 3 + 10px);bottom:5px;width:calc(100% / 3 - 15px);height:calc(var(--bo-field-height) + 20px)}
+.bo-client #bo-password{left:calc(100% / 3 + 15px);bottom:10px;width:calc(100% / 3 - 25px)}
+.bo-client .bo-log-toggle{left:calc(200% / 3 + 10px);right:10px;bottom:calc(var(--bo-field-height) + 4px);height:16px;display:flex;align-items:center;gap:2px;white-space:nowrap;line-height:15px;background:var(--classic-face,#ece9d8)}
+.bo-client #bo-log-name{left:calc(200% / 3 + 5px);bottom:5px;width:calc(100% / 3 - 10px)}
+/* Single-line Win32 edits keep the first baseline near the top even when a
+   resize makes them several lines tall. Keep native input and caret behavior. */
+.bo-client>input{height:var(--bo-field-height);line-height:16px;padding:3px 3px max(0px,calc(var(--bo-field-height) - 19px))}
+.bo-about{background:var(--classic-face,#ece9d8);font:24pt/1.14 'PhysicsBeta',Arial,sans-serif;text-align:center;container-type:inline-size}
+.bo-about p{font-size:min(24pt,7cqw);position:absolute;left:5%;right:5%;margin:0;white-space:pre-line}
+.bo-credits{top:6.3%}
+.bo-contact{top:52.6%}
+.bo-about .bo-f33r{position:absolute;left:42.2%;top:82.1%;width:18%;height:10.5%;padding:0;min-width:0;min-height:0}
+.bo-ping-list{background-color:var(--classic-face,#ece9d8);background-position:center;background-repeat:no-repeat;background-size:100% 100%;font:11px/13px 'MS Sans Serif','XP Tahoma',Tahoma,sans-serif}
+.bo-ping-list .bo-group{padding-inline:3px}
+.bo-ping-list>label{white-space:nowrap;display:flex;align-items:center;background:var(--classic-face,#ece9d8)}
+.bo-window .bo-ping-list input[type=radio]{flex:none}
+.bo-window .bo-typing{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto 1fr auto auto auto;
+ gap:4px 8px;align-items:center;padding:10px;background:var(--classic-face,#ece9d8);overflow:auto}
+.bo-typing>div:first-child,.bo-typing>label{grid-column:1/-1}
+.bo-typing textarea{height:100%;min-height:44px;min-width:0;resize:none}
+.bo-typing button{min-width:74px}
+.bo-typing .bo-typing-status{min-width:0}
+
+.offline-browser-page:has(> .bo-http-page) { padding: 8px; }
+.bo-http-page { color: #000; background: #fff; font: 16px/normal "Times New Roman", serif; }
+.bo-http-page h1 { margin: .67em 0; font: bold 2em/normal "Times New Roman", serif; }
+.bo-http-page pre { margin: 0; font: 13px/1.2 "Courier New", monospace; white-space: pre; }
+.bo-http-row { display: block; min-height: 3.1em; }
+.offline-browser-page .bo-http-page hr { max-width: none; margin: .5em 0; border-top: 1px solid #808080; }
+.bo-http-page a { color: #0000ee; text-decoration: underline; cursor: var(--desktop-cursor-pointer,pointer); }

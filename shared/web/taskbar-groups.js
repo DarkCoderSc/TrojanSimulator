@@ -1,3 +1,4 @@
+import {updateShellIconOutline} from './windows-xp/shell-icon.js';
 import {el} from './dom.js';
 import {openDesktopMenu,desktopMenuGeometry,desktopMenuPosition} from './desktop-menu.js';
 
@@ -34,7 +35,7 @@ export class TaskbarGroups{
  }
  clearTimers(){this.cancel(this.hoverTimer);this.cancel(this.leaveTimer);this.hoverTimer=this.leaveTimer=null;}
  makeGroup(key){
-  const e=this.makeElement,icon=e('img',{alt:'',draggable:false}),label=e('span',{class:'task-label'}),
+  const e=this.makeElement,icon=e('img',{alt:'',draggable:false,onload:updateShellIconOutline,onerror:updateShellIconOutline}),label=e('span',{class:'task-label'}),
    mark=e('span',{class:'task-group-mark','aria-hidden':'true',hidden:true}),button=e('button',{class:'task','data-task-group':key},icon,label,mark);
   const entry={key,button,iconNode:icon,labelNode:label,mark,visible:[],members:[]};
   button.addEventListener('click',()=>{
@@ -93,7 +94,7 @@ export class TaskbarGroups{
   const focused=node.querySelector('button:focus')?.dataset.taskWindow,e=this.makeElement;
   node.replaceChildren(...entry.visible.map(w=>e('button',{role:'menuitem','data-task-window':w.id,disabled:!!w.inputDisabled,
    'aria-label':w.title||w.form||w.id,onclick:()=>{node.dismiss();this.wm.restore(w.id);}},
-   e('img',{src:w.icon||entry.iconNode.src,alt:'',draggable:false}),e('span',{class:'task-group-window-title',text:w.title||w.form||w.id}),
+   e('img',{src:w.icon||entry.iconNode.src,alt:'',draggable:false,onload:updateShellIconOutline,onerror:updateShellIconOutline}),e('span',{class:'task-group-window-title',text:w.title||w.form||w.id}),
    w.minimized?e('span',{class:'task-group-window-state','aria-hidden':'true',text:'minimized'}):null)));
   const geometry=this.geometry(entry.button),rect=entry.button.getBoundingClientRect();
   node.style.maxHeight=Math.max(26,(rect.top-geometry.bounds.top-8)/geometry.scale)+'px';

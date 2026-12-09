@@ -3,6 +3,7 @@
   "version": "1.70",
   "icon": "assets/cf/netbus.png",
   "description": "The 1998 NetBus 1.70 client by Carl-Fredrik Neikter, reconstructed from its original Delphi forms.",
+  "simulation_description": "Explore NetBus 1.70 on a simulated Windows XP desktop. Start the virtual Patch server, connect the original-style client and read the NetBus manual in WordPad.",
   "platform": "WINDOWS · DELPHI",
   "year": 1998,
   "keywords": ["netbus", "patch", "cf", "delphi"],

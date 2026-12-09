@@ -1,5 +1,5 @@
 @import url('./features.css');
-.netbus-screen-dump{position:absolute;inset:0;z-index:100005;overflow:hidden;background:#000;outline:none;display:flex;align-items:center;justify-content:center;cursor:default}
+.netbus-screen-dump{position:absolute;inset:0;z-index:100005;overflow:hidden;background:#000;outline:none;display:flex;align-items:center;justify-content:center;cursor:var(--desktop-cursor-default,default)}
 .netbus-screen-dump-image{display:block;width:100%;height:100%;object-fit:contain}
 .netbus-window .window-content{font:bold 11px/14px Arial,sans-serif}
 .netbus-main-form{position:absolute;top:29px;left:0;width:464px;height:269px;font:bold 11px/14px Arial,sans-serif}

@@ -1,5 +1,21 @@
 import {retainDesktopInputs} from './dom.js';
 
+// A foreground launcher can hold keyboard focus outside its desktop iframe.
+export function watchDesktopFocus(onChange,win=window){
+ const host=win.frameElement?.classList.contains('project-desktop')?win.parent:win;
+ const doc=win.document;
+ const sync=()=>onChange(!doc.hidden&&host.document.hasFocus());
+ const listeners=new AbortController(),options={signal:listeners.signal};
+ doc.addEventListener('visibilitychange',sync,options);
+ win.addEventListener('pageshow',sync,options);
+ for(const target of host===win?[win]:[win,host]){
+  target.addEventListener('focus',sync,options);
+  target.addEventListener('blur',sync,options);
+ }
+ sync();
+ return ()=>listeners.abort();
+}
+
 export function showDesktopLoadError(root, projectName, error) {
  const doc = root.ownerDocument;
  const message = doc.createElement('p');

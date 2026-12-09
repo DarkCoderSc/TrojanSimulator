@@ -31,23 +31,23 @@ export function measureMessageText(text,container){
 }
 
 // Independent XP windows unless an explicit modal parent is requested.
-export function showMessageBox(wm,{id,title='',message='',kind='info',buttons=['OK'],footer='',width:requestedWidth,bodyIcon,onChoice=()=>{},...options}){
+export function showMessageBox(wm,{id,title='',message='',literalText=false,kind='info',buttons=['OK'],footer='',width:requestedWidth,bodyIcon,onChoice=()=>{},...options}){
  const labels=Array.isArray(buttons)?buttons:String(buttons).split(',').map(s=>s.trim());
  const width=requestedWidth||300;
  const existing=wm.windows?.get(id),automatic=options.x===undefined&&options.y===undefined,cascade=!options.parent&&!options.owner&&automatic;
  const owner=wm.windows?.get(options.parent||options.owner);
  const previous=cascade?[...(wm.windows?.values()||[])].filter(window=>window!==existing&&window.messageCascade&&!window.minimized&&!window.node.hidden).at(-1):null;
- const w=wm.open({id,title,width,height:170,className:'xp-dialog shared-message-box',minimize:false,taskbar:false,processId:false,sound:kind,...options});
+ const w=wm.open({id,title,width,height:170,className:'xp-dialog shared-message-box',minimize:false,taskbar:false,processId:false,sound:kind==='application'?'info':kind,...options});
  w.messageCascade=cascade;
- // Legacy bodyIcon hints are deliberately ignored: XP message boxes always
- // use the system symbol for their kind, including restored project dialogs.
- const symbol=MESSAGE_BOX_ICONS[kind];
- w.sessionRecipe={type:'message',title,message,kind,buttons:labels,footer,width:requestedWidth,icon:options.icon,captionIcon:options.captionIcon,
+ // System messages keep their standard symbol. An application's About box
+ // can display its own artwork without changing other dialogs of the same kind.
+ const symbol=kind==='application'?options.icon:MESSAGE_BOX_ICONS[kind];
+ w.sessionRecipe={type:'message',title,message,literalText:literalText||undefined,kind,buttons:labels,footer,width:requestedWidth,icon:options.icon,captionIcon:options.captionIcon,
   processId:options.processId==='explorer'?'explorer':undefined,
   contentTheme:options.contentTheme==='classic'?'classic':undefined,modalScope:options.modalScope==='application'?'application':undefined};
  const body=el('div',{class:'shared-message-body'});
- if(symbol)body.append(el('img',{src:symbol,alt:kind,draggable:false}));
- const text=el('div',{class:'shared-message-text',text:String(message).replaceAll('|','\n')});body.append(text);
+ if(symbol)body.append(el('img',{src:symbol,alt:kind==='application'?'':kind,draggable:false}));
+ const text=el('div',{class:'shared-message-text',text:literalText?String(message):String(message).replaceAll('|','\n')});body.append(text);
  const actions=el('div',{class:'shared-message-actions'},...labels.map(label=>el('button',{class:'xp-button',text:label,onclick:()=>{wm.close(id);onChoice(label);}})));
  const layout=el('div',{class:'shared-message-layout'},body,actions);
  if(footer)layout.append(el('footer',{class:'shared-message-footer',text:footer}));

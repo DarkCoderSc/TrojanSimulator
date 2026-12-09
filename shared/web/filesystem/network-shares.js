@@ -5,7 +5,6 @@ import {DESKTOP_ACCOUNT} from '../desktop-account.js';
 // Persist a share under its original machine ID, so renaming the PC never
 // moves its files or invalidates mapped drives and older saved sessions.
 const localHost='TROJAN-PC';
-const localShares=new Set(['shareddocs','projects','printer']);
 export function storedSharePath(path){
  if(typeof path!=='string'||!path.startsWith('\\\\'))return path;
  return path.replace(/^\\\\([^\\]+)\\([^\\]+)/,(prefix,host,share)=>{
@@ -18,9 +17,10 @@ export function displayedSharePath(path){
  if(typeof path!=='string'||!path.startsWith('\\\\'))return path;
  return path.replace(/^\\\\TROJAN-PC\\([^\\]+)/i,(prefix,share)=>localShares.has(share.toLowerCase())?'\\\\'+DESKTOP_ACCOUNT.machineName+'\\'+share:prefix);
 }
-function shareRecord(host,name,kind,description){
+function shareRecord(host,name,kind,description,exported){
  const id='\\\\'+host+'\\'+name;
- return Object.freeze({id,name,kind,description,get host(){return host===localHost?DESKTOP_ACCOUNT.machineName:host;},get path(){return displayedSharePath(id);}});
+ return Object.freeze({id:exported?'export:'+name.toLowerCase():id,name,kind,description,local:host===localHost,...exported,
+  get host(){return host===localHost?DESKTOP_ACCOUNT.machineName:host;},get path(){return '\\\\'+this.host+'\\'+name;}});
 }
 export const NETWORK_SHARES=Object.freeze([
  shareRecord(localHost,'SharedDocs','disk','Shared documents for the Trojan Simulator team'),
@@ -29,6 +29,16 @@ export const NETWORK_SHARES=Object.freeze([
  shareRecord('LIVINGROOM','Photos','disk','Postcards and photographs'),
  shareRecord('LIVINGROOM','Music','disk','Notes for the chiptune collection')
 ]);
+const localShares=new Set(NETWORK_SHARES.filter(share=>share.local).map(share=>share.name.toLowerCase()));
+
+// Each desktop starts with the same published resources. Consumers can keep a
+// snapshot of this list; changing one project's exports never edits the seeds.
+export function publishedNetworkShares(exports, withdrawn){
+ const result=NETWORK_SHARES.filter(share=>!share.local||(!withdrawn.has(share.name.toLowerCase())&&
+  !exports.some(([name])=>name.toLowerCase()===share.name.toLowerCase())));
+ for(const [name,item] of exports)result.push(shareRecord(localHost,name,'disk',item.remark,{folder:item.folder,passwordSet:item.passwordSet}));
+ return Object.freeze(result);
+}
 const file=(path,content)=>({path,kind:'file',content,size:new TextEncoder().encode(content).length,source:'network-share'});
 const folder=path=>({path,kind:'directory',source:'network-share'});
 export const NETWORK_FILES=Object.freeze([

@@ -12,7 +12,7 @@
  position:static;flex:none;min-width:0;min-height:24px;padding:3px 7px;
  border:1px solid currentColor;border-radius:2px;background:var(--matrix-paper,#000);
  color:var(--matrix-ink,#00ff00);font:11px/15px 'XP Tahoma',Tahoma,sans-serif;
- letter-spacing:0;white-space:nowrap;cursor:pointer;pointer-events:auto;
+ letter-spacing:0;white-space:nowrap;cursor:var(--desktop-cursor-pointer,pointer);pointer-events:auto;
  text-shadow:none;box-shadow:none;filter:none;
 }
 .matrix-crt-capable .matrix-actions button:hover{filter:brightness(1.25)}

@@ -14,7 +14,7 @@
 .offline-browser-arrow:hover{filter:brightness(1.08)}.offline-browser-arrow:active,.offline-browser-arrow[aria-expanded=true]{filter:brightness(.93)}
 .offline-browser-history{position:absolute;z-index:10;top:100%;left:-1px;right:-1px;max-height:198px;overflow:auto;border:1px solid var(--xp-input-edge,#7f9db9);background:#fff;color:#000;box-shadow:2px 3px 3px #0004;font:11px/18px 'XP Tahoma',Tahoma,sans-serif}
 .offline-browser-history[hidden]{display:none}
-.offline-browser-history-option{display:flex;align-items:center;gap:5px;min-height:20px;padding:1px 3px;white-space:nowrap;cursor:default}
+.offline-browser-history-option{display:flex;align-items:center;gap:5px;min-height:20px;padding:1px 3px;white-space:nowrap;cursor:var(--desktop-cursor-default,default)}
 .offline-browser-history-option img{flex:none}.offline-browser-history-option span{overflow:hidden;text-overflow:ellipsis}
 .offline-browser-history-option[aria-selected=true]{background:var(--xp-menu-selection,#316ac5);color:var(--xp-selection-text,#fff)}
 :root[data-desktop-theme=classic] .offline-browser-address-box,:root[data-desktop-theme=classic] .offline-browser-history{border-color:#808080}
@@ -58,12 +58,12 @@
 .ie-services-home,.ie-ftp-folder{max-width:760px;margin:0 auto;color:#183150;font:12px/1.45 'XP Tahoma',Tahoma,sans-serif}
 .ie-services-home>h1,.ie-ftp-folder>h1{margin:0 0 16px;padding:4px 0 8px;border-bottom:1px solid #91adce;color:#163d76;font:normal 22px/1.2 'XP Tahoma',Tahoma,sans-serif}
 .ie-service-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:10px}
-.ie-service-tile{display:flex;align-items:center;gap:11px;min-width:0;padding:10px;border:1px solid #c3d2e4;background:linear-gradient(#fff,#f3f7fc);color:#163d76;text-align:left;font:inherit;cursor:pointer}
+.ie-service-tile{display:flex;align-items:center;gap:11px;min-width:0;padding:10px;border:1px solid #c3d2e4;background:linear-gradient(#fff,#f3f7fc);color:#163d76;text-align:left;font:inherit;cursor:var(--desktop-cursor-pointer,pointer)}
 .ie-service-tile:hover,.ie-service-tile:focus-visible{background:#e8f1ff;border-color:#6293ca}
 .ie-service-tile>img{flex:none}.ie-service-tile>span{display:grid;min-width:0;gap:1px}
 .ie-service-tile small{font-size:10px;color:#516c88}.ie-service-tile strong{font-size:13px}
 .ie-service-tile span span{overflow-wrap:anywhere;font-size:11px;color:#425674}
 .ie-ftp-folder ul{margin:12px 0;padding:0;list-style:none}
 .ie-ftp-folder li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px;border-bottom:1px solid #e4ecf7}
-.ie-ftp-link{display:inline-flex;align-items:center;gap:6px;padding:2px;border:0;background:transparent;color:#143e90;text-decoration:underline;text-align:left;font:inherit;cursor:pointer;overflow-wrap:anywhere}
+.ie-ftp-link{display:inline-flex;align-items:center;gap:6px;padding:2px;border:0;background:transparent;color:#143e90;text-decoration:underline;text-align:left;font:inherit;cursor:var(--desktop-cursor-pointer,pointer);overflow-wrap:anywhere}
 .ie-ftp-folder small{flex:none;color:#555}.ie-ftp-text,.ie-response-text{white-space:pre-wrap;overflow-wrap:anywhere}

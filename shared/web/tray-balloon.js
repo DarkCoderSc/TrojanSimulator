@@ -1,5 +1,6 @@
 import {el} from './dom.js';
 import {createSystemSound} from './system-sound.js';
+import {MESSAGE_BOX_ICONS} from './windows-xp/file-icons.js';
 
 const SOUND='/shared/assets/external/windows-xp/balloon.mp3';
 const TRAY_ID='system-notification';
@@ -41,7 +42,7 @@ export function createTrayBalloon({host,tray,soundUrl=SOUND}){
   if(!queue.length){clearTray();return;}
   const entry=queue.shift();
   if(!removeTrayIcon)removeTrayIcon=tray.add({id:TRAY_ID,label:'System notification',
-   icon:'/shared/assets/werewolf/windows-xp-msgbox/Information.png',activate:()=>dismiss(),
+   icon:MESSAGE_BOX_ICONS.question,activate:()=>dismiss(),
    actions:[{label:'Close notification',run:()=>dismiss()}]});
   tray.update(TRAY_ID,{label:'System notification: '+entry.title});
   const close=el('button',{class:'xp-tray-balloon-close',type:'button','aria-label':'Close notification','data-hint':'Close',
@@ -49,7 +50,7 @@ export function createTrayBalloon({host,tray,soundUrl=SOUND}){
   const node=el('section',{class:'xp-tray-balloon',role:'status','aria-live':'polite','aria-atomic':'true',
    onpointerdown:event=>event.stopPropagation()},
    el('div',{class:'xp-tray-balloon-heading'},
-    el('img',{class:'xp-tray-balloon-icon',src:'/shared/assets/werewolf/windows-xp-msgbox/Alert.png',alt:'Warning',draggable:false}),
+    entry.kind==='none'?null:el('img',{class:'xp-tray-balloon-icon',src:MESSAGE_BOX_ICONS[entry.kind],alt:entry.kind==='info'?'Information':entry.kind[0].toUpperCase()+entry.kind.slice(1),draggable:false}),
     el('strong',{class:'xp-tray-balloon-title',text:entry.title}),close),
    el('div',{class:'xp-tray-balloon-message',text:entry.message}),
    el('span',{class:'xp-tray-balloon-tail','aria-hidden':'true'}));
@@ -63,9 +64,10 @@ export function createTrayBalloon({host,tray,soundUrl=SOUND}){
  win.addEventListener('resize',position);doc.addEventListener('fullscreenchange',position);
  const reset=()=>{queue.length=0;dismiss(false);};
  return {
-  show({title='',message=''}={}){
+  show({title='',message='',kind='warning'}={}){
    if(disposed)return false;
-   queue.push({title:String(title),message:String(message)});displayNext();return true;
+   const symbol=kind==='none'||Object.hasOwn(MESSAGE_BOX_ICONS,kind)?kind:'warning';
+   queue.push({title:String(title),message:String(message),kind:symbol});displayNext();return true;
   },
   prepareSound:()=>{if(!disposed)sound.prepare();},
   reset,

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 24 24">
+  <title>Oe Send</title>
+  <desc>Editable reconstruction of the Crystal Clear Windows icon artwork. See the theme LICENSE.txt and provenance.json.</desc>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.25" stop-color="#ffffff"/>
+      <stop offset="0.75" stop-color="#d5eaff"/>
+      <stop offset="1" stop-color="#98c9ff"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a1bbd9"/>
+      <stop offset="0.4" stop-color="#7a9ac8"/>
+      <stop offset="1" stop-color="#56588b"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d7f0ff"/>
+      <stop offset="0.6" stop-color="#83b8ec"/>
+      <stop offset="1" stop-color="#4989cd"/>
+    </linearGradient>
+    <linearGradient id="pin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff3dd"/>
+      <stop offset="0.18" stop-color="#ffc5ae"/>
+      <stop offset="0.42" stop-color="#ff6c48"/>
+      <stop offset="0.65" stop-color="#ff3b18"/>
+      <stop offset="0.9" stop-color="#ed1d00"/>
+      <stop offset="1" stop-color="#9e0a03"/>
+    </linearGradient>
+    <linearGradient id="pinbase" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffccba"/>
+      <stop offset="0.4" stop-color="#ff634c"/>
+      <stop offset="0.65" stop-color="#f32d18"/>
+      <stop offset="1" stop-color="#b7040b"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#139dff"/>
+      <stop offset="0.4" stop-color="#0073cf"/>
+      <stop offset="1" stop-color="#00368e"/>
+    </linearGradient>
+  </defs>
+  <path d="M1.7,3.35 h14.9 v18.9 h-14.9 z" fill="url(#paper)" stroke="url(#line)" stroke-width="0.78" stroke-linejoin="round"/>
+  <path d="M8.25,12.25 12.1,8.1 13,9.15 8.85,12.05Z" fill="#5d656d" stroke="#58616b" stroke-width="0.35" stroke-linejoin="round"/>
+  <path d="M10.45,5.65Q11.1,5.05 12.1,6.5L15.9,10.3Q16.7,12.5 15.2,12.6Q13.3,12.35 11.6,10.6Q9.85,8.7 10.1,6.9Z" fill="url(#pinbase)" stroke="#da3332" stroke-width="0.45" stroke-linejoin="round"/>
+  <path d="M12.15,7.65 15.85,3.55 18.45,5.95 14.65,10.25Q14,10.95 12.75,9.6Q11.8,8.55 12.15,7.65Z" fill="url(#pin)" stroke="#df301d" stroke-width="0.5" stroke-linejoin="round"/>
+  <path d="M15.35,1.9Q16.35,.67 18.1,1.75Q20.05,2.98 20.7,5.05Q21.42,6.95 20.45,7.65Q19.15,8.45 16.7,6.58Q14.72,5.06 14.57,3.55Q14.42,2.47 15.35,1.9Z" fill="url(#pin)" stroke="#da383a" stroke-width="0.51" stroke-linejoin="round"/>
+  <path d="M15.25,2.4Q16.9,.95 18.1,2.7Q16.42,2.37 15.45,3.55Z" fill="#ffdecc"/>
+  <path d="M13.45,15.3H19.2V13.45L22.5,16.9 19.2,20.1V18.75H13.45Z" fill="url(#blue)" stroke="#063880" stroke-width="0.64" stroke-linejoin="round"/>
+</svg>

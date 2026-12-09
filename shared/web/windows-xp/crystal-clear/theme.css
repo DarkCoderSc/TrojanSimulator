@@ -1,0 +1,684 @@
+/* Crystal Clear 1.01, normal-size Windows flag scheme (CrCl1).
+   Slices and colors follow the named bitmap and INI resources in the visual style. */
+:root[data-desktop-theme=crystal-clear] {
+  --chrome-face: #e3e2ec;
+  --chrome-menu-face: #e3e2ec;
+  --chrome-caption-text: #2f3d80;
+  --chrome-caption-text-inactive: #93959f;
+  --chrome-caption-shadow: transparent;
+  --chrome-caption-active: linear-gradient(#fefefe 0 2px, #eeeff3 9px, #fafafc 25px);
+  --chrome-caption-inactive: linear-gradient(#fff 0 9px, #fafafc 25px);
+  --chrome-frame-outline-active: #d3d2de;
+  --chrome-frame-outline-inactive: #d3d2de;
+  --xp-caption: var(--chrome-caption-active);
+  --xp-frame: #c7c6d3;
+  --xp-input-edge: #a4a6b8;
+  --chrome-input-edge: var(--xp-input-edge);
+  --xp-menu-border: #b7b7c8;
+  --xp-menu-right: var(--chrome-menu-face);
+  --xp-menu-top: url('/shared/windows-xp/crystal-clear/chrome/menu-header.png');
+  --xp-menu-bottom: url('/shared/windows-xp/crystal-clear/chrome/menu-footer.png');
+  --shell-selection: #405ba6;
+  --shell-selection-text: #f9f9f9;
+  --xp-menu-selection: var(--shell-selection);
+  --xp-selection-text: var(--shell-selection-text);
+  /* The CrCl1 thumb has a 15px cross-section, a one-pixel rim and a sharp
+     change in reflection at the midpoint. Its grip is transparent. */
+  --cc-thumb-normal: #f2f2f6 4%, #e4e5ef 12%, #d3d4e4 42%, #bebfd6 50%, #b7b9d3 58%, #c3c7e0 88%, #dfe2ec 96%;
+  --cc-thumb-hot: #dfe6f6 4%, #bdcaed 12%, #93a7e0 42%, #627dcf 50%, #5271cb 58%, #6794e8 88%, #aac7f4 96%;
+  --cc-thumb-pressed: #d9e6fd 4%, #afcbfa 12%, #7da8f5 42%, #437eee 50%, #3173ec 58%, #4f9eff 88%, #a2ceff 96%;
+  --xp-scroll-grip-v: none;
+  --xp-scroll-grip-h: none;
+  --xp-scroll-track-v: linear-gradient(white, white);
+  --xp-scroll-track-h: var(--xp-scroll-track-v);
+  --chrome-scroll-normal: linear-gradient(to right, var(--cc-thumb-normal));
+  --chrome-scroll-hot: linear-gradient(to right, var(--cc-thumb-hot));
+  --chrome-scroll-pressed: linear-gradient(to right, var(--cc-thumb-pressed));
+  --chrome-scroll-horizontal-normal: linear-gradient(var(--cc-thumb-normal));
+  --chrome-scroll-horizontal-hot: linear-gradient(var(--cc-thumb-hot));
+  --chrome-scroll-horizontal-pressed: linear-gradient(var(--cc-thumb-pressed));
+  --xp-scroll-radius: 3px;
+  --xp-scroll-border: 1px solid #ababbe;
+  --xp-scroll-shadow: none;
+  --xp-scroll-shadow-pressed: none;
+  --xp-scroll-thumb: #9299b6;
+}
+
+:root[data-desktop-theme=crystal-clear] .workspace {
+  background-color: #445ca3;
+  background-image: url('wallpaper.webp');
+}
+
+/* Keep the 13px caption and balloon faces crisp at every desktop scale. */
+:root[data-desktop-theme=crystal-clear] :is(.xp-dialog:where(:not(.command-prompt, .modplug-main))>.window-titlebar .system-button, .xp-tray-balloon-close) {
+  --cc-orb-fill: linear-gradient(#dfdeee, #c0c7da 24%, #9ea2c8 63%, #a0a3cb 72%, #d8d6ea);
+  --cc-orb-edge: #717e98;
+  --cc-orb-rim: #9099ab;
+  --cc-orb-shade: #8590b566;
+  appearance: none;
+  width: 21px;
+  height: 21px;
+  color: #576887;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  filter: none;
+  &::before {
+    content: '';
+    display: block;
+    position: absolute;
+    inset: 4px;
+    width: auto;
+    height: auto;
+    border: 1px solid var(--cc-orb-edge);
+    border-block-color: var(--cc-orb-rim);
+    border-radius: 46%;
+    background: var(--cc-orb-fill);
+    box-shadow: inset 1px 0 1px var(--cc-orb-shade), inset -1px 0 1px var(--cc-orb-shade),
+                0 -1px 0 1px #cfcfda, 0 1px 0 1px #f3f3f6;
+    transform: none;
+  }
+  &::after {
+    content: '';
+    display: none;
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 7px;
+    height: 5px;
+    background: currentColor;
+    border: 0;
+    transform: translate(-50%, -50%);
+    clip-path: none;
+  }
+  &:is(.close, .xp-tray-balloon-close) {
+    --cc-orb-fill: linear-gradient(#fedcb8, #f29886 24%, #f27a41 63%, #f58242 72%, #ffd4ac);
+    --cc-orb-edge: #d93a04;
+    --cc-orb-rim: #da3b04;
+    --cc-orb-shade: #da38015c;
+    color: #a12b03;
+    &::after {
+      background: linear-gradient(40deg, transparent 40%, currentColor 42% 58%, transparent 60%),
+                  linear-gradient(-40deg, transparent 40%, currentColor 42% 58%, transparent 60%);
+    }
+  }
+  &:focus-visible {
+    outline: 1px dotted currentColor;
+    outline-offset: -4px;
+  }
+  &:is(:active, :focus-visible):not(:disabled)::after { display: block; }
+}
+:root[data-desktop-theme=crystal-clear] :is(.xp-dialog:where(:not(.command-prompt, .modplug-main)).active>.window-titlebar .system-button, .xp-tray-balloon-close) {
+  &:hover:not(:disabled)::after { display: block; }
+  &:active:not(:disabled)::before { filter: brightness(.91); }
+}
+:root[data-desktop-theme=crystal-clear] .xp-tray-balloon-close {
+  top: 1px;
+  right: 1px;
+}
+
+/* The Win Flag frame has one-pixel side highlights and a four-pixel lower
+   bevel. Its corner radii and strokes are independent of the window size. */
+:root[data-desktop-theme=crystal-clear] .xp-dialog:where(:not(.command-prompt, .modplug-main)) {
+  --cc-inner-caption: linear-gradient(#d3d2de, #b4b4c2 1px, #b7b7c4 3px, #ceceda 8px, #e3e2ec 15px);
+  background: var(--chrome-face);
+  border-radius: 8px 8px 4px 4px;
+  &:not(.active) {
+    --cc-inner-caption: linear-gradient(#d3d2de, #e3e2ec 1px);
+  }
+  &:not(.maximized)::before {
+    box-sizing: border-box;
+    border: 1px solid #bdbdcc;
+    border-top-color: #d3d2de;
+    border-bottom-color: #9191bf;
+    background:
+      linear-gradient(#e9e9f1, #cbcdda 38%, #b7b7cf) bottom / 100% 3px no-repeat,
+      linear-gradient(#fafafc, #dbdbe7) left / 1px 100% no-repeat,
+      linear-gradient(#fafafc, #dbdbe7) right / 1px 100% no-repeat;
+    background-clip: padding-box;
+    clip-path: none;
+    mask-image: none;
+  }
+  &>.window-content::after {
+    content: none;
+  }
+  &.maximized {
+    border-radius: 0;
+  }
+  &>.window-titlebar {
+    background: var(--caption);
+    font: bold 11px/16px Arial, 'XP Tahoma', sans-serif;
+    text-shadow: none;
+  }
+  &>.window-titlebar::before {
+    content: '';
+    display: block;
+    inset: 10px 2px 0;
+    border: 0;
+    border-radius: 6px 6px 0 0;
+    background: var(--cc-inner-caption);
+    z-index: -1;
+  }
+  &.maximized>.window-titlebar {
+    background-position: left -4px;
+  }
+  &.maximized>.window-titlebar::before {
+    inset: 6px 0 0;
+    border-radius: 0;
+  }
+  &>.window-titlebar .window-title {
+    position: absolute;
+    inset-inline: 65px;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+    pointer-events: none;
+  }
+  &:has(.window-controls>:only-child)>.window-titlebar .window-title {
+    inset-inline: 29px;
+  }
+  &>.window-titlebar .window-controls {
+    right: 4px;
+    gap: 0;
+  }
+  &:not(.active)>.window-titlebar .system-button:not(:hover),
+  &>.window-titlebar .system-button:disabled {
+    --cc-orb-fill: linear-gradient(#f1f1f3, #e0e0e3 38%, #d5d5d9 63%, #efeef0);
+    --cc-orb-edge: #bcbdc1;
+    --cc-orb-rim: #cacacd;
+    --cc-orb-shade: #bcbcc344;
+    opacity: 1;
+  }
+  &>.window-titlebar .system-button.minimize::after {
+    height: 2px;
+    margin-top: 1px;
+  }
+  &>.window-titlebar .system-button.maximize::after {
+    /* Crystal Clear uses its Maximize glyph for Restore as well. */
+    background: transparent;
+    border: 1px solid currentColor;
+    border-top-width: 2px;
+  }
+  &>.window-titlebar .system-button.help::after {
+    content: '?';
+    height: 9px;
+    background: transparent;
+    font: bold 9px/9px Arial, sans-serif;
+    text-align: center;
+  }
+}
+@media (prefers-reduced-motion:no-preference) {
+  :root[data-desktop-theme=crystal-clear] .xp-dialog:where(:not(.command-prompt, .modplug-main)).active.modal-attention>.window-titlebar {
+    animation-name: crystal-clear-caption-attention;
+  }
+  @keyframes crystal-clear-caption-attention {
+    0% { --cc-inner-caption: linear-gradient(#d3d2de, #e3e2ec 1px); background: var(--chrome-caption-inactive); color: var(--chrome-caption-text-inactive); }
+    50%,100% { background: var(--caption); color: var(--chrome-caption-text); }
+  }
+}
+
+:root[data-desktop-theme=crystal-clear] .taskbar {
+  height: 30px;
+  border: 0;
+  box-shadow: none;
+  gap: 2px;
+  color: #2f3237;
+  background: linear-gradient(#828194 0 1px, #eae9f3 1px 2px, #c7c7d4 2px, #e2e1eb);
+}
+:root[data-desktop-theme=crystal-clear] .start-button {
+  position: relative;
+  overflow: hidden;
+  flex: 0 0 60px;
+  width: 60px;
+  height: 30px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  appearance: none;
+  background: transparent;
+  --cc-orb-reflection: #c5ceed 6%, #92a7e0 28%, #6986d7 44%, #5878d5 53%;
+  --cc-orb-blue: #2b49c4;
+  --cc-orb-glow: #a4c7f5;
+  --cc-flag-opacity: .55;
+}
+:root[data-desktop-theme=crystal-clear] .start-button::before,
+:root[data-desktop-theme=crystal-clear] .start-button .start-flag {
+  position: absolute;
+  left: 10.5px;
+  top: -1px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  pointer-events: none;
+}
+:root[data-desktop-theme=crystal-clear] .start-button::before {
+  content: '';
+  background: radial-gradient(ellipse 75% 59% at 50% 106%, var(--cc-orb-glow) 15%, transparent 95%), var(--cc-orb-blue);
+  box-shadow: inset 0 -2px 3px #d4e4ffb3;
+}
+:root[data-desktop-theme=crystal-clear] .start-button .start-flag {
+  display: block;
+  /* The bright reflection curves down across the center of the glass. */
+  clip-path: ellipse(108% 54% at 50% 0);
+  background: linear-gradient(var(--cc-orb-reflection));
+  box-shadow: inset 0 1px 2px 1px #38508ca8;
+}
+:root[data-desktop-theme=crystal-clear] .start-flag::before { content: none; }
+:root[data-desktop-theme=crystal-clear] .start-button::after {
+  content: '';
+  position: absolute;
+  left: 17px;
+  top: 6px;
+  width: 23px;
+  height: 22px;
+  background: #fff;
+  opacity: var(--cc-flag-opacity);
+  /* The four waved white panes are traced from the 60px Win Flag button. */
+  clip-path: path('M5 2 Q10 -1 13 2 L11 9 Q7 7 3 9 Z M14 3 Q18 6 22 4 L20 11 Q16 13 12 10 Z M3 11 Q7 9 10 11 L8 18 Q4 16 0 18 Z M12 12 Q16 15 20 13 L18 20 Q14 22 10 19 Z');
+}
+:root[data-desktop-theme=crystal-clear] .start-button:hover {
+  --cc-orb-reflection: #c7d7ec 6%, #96b9df 28%, #6ca1d8 44%, #5899d7 53%;
+  --cc-orb-blue: #2071c4;
+  --cc-orb-glow: #a5d9f4;
+  --cc-flag-opacity: 1;
+}
+:root[data-desktop-theme=crystal-clear] .start-button:is(:active,[aria-expanded=true]) {
+  --cc-orb-reflection: #c0d0f2 6%, #89aceb 28%, #598feb 44%, #4285ed 53%;
+  --cc-orb-blue: #0356df;
+  --cc-orb-glow: #9bd6ff;
+  --cc-flag-opacity: 1;
+}
+:root[data-desktop-theme=crystal-clear] .start-button .start-word { display: none; }
+:root[data-desktop-theme=crystal-clear] .task {
+  --cc-task: url('/shared/windows-xp/crystal-clear/chrome/task-normal.png');
+  height: 28px;
+  border: 0;
+  border-image: var(--cc-task) 5 fill / 5px stretch;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  color: #2f3237;
+}
+:root[data-desktop-theme=crystal-clear] .task:hover { --cc-task: url('/shared/windows-xp/crystal-clear/chrome/task-hot.png'); color: #fff; }
+:root[data-desktop-theme=crystal-clear] .task.active { --cc-task: url('/shared/windows-xp/crystal-clear/chrome/task-active.png'); color: #020f46; }
+:root[data-desktop-theme=crystal-clear] .task.active:hover { --cc-task: url('/shared/windows-xp/crystal-clear/chrome/task-active-hot.png'); color: #fff; }
+:root[data-desktop-theme=crystal-clear] .task:active { --cc-task: url('/shared/windows-xp/crystal-clear/chrome/task-pressed.png'); color: #fff; }
+:root[data-desktop-theme=crystal-clear] .task-clock {
+  border: 0;
+  box-shadow: none;
+  color: #2f3237;
+  background: url('/shared/windows-xp/crystal-clear/chrome/tray.png') left center / 100% 100% no-repeat;
+}
+
+/* CrCl1 specifies a 200px programs pane and a 55px places rail. The
+   borders stay one desktop pixel wide regardless of the menu's height. */
+:root[data-desktop-theme=crystal-clear] .xp-start-menu {
+  display: flex;
+  flex-direction: column;
+  width: min(255px,calc(100vw - 8px));
+  overflow: visible;
+  border: 1px solid #bdbdcb;
+  border-top-color: #d3d2de;
+  border-radius: 9px 9px 0 0;
+  background: #e2e2eb;
+  box-shadow: inset 1px 0 #fafafc, inset -1px 0 #fafafc, 2px 2px 4px #0006;
+  color: #484b5e;
+  & .start-user {
+    position: relative;
+    isolation: isolate;
+    box-sizing: border-box;
+    flex: none;
+    height: 34px;
+    padding: 3px 8px 0;
+    border: 0;
+    border-radius: 8px 8px 0 0;
+    box-shadow: none;
+    background: linear-gradient(#fefefe 0 2px, #eeeff3 9px, #e2e2eb 10px);
+    color: #3c4573;
+    font: bold 13px Arial,sans-serif;
+    text-shadow: none;
+  }
+  & .start-user::before {
+    content: '';
+    position: absolute;
+    inset: 9px 1px 0;
+    z-index: -1;
+    border-radius: 6px 6px 0 0;
+    background: linear-gradient(#d3d2de, #b4b4c2 1px, #bcbcc9 6px, #e2e2eb);
+  }
+  & .start-avatar { display: none; }
+  & .start-columns {
+    grid-template-columns: minmax(0,1fr) 54px;
+    min-height: 0;
+    overflow-y: auto;
+  }
+  & .start-programs {
+    min-width: 0;
+    min-height: min-content;
+    margin: 2px 4px 5px 8px;
+    padding: 3px;
+    border: 1px solid #bfc3d2;
+    border-radius: 5px;
+    background: #fff;
+    box-shadow: 0 0 0 1px #fff, inset 0 0 0 1px #dfe1e8, inset 0 0 0 2px #f4f5f7;
+  }
+  & .start-programs::before {
+    /* Keep the original pale monitor illustration at its native size. */
+    content: '';
+    position: absolute;
+    bottom: 36px;
+    left: 50%;
+    width: min(146px,100%);
+    height: 110px;
+    transform: translateX(-50%);
+    background: url('chrome/programs.png') center bottom / 200px 280px no-repeat;
+    pointer-events: none;
+  }
+  & .start-programs>button { position: relative; }
+  & .start-programs>.start-menu-folder {
+    margin-top: auto;
+    border-top: 1px solid #e6e5ec;
+  }
+  & .start-all-programs {
+    min-height: 32px;
+    padding: 2px 4px;
+    gap: 7px;
+    border: 0;
+    border-radius: 2px;
+    background: transparent;
+    font-weight: bold;
+    color: #2d3240;
+  }
+  & .start-arrow {
+    position: relative;
+    flex: none;
+    width: 23px;
+    height: 23px;
+    border: 1px solid #566e36;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 50% 88%, #c1fb2c 4%, transparent 58%),
+                linear-gradient(#cee1bf, #87ae59 25%, #4f8728 57%, #8eb738);
+    box-shadow: inset 1px 1px 2px #ffffffe8, inset -1px -1px 1px #597733;
+    filter: none;
+  }
+  & .start-arrow::after {
+    content: '';
+    position: absolute;
+    inset: 2px 3px 2px 6px;
+    border-radius: 2px;
+    background: white;
+    clip-path: polygon(0 0, 20% 3%, 100% 48%, 100% 53%, 17% 98%, 0 100%);
+  }
+  & .start-places { padding: 12px 8px 4px 3px; border: 0; background: transparent; }
+  & .start-places button {
+    position: relative;
+    justify-content: center;
+    min-height: 31px;
+    padding: 3px;
+  }
+  & .start-places button>img { width: 24px; height: 24px; }
+  & .start-places button>span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  &[data-navigation=keyboard] .start-places button:focus>span {
+    z-index: 1;
+    right: calc(100% + 3px);
+    width: max-content;
+    max-width: 165px;
+    height: auto;
+    padding: 3px 5px;
+    border: 1px solid #838393;
+    box-shadow: 1px 1px 2px #0004;
+    clip-path: none;
+    background: #ffffe1;
+    color: #202030;
+    pointer-events: none;
+  }
+  & .start-places hr { margin: 4px 2px; background: linear-gradient(to right,transparent,#c7c8d3,transparent); }
+  & .start-footer {
+    flex: none;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 6px;
+    min-height: 30px;
+    height: auto;
+    padding: 3px 9px;
+    border: 0;
+    background: transparent;
+    color: #565b74;
+  }
+  & .start-footer button { justify-content: center; gap: 4px; width: auto; min-width: 0; padding: 3px; }
+  & .start-footer button>img { width: 16px; height: 16px; }
+  & .start-footer strong { font-weight: normal; }
+  & .start-all-list {
+    min-width: min(195px,100%);
+    border: 1px solid #aeb0bf;
+    box-shadow: inset 1px 1px #fff, inset -1px -1px #d9dae4, 2px 2px 4px #0004;
+    background: #fff;
+  }
+  &[data-navigation=pointer] button:hover,
+  &[data-navigation=keyboard] button:focus,
+  & .start-all-list [aria-expanded=true] { background: #405ba6; color: #fff; }
+  &[data-navigation=pointer] .start-all-programs:hover,
+  &[data-navigation=keyboard] .start-all-programs:focus,
+  & .start-all-programs[aria-expanded=true] {
+    background: #405ba6;
+    color: white;
+    & .start-arrow {
+      border-color: #285d9c;
+      background: radial-gradient(ellipse at 50% 88%, #4cdbff 4%, transparent 58%),
+                  linear-gradient(#b8d7f0, #599bd8 25%, #236dc3 57%, #409bf2);
+      box-shadow: inset 1px 1px 2px #e0f6ff, inset -1px -1px 1px #2264a1;
+    }
+  }
+}
+@media (max-height:520px) {
+  :root[data-desktop-theme=crystal-clear] .start-programs>button { padding-block: 3px; }
+}
+@media (max-width:225px) {
+  :root[data-desktop-theme=crystal-clear] .start-footer { flex-wrap: wrap; }
+}
+
+/* Shared dialog controls only. A window with a classic client area keeps
+   its recessed fields and raised buttons while using the selected caption. */
+:root[data-desktop-theme=crystal-clear] .xp-dialog>.window-content:not([data-content-theme=classic]) {
+  accent-color: var(--shell-selection);
+}
+:root[data-desktop-theme=crystal-clear] .xp-dialog>.window-content:not([data-content-theme=classic]) .xp-button,
+:root[data-desktop-theme=crystal-clear] .twitch-logoff-close {
+  border: 1px solid transparent;
+  border-image: var(--cc-button,url('/shared/windows-xp/crystal-clear/chrome/button-normal.png')) 3 4 fill / 3px 4px stretch;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  color: #262b35;
+}
+:root[data-desktop-theme=crystal-clear] .xp-dialog>.window-content:not([data-content-theme=classic]) .xp-button:is(:focus-visible,[autofocus]) { --cc-button: url('/shared/windows-xp/crystal-clear/chrome/button-default.png'); }
+:root[data-desktop-theme=crystal-clear] .xp-dialog>.window-content:not([data-content-theme=classic]) .xp-button:hover:not(:disabled),
+:root[data-desktop-theme=crystal-clear] .twitch-logoff-close:hover { --cc-button: url('/shared/windows-xp/crystal-clear/chrome/button-hot.png'); color: #2c3761; }
+:root[data-desktop-theme=crystal-clear] .xp-dialog>.window-content:not([data-content-theme=classic]) .xp-button:active:not(:disabled),
+:root[data-desktop-theme=crystal-clear] .twitch-logoff-close:active { --cc-button: url('/shared/windows-xp/crystal-clear/chrome/button-pressed.png'); color: black; }
+:root[data-desktop-theme=crystal-clear] .xp-dialog>.window-content:not([data-content-theme=classic]) .xp-button:disabled {
+  --cc-button: url('/shared/windows-xp/crystal-clear/chrome/button-disabled.png');
+  color: #aaaec1;
+}
+:root[data-desktop-theme=crystal-clear] .xp-dialog>.window-content:not([data-content-theme=classic]) :is(input.xp-checkbox[type=checkbox],.taskmgr-process-actions input[type=checkbox],.twitch-language input[type=checkbox],input[type=radio]) {
+  appearance: none;
+  box-sizing: border-box;
+  width: 13px;
+  height: 13px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  opacity: 1;
+  background: var(--cc-choice,url('/shared/windows-xp/crystal-clear/chrome/check.png')) center calc((var(--cc-value,0) + var(--cc-state,0)) * -13px) / 13px auto no-repeat;
+}
+:root[data-desktop-theme=crystal-clear] .xp-dialog>.window-content:not([data-content-theme=classic]) input[type=radio] { --cc-choice: url('/shared/windows-xp/crystal-clear/chrome/radio.png'); }
+:root[data-desktop-theme=crystal-clear] .xp-dialog>.window-content:not([data-content-theme=classic]) input:checked { --cc-value: 4; }
+:root[data-desktop-theme=crystal-clear] .xp-dialog>.window-content:not([data-content-theme=classic]) input[type=checkbox]:indeterminate { --cc-value: 8; }
+:root[data-desktop-theme=crystal-clear] .xp-dialog>.window-content:not([data-content-theme=classic]) input:hover:not(:disabled) { --cc-state: 1; }
+:root[data-desktop-theme=crystal-clear] .xp-dialog>.window-content:not([data-content-theme=classic]) input:active:not(:disabled) { --cc-state: 2; }
+:root[data-desktop-theme=crystal-clear] .xp-dialog>.window-content:not([data-content-theme=classic]) input:disabled { --cc-state: 3; }
+:root[data-desktop-theme=crystal-clear] .xp-dialog>.window-content:not([data-content-theme=classic]) :is(input.xp-checkbox[type=checkbox],.taskmgr-process-actions input[type=checkbox],.twitch-language input[type=checkbox],input[type=radio])::after {
+  content: none;
+}
+:root[data-desktop-theme=crystal-clear] .xp-dialog>.window-content:not([data-content-theme=classic]) :is(input[type=text],input[type=password],select,.notepad-text) {
+  border-color: var(--xp-input-edge);
+}
+:root[data-desktop-theme=crystal-clear] .taskmgr-tabs button {
+  --cc-tab: url('/shared/windows-xp/crystal-clear/chrome/tab-normal.png');
+  border: 1px solid transparent;
+  border-image: var(--cc-tab) 4 6 1 fill / 4px 6px 1px stretch;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+:root[data-desktop-theme=crystal-clear] .taskmgr-tabs button:hover { --cc-tab: url('/shared/windows-xp/crystal-clear/chrome/tab-hot.png'); }
+:root[data-desktop-theme=crystal-clear] .taskmgr-tabs button[aria-selected=true] { --cc-tab: url('/shared/windows-xp/crystal-clear/chrome/tab-selected.png'); }
+:root[data-desktop-theme=crystal-clear] .taskmgr-tabs button:disabled { --cc-tab: url('/shared/windows-xp/crystal-clear/chrome/tab-disabled.png'); }
+:root[data-desktop-theme=crystal-clear] :is(.taskmgr-panel,.taskmgr-list,.autoplay-actions) { border-color: var(--xp-input-edge); }
+:root[data-desktop-theme=crystal-clear] .taskmgr-list {
+  border-color: #cac9d6;
+  box-shadow: none;
+}
+/* CrCl1 ListViewHeader has a bright upper lip and a reflection break at
+   row eight of its 17px face. Keep the one-pixel rims when columns resize. */
+:root[data-desktop-theme=crystal-clear] :is(.taskmgr-table th, .modplug-playlist-heading) {
+  --cc-header-face: #fefefe, #f1f1f5 36%, #e8e9ef 43%, #cac9d4 50%, #c4c4cf 57%, #e7e6ee;
+  background: linear-gradient(var(--cc-header-face));
+  border: 1px solid #828194;
+  box-shadow: none;
+  color: #22252f;
+
+  &:where(th):not(.taskmgr-header-space):hover {
+    --cc-header-face: white, #ddeef5 36%, #d9ebf4 43%, #adcae7 50%, #a8c5e6 57%, #dcf1f5;
+    border-color: #3e4f89;
+  }
+  &:where(th):not(.taskmgr-header-space):active {
+    --cc-header-face: #e1e9f0, #b8cfe8 36%, #a4c0de 43%, #7294bc 50%, #7498c1 57%, #adbed6;
+  }
+  &.taskmgr-header-space { border-inline: 0; }
+}
+:root[data-desktop-theme=crystal-clear] .modplug-playlist-heading>span+span {
+  align-self: stretch;
+  align-content: center;
+  border-inline-start-color: #828194;
+}
+:root[data-desktop-theme=crystal-clear] .taskmgr-table tr.selected td { background: var(--shell-selection); }
+:root[data-desktop-theme=crystal-clear] .twitch-logoff-overlay {
+  --logoff-background: #d3d3df;
+  --logoff-text: #2f3d80;
+  --logoff-heading-shadow: none;
+}
+
+:root[data-desktop-theme=crystal-clear] :is(.explorer-navigation,.bonus-address,.offline-browser-tools,.offline-browser-address,.offline-browser-favorites) {
+  background: var(--chrome-menu-face);
+  border-top-color: #f3f2f9;
+  border-bottom-color: #bcbecb;
+}
+:root[data-desktop-theme=crystal-clear] :is(.bonus-status,.document-status,.offline-browser-status,.taskmgr-status,.wordpad-status) {
+  background: linear-gradient(#e0dde8, #e0dee9);
+  border-top: 1px solid #c8c7d5;
+  box-shadow: none;
+}
+:root[data-desktop-theme=crystal-clear] .taskmgr-status {
+  margin-inline: -7px;
+}
+:root[data-desktop-theme=crystal-clear] .taskmgr-status>span:not(:last-child)::after {
+  background: linear-gradient(90deg, #f9f9fb 50%, #adacba 50%);
+}
+:root[data-desktop-theme=crystal-clear] .offline-browser-zone {
+  border-left-color: #f9f9fb;
+  box-shadow: inset 1px 0 #adacba;
+}
+:root[data-desktop-theme=crystal-clear] .taskmgr-status::after {
+  content: none;
+}
+/* Explorer uses the pack's white triangles on green glass navigation buttons. */
+:root[data-desktop-theme=crystal-clear] .explorer-navigation .explorer-nav-orb {
+  background: url('/shared/windows-xp/crystal-clear/icons/back.png') center / contain no-repeat;
+  border: 0;
+  box-shadow: none;
+}
+:root[data-desktop-theme=crystal-clear] .explorer-navigation .explorer-nav-orb.forward {
+  background-image: url('/shared/windows-xp/crystal-clear/icons/forward.png');
+}
+:root[data-desktop-theme=crystal-clear] .explorer-navigation .explorer-nav-orb::before { content: none; }
+:root[data-desktop-theme=crystal-clear] .explorer-nav-button:disabled .explorer-nav-orb { filter: grayscale(1); opacity: .48; }
+:root[data-desktop-theme=crystal-clear] :is(.explorer-nav-button,.explorer-nav-history):hover:not(:disabled),
+:root[data-desktop-theme=crystal-clear] .explorer-nav-history[aria-expanded=true] {
+  border-color: #a4a8ba;
+  background: #e9ebf5;
+}
+:root[data-desktop-theme=crystal-clear] :is(.explorer-nav-button,.explorer-nav-history):active:not(:disabled) {
+  border-color: #9197ac;
+  background: #d3d5e5;
+  box-shadow: inset 1px 1px #bcbecb;
+}
+
+/* The native thumb keeps its own length and interaction; only the narrow
+   cross-section takes the gradient. The two end highlights stay one pixel. */
+:root[data-desktop-theme=crystal-clear] :is(.retro-window *, .xp-scrollable):is([data-scrollbar-theme=desktop], :not([data-content-theme=classic], [data-content-theme=classic] *, .command-screen)) {
+  &::-webkit-scrollbar { width: 15px; height: 15px; }
+  &::-webkit-scrollbar-thumb:vertical { box-shadow: inset 0 1px #ffffff66, inset 0 -1px #ffffff66; }
+  &::-webkit-scrollbar-thumb:horizontal { box-shadow: inset 1px 0 #ffffff66, inset -1px 0 #ffffff66; }
+  &::-webkit-scrollbar-thumb:hover, &::-webkit-scrollbar-thumb:active { border-color: #5c79d0; }
+
+  /* The 15px buttons use four original glyph directions with four states each. */
+  &::-webkit-scrollbar-button {
+    --cc-direction: 0;
+    --cc-state: 0;
+    width: 15px;
+    --cc-arrow-height: min(15px, var(--xp-scroll-button-height, 15px));
+    height: var(--cc-arrow-height);
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: url('/shared/windows-xp/crystal-clear/chrome/scroll-arrows.png') center calc((var(--cc-direction) + var(--cc-state)) * -15px + (var(--cc-arrow-height) - 15px) / 2) / 15px 240px no-repeat;
+  }
+  &::-webkit-scrollbar-button:vertical:increment { --cc-direction: 4; }
+  &::-webkit-scrollbar-button:horizontal:decrement { --cc-direction: 8; }
+  &::-webkit-scrollbar-button:horizontal:increment { --cc-direction: 12; }
+  &::-webkit-scrollbar-button:hover { --cc-state: 1; }
+  &::-webkit-scrollbar-button:active { --cc-state: 2; }
+  &::-webkit-scrollbar-button:disabled { --cc-state: 3; }
+}
+
+/* Status.Gripper and ScrollBar.SizeBox share the same three diagonal strokes. */
+:root[data-desktop-theme=crystal-clear] {
+  --cc-size-line: linear-gradient(135deg, transparent 48%, #8c849c 48% calc(48% + .71px), white calc(48% + .71px) calc(48% + 1.42px), transparent calc(48% + 1.42px));
+  --cc-size-grip: var(--cc-size-line) right 1px bottom 1px / 12px 12px no-repeat,
+              var(--cc-size-line) right 1px bottom 1px / 8px 8px no-repeat,
+              var(--cc-size-line) right 1px bottom 1px / 4px 4px no-repeat;
+}
+:root[data-desktop-theme=crystal-clear] .xp-notepad:not(.maximized):has(>.resize-grip) .notepad-text::-webkit-scrollbar-corner {
+  background: var(--cc-size-grip), var(--chrome-face);
+}
+:root[data-desktop-theme=crystal-clear] .xp-dialog:not(.maximized):has(.taskmgr-status,.bonus-status,.document-status,.offline-browser-status,.wordpad-status)>.resize-grip::after {
+  display: block;
+  width: 15px;
+  height: 15px;
+  right: 4px;
+  bottom: 4px;
+  background: var(--cc-size-grip);
+}
+:root[data-desktop-theme=crystal-clear] .xp-dialog:has(.notepad-text,.taskmgr-status,.bonus-status,.document-status,.offline-browser-status,.wordpad-status)>.resize-se::before {
+  clip-path: polygon(0 0, 100% 0, 100% var(--resize-edge), var(--resize-edge) 100%, 0 100%);
+}
+/* Keep the first row of files and the watermark clear of the resting dock.
+   The workspace width includes the desktop's zoom and resolution settings. */
+:root[data-desktop-theme="crystal-clear"] .workspace:has(> .crystal-dock) {
+  container: crystal-workspace / inline-size;
+}
+@container crystal-workspace (max-width: 1024px) {
+  .workspace > .desktop-icons { top: 66px; }
+  .workspace > .desktop-watermark { top: 66px; }
+}
+.workspace:has(> .crystal-dock[data-wide]) > :is(.desktop-icons, .desktop-watermark) {
+  top: 66px;
+}

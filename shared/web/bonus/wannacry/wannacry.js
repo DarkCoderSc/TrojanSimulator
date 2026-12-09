@@ -2,7 +2,7 @@ import {el} from '/shared/dom.js';
 import {Notepad} from '/shared/notepad.js';
 import {WannaCryModel,DAY,countDown} from './model.js';
 import {drawCounter} from './digits.js';
-import {text} from '/shared/session/data.js';
+import {list,number,text} from '/shared/session/data.js';
 import {desktopClock} from '/shared/desktop-clock.js';
 
 const id='shared-bonus-wannacry',icon='/shared/bonus/wannacry/lock.svg';
@@ -58,14 +58,28 @@ export class WannaCrySimulation{
  snapshot(){return this.model.snapshot();}
  restore(saved){this.model.restore(saved);if(this.running){this.attachTray();if(this.model.phase!=='encrypting')this.installScene();this.tick();}this.onChange();}
  restoreWindow(saved){if(saved.id===id)this.show();else if(saved.id===id+'-message')this.contact();else if(saved.id===id+'-decrypt')this.decrypt(true);else if(saved.id===id+'-info')this.info(text(saved.recipe?.title,200),text(saved.recipe?.message,2000));else if(saved.id===id+'-readme'){
-  // Upgrade only the old default; retain personal edits and caret/focus state.
+  // Older checkpoints saved this viewer as an editable textarea.
   const oldKey='0:TEXTAREA:textarea:@Please_Read_Me@.txt contents',newKey='0:TEXTAREA:textarea:'+noteName+' contents';
-  if(Array.isArray(saved.fields))saved.fields=saved.fields.map(field=>field?.key===oldKey||field?.key===newKey?
-   {...field,key:newKey,value:typeof field.value==='string'&&field.value.replaceAll('\r\n','\n')===legacyNote?note:field.value}:field);
+  const field=list(saved.fields,512).find(item=>item?.key===oldKey||item?.key===newKey);
+  if(typeof field?.value==='string')saved.data={draft:field.value,caret:field.caret};
   if(saved.focusedField===oldKey)saved.focusedField=newKey;
   this.readme();
  }}
- readme(){return new Notepad(this.wm,{id:id+'-readme',title:noteName+' - Notepad',content:note,icon:'/shared/windows-xp/hires/txt.png'}).launch();}
+ readme(){
+  const readmeId=id+'-readme';
+  if(this.wm.windows.has(readmeId)){this.wm.restore(readmeId);return this.wm.windows.get(readmeId);}
+  const w=new Notepad(this.wm,{id:readmeId,title:noteName+' - Notepad',content:note,readOnly:true,icon:'/shared/windows-xp/hires/txt.png'}).launch();
+  const field=w.content.querySelector('textarea');
+  let draft;
+  w.sessionCapture=()=>({draft,caret:{start:field.selectionStart,end:field.selectionEnd,direction:field.selectionDirection}});
+  w.sessionRestore=saved=>{
+   const contents=text(saved.draft,65536,note);
+   draft=contents===note||contents.replaceAll('\r\n','\n')===legacyNote?undefined:contents;
+   field.value=draft??note;
+   if(saved.caret)field.setSelectionRange(number(saved.caret.start,0,field.value.length),number(saved.caret.end,0,field.value.length),saved.caret.direction==='backward'?'backward':'forward');
+  };
+  return w;
+ }
  tick(){
   clearTimeout(this.timer);const previous=this.model.phase,state=this.model.tick();
   if(previous==='encrypting'&&state.phase==='locked'){this.installScene();this.show();}
@@ -89,7 +103,7 @@ export class WannaCrySimulation{
    el('p',{text:'Run it and follow the instructions!'}),el('small',{text:'Trojan Simulator · fictional documents only · payment details redacted'}));
   this.wm.stage.prepend(this.wallpaper);this.wm.stage.classList.add('wana-active');
   this.addProgram({id:id+'-shortcut',name:'@WanaDecryptor@.exe',file:'Wana Decrypt0r 2.0',icon,launch:()=>this.show()});
-  this.addProgram({id:id+'-note',name:noteName,file:'WannaCry note',content:note,icon:'/shared/windows-xp/hires/txt.png',launch:()=>this.readme()});
+  this.addProgram({id:id+'-note',name:noteName,file:'WannaCry note',content:note,readOnly:true,icon:'/shared/windows-xp/hires/txt.png',launch:()=>this.readme()});
  }
  clearScene(){this.wallpaper?.remove();this.wallpaper=null;this.wm.stage.classList.remove('wana-active');this.removeProgram(id+'-shortcut');this.removeProgram(id+'-note');}
  frame(options){return this.wm.open({...options,processId:id,processName:'WanaDecryptor.exe',className:'xp-dialog wannacry-frame '+(options.className||''),icon,centerOnDesktop:true});}

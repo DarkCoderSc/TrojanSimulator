@@ -1,5 +1,7 @@
+import {shellIconImage} from '../windows-xp/shell-icon.js';
 import {focusSimulatedControl} from '/shared/desktop-menu.js';
 import {el} from '/shared/dom.js';
+import {showMessageBox} from '/shared/message-box.js';
 import {Notepad} from '/shared/notepad.js';
 import {WordPad} from '/shared/wordpad.js';
 import {createDocumentLibrary} from './model.js';
@@ -7,7 +9,9 @@ import {fileIcon} from '/shared/windows-xp/file-icons.js';
 import {createExplorerWindowIds,createExplorerNavigation,explorerFileItem,explorerAddressBar,explorerWindowKeydown} from '/shared/explorer/navigation.js';
 import {createExplorerSelection} from '/shared/explorer/selection.js';
 import {createCaptureStore} from './capture-store.js';
-import {DOCUMENTS_PATH,DESKTOP_PATH} from '../filesystem/model.js';
+import {frameChanged,openPicture,pictureType} from './picture-viewer.js';
+import {isDesktopVideo,openDesktopVideo} from './video-viewer.js';
+import {DOCUMENTS_PATH,DESKTOP_PATH,isNotepadTextFile} from '../filesystem/model.js';
 
 const base='/shared/windows-xp/hires/',id='shared-documents';
 export function createDocuments({wm,onExplore=()=>{},captureScope='default',isWritable=()=>true,captureStore=createCaptureStore({scope:captureScope,isWritable}),openWave=null}){
@@ -59,8 +63,19 @@ export function createDocuments({wm,onExplore=()=>{},captureScope='default',isWr
   const windowId='shared-document-'+file.id;
   if(wm.windows.has(windowId))return wm.restore(windowId);
   let w;const richText=/\.rtf$/i.test(file.name);
+  const noteId=file.sessionId;
+  const readOnly=()=>file.readOnly===true||(!richText&&(!fileSystem||!isNotepadTextFile(file)||file.sessionId!==noteId));
   const save=value=>{
-   if(file.readOnly)return;
+   if(readOnly())return;
+   if(!richText){
+    try{fileSystem.writeNotepadText(file.path,value,noteId);}
+    catch(e){
+     const input=w.content.querySelector('textarea');
+     if(input)input.value=fileSystem.readText(file.path)??'';
+     showMessageBox(wm,{id:windowId+'-error',parent:windowId,modalScope:'application',title:'Notepad',kind:'error',literalText:true,message:e.message});
+    }
+    return;
+   }
    if(file.documentId&&model.files.some(f=>f.id===file.documentId)){
     model.edit(file.documentId,value);
     // C: editors can already have a newer filesystem overlay for this document.
@@ -70,15 +85,20 @@ export function createDocuments({wm,onExplore=()=>{},captureScope='default',isWr
    else if(fileSystem&&file.path){try{fileSystem.writeText(file.path,value);}catch{}}
    else model.edit(file.id,value);
   };
-  if(file.image){
-   w=wm.open({id:windowId,title:file.name+' - Windows Picture and Fax Viewer',width:Math.min(660,wm.stage.clientWidth-24),height:Math.min(470,wm.stage.clientHeight-24),minWidth:300,minHeight:200,className:'xp-dialog document-picture',processName:'rundll32.exe',icon:icon(file),resizable:true,maximize:true});
-   w.content.append(el('div',{class:'document-picture-canvas'},el('img',{src:file.image,alt:file.name,draggable:false})),el('div',{class:'document-picture-caption',text:file.name}));
-  }else{const Viewer=richText?WordPad:Notepad;w=new Viewer(wm,{id:windowId,title:file.name+(richText?' - WordPad':' - Notepad'),content:file.content,richText:file.richText,readOnly:file.readOnly===true,icon:base+(richText?'rtf.png':'notepad.png'),onChange:save}).launch();}
-  w.ready?.then(()=>{const input=w.content.querySelector('textarea');input?.addEventListener('input',()=>{
-   if(file.readOnly||input.readOnly)return;
-   save(input.value);
-  });});
-  const unsubscribe=(fileSystem||model).subscribe(()=>{const latest=library().files.find(f=>f.id===file.id);if(!latest||latest.locked)wm.close(windowId);else{const renamed=latest.name!==file.name;file=latest;w.documentEditor?.setReadOnly(file.readOnly===true);const input=w.content.querySelector('textarea');if(input){input.readOnly=file.readOnly===true;input.setAttribute('aria-readonly',String(input.readOnly));}if(renamed)wm.setTitle(windowId,file.name+(file.image?' - Windows Picture and Fax Viewer':richText?' - WordPad':' - Notepad'));}});
+  const video=isDesktopVideo(file);
+  if(video){
+   w=openDesktopVideo(wm,windowId,file);
+  }else if(pictureType(file)){
+   w=openPicture(wm,windowId,file);
+  }else{const Viewer=richText?WordPad:Notepad;w=new Viewer(wm,{id:windowId,title:file.name+(richText?' - WordPad':' - Notepad'),content:file.content,richText:file.richText,readOnly:readOnly(),icon:base+(richText?'rtf.png':'notepad.png'),onChange:save}).launch();}
+  w.ready?.then(()=>{
+   const input=w.content.querySelector('textarea');
+   if(input){
+    input.dataset.sessionExclude='true';
+    input.addEventListener('input',()=>{if(!input.readOnly)save(input.value);});
+   }
+  });
+  const unsubscribe=(fileSystem||model).subscribe(()=>{const latest=library().files.find(f=>f.id===file.id);if(!latest||latest.locked||frameChanged(file,latest)||(video&&file.content!==latest.content))wm.close(windowId);else{const renamed=latest.name!==file.name;file=latest;w.documentEditor?.setReadOnly(file.readOnly===true);const input=w.content.querySelector('textarea');if(input){input.readOnly=readOnly();input.setAttribute('aria-readonly',String(input.readOnly));}if(renamed)wm.setTitle(windowId,file.name+(video?' - Media Player':pictureType(file)?' - Windows Picture and Fax Viewer':richText?' - WordPad':' - Notepad'));}});
   w.disposers??=[];w.disposers.push(unsubscribe);
  };
  const launch=({restoring=false,target='root',windowId}={})=>{
@@ -93,7 +113,7 @@ export function createDocuments({wm,onExplore=()=>{},captureScope='default',isWr
   const list=el('div',{class:'document-files','aria-label':'Documents'}),address=el('span'),status=el('div',{class:'document-status',role:'status'});
   const selection=createExplorerSelection(list);
   const navigation=createExplorerNavigation({initialFolder:'root',getFolder:id=>library().folders.find(f=>f.id===id),onNavigate:next=>{folder=next;legacyFolder=next;render();wm.changed();}});
-  const item=(name,image,detail,open,key)=>explorerFileItem(name,el('img',{src:image,alt:'',draggable:false}),detail,open,key);
+  const item=(name,image,detail,open,key)=>explorerFileItem(name,shellIconImage(image),detail,open,key);
   const render=()=>{
    const focus=w.node.contains(document.activeElement)?document.activeElement.dataset.file:null;
    const data=library();if(!data.folders.some(f=>f.id===folder)){folder='root';navigation.reset(folder);return;}
@@ -101,7 +121,7 @@ export function createDocuments({wm,onExplore=()=>{},captureScope='default',isWr
    navigation.reconcile();
    wm.setTitle(w.id,current.name);
    address.textContent=current.path?.slice((data.folders.find(f=>f.id==='root')?.path||'').length)?'My Documents'+current.path.slice(data.folders.find(f=>f.id==='root').path.length):'My Documents'+(folder==='root'?'':'\\'+current.name);
-   list.replaceChildren(...folders.map(f=>item(f.name,base+'folder.png','File Folder',()=>navigation.visit(f.id),f.id)),...files.map(f=>item(data.displayName(f),icon(f),f.locked?'WNCRY File':f.image?(/\.gif$/i.test(f.name)?'GIF image':/\.png$/i.test(f.name)?'PNG image':'JPEG image'):Math.max(1,Math.ceil(f.size/1024))+' KB',()=>openFile(f),f.id)));
+   list.replaceChildren(...folders.map(f=>item(f.name,base+'folder.png','File Folder',()=>navigation.visit(f.id),f.id)),...files.map(f=>item(data.displayName(f),icon(f),f.locked?'WNCRY File':isDesktopVideo(f)?'Video clip':pictureType(f)||Math.max(1,Math.ceil(f.size/1024))+' KB',()=>openFile(f),f.id)));
    selection.reconcile(folder,focus);
    status.textContent=(folders.length+files.length)+' objects'+(model.lockedCount?' · '+model.lockedCount+' files renamed by WannaCry':'');
   };

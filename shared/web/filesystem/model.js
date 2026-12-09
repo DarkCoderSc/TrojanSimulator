@@ -2,6 +2,7 @@ import {XP_DIRECTORIES} from './xp-directories.js';
 import {XP_FILES,XP_FOLDERS} from './xp-files.js';
 import {fileIcon} from '../windows-xp/file-icons.js';
 import {NETWORK_FILES,NETWORK_SHARES,storedSharePath,displayedSharePath} from './network-shares.js';
+import {bitmapBytes,bitmapSize} from './bitmap.js';
 
 // Renaming this existing XP account keeps its installed profile directory.
 export const PROFILE_PATH='C:\\Documents and Settings\\Administrator';
@@ -26,15 +27,49 @@ function normalizeStoredPath(path){
 }
 export const normalizePath=path=>displayedSharePath(normalizeStoredPath(path));
 export const rootPath=path=>{path=normalizePath(path);return path.startsWith('\\\\')?path.split('\\').slice(0,4).join('\\'):path.slice(0,3);};
+export function resolveCommandPath(path,cwd=PROFILE_PATH){
+ path=path.trim().replace(/^"|"$/g,'');
+ if(!path)return cwd;
+ if(/^[a-z]:$/i.test(path))return cwd.slice(0,2).toLowerCase()===path.toLowerCase()?cwd:path+'\\';
+ if(/^[a-z]:/i.test(path))return normalizePath(path.slice(0,2)+'\\'+path.slice(2));
+ if(path.startsWith('\\\\'))return normalizePath(path);
+ return normalizePath((path.startsWith('\\')||path.startsWith('/')?rootPath(cwd):cwd)+'\\'+path);
+}
 const key=path=>normalizeStoredPath(path).toLowerCase();
 export const parentPath=path=>{path=normalizePath(path);const root=rootPath(path);if(path===root)return null;const index=path.lastIndexOf('\\');return index<root.length?root:path.slice(0,index);};
 const record=entry=>{const path=normalizeStoredPath(entry.path);return {...entry,path,name:path==='C:\\'?'Local Disk (C:)':path.slice(path.lastIndexOf('\\')+1)||path.slice(0,2),parent:storedSharePath(parentPath(path))};};
 const beneath=(path,folder)=>key(path)===key(folder)||key(path).startsWith(key(folder)+'\\');
 const validName=name=>typeof name==='string'&&name.length>0&&name.length<=255&&!/[\\/<>:"|?*\x00-\x1f]/.test(name)&&!/[. ]$/.test(name)&&!/^\s*$/.test(name)&&!/^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(name);
+export {validName as validFileName};
 const localAsset=value=>typeof value==='string'&&value.length<=512&&/^\/(?:shared|projects)\//.test(value)&&!value.includes('..')&&!/[\x00-\x1f\\]/.test(value)?value:undefined;
 const identity=entry=>entry.sessionId||entry.documentId||entry.programId||null;
 const MAX_CHANGES=1024;
 const MAX_BACKUP_ENTRIES=512;
+const MAX_FILE_BYTES=65536;
+// This identity is minted only when the standalone Notepad creates a file.
+// Copies receive their own ordinary file IDs. Renames keep the original ID.
+const notepadId=id=>typeof id==='string'&&/^notepad-[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(id);
+const desktopNotePath=path=>parentPath(path)?.toLowerCase()===DESKTOP_PATH.toLowerCase()&&/\.txt$/i.test(path);
+export const isNotepadTextFile=entry=>notepadId(entry?.sessionId)&&entry.kind==='file'&&/\.txt$/i.test(entry.name)&&
+ typeof entry.content==='string'&&!entry.content.includes('\0')&&!entry.byteString&&!entry.readOnly&&!entry.locked&&!entry.immutable&&
+ !entry.executable&&!entry.programId&&!entry.documentId&&!entry.shortcutTarget&&!entry.image&&!entry.bitmap&&!entry.recordingId&&!entry.sourceUrl;
+// Win32 ANSI text is exposed to editors as Unicode, while byte readers see
+// the original single-byte code page (including punctuation in 80h–9Fh).
+const ansiDecoder=new TextDecoder('windows-1252');
+const ansiAlphabet=ansiDecoder.decode(Uint8Array.from({length:256},(_,byte)=>byte));
+const ansiBytes=new Map(Array.from(ansiAlphabet,(char,byte)=>[char,byte]));
+const encodeAnsi=value=>Uint8Array.from(value,char=>ansiBytes.get(char)??0x3f);
+function ansiFields(bytes){return {content:ansiDecoder.decode(bytes),encoding:'windows-1252',size:bytes.length};}
+const fileLimit=()=>Object.assign(Error('The file exceeds the virtual 64 KiB file limit.'),{code:'DISK_FULL'});
+// Store only the dimensions of the simulated camera's deterministic test card.
+function bitmapFields(format){
+ const size=bitmapSize(format);
+ if(!size)return null;
+ const {width,height,bits}=format;
+ return {bitmap:{width,height,bits},size};
+}
+const validByteString=entry=>entry.byteString===true&&typeof entry.content==='string'&&
+ entry.content.length<=MAX_FILE_BYTES&&!/[^\u0000-\u00ff]/.test(entry.content);
 const fileNames=new Intl.Collator('en',{numeric:true,sensitivity:'base'});
 const directoryOrder=(a,b)=>(a.kind==='directory'?0:1)-(b.kind==='directory'?0:1)||fileNames.compare(a.name,b.name);
 const opticalError=(code,message)=>Object.assign(new Error(message),{code,drive:OPTICAL_PATH});
@@ -56,6 +91,9 @@ const discRoot=()=>record({path:OPTICAL_PATH,kind:'directory',source:'optical',r
 const backupEntry=(entry,path)=>{
  const copy={path,kind:entry.kind,source:'optical',readOnly:true,size:Number.isFinite(entry.size)?Math.max(0,Math.min(1e12,entry.size)):0,locked:entry.locked===true};
  if(typeof entry.content==='string')copy.content=entry.content.slice(0,65536);
+ if(entry.encoding==='windows-1252')copy.encoding=entry.encoding;
+ if(validByteString(entry))copy.byteString=true;
+ if(entry.kind==='file'&&entry.bitmap)Object.assign(copy,bitmapFields(entry.bitmap));
  for(const field of ['image','icon','sourceUrl'])if(localAsset(entry[field]))copy[field]=entry[field];
  const modified=entry.modified instanceof Date?entry.modified.toISOString():entry.modified;
  if(typeof modified==='string'&&Number.isFinite(Date.parse(modified)))copy.modified=modified;
@@ -136,6 +174,7 @@ export class VirtualFileSystem extends DirectoryReader{
  }
  constructor(directories=XP_DIRECTORIES,files=XP_FILES){
   super();
+  this.networkShares=NETWORK_SHARES;
   this.base=new Map(directories.map(path=>[key(path),record({path,kind:'directory',source:'filetree'})]));
   for(const entry of [...XP_FOLDERS,...files,...NETWORK_FILES])this.base.set(key(entry.path),record(entry));
   this.mounts=new Map();this.layers=new Map();this.listeners=new Set();this.entries=new Map(this.base);this.changes=[];
@@ -158,6 +197,13 @@ export class VirtualFileSystem extends DirectoryReader{
   this.discInitialized=true;this.rebuild();return true;
  }
  subscribe(fn){this.listeners.add(fn);return()=>this.listeners.delete(fn);}
+ setNetworkShares(shares){
+  this.networkShares=shares;
+  for(const [drive,id] of this.mounts){
+   if(!shares.some(share=>share.id===id&&share.kind==='disk'))this.mounts.delete(drive);
+  }
+  for(const fn of this.listeners)fn();
+ }
  replaceLayer(name,entries){
   this.layers.set(name,entries.map(record));this.rebuild();
  }
@@ -179,7 +225,7 @@ export class VirtualFileSystem extends DirectoryReader{
   }
   // Reapply session edits after every source refresh. In particular, a server
   // refresh or a saved capture arriving must not resurrect a deleted file.
-  const original=new Map(this.entries);
+  const original=new Map(this.entries),notepadGenerations=new Set();
   for(const change of this.changes){
    const source=change.id?[...this.entries.values()].find(entry=>identity(entry)===change.id):this.entries.get(key(change.path));
    // Older saves can predate a newly bundled package. Never replay a saved
@@ -210,11 +256,18 @@ export class VirtualFileSystem extends DirectoryReader{
      const document=[...this.entries.values()].find(entry=>entry.documentId===change.entry.documentId&&entry.kind==='file');
      if(!document)continue;
      if(intersectsImmutable(document.path,protectedPaths))continue;
-     const entry=record({...document,content:change.entry.content,size:change.entry.size,modified:change.entry.modified});
+     const entry=record({...document,content:change.entry.content,byteString:change.entry.byteString,encoding:change.entry.encoding,bitmap:change.entry.bitmap,size:change.entry.size,modified:change.entry.modified});
      this.entries.set(key(entry.path),entry);continue;
     }
     if(this.entries.get(key(parentPath(change.path)))?.kind!=='directory')continue;
     const current=this.entries.get(key(change.path));
+    // A restored note may create its original desktop entry or update that
+    // same file generation. It cannot confer ownership on an existing file.
+    if(notepadId(change.entry.sessionId)){
+     const generation=change.entry.sessionId;
+     if(current?current.sessionId!==generation:!desktopNotePath(change.path)||notepadGenerations.has(generation))continue;
+     notepadGenerations.add(generation);
+    }
     // Saving a newly generated server over an old user-created file replaces
     // that generation. Historical copied-file payloads must not cover it again.
     if(current?.programId?.startsWith('generated-server-')&&change.entry.programId!==current.programId)continue;
@@ -242,12 +295,25 @@ export class VirtualFileSystem extends DirectoryReader{
   const drive=String(letter).toUpperCase().replace(/\\$/,'');
   if(!/^[D-Z]:$/.test(drive))throw Error('Choose an available drive from D: to Z:.');
   if(drive==='D:'||this.mounts.has(drive))throw Error('That drive letter is already in use.');
-  path=normalizePath(path);const share=NETWORK_SHARES.find(s=>s.kind==='disk'&&key(s.path)===key(path));
+  path=normalizePath(path);const share=this.networkShares.find(s=>!s.folder&&s.kind==='disk'&&key(s.path)===key(path));
   if(!share)throw Error('The specified network share is unavailable.');
   this.mounts.set(drive,share.id);for(const fn of this.listeners)fn();return {drive,path:share.path};
  }
  unmapDrive(letter){const drive=String(letter).toUpperCase().replace(/\\$/,'');if(!this.mounts.delete(drive))throw Error('The selected drive is not mapped.');for(const fn of this.listeners)fn();return true;}
  readText(path){const entry=this.stat(path);return entry&&!entry.locked&&typeof entry.content==='string'?entry.content:null;}
+ readBytes(path){
+  const entry=this.stat(path);
+  if(entry?.kind!=='file'||entry.locked||entry.executable)throw Error('The selected file cannot be read.');
+  if(entry.bitmap){
+   if(bitmapSize(entry.bitmap)>MAX_FILE_BYTES)throw Error('The file exceeds the 64 KiB transfer limit.');
+   return bitmapBytes(entry.bitmap);
+  }
+  if(typeof entry.content!=='string')throw Error('The selected file cannot be read.');
+  if(entry.content.length>MAX_FILE_BYTES)throw Error('The file exceeds the 64 KiB transfer limit.');
+  const bytes=entry.byteString?Uint8Array.from(entry.content,ch=>ch.charCodeAt(0)):entry.encoding==='windows-1252'?encodeAnsi(entry.content):new TextEncoder().encode(entry.content);
+  if(bytes.length>MAX_FILE_BYTES)throw Error('The file exceeds the 64 KiB transfer limit.');
+  return bytes;
+ }
  assertMutable(path){
   // Format can hide protected entries from the live view, but cannot grant
   // write permission to their original paths or parents.
@@ -264,7 +330,7 @@ export class VirtualFileSystem extends DirectoryReader{
   if(this.stat(parentPath(path))?.kind!=='directory')throw Error('The destination folder does not exist.');
   return path;
  }
- commit(change){if(rootPath(change.path)===OPTICAL_PATH){this.resolvePath(change.path);throw writeProtected();}if(this.changes.length>=MAX_CHANGES)throw Error('This session has too many file changes. Reset the desktop to start again.');
+ commit(change){if(rootPath(change.path)===OPTICAL_PATH){this.resolvePath(change.path);throw writeProtected();}if(this.changes.length>=MAX_CHANGES)throw Object.assign(Error('This session has too many file changes. Reset the desktop to start again.'),{code:'DISK_FULL'});
   change={...change,path:storedSharePath(change.path)};
   if(change.to)change.to=storedSharePath(change.to);
   if(change.origin)change.origin=storedSharePath(change.origin);
@@ -274,7 +340,7 @@ export class VirtualFileSystem extends DirectoryReader{
   if(change.type==='put'&&change.entry?.kind==='directory'&&this.stat(parentPath(change.path))?.immutable)throw immutableError();
   if(change.type==='put'&&change.entry&&change.entry.userGenerated===undefined)change={...change,entry:{...change.entry,userGenerated:this.stat(change.path)?.userGenerated===true||!this.stat(change.path)}};
   this.changes.push(change);this.rebuild();return this.stat(change.to||change.path);}
- createFolder(path){const requested=path;path=this.destination(path);if(this.stat(path))throw Error('A file or folder with that name already exists.');this.commit({type:'put',path,entry:{kind:'directory',source:'session',sessionId:'session-file-'+this.changes.length}});return this.stat(requested);}
+ createFolder(path){const requested=path;path=this.destination(path);if(this.stat(path))throw Error('A file or folder with that name already exists.');this.commit({type:'put',path,entry:{kind:'directory',source:'session',sessionId:'session-file-'+this.changes.length,modified:new Date().toISOString()}});return this.stat(requested);}
  remove(path){
   const entry=this.stat(this.resolvePath(path));if(!entry)throw Error('The file or folder no longer exists.');if(rootPath(entry.path)===OPTICAL_PATH)throw writeProtected();if(parentPath(entry.path)===null)throw Error('The drive root cannot be deleted.');
   this.commit({type:'remove',path:entry.path,id:identity(entry)});return entry;
@@ -291,6 +357,9 @@ export class VirtualFileSystem extends DirectoryReader{
   const path=this.destination(destinationPath);if(this.stat(path))throw Error('A file or folder with that name already exists.');
   const entry={kind:'file',source:'session',sessionId:'session-file-'+this.changes.length,originPath:source.originPath||source.path,originId:source.documentId||source.originId||null,size:source.size||0,locked:false,modified:new Date().toISOString(),
    ...(typeof source.content==='string'&&source.content.length<=65536?{content:source.content}:{}),
+   ...(source.byteString?{byteString:true}:{}),
+   ...(source.encoding==='windows-1252'?{encoding:source.encoding}:{}),
+   ...(source.bitmap?bitmapFields(source.bitmap):{}),
    ...(localAsset(source.image)?{image:source.image}:{}),...(localAsset(source.sourceUrl)?{sourceUrl:source.sourceUrl}:{}),
    ...(typeof source.recordingId==='string'&&/^recording-[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(source.recordingId)?{recordingId:source.recordingId}:{}),
    ...(localAsset(source.icon)?{icon:source.icon}:{}),...(source.executable?{executable:true}:{})};
@@ -299,10 +368,88 @@ export class VirtualFileSystem extends DirectoryReader{
  }
  writeText(path,value){
   const entry=this.stat(this.resolvePath(path));if(entry?.kind!=='file'||entry.image||entry.recordingId||entry.locked||entry.readOnly)throw Error('This file cannot be edited.');
+  const content=String(value).slice(0,65536);
+  if(entry.encoding==='windows-1252')return this.#storeContent(entry,ansiFields(encodeAnsi(content)));
+  return this.#storeContent(entry,{content,size:new TextEncoder().encode(content).length});
+ }
+ writeNotepadText(path,value,expectedId=null){
+  path=this.destination(path);
+  const existing=this.stat(path);
+  if(!/\.txt$/i.test(path))throw Error('Notepad can only save .txt files.');
+  if(expectedId===null){
+   if(!desktopNotePath(path))throw Error('Save the new text file on the Desktop.');
+   if(existing)throw Error('A file with that name already exists.');
+  }else if(!isNotepadTextFile(existing)||existing.sessionId!==expectedId){
+   throw Error('This file cannot be saved because it is no longer the same Notepad document.');
+  }
+  if(typeof value!=='string'||value.includes('\0'))throw Error('This file cannot be saved as text.');
+  if(value.length>MAX_FILE_BYTES)throw fileLimit();
+  const content=value.replace(/\r?\n/g,'\r\n'),size=new TextEncoder().encode(content).length;
+  if(size>MAX_FILE_BYTES)throw fileLimit();
+  const entry=existing||{path,kind:'file',source:'session',sessionId:'notepad-'+crypto.randomUUID()};
+  return this.#storeContent(entry,{content,size});
+ }
+ appendAnsiText(path,text){
+  if(typeof text!=='string'||text.length>2*MAX_FILE_BYTES)throw fileLimit();
+  const entry=this.#writableFile(path),existing=this.stat(entry.path);
+  if(existing?.size>MAX_FILE_BYTES)throw fileLimit();
+  const old=existing?this.readBytes(entry.path):new Uint8Array();
+  const addition=encodeAnsi(text);
+  if(old.length+addition.length>MAX_FILE_BYTES)throw fileLimit();
+  const bytes=new Uint8Array(old.length+addition.length);
+  bytes.set(old);bytes.set(addition,old.length);
+  if(bytes.includes(0))return this.writeBytes(path,bytes);
+  // An ASCII append to a legacy UTF-8 document leaves that encoding intact.
+  // On a mixed-encoding result, ANSI can display every byte reversibly.
+  if(existing&&!existing.byteString&&existing.encoding!=='windows-1252'&&/[^\x00-\x7f]/.test(existing.content)){
+   let content;
+   try{content=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(bytes);}catch{}
+   if(content!==undefined)return this.#storeContent(entry,{content,size:bytes.length},true);
+  }
+  return this.#storeContent(entry,ansiFields(bytes),true);
+ }
+ writeBytes(path,bytes){
+  if(!(bytes instanceof Uint8Array)||bytes.length>MAX_FILE_BYTES)throw Error('Expected up to 64 KiB of simulated file data.');
+  const entry=this.#writableFile(path);
+  // Keep native text readable by the shared editors. Other byte sequences have
+  // a reversible single-code-unit representation in the existing JSON store.
+  let content,byteString=false;
+  try{content=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(bytes);}
+  catch{content=Array.from(bytes,byte=>String.fromCharCode(byte)).join('');byteString=true;}
+  return this.#storeContent(entry,{content,size:bytes.length,...(byteString?{byteString:true}:{})});
+ }
+ writeBitmap(path,format){
+  const fields=bitmapFields(format);
+  if(!fields)throw Error('Invalid virtual bitmap format.');
+  return this.#storeContent(this.#writableFile(path),fields);
+ }
+ #writableFile(path){
+  path=this.destination(path);
+  const existing=this.stat(path);
+  if(existing&&(existing.kind!=='file'||existing.executable||existing.programId||existing.shortcutTarget||
+   existing.readOnly||existing.locked||existing.image||existing.recordingId||existing.sourceUrl))throw Error('This file cannot be edited.');
+  return existing||{path,kind:'file',source:'session',sessionId:'session-file-'+this.changes.length};
+ }
+ #storeContent(entry,fields,coalesceAppends=false){
   this.assertMutable(entry.path);
   this.assertNotInUse(entry.path);
-  const content=String(value).slice(0,65536),change={type:'put',path:storedSharePath(entry.path),entry:{...entry,content,size:new TextEncoder().encode(content).length,modified:new Date().toISOString()}};
-  const last=this.changes.at(-1);if(last?.type==='put'&&key(last.path)===key(entry.path)){this.changes[this.changes.length-1]=change;this.rebuild();return this.stat(entry.path);}return this.commit(change);
+  const data={...entry,modified:new Date().toISOString()};
+  delete data.content;delete data.byteString;delete data.encoding;delete data.bitmap;
+  Object.assign(data,fields);
+  const change={type:'put',path:storedSharePath(entry.path),entry:data};
+  const fileId=identity(entry);
+  for(let i=this.changes.length-1;i>=0;i--){
+   const previous=this.changes[i];
+   if(previous.type==='put'&&key(previous.path)===key(entry.path)){
+    this.changes[i]=change;this.rebuild();return this.stat(entry.path);
+   }
+   // Appending can update the earlier edit in place across independent
+   // operations. Preserve ordering across moves, copies and parent edits.
+   if(!coalesceAppends||fileId&&(previous.id===fileId||previous.originId===fileId||previous.entry&&identity(previous.entry)===fileId)||
+    [previous.path,previous.to,previous.origin,previous.entry?.originPath]
+    .some(path=>path&&beneath(entry.path,path)))break;
+  }
+  return this.commit(change);
  }
  snapshot(){return [...this.changes.map(change=>({...change,...(change.entry?{entry:{...change.entry}}:{})})),...(this.mounts.size?[{type:'network-mounts',mounts:[...this.mounts].map(([drive,path])=>({drive,path}))}]:[]),
   {type:'optical-disc',inserted:this.discInserted,initialized:this.discInitialized,entries:[...this.disc.values()].filter(entry=>entry.path!==OPTICAL_PATH).map(entry=>({...entry}))}];}
@@ -340,6 +487,13 @@ export class VirtualFileSystem extends DirectoryReader{
     if(typeof e.documentId==='string')entry.documentId=e.documentId.slice(0,200);
     if(typeof e.originPath==='string'&&e.originPath.length<=4096)entry.originPath=normalizeStoredPath(e.originPath);
     if(typeof e.content==='string')entry.content=e.content.slice(0,65536);if(e.executable===true)entry.executable=true;
+    if(validByteString(e)){entry.byteString=true;entry.size=entry.content.length;}
+    else if(e.encoding==='windows-1252'&&typeof entry.content==='string')Object.assign(entry,ansiFields(encodeAnsi(entry.content)));
+    if(e.bitmap!==undefined){
+     const fields=bitmapFields(e.bitmap);
+     if(!fields||e.kind!=='file'||e.content!==undefined)continue;
+     Object.assign(entry,fields);
+    }
     if(typeof e.modified==='string'&&Number.isFinite(Date.parse(e.modified)))entry.modified=e.modified;
     const origin=typeof raw.origin==='string'&&raw.origin.length<=4096?normalizeStoredPath(raw.origin):path;
     changes.push({type:'put',path,entry,origin,originId:typeof raw.originId==='string'?raw.originId.slice(0,200):null,imageFromOrigin:raw.imageFromOrigin===true,contentFromOrigin:raw.contentFromOrigin===true});
@@ -347,7 +501,7 @@ export class VirtualFileSystem extends DirectoryReader{
   }catch{}}
   this.changes=changes;this.rebuild();if(!this.discInitialized)this.createOpticalBackup();
  }
- reset(){this.changes=[];this.mounts.clear();this.discInserted=true;this.discInitialized=false;this.disc=new Map([[key(OPTICAL_PATH),discRoot()]]);this.rebuild();this.createOpticalBackup();}
+ reset(){this.changes=[];this.mounts.clear();this.networkShares=NETWORK_SHARES;this.discInserted=true;this.discInitialized=false;this.disc=new Map([[key(OPTICAL_PATH),discRoot()]]);this.rebuild();this.createOpticalBackup();}
 }
 
 export function connectFileSystem({documents,programs,servers,extraFiles=()=>[]}){

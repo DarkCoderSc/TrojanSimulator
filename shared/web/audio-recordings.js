@@ -1,4 +1,4 @@
-import {createMediaDatabase,nextNumberedMediaName} from './filesystem/media-database.js';
+import {createMediaDatabase,nextNumberedMediaName,RECORDING_DATABASE} from './filesystem/media-database.js';
 import {DESKTOP_PATH,normalizePath} from './filesystem/model.js';
 
 // Recorded audio belongs only to its simulated desktop. Binary data stays in
@@ -52,7 +52,7 @@ export function createAudioRecordings({fileSystem,scope='default',isWritable=()=
    sessionId:row.id,recordingId:row.id,size:row.size,modified:new Date(row.createdAt).toISOString()})));
  };
  const report=error=>{try{onError(error);}catch{}return error;};
- const connection=createMediaDatabase({indexedDB,name:'trojan-simulator-audio-v1',scope,store:storeName,unavailable:storageError});
+ const connection=createMediaDatabase({indexedDB,name:RECORDING_DATABASE,scope,store:storeName,unavailable:storageError});
  const writeTransaction=(work,epoch=null)=>{
   if(disposed)return Promise.reject(staleError());
   return connection.write(work,epoch===null?undefined:()=>guard(epoch),transactions);

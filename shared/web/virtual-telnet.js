@@ -6,12 +6,11 @@ const local=isLocalHost;
 const validPort=port=>Number.isInteger(port)&&port>=1&&port<=65535;
 
 // Telnet is a terminal for the in-memory listeners, not an operating-system
-// socket. Only App Redirect interprets shell commands; other services receive
-// their own protocol lines (or stay silent).
+// socket. Each listener owns its own command or protocol interpreter.
 export class VirtualTelnet {
  constructor(fs,isRunning=()=>true,{network=new SimulatedNetwork(),portInUse=()=>false,ports,ftp,socks,http,servers}={}){
   Object.assign(this,{fs,isRunning,network,portInUse,ports,ftp,socks,http,servers});this.configs=new Map();this.services=this.configs;
-  this.sessions=new Map();this.listeners=new Set();this.generation=0;
+  this.sessions=new Map();this.textPrograms=new Map();this.listeners=new Set();this.generation=0;
   this.endpointProviders=new Map();this.serverProviders=new Map();
   this.disposers=[ftp,socks,http,servers].filter(Boolean).map(service=>service.subscribe(()=>{this.prune();this.changed();}));
   // Claims are committed before their owning service updates its configuration.
@@ -105,7 +104,8 @@ export class VirtualTelnet {
     forward:{owner:config.owner,generation:config.generation,targetHost:config.targetHost,targetPort:config.targetPort}};
    this.sessions.set(id,session);
    if(!restoring){this.network.open('telnet:'+id,'TCP',port,host);if(result.reply)this.network.send('telnet:'+id,1,result.reply+'\r\n');}
-   return {session,reply:result.reply};
+   if(result.closed)this.close(id);
+   return {session,reply:result.reply,closed:result.closed};
   }
   const session={kind:config.kind,server:config.server,owner:config.owner,generation:config.generation,address:config.address,host:String(host).toLowerCase(),port};
   let reply='';
@@ -115,6 +115,19 @@ export class VirtualTelnet {
    if(result.error)return result;
    if(config.kind==='ftp')reply='220 SubSeven FTP Server ready.';
    else session.offset=0;
+  }else if(config.kind==='text-program'){
+   const program=config.openProgram();
+   if(!program)return failed();
+   reply=program.welcome||'';
+   if(!restoring){
+    this.network.open('telnet:'+id,config.protocol,port,host);
+    if(reply)this.network.send('telnet:'+id,1,reply);
+   }
+   if(!program.input){
+    if(!restoring)this.network.close('telnet:'+id,false,1);
+    return {session,reply,closed:true};
+   }
+   this.textPrograms.set(id,program);
   }else if(config.kind!=='shell'){
    session.request='';
    if(!restoring)this.network.open('telnet:'+id,config.protocol,port,config.address||host);
@@ -148,6 +161,12 @@ export class VirtualTelnet {
   if(session.kind==='ftp')return this.ftp.control(session.serviceId,line);
   if(session.kind==='ftp-data'){this.ftp.dataInput(session.serviceId,line);return {};}
   const key='telnet:'+id;this.network.send(key,0,line+'\r\n');
+  if(session.kind==='text-program'){
+   const reply=this.textPrograms.get(id).input(line.slice(0,512));
+   if(reply===null){this.close(id);return {closed:true};}
+   if(reply)this.network.send(key,1,reply);
+   return {reply};
+  }
   if(session.kind!=='http'&&session.kind!=='proxy')return {};
   session.request+=line+'\r\n';
   let parsed;
@@ -166,13 +185,19 @@ export class VirtualTelnet {
   if(session?.kind!=='ftp-data')return '';
   const data=this.ftp.dataSessions.get(session.serviceId),output=data?.output||'',reply=output.slice(session.offset||0);session.offset=output.length;return reply;
  }
+ programPrompt(id){
+  const session=this.sessions.get(id);
+  return session?.forward?this.programPrompt(session.serviceId):this.textPrograms.get(id)?.prompt()||'';
+ }
  snapshotSession(id){
   const session=this.sessions.get(id);if(!session)return undefined;
   if(session.forward)return {...session,forwardSession:this.snapshotSession(session.serviceId)};
+  if(session.kind==='text-program')return {...session,program:this.textPrograms.get(id).snapshot()};
   return {...session,...(session.kind==='ftp'?{ftp:this.ftp.sessions.get(session.serviceId)}:session.kind==='ftp-data'?{data:this.ftp.dataSessions.get(session.serviceId)}:{})};
  }
  close(id,reset=false){
   const session=this.sessions.get(id);this.sessions.delete(id);
+  this.textPrograms.delete(id);
   if(session?.forward)this.close(session.serviceId,reset);
   else if(session?.kind==='ftp')this.ftp.close(session.serviceId);
   else if(session?.kind==='ftp-data')this.ftp.closeData(session.serviceId);
@@ -219,6 +244,12 @@ export class VirtualTelnet {
   if(kind==='http'&&(saved.owner!==endpoint.owner||saved.address!==endpoint.address))return null;
   if(kind==='ftp'){
    if(!saved.ftp||saved.ftp.server!==endpoint.server||saved.ftp.generation!==endpoint.generation||saved.ftp.host!==saved.host||!this.ftp.restoreSession('telnet:'+id,saved.ftp))return null;
+  }
+  if(kind==='text-program'){
+   if(saved.owner!==endpoint.owner||!saved.program)return null;
+   const program=endpoint.openProgram(saved.program);
+   if(!program?.input)return null;
+   this.textPrograms.set(id,program);
   }
   const session={kind,server:endpoint.server,owner:endpoint.owner,generation:endpoint.generation,address:endpoint.address,host:saved.host,port:saved.port};
   if(kind==='ftp')session.serviceId='telnet:'+id;

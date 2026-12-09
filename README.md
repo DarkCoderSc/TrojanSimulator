@@ -1,26 +1,20 @@
 # Trojan Simulator
 
+Trojan Simulator recreates the remote-access trojans, utilities and pranks of the dial-up era in your browser. Its goal is to preserve what it was like to use them on a Windows PC. In SubSeven, for example, you can send a message from the client and watch the dialog appear on the virtual desktop. Open Task Manager and you can see which programs are running.
+
+![SubSeven 2.2 connected to the virtual Windows XP computer, with PC Info open and ModPlug playing a tracker tune](guide/images/trojan-simulator.jpg)
+
+## Getting started
+
 <a href="https://trojansimulator.com/"><img src="guide/images/launch-simulator.svg" width="314" height="58" alt="Launch Trojan Simulator in your browser"></a>
 
-Open the Start menu, put a tracker tune on ModPlug Player and double-click the SubSeven icon. The machine on the other end of the connection lives in the same browser tab. Open a message box in the client and it appears on the desktop. Launch a program and you can find it in Task Manager.
+1. **Choose a project.** On the startup page, choose **SubSeven 2.2**, **NetBus 1.70** or **Back Orifice 1.20**. Each card shows the original program’s version and release year. The red **Alpha** ribbon on Back Orifice marks a playable reconstruction with some features still in development.
+2. **Enter the desktop.** Click the account picture on the Windows welcome screen. Double-click an icon to open a program, or use **Start → All Programs**. To try the SubSeven client pictured above, follow the [first connection walkthrough](guide/subseven.md#make-your-first-connection).
+3. **Switch projects.** Click the **Trojan Simulator** logo above the desktop or choose **Start → Switch project** to return to all project cards. For a quick switch, click the project name beside the logo. Its menu lists the desktops you can resume, with a check mark beside the one you’re viewing.
 
-**Trojan Simulator** is DarkCoderSc’s interactive reconstruction of the Windows utilities, pranks and remote-access trojans people remember from the dial-up era. It is for anyone curious about computer history, anyone teaching it, and anyone who remembers what an unexpected Windows shutdown countdown felt like. The beta includes **SubSeven 2.2**, **NetBus 1.70** and **five bonus simulations**.
+**What does Active Session mean?** The simulator saves your desktop automatically in this browser. Once a project has a save, its card shows a pulse icon and **Active Session**. Select that card to return to your virtual files and open windows. Several cards can carry the badge because each project has its own save. Returning to the home page in the same browser profile normally reopens the desktop you last used.
 
-![A connected SubSeven client and ModPlug Player playing a tracker tune on the simulated Windows desktop](guide/images/trojan-simulator.jpg)
-
-## Start here
-
-If the simulator is already open in your browser, begin at step 2. A local copy runs without installing any Python packages.
-
-1. From the project directory on macOS, Linux or WSL, run the launcher below. It uses Bash and Python 3.9 or later and opens your browser at `http://127.0.0.1:8788/`.
-2. Click the account picture on the welcome screen. Double-click a desktop icon to open it. **Start → All Programs** includes the shared Windows applications.
-3. For a first visit, open **ModPlug Player**, then try the short NetBus walkthrough. You can switch projects using the project name at the top left. Each desktop remembers its own session.
-
-```sh
-./start.sh
-```
-
-[Desktop controls, saving and recovery](guide/desktop.md) · [First NetBus connection](guide/netbus.md) · [First SubSeven connection](guide/subseven.md)
+**Running a local copy?** From the project directory on macOS, Linux or WSL, run `./start.sh` with Bash and Python 3.9 or later. It opens the simulator at `http://127.0.0.1:8788/`. [Local setup](guide/how-it-works.md#run-or-build-a-local-copy) · [Illustrated desktop walkthrough](guide/desktop.md)
 
 ## Choose something to explore
 
@@ -28,7 +22,8 @@ If the simulator is already open in your browser, begin at step 2. A local copy 
 | --- | --- |
 | [SubSeven 2.2](guide/subseven.md) | Create a simulated server in Edit Server, connect the client and read the virtual PC’s system information. Explore plugins and S.I.N. notifications. |
 | [NetBus 1.70](guide/netbus.md) | Launch the virtual Patch server, connect the classic client, and send a message box that reports which button you pressed. Read the bundled manual in WordPad. |
-| [Bonus programs](guide/bonuses.md) | See Blaster’s shutdown timer, the Format 1.0 prank, WannaCry’s decryptor, Twitch Booster’s cascading dialogs and the dancing hamster in bla.htm. A recovery button stays within reach. |
+| [Back Orifice 1.20](guide/back-orifice.md) (alpha) | Open the graphical client and send **Ping host** for a reply from the simulated machine. Open the console client to explore its text commands. |
+| [Bonus programs](guide/bonuses.md) | Open the Bonus folder on the virtual desktop. The illustrated guide shows how to launch each program and recover afterward. |
 | [Desktop applications](guide/apps.md) | Play tracker music, edit a document, record a WAV, inspect running programs or browse the virtual services in Internet Explorer. |
 | [How it works](guide/how-it-works.md) | Follow a virtual file from one application to another, learn where saves live and build the static site locally. |
 
@@ -46,8 +41,12 @@ The long-term goal is to recreate the **experience of using the computer around 
 - [ ] Add historical viruses, worms and hoaxes, more prank and just-for-fun programs, and influential hacking utilities beyond remote-access tools.
 - [ ] Recreate the defensive side of the era, including the startling Avast infection alert, Spybot – Search & Destroy and Ad-Aware.
 
-## Credits and rights
+## Copyright & Trademark
 
-Open **Start → About.exe** for the project credits or **Start → license.txt** for the use notice. Both entries sit below **GitHub** on the right side of the Start menu. The music, fonts, artwork, sounds and historical interfaces have separate attribution and licensing histories. The project’s use notice and the component notices describe their scope. Several materials still have unresolved public redistribution rights.
+Trojan Simulator is an independent, noncommercial project made for education, historical preservation and entertainment. Third-party works and trademarks belong to their respective authors and rights holders, whether the simulator uses the originals, recreates them in code or upscales the artwork. Inclusion implies neither endorsement nor permission for further use. Each work remains subject to its own license terms and applicable law.
 
-[Project notice](shared/web/license.txt) · [Component notices and provenance](licenses/)
+The Windows and Windows XP names, the Windows logo, and the original XP icons and interface artwork belong to **Microsoft**. **Charles O’Rear** photographed *Bliss*, the Windows XP wallpaper. The web player draws on **Olivier Lapicque’s ModPlug Player** and the classic artwork preserved in **Volkan Orhan’s** V2 source tree. It plays MOD and XM music with the **OpenMPT Project’s libopenmpt** decoder, bundled with **chiptune3**. The Crystal Clear theme uses assets from **CrystalXP.net**’s BricoPack, with visual design by **dlb** and Crystal icons by **Everaldo Coelho**.
+
+If you hold rights to something used here, or represent someone who does, please tell me where it appears and whether you would like a credit corrected or the material removed. I’ll review your request and correct, replace or remove the material as appropriate. [Contact DarkCoderSc on X](https://x.com/darkcodersc)
+
+[Simulator rights notice](shared/web/license.txt) · [Component credits and licenses](licenses/) · [Crystal Clear credits and terms](shared/web/windows-xp/crystal-clear/LICENSE.txt)

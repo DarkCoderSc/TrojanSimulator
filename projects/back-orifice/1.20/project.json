@@ -1,0 +1,15 @@
+{
+  "name": "Back Orifice",
+  "version": "1.20",
+  "description": "Cult of the Dead Cow’s graphical client, console client and virtual server, reconstructed for a simulated Windows desktop.",
+  "platform": "Windows",
+  "year": 1998,
+  "simulation_stage": "alpha",
+  "icon": "art/client-icon.png",
+  "programs": [
+    {"id": "bo-gui", "name": "Back Orifice GUI", "file": "BOGUI.EXE", "icon": "art/client-icon.png", "bytes": 284160},
+    {"id": "bo-client-console", "name": "Back Orifice Console Client", "file": "BOCLIENT.EXE", "icon": "/shared/windows-xp/png/executable-32.png", "bytes": 57856},
+    {"id": "bo-config-console", "name": "BOConfig", "file": "BOCONFIG.EXE", "icon": "/shared/windows-xp/png/executable-32.png", "bytes": 28672},
+    {"id": "bo-server", "name": "Back Orifice Server", "file": "BOSERVE.EXE", "icon": "art/server-icon.png", "bytes": 124928}
+  ]
+}

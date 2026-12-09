@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 48 48">
+  <title>History Clock</title>
+  <desc>Editable reconstruction of the Crystal Clear Windows icon artwork. See the theme LICENSE.txt and provenance.json.</desc>
+  <defs>
+    <linearGradient id="rimside" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#bbbcbd"/>
+      <stop offset="0.34" stop-color="#898989"/>
+      <stop offset="0.55" stop-color="#5e5e5e"/>
+      <stop offset="0.85" stop-color="#858585"/>
+      <stop offset="1" stop-color="#a2a3a3"/>
+    </linearGradient>
+    <linearGradient id="clockrim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#aeafb0"/>
+      <stop offset="0.22" stop-color="#f7f7f7"/>
+      <stop offset="0.49" stop-color="#c9cbcd"/>
+      <stop offset="0.7" stop-color="#f9f9f9"/>
+      <stop offset="1" stop-color="#898c8e"/>
+    </linearGradient>
+    <radialGradient id="clockface" cx="0.42" cy="0.4" r="0.7">
+      <stop offset="0" stop-color="#e1e9ed"/>
+      <stop offset="0.34" stop-color="#ffffff"/>
+      <stop offset="0.76" stop-color="#f7f9fa"/>
+      <stop offset="1" stop-color="#b8c2c9"/>
+    </radialGradient>
+    <linearGradient id="hand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#787979"/>
+      <stop offset="1" stop-color="#393a3b"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="14.27" cy="36.93" rx="13.83" ry="10" fill="url(#rimside)"/>
+  <ellipse cx="14.25" cy="34.9" rx="13.87" ry="10.8" fill="url(#clockrim)" stroke="#a5a9aa" stroke-width=".43"/>
+  <ellipse cx="14.24" cy="34.18" rx="11.17" ry="8.56" fill="url(#clockface)" stroke="#c2c9ce" stroke-width=".45"/>
+  <path d="M14.24,26.45 l-0.0,0.5" fill="none" stroke="#a7afb4" opacity="0.63" stroke-width=".49"/>
+  <path d="M19.24,27.48562362874629 l-0.30999999999999994,0.43301270189221935" fill="none" stroke="#a7afb4" opacity="0.3" stroke-width=".49"/>
+  <path d="M22.900254037844384,30.314999999999998 l-0.5369357503463519,0.25000000000000006" fill="none" stroke="#a7afb4" opacity="0.3" stroke-width=".49"/>
+  <path d="M24.240000000000002,34.18 l-0.62,3.061616997868383e-17" fill="none" stroke="#a7afb4" opacity="0.63" stroke-width=".49"/>
+  <path d="M22.900254037844388,38.045 l-0.536935750346352,-0.24999999999999992" fill="none" stroke="#a7afb4" opacity="0.3" stroke-width=".49"/>
+  <path d="M19.24,40.87437637125371 l-0.30999999999999994,-0.43301270189221935" fill="none" stroke="#a7afb4" opacity="0.3" stroke-width=".49"/>
+  <path d="M14.240000000000002,41.91 l-7.59281015471359e-17,-0.5" fill="none" stroke="#a7afb4" opacity="0.63" stroke-width=".49"/>
+  <path d="M9.240000000000002,40.87437637125371 l0.3099999999999999,-0.4330127018922194" fill="none" stroke="#a7afb4" opacity="0.3" stroke-width=".49"/>
+  <path d="M5.5797459621556165,38.045 l0.5369357503463518,-0.2500000000000002" fill="none" stroke="#a7afb4" opacity="0.3" stroke-width=".49"/>
+  <path d="M4.24,34.18 l0.62,-9.184850993605148e-17" fill="none" stroke="#a7afb4" opacity="0.63" stroke-width=".49"/>
+  <path d="M5.579745962155615,30.314999999999998 l0.5369357503463519,0.25000000000000006" fill="none" stroke="#a7afb4" opacity="0.3" stroke-width=".49"/>
+  <path d="M9.239999999999995,27.48562362874629 l0.3100000000000003,0.4330127018922192" fill="none" stroke="#a7afb4" opacity="0.3" stroke-width=".49"/>
+  <path d="M7.9,32.28 8.25,31.84 14.24,33.79 19.04,28.74 19.59,29.27 14.62,34.95Q14.3,35.32 13.74,35.0L7.81,33.05Z" fill="url(#hand)"/>
+  <ellipse cx="14.25" cy="34.45" rx=".69" ry=".57" fill="#5a5b5c"/>
+</svg>

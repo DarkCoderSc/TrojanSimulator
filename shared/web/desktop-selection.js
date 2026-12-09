@@ -10,7 +10,7 @@ export function intersects(a,b) {
 }
 
 // Shared desktop behavior; program identities and launchers belong to each project.
-export function installDesktopSelection(stage,icons,launch,{onContextMenu,onDelete,onLayoutChange=()=>{},enabled=()=>true}={}) {
+export function installDesktopSelection(stage,icons,launch,{onContextMenu,onDelete,onLayoutChange=()=>{},enabled=()=>true,getDropTarget}={}) {
  let items=[...icons.querySelectorAll('[data-program]')];
  const selected=new Set();let anchor=0,cancelGesture,suppressClickUntil=0;
  const layout=installIconLayout(stage,icons,()=>items);
@@ -27,37 +27,70 @@ export function installDesktopSelection(stage,icons,launch,{onContextMenu,onDele
  };
  stage.tabIndex=0;stage.setAttribute('aria-label','Desktop');
  const pointerdown=event=>{
-  if(!enabled()||event.button!==0||event.target.closest('.retro-window'))return;
+  if(!enabled()||event.button!==0||event.target.closest('.retro-window, .crystal-dock'))return;
   cancelGesture?.();
   const item=event.target.closest('.desktop-icon');
   if(item){
    const additive=event.ctrlKey||event.metaKey,retain=selected.has(item.dataset.program)&&!additive&&!event.shiftKey;
    if(!retain)selectOne(item,additive,event.shiftKey);
    const current=layout.layout();
-   if(!current||item.dataset.locked==='true'||!selected.has(item.dataset.program)||!Number.isFinite(event.clientX)||!Number.isFinite(event.clientY))return;
-   const moving=items.filter(item=>selected.has(item.dataset.program)&&item.dataset.locked!=='true');
-   const ids=moving.map(item=>item.dataset.program),origin=stage.getBoundingClientRect(),scaleX=origin.width/stage.offsetWidth||1,scaleY=origin.height/stage.offsetHeight||scaleX;
-   let dragged=false,delta={x:0,y:0};
+   const dropTarget=getDropTarget?.(),fixed=node=>node.dataset.locked==='true'||node.dataset.position==='watermark';
+   if(!current||(!dropTarget&&fixed(item))||!selected.has(item.dataset.program)||!Number.isFinite(event.clientX)||!Number.isFinite(event.clientY))return;
+   const chosen=items.filter(node=>selected.has(node.dataset.program)),ids=chosen.map(node=>node.dataset.program);
+   const moving=fixed(item)?[]:chosen.filter(node=>!fixed(node));
+   const origin=stage.getBoundingClientRect(),scaleX=origin.width/stage.offsetWidth||1,scaleY=origin.height/stage.offsetHeight||scaleX;
+   const doc=stage.ownerDocument,view=doc?.defaultView;
+   let dragged=false,ghost,delta={x:0,y:0};
    const cleanup=()=>{
     stage.removeEventListener('pointermove',move);stage.removeEventListener('pointerup',end);stage.removeEventListener('pointercancel',end);
+    stage.removeEventListener('lostpointercapture',lostCapture);view?.removeEventListener('blur',cancel);
+    doc?.removeEventListener('keydown',escape,{capture:true});
     if(stage.hasPointerCapture?.(event.pointerId))stage.releasePointerCapture(event.pointerId);
+    ghost?.remove();
     moving.forEach(node=>{node.classList.remove('dragging');node.style.removeProperty('transform');});cancelGesture=null;
    };
    const move=e=>{
     if(e.pointerId!==event.pointerId)return;
+    if(!enabled()){cancel();return;}
     const dx=e.clientX-event.clientX,dy=e.clientY-event.clientY;
     if(!dragged&&Math.max(Math.abs(dx),Math.abs(dy))<4)return;
-    if(!dragged){dragged=true;stage.setPointerCapture(event.pointerId);moving.forEach(node=>node.classList.add('dragging'));}
+    if(!dragged){
+     dragged=true;stage.setPointerCapture(event.pointerId);
+     // Keyboard focus can move to a body-mounted overflow menu during the drag.
+     doc?.addEventListener('keydown',escape,{capture:true});
+     if(fixed(item)){
+      // Copy a fixed shortcut without displacing its desktop artwork.
+      ghost=item.cloneNode(true);ghost.removeAttribute('data-program');ghost.setAttribute('aria-hidden','true');
+      ghost.tabIndex=-1;ghost.style.pointerEvents='none';ghost.classList.add('dragging');icons.append(ghost);
+     }
+     moving.forEach(node=>node.classList.add('dragging'));
+    }
     e.preventDefault();delta={x:dx/scaleX,y:dy/scaleY};
-    for(const node of moving)node.style.transform=`translate(${delta.x}px, ${delta.y}px)`;
+    const transform=`translate(${delta.x}px, ${delta.y}px)`;
+    for(const node of moving)node.style.transform=transform;
+    if(ghost)ghost.style.transform=transform;
+    dropTarget?.externalDrag(e,ids);
    };
    const end=e=>{
     if(e.pointerId!==event.pointerId)return;
-    const commit=dragged&&e.type!=='pointercancel';cleanup();
-    if(dragged){suppressClickUntil=Date.now()+250;if(commit&&layout.move(ids,item.dataset.program,delta))onLayoutChange();layout.layout();}
+    cleanup();
+    if(dragged){
+     suppressClickUntil=Date.now()+250;
+     const commit=e.type==='pointerup'&&enabled();
+     const copied=commit&&dropTarget?.externalDrop(e,ids);
+     dropTarget?.cancelExternalDrag();
+     if(commit&&!copied&&moving.length&&layout.move(ids,item.dataset.program,delta))onLayoutChange();
+     layout.layout();
+    }
     else if(retain&&selected.size>1&&e.type!=='pointercancel')selectOne(item);
    };
-   cancelGesture=()=>{cleanup();layout.layout();};
+   const cancel=()=>end({type:'pointercancel',pointerId:event.pointerId});
+   const escape=e=>{
+    if(e.key!=='Escape')return;
+    e.preventDefault();e.stopImmediatePropagation();cancel();selected.clear();paint();
+   };
+   const lostCapture=e=>{if(e.target===stage&&e.pointerId===event.pointerId)cancel();};
+   cancelGesture=cancel;view?.addEventListener('blur',cancel);stage.addEventListener('lostpointercapture',lostCapture);
    stage.addEventListener('pointermove',move);stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);return;
   }
   event.preventDefault();stage.focus({preventScroll:true});

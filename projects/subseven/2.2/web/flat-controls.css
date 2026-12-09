@@ -13,7 +13,7 @@
  overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding:0;user-select:none;
  scrollbar-width:thin;scrollbar-color:#808080 #000;
 }
-.vcl-flat-combo-option {box-sizing:border-box;min-height:var(--flat-item-height);height:var(--flat-item-height);line-height:var(--flat-item-height);padding:0 2px;white-space:nowrap;overflow:hidden;text-overflow:clip;cursor:default;}
+.vcl-flat-combo-option {box-sizing:border-box;min-height:var(--flat-item-height);height:var(--flat-item-height);line-height:var(--flat-item-height);padding:0 2px;white-space:nowrap;overflow:hidden;text-overflow:clip;cursor:var(--desktop-cursor-default,default);}
 .vcl-flat-combo-option.active {background:#004080;color:#fff;}
 .vcl-flat-combo-option[aria-disabled="true"] {color:#808080;}
 :root[data-render-mode="original"] .vcl-flat-combo-popup {-webkit-font-smoothing:none;-webkit-text-stroke:0;}

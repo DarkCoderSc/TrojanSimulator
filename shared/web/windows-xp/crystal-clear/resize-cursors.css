@@ -1,0 +1,66 @@
+/* The four resize ANIs use the same frame cadence (15, 3, 10, 3 jiffies).
+   The still cursor supplied by the theme is the first frame of each ANI. */
+:root[data-desktop-theme=crystal-clear] :is(
+  .resize-e, .resize-w, [role=separator][aria-orientation=vertical],
+  .workspace[data-resizing=e], .workspace[data-resizing=w],
+  .workspace:has([role=separator][aria-orientation=vertical]:active)
+) {
+  --cc-resize-still: var(--desktop-cursor-ew-resize, ew-resize);
+  --cc-resize-frame-2: url('/shared/windows-xp/crystal-clear/cursors/size-we-2.png') 12 7;
+  --cc-resize-frame-3: url('/shared/windows-xp/crystal-clear/cursors/size-we-3.png') 12 7;
+  --cc-resize-frame-4: url('/shared/windows-xp/crystal-clear/cursors/size-we-4.png') 12 7;
+}
+:root[data-desktop-theme=crystal-clear] :is(
+  .resize-n, .resize-s, [role=separator][aria-orientation=horizontal], .preference-color-lightness,
+  .workspace[data-resizing=n], .workspace[data-resizing=s],
+  .workspace:has([role=separator][aria-orientation=horizontal]:active, .preference-color-lightness:active)
+) {
+  --cc-resize-still: var(--desktop-cursor-ns-resize, ns-resize);
+  --cc-resize-frame-2: url('/shared/windows-xp/crystal-clear/cursors/size-ns-2.png') 7 12;
+  --cc-resize-frame-3: url('/shared/windows-xp/crystal-clear/cursors/size-ns-3.png') 7 12;
+  --cc-resize-frame-4: url('/shared/windows-xp/crystal-clear/cursors/size-ns-4.png') 7 12;
+}
+:root[data-desktop-theme=crystal-clear] :is(.resize-nw, .resize-se, .workspace[data-resizing=nw], .workspace[data-resizing=se]) {
+  --cc-resize-still: var(--desktop-cursor-nwse-resize, nwse-resize);
+  --cc-resize-frame-2: url('/shared/windows-xp/crystal-clear/cursors/size-nwse-2.png') 10 11;
+  --cc-resize-frame-3: url('/shared/windows-xp/crystal-clear/cursors/size-nwse-3.png') 10 11;
+  --cc-resize-frame-4: url('/shared/windows-xp/crystal-clear/cursors/size-nwse-4.png') 10 11;
+}
+:root[data-desktop-theme=crystal-clear] :is(.resize-ne, .resize-sw, .workspace[data-resizing=ne], .workspace[data-resizing=sw]) {
+  --cc-resize-still: var(--desktop-cursor-nesw-resize, nesw-resize);
+  --cc-resize-frame-2: url('/shared/windows-xp/crystal-clear/cursors/size-nesw-2.png') 22 10;
+  --cc-resize-frame-3: url('/shared/windows-xp/crystal-clear/cursors/size-nesw-3.png') 22 10;
+  --cc-resize-frame-4: url('/shared/windows-xp/crystal-clear/cursors/size-nesw-4.png') 22 10;
+}
+
+@keyframes crystal-clear-resize {
+  0%, 100% { --window-resize-cursor: var(--cc-resize-still); }
+  48.3871% { --window-resize-cursor: var(--cc-resize-frame-2), var(--cc-resize-still); }
+  58.0645% { --window-resize-cursor: var(--cc-resize-frame-3), var(--cc-resize-still); }
+  90.3226% { --window-resize-cursor: var(--cc-resize-frame-4), var(--cc-resize-still); }
+}
+
+/* During pointer capture a splitter can move away from the mouse, e.g. when a
+   column reaches its minimum width. Keep the same pointer across its stage. */
+:root[data-desktop-theme=crystal-clear] .workspace:not(.mouse-positioned):has(:is([role=separator][aria-orientation], .preference-color-lightness):active) {
+  --window-resize-cursor: var(--cc-resize-still);
+  &, & * { cursor: var(--window-resize-cursor) !important; }
+}
+
+@media (any-hover: hover) and (prefers-reduced-motion: no-preference) {
+  :root[data-desktop-theme=crystal-clear] .workspace:not(.mouse-positioned, [data-resizing])
+    :is(.window-resizer, [role=separator][aria-orientation], .preference-color-lightness):hover:not(:active) {
+    animation: crystal-clear-resize 516.666667ms steps(1, end) infinite;
+    cursor: var(--window-resize-cursor);
+  }
+  :root[data-desktop-theme=crystal-clear] .workspace:not(.mouse-positioned):is(
+    [data-resizing], :has(:is([role=separator][aria-orientation], .preference-color-lightness):active)
+  ) {
+    animation: crystal-clear-resize 516.666667ms steps(1, end) infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-desktop-theme=crystal-clear] .workspace[data-resizing] {
+    --window-resize-cursor: var(--cc-resize-still) !important;
+  }
+}

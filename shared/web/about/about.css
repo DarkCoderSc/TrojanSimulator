@@ -30,7 +30,7 @@
 .about-sky{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;opacity:.65}
 .about-comet{display:block;width:100%;height:100%}
 .about-comet[hidden]{display:none}
-.about-footer .about-music{display:inline-flex;align-items:center;gap:5px;min-height:23px;margin:0;padding:0;background:none;border:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer}
+.about-footer .about-music{display:inline-flex;align-items:center;gap:5px;min-height:23px;margin:0;padding:0;background:none;border:0;color:inherit;text-decoration:underline;font:inherit;cursor:var(--desktop-cursor-pointer,pointer)}
 .about-speaker{position:relative;display:inline-flex;width:16px;height:16px}
 .about-mute-badge{position:absolute;right:0;bottom:0;width:9px;height:9px}
 .about-footer .about-music:focus-visible{outline:1px dotted currentColor;outline-offset:2px}

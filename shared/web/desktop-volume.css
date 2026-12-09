@@ -1,6 +1,6 @@
 .desktop-menu.xp-volume-popup{display:flex;flex-direction:column;align-items:center;width:76px;min-width:76px;max-width:76px;min-height:154px;padding:8px 6px 6px;background:#ece9d8;color:#000;border:2px solid;border-color:#fff #aca899 #aca899 #fff;box-shadow:1px 1px #716f64;border-radius:0;font:11px 'XP Tahoma',Tahoma,sans-serif;gap:8px;outline:0}
 .xp-volume-title{margin:1px 0 2px}
-.xp-volume-slider{writing-mode:vertical-lr;direction:rtl;appearance:none;-webkit-appearance:none;width:26px;height:95px;min-height:0;background:transparent!important;cursor:default;padding:0!important;border:0!important;border-radius:0;flex:none;outline:none}
+.xp-volume-slider{writing-mode:vertical-lr;direction:rtl;appearance:none;-webkit-appearance:none;width:26px;height:95px;min-height:0;background:transparent!important;cursor:var(--desktop-cursor-default,default);padding:0!important;border:0!important;border-radius:0;flex:none;outline:none}
 .xp-volume-slider::-webkit-slider-runnable-track{width:4px;background:#f5f4eb;border:1px solid;border-color:#ada994 #fff #fff #ada994;border-radius:2px}
 .xp-volume-slider::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:21px;height:11px;margin-left:-9px;border:0;border-radius:0;background:url('./windows-xp/png/volume-thumb-states.png') 0 0/21px 55px no-repeat;box-shadow:none}
 .xp-volume-slider::-moz-range-track{width:3px;background:#f5f4eb;border:1px solid;border-color:#ada994 #fff #fff #ada994;border-radius:2px}

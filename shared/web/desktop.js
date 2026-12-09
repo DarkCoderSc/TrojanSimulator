@@ -7,9 +7,12 @@ import {createTrayBalloon} from './tray-balloon.js';
 import {installDesktopSelection} from './desktop-selection.js';
 import {installSelectionTint} from './explorer/selection-tint.js';
 import {DESKTOP_ICON_LAYOUT_VERSION,migrateDesktopIconPositions} from './desktop-icon-layout.js';
-import {simulatorMenu,startMenu,openDesktopMenu,getAccountPicture,setAccountPicture,desktopHostControl,confirmDesktopAction} from './desktop-menu.js';
+import {simulatorMenu,startMenu,openDesktopMenu,getAccountPicture,setAccountPicture,desktopHostControl,confirmDesktopAction,SOURCE_CODE_URL} from './desktop-menu.js';
 import {createBonus} from './bonus/index.js';
 import {createAbout} from './about/about.js';
+import {createCrystalClearAbout} from './windows-xp/crystal-clear/about.js';
+import {createCrystalClearDock} from './windows-xp/crystal-clear/rocket-dock.js';
+import {dockCatalog,dockItems,dockShortcut,readDockOrder,sameDockItems,MAX_DOCK_ITEMS} from './windows-xp/crystal-clear/rocket-dock-layout.js';
 import {createDocuments} from './documents/documents.js';
 import {createAudioRecordings} from './audio-recordings.js';
 import {createMyComputer} from './my-computer/my-computer.js';
@@ -17,23 +20,26 @@ import {createLicense} from './license.js';
 import {createChangelog} from './changelog.js';
 import {createDesktopPower} from './desktop-power.js';
 import {createServerDesktop} from './server-desktop.js';
-import {readPreference} from './preferences.js';
-import {connectFileSystem,DESKTOP_PATH} from './filesystem/model.js';
+import {readPreference,writePreference} from './preferences.js';
+import {connectFileSystem,DESKTOP_PATH,resolveCommandPath} from './filesystem/model.js';
 import {ProcessModel} from './task-manager/model.js';
 import {createTaskManager} from './task-manager/task-manager.js';
 import {createCriticalShutdown} from './system-shutdown.js';
-import {createSessionStore} from './session/store.js';
+import {createSessionStore,rememberFocusedProject} from './session/store.js';
 import {captureWindows,restoreWindows} from './session/windows.js';
 import {record,text,list,choice,localIcon,localCaptionIcon} from './session/data.js';
 import {showMessageBox} from './message-box.js';
 import {Notepad} from './notepad.js';
 import {WordPad} from './wordpad.js';
 import {createCalculator} from './calculator/calculator.js';
+import {createComponentTester} from './component-tester.js';
 import {createSoundRecorder} from './sound-recorder/sound-recorder.js';
 import {SHARED_APPLICATION_FILES,resolveApplicationFile} from './application-paths.js';
 import {VirtualFTP} from './virtual-ftp.js';
 import {VirtualTelnet} from './virtual-telnet.js';
 import {createCommandPrompt} from './command-prompt/command-prompt.js';
+import {createNetcat} from './command-prompt/netcat.js';
+import {NETWORK_IDENTITY} from './network-identity.js';
 import {createDesktopEffects} from './desktop-effects.js';
 import {DESKTOP_THEME_OPTIONS,DESKTOP_THEMES} from './desktop-effects-model.js';
 import {createModPlugPlayer} from './modplug-player/player.js';
@@ -55,21 +61,22 @@ import {StartupModel} from './startup-model.js';
 import {launchStartupFiles} from './startup-launch.js';
 import {createDesktopNotifications} from './notifications/desktop.js';
 import {createFormatSession} from './format-session.js';
-import {createProjectSwitcher} from './project-switcher.js';
+import {createProjectSwitcher,installSimulatorReset} from './project-switcher.js';
 import {installHostHelp} from './host-help.js';
 import {installFullscreenToolbar} from './fullscreen-toolbar.js';
-import {createSettingsButton,hostSelectGroup} from './host-settings.js';
-import {watchDesktopPage} from './desktop-lifecycle.js';
+import {createSettingsButton,createToolbarPicker} from './host-settings.js';
+import {watchDesktopPage,watchDesktopFocus} from './desktop-lifecycle.js';
 
 const renderKey='trojan-simulator-render-mode-v1';
-const sourceCodeUrl='https://github.com/DarkCoderSc/TrojanSimulator';
 const saved=(key,fallback)=>readPreference(key,'-trojan-emulator-'+key.replace('trojan-simulator-',''),fallback);
-const save=(key,value)=>{try{localStorage.setItem(key,value);}catch{}};
+const save=(key,value)=>{try{writePreference(key,value);}catch{}};
 const select=(label,options,value)=>{const n=el('select',{'aria-label':label},...options.map(([value,text])=>el('option',{value,text})));n.value=options.some(o=>o[0]===value)?value:options[0][0];return n;};
 
 // App factories and scenarios are injected by each project. No project imports.
-export function createDesktop({root,title,projectId,projectIcon,programs,createSession,projectFiles=[],desktopCells={},projectRendering=false,WindowManagerClass=WindowManager}){
+export function createDesktop({root,title,projectId,projectIcon,programs,createSession,projectFiles=[],desktopCells={},projectRendering=false,WindowManagerClass=WindowManager,netcatOptions={}}){
  if(!projectId||!/^[-a-z0-9_/\.]{1,100}$/.test(projectId))throw Error('A stable project ID is required for session storage');
+ const simulatorReset=installSimulatorReset();
+ if(simulatorReset.recovery)return {ready:simulatorReset.recovery};
  document.title=title+' · Trojan Simulator';let scale=1,session,fileSystem,servers,processes,ftp,telnet,socks,http,formatSession;
  let refreshScenarios=()=>{};
  const shell=el('section',{class:'desktop-shell',translate:false,'aria-busy':'true'});
@@ -78,17 +85,18 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
  render.hidden=!projectRendering;
  const zoom=select('Desktop scale',[['1','100 %'],['1.25','125 %'],['1.5','150 %'],['2','200 %']],'1');
  const theme=select('Desktop theme',DESKTOP_THEME_OPTIONS,getDesktopSettings().defaultTheme);
- const renderControl=hostSelectGroup(render,'wand-magic-sparkles','Choose Enhanced rendering for clearer interfaces or Original rendering for their historical appearance.');
- renderControl.hidden=!projectRendering;
- const zoomControl=hostSelectGroup(zoom,'magnifying-glass','Change the scale of the simulated desktop and its windows.');
- const themeControl=hostSelectGroup(theme,'palette','Choose the Windows theme used by the simulated desktop.');
- const settingsControl=createSettingsButton(shell);
- const actions=el('div',{class:'desktop-actions'},renderControl,zoomControl,themeControl,settingsControl.button);
+ const renderControl=createToolbarPicker(render,'wand-magic-sparkles','Choose Enhanced rendering for clearer interfaces or Original rendering for their historical appearance.');
+ renderControl.node.hidden=!projectRendering;
+ const zoomControl=createToolbarPicker(zoom,'magnifying-glass','Change the scale of the simulated desktop and its windows.');
+ const themeControl=createToolbarPicker(theme,'palette','Choose the Windows theme used by the simulated desktop.');
+ const settingsControl=createSettingsButton(shell,simulatorReset);
+ const actions=el('div',{class:'desktop-actions'},renderControl.node,zoomControl.node,themeControl.node,settingsControl.button);
  const projectSwitcher=createProjectSwitcher({projectId,title,icon:projectIcon||programs[0]?.icon,beforeNavigate:async()=>{
   await ready;if(!await recoverForHostAction())return false;return flush();
  }});
  const header=el('header',{class:'desktop-header'},el('div',{class:'desktop-breadcrumb'},
-  el('div',{class:'desktop-home'},
+  el('button',{type:'button',class:'desktop-home','aria-label':'Trojan Simulator — choose a simulation',
+   'data-help':'Return to the simulation chooser.',onclick:projectSwitcher.openChooser},
    el('img',{class:'desktop-brand-icon',src:'/shared/assets/trojan-simulator/trojan-horse.png',alt:'',width:28,height:28,draggable:false}),el('span',{text:'Trojan Simulator'})),
   el('span',{class:'desktop-breadcrumb-separator','aria-hidden':'true',text:'/'}),projectSwitcher.node),actions);
  shell.append(header);
@@ -114,11 +122,11 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
  let refreshRecovery=()=>{};
  const effects=createDesktopEffects({shell,getTheme:()=>theme.value,setTheme:value=>{theme.value=value;applyTheme();},onChange:()=>refreshRecovery()});
  const store=createSessionStore(projectId,{onError:notify}),savedSession=store.read();
- let saving=false,disposed=false,historyCached=false,saveTimer,soundRecorder;
+ let saving=false,disposed=false,historyCached=false,saveTimer,soundRecorder,dock;
  const power=createDesktopPower({machine,viewport,taskbar,
-  onRestart:()=>{notifications.resume();bonus.resume();criticalShutdown.resume();session.resume?.();soundRecorder?.resume();balloons.prepareSound();launchStartupFiles(startup,{fileSystem,servers});flush();},
-  onResume:()=>{notifications.resume();bonus.resume();criticalShutdown.resume();session.resume?.();soundRecorder?.resume();bonus.afterRestore();flush();},
-  onShutdown:()=>performPower('shutdown'),onChange:()=>{syncMachine();refreshRecovery();if(saving&&!disposed)flush();}});
+  onRestart:()=>{notifications.resume();bonus.resume();criticalShutdown.resume();session.resume?.();soundRecorder?.resume();balloons.prepareSound();launchStartupFiles(startup,{fileSystem,servers});session.desktopEntered?.();flush();},
+  onResume:()=>{notifications.resume();bonus.resume();criticalShutdown.resume();session.resume?.();soundRecorder?.resume();bonus.afterRestore();session.desktopEntered?.();flush();},
+  onShutdown:()=>performPower('shutdown'),onChange:()=>{syncMachine();syncTesterClock();refreshRecovery();if(saving&&!disposed)flush();}});
  const unsubscribeSettings=subscribeDesktopSettings(settings=>{
   mark.hidden=!settings.showWatermark;
   power.refreshAccount();
@@ -130,7 +138,7 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
  const offlineBrowser=createOfflineBrowser({wm,socks:()=>socks,http:()=>http,ftp:()=>ftp,serviceLabel:title,notify});
  const resolution=createDesktopResolution({machine,surface:resolutionSurface,wm,zoom,onChange:()=>{resize();schedule();}});
  const desktopServices={audio:desktopAudio,clock:desktopClock,display:environment,browser:offlineBrowser,resolution,startup,notifications,recovery:{refresh:()=>refreshRecovery()}};
- const syncMachine=()=>{const blocked=power.active||!environment.snapshot().monitorOn;viewport.inert=blocked;taskbar.inert=blocked;};
+ const syncMachine=()=>{const blocked=power.active||!environment.snapshot().monitorOn;viewport.inert=blocked;taskbar.inert=blocked;if(blocked)dock?.reset();};
  const volumeControl=createDesktopVolume({wm,tray,onReconnect:()=>recoverAudio('reconnect')});
  const launchExplorer=()=>processes?.launchExplorer();
  const documents=createDocuments({wm,onExplore:launchExplorer,captureScope:projectId,isWritable:()=>store.writable&&!disposed,openWave:path=>soundRecorder.openFile(path)});
@@ -155,7 +163,7 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
    bonus.suspend();criticalShutdown.suspend();session.suspend?.();soundRecorder?.suspend();
   }else{
    effects.reset();environment.reset();resolution.reset();bonus.reset();criticalShutdown.reset();servers.stopAll();
-   soundRecorder?.reset();wm.reset();ftp.reset();telnet.reset();socks.reset();processes.reset();session.dispose?.();
+   soundRecorder?.reset();wm.reset();ftp.reset();telnet.reset();socks.reset();processes.reset();session.dispose?.();desktopServices.netcat.reset();
    session=createSession({wm,notify,reset,servers,fileSystem,processes,ftp,effects,powerActions,desktopServices});refreshScenarios();
   }
   power.transition(action);flush();
@@ -171,10 +179,11 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
  refreshRecovery=()=>bonus.refreshRecovery();
  const unsubscribeRecovery=wm.subscribe(refreshRecovery);
  const criticalShutdown=createCriticalShutdown({wm,prepareSound:power.prepareSound,onShutdown:()=>shutdown(true)});
- processes=new ProcessModel({windows:()=>wm.windows.values(),backgrounds:()=>[...bonus.processes(),...(servers?.processes()||[]),...(session?.processes?.()||[])],closeWindow:id=>wm.close(id),requestClose:id=>wm.requestClose(id),onCriticalExit:criticalShutdown.start,
+ processes=new ProcessModel({windows:()=>wm.windows.values(),backgrounds:()=>[...bonus.processes(),...(servers?.processes()||[]),...(desktopServices.netcat?.processes()||[]),...(session?.processes?.()||[])],closeWindow:id=>wm.close(id),requestClose:id=>wm.requestClose(id),onCriticalExit:criticalShutdown.start,
   onExplorerChange:running=>{
    machine.classList.toggle('explorer-stopped',!running);
    start.disabled=!running;
+   syncDock();
    if(!running){
     const menu=document.querySelector('.desktop-menu');
     if(menu?.menuAnchor&&(taskbar.contains(menu.menuAnchor)||icons.contains(menu.menuAnchor)||!menu.menuAnchor.isConnected))menu.dismiss();
@@ -182,17 +191,27 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
    }
    resize();refreshRecovery();schedule();
   }});
+ wm.availablePhysicalMemoryKB=()=>processes.stats.available;
  const about=createAbout({wm});
+ const crystalClearAbout=createCrystalClearAbout(wm);
+ const themeShortcuts=()=>theme.value==='crystal-clear'?[crystalClearAbout.entry]:[];
  const license=createLicense({wm});
  const fixedStartPrograms=[license.entry,about.entry];
  const changelog=createChangelog({wm});
- const notepad=new Notepad(wm,{id:'shared-notepad',title:'Untitled - Notepad',content:'',icon:'/shared/windows-xp/hires/notepad.png'});
+ const notepad=new Notepad(wm,{id:'shared-notepad',title:'Untitled - Notepad',content:'',icon:'/shared/windows-xp/hires/notepad.png',getFileSystem:()=>fileSystem});
  notepad.entry={id:'shared-notepad',name:'Notepad',file:'notepad.exe',icon:'/shared/windows-xp/hires/notepad.png',desktop:false};
  const wordpad=new WordPad(wm,{id:'shared-wordpad',title:'Document - WordPad',content:''});
  wordpad.entry={id:'shared-wordpad',name:'WordPad',file:'wordpad.exe',icon:'/shared/windows-xp/hires/rtf.png',desktop:false};
  const calculator=createCalculator({wm});
+ const componentTester=createComponentTester({wm,balloons});
+ // A restored run advances only while its project desktop is live.
+ function syncTesterClock(){
+  if(!saving||disposed||historyCached||power.active||formatSession?.active)componentTester.suspend();
+  else componentTester.resume();
+ }
  soundRecorder=createSoundRecorder({wm,fileSystem:()=>fileSystem,recordings:()=>desktopServices.recordings,audio:desktopAudio,notify});
- const commandPrompt=createCommandPrompt({wm,processCommands:processes,fileSystem:()=>fileSystem,ftp:()=>ftp,telnet:()=>telnet,networkStatus:()=>({ports:ports.snapshot(),servers:servers.model.records,ftp:ftp.configs,telnet:telnet?.configs,socks:socks?.config,flows:ftp.network.flows,sin:wm.windows.has('sin')?session?.apps?.sin?.state?.sin:null})});
+ const commandPrompt=createCommandPrompt({wm,openDebug:id=>processes.launchFrom('window:'+id,()=>componentTester.launch(id)),
+  processCommands:processes,fileSystem:()=>fileSystem,ftp:()=>ftp,telnet:()=>telnet,netcat:()=>desktopServices.netcat,networkStatus:()=>({ports:ports.snapshot(),servers:servers.model.records,ftp:ftp.configs,telnet:telnet?.configs,socks:socks?.config,flows:ftp.network.flows,sin:wm.windows.has('sin')?session?.apps?.sin?.state?.sin:null})});
  desktopServices.launchNotepad=()=>notepad.launch();
  desktopServices.launchWordPad=()=>wordpad.launch();
  desktopServices.launchCalculator=()=>launch(calculator.entry.id);
@@ -204,7 +223,7 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
  const taskManager=createTaskManager({wm,processes,startup,programs:()=>[...desktopPrograms,...fixedStartPrograms,notepad.entry,wordpad.entry,calculator.entry,soundRecorder.entry,commandPrompt.entry,offlineBrowser.entry],launchProgram:id=>launch(id),
   canOpen:()=>environment.snapshot().taskManagerEnabled,
   onBlocked:()=>showMessageBox(wm,{id:'shared-task-manager-disabled',title:'Task Manager',message:'Task Manager has been disabled on this computer. Enable CtrlAltDel in SubSeven to open it again.',kind:'error',buttons:['OK']})});
- const sharedApps=new Map([documents,myComputer,myComputer.networkPlaces,bonus,taskManager,about,changelog,license,notepad,wordpad,calculator,soundRecorder,commandPrompt,modplug,offlineBrowser].map(app=>[app.entry.id,app]));
+ const sharedApps=new Map([documents,myComputer,myComputer.networkPlaces,bonus,taskManager,about,crystalClearAbout,changelog,license,notepad,wordpad,calculator,soundRecorder,commandPrompt,modplug,offlineBrowser].map(app=>[app.entry.id,app]));
  for(const app of sharedApps.values())if(app.entry.desktop===false){
   const file=SHARED_APPLICATION_FILES.find(file=>file.programId===app.entry.id);
   if(file)app.entry.shortcutTarget=file.path;
@@ -216,6 +235,11 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
   app.entry.desktopCell=desktopCells[app.entry.id]||app.entry.desktopPreviousCell;
  });
  const desktopPrograms=[...programs,...[...sharedApps.values()].map(app=>app.entry).filter(p=>p.desktop!==false)];
+ const allPrograms=()=>[
+  ...desktopPrograms.filter(p=>p.allPrograms!==false&&p!==documents.entry&&p!==changelog.entry).map(p=>p===bonus.entry?{...p,children:bonus.menuItems}:p),
+  notepad.entry,wordpad.entry,calculator.entry,soundRecorder.entry,commandPrompt.entry,offlineBrowser.entry
+ ];
+ const visiblePrograms=new Map();
  const virtualDesktopPrograms=new Map();
  const launch=id=>{if(power.active||!environment.snapshot().monitorOn)return;const app=sharedApps.get(id)||session.apps[id]||desktopPrograms.find(p=>p.id===id)||virtualDesktopPrograms.get(id);if(app&&formatSession?.missing(app.entry||app))return showMessageBox(wm,{id:'format-file-missing',title:'Windows',message:'Windows cannot find the specified file.',kind:'error'});if(app?.launch)return app.launch();if(app?.directory){const path=desktopFilePath(fileSystem,app);if(path)return myComputer.openFile(path);}};
  desktopServices.openFile=path=>myComputer.openFile(path);
@@ -224,11 +248,53 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
   return sharedApps.has(file.programId)?launch(file.programId):session.openFile?.(file.path);
  };
  const launchFromExplorer=id=>processes.launchFrom('explorer',()=>launch(id));
+ const projectDockPrograms=programs.filter(p=>p.startPinned!==false&&!p.directory);
+ const dockTemplate=[myComputer.entry.id,documents.entry.id,bonus.entry.id,null,modplug.entry.id,commandPrompt.entry.id,
+  ...(projectDockPrograms.length?[null,...projectDockPrograms.map(p=>p.id)]:[])];
+ let dockOrder,dockEntries,renderedDockItems=[];
+ function refreshDockItems(){
+  dockEntries=dockCatalog(visiblePrograms,allPrograms());
+  if(dockOrder&&saving&&!formatSession?.active)dockOrder=dockOrder.filter(id=>id===null||dockEntries.entries.has(id));
+  if(!dock)return;
+  const items=dockItems(dockOrder??dockTemplate,dockEntries);
+  if(!sameDockItems(items,renderedDockItems)){
+   renderedDockItems=items;
+   dock.setItems(items);
+  }
+ }
+ function syncDock(){
+  if(disposed||theme.value!=='crystal-clear'||!processes.explorerRunning||formatSession?.active){
+   dock?.dispose();
+   dock=undefined;
+   return;
+  }
+  if(dock)return;
+  renderedDockItems=dockItems(dockOrder??dockTemplate,dockEntries);
+  dock=createCrystalClearDock({
+   items:renderedDockItems,
+   getOtherPrograms:()=>dockEntries.otherPrograms.map(dockShortcut),
+   onChange(items){
+    renderedDockItems=items;
+    const ids=items.map(item=>item?.id??null);
+    dockOrder=ids.length===dockTemplate.length&&ids.every((id,i)=>id===dockTemplate[i])?undefined:ids;
+    schedule();
+   },
+   onReset:()=>dockItems(dockTemplate,dockEntries),
+   onLimit:()=>notify('RocketDock can hold up to '+MAX_DOCK_ITEMS+' items, including separators.'),
+   onLaunch(id){
+    const entry=dockEntries.entries.get(id);
+    if(!entry||power.active||!environment.snapshot().monitorOn||!processes.explorerRunning||formatSession?.active)return;
+    if(!visiblePrograms.has(id)&&entry.launch)return processes.launchFrom('explorer',entry.launch);
+    return launchFromExplorer(id);
+   }
+  });
+  stage.append(dock.node);
+ }
  let selection;
  const iconFor=p=>{
   const icon=el('button',{class:'desktop-icon','data-program':p.id,'data-position':p.desktopPosition,
    'data-default-column':p.desktopCell?.column,'data-default-row':p.desktopCell?.row,'data-locked':p.desktopLocked?'true':undefined,
-   'aria-label':p.name+' — '+p.file,'data-help-style':'file','data-help':p.shortcutTarget?'Shortcut to '+p.shortcutTarget:p.file,ondblclick:()=>launchFromExplorer(p.id)},shellIcon(p.icon,!!p.shortcutTarget),el('span',{text:desktopFileLabel(p)}));
+   'aria-label':p.name+' — '+p.file,'data-help-style':'file','data-help':p.shortcutTarget?'Shortcut to '+p.shortcutTarget:p.file,ondblclick:()=>launchFromExplorer(p.id)},shellIcon(p.icon,!!p.shortcutTarget||p.shortcutOverlay),el('span',{text:desktopFileLabel(p)}));
   if(p.desktopPosition)icon.style.setProperty('--desktop-slot',String(p.desktopSlot??0));
   return icon;
  };
@@ -254,6 +320,11 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
  const recordings=createAudioRecordings({fileSystem,scope:projectId,isWritable:()=>store.writable,onChange:()=>wm.changed()});
  desktopServices.recordings=recordings;
  ftp=new VirtualFTP(fileSystem,id=>servers.model.records.get(id)?.running===true,{ports,firewallAllows:id=>servers.model.records.get(id)?.firewall==='allowed'});
+ desktopServices.transferFiles={
+  read:(path,cwd)=>fileSystem.readBytes(resolveCommandPath(path,cwd)),
+  write:(path,cwd,bytes)=>fileSystem.writeBytes(resolveCommandPath(path,cwd),bytes)
+ };
+ desktopServices.netcat=createNetcat({...netcatOptions,files:desktopServices.transferFiles,ports,network:ftp.network,identity:NETWORK_IDENTITY});
  socks=new VirtualSocks({network:ftp.network,ports});
  http=new VirtualHTTP({network:ftp.network});
  telnet=new VirtualTelnet(fileSystem,id=>{const r=servers.model.records.get(id);return r?.running===true&&r.firewall==='allowed';},{network:ftp.network,ports,ftp,socks,http,servers:servers.model});
@@ -265,12 +336,11 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
   if(clearProject){session.cancelRecordings?.();void recordings.reset().catch(error=>notify(error.message));}
   effects.reset();resolution.reset();balloons.reset();notifications.reset();
   document.querySelector('.desktop-menu')?.dismiss();volumeControl.closePopup();bonus.reset();criticalShutdown.reset();documents.reset(clearProject);power.reset();environment.reset();desktopAudio.reset();desktopClock.reset();wm.reset();ftp.reset();telnet.reset();socks.reset();modplug.reset();
-  if(clearProject){offlineBrowser.reset();fileSystem.reset();servers.reset();startup.reset();session.reset?.();}else servers.stopAll();
-  processes.reset();session.dispose?.();session=createSession({wm,notify,reset,servers,fileSystem,processes,ftp,effects,powerActions,desktopServices});refreshScenarios();
+  if(clearProject){dockOrder=undefined;offlineBrowser.reset();fileSystem.reset();servers.reset();startup.reset();session.reset?.();refreshDockItems();}else servers.stopAll();
+  processes.reset();session.dispose?.();desktopServices.netcat.reset();session=createSession({wm,notify,reset,servers,fileSystem,processes,ftp,effects,powerActions,desktopServices});refreshScenarios();
  };
- const reset=()=>{if(formatSession?.active){void formatSession.rollback();return;}if(!store.writable)return notify('Reload this tab before resetting the environment changed in another tab.');saving=false;resetSession(true);selection?.restore([]);selection?.resetLayout();saving=true;flush();notify('Environment reset.');};
+ const reset=()=>{if(formatSession?.active){void formatSession.rollback();return;}if(!store.writable)return notify('Reload this tab before resetting the environment changed in another tab.');saving=false;resetSession(true);selection?.restore([]);selection?.resetLayout();saving=true;syncTesterClock();session.desktopEntered?.();flush();notify('Environment reset.');};
  session=createSession({wm,notify,reset,servers,fileSystem,processes,ftp,effects,powerActions,desktopServices});
- const visiblePrograms=new Map();
  const refreshDesktopIcons=()=>{
   visiblePrograms.clear();virtualDesktopPrograms.clear();
   for(const p of desktopPrograms){
@@ -293,6 +363,7 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
    node.querySelector('span').textContent=desktopFileLabel(p);node.querySelector('img').src=p.icon;
   }
   selection?.refresh();
+  refreshDockItems();
  };
  const deleteSelected=ids=>{
   const paths=ids.map(id=>visiblePrograms.get(id)?.desktopPath).filter(Boolean);
@@ -305,14 +376,22 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
  };
  refreshDesktopIcons();
  const unsubscribeDesktopFiles=fileSystem.subscribe(()=>{refreshDesktopIcons();startup.sync();});
- selection=installDesktopSelection(stage,icons,launchFromExplorer,{enabled:()=>processes.explorerRunning,onLayoutChange:()=>schedule(),onDelete:deleteSelected,onContextMenu:({item,ids,event})=>{
+ const draggedShortcuts=ids=>ids.filter(id=>visiblePrograms.has(id)).map(id=>dockShortcut(visiblePrograms.get(id)));
+ const dockDropTarget={
+  externalDrag:(point,ids)=>dock?.externalDrag(point,draggedShortcuts(ids)),
+  externalDrop:(point,ids)=>dock?.externalDrop(point,draggedShortcuts(ids)),
+  cancelExternalDrag:()=>dock?.cancelExternalDrag()
+ };
+ selection=installDesktopSelection(stage,icons,launchFromExplorer,{enabled:()=>processes.explorerRunning,
+  getDropTarget:()=>dock&&!dock.node.closest('[inert]')?dockDropTarget:null,
+  onLayoutChange:()=>schedule(),onDelete:deleteSelected,onContextMenu:({item,ids,event})=>{
   document.querySelector('.desktop-menu')?.dismiss();
   const paths=ids.map(id=>visiblePrograms.get(id)?.desktopPath);
   if(paths.some(path=>!path))return;
   try{if(!desktopDeletionPlan(fileSystem,paths,servers).length)return;}catch{return;}
   openDesktopMenu(item,[el('button',{role:'menuitem',text:'Delete',onclick:()=>deleteSelected(ids)})],'tray-menu',{point:{x:event.clientX,y:event.clientY}});
  }});
- const watermarkObserver=new ResizeObserver(()=>selection.layout());watermarkObserver.observe(mark);
+ const iconAreaObserver=new ResizeObserver(()=>selection.layout());iconAreaObserver.observe(mark);iconAreaObserver.observe(icons);
  // Availability belongs to the injected project. Stable IDs re-resolve an
  // action after recovery; legacy adapters without IDs retain their array slot.
  const scenarioAvailable=item=>{try{return !!item&&item!=='-'&&typeof item.action==='function'&&(item.available===undefined||(typeof item.available==='function'?item.available():item.available===true));}catch{return false;}};
@@ -363,6 +442,15 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
    if(power.active)power.reset();performPower(action);
   }finally{hostActionPending=false;}
  };
+ const confirmStartPower=action=>{
+  const logoff=action==='logoff',id='start-power-'+action;
+  if(wm.windows.has(id)){wm.restore(id);return;}
+  const accept=logoff?'Log Off':'Turn Off';
+  return showMessageBox(wm,{id,title:logoff?'Log Off Windows':'Turn Off Computer',processId:'explorer',kind:'question',
+   message:logoff?'Do you want to log off Windows?':'What do you want the computer to do?',
+   buttons:logoff?[accept,'Cancel']:[accept,'Restart','Cancel'],
+   onChoice:choice=>{if(choice===accept)performPower(action);else if(choice==='Restart')performPower('reboot');}});
+ };
  actions.append(scenarioButton,
   el('button',{class:'desktop-icon-action','aria-label':'Power','aria-haspopup':'menu','aria-expanded':'false','data-help':'Shut down, reboot, or reset the simulated environment.',onclick:event=>simulatorMenu(event.currentTarget,[
    {label:'Shutdown',action:()=>requestPower('shutdown')},{label:'Reboot',action:()=>requestPower('reboot')},'-',
@@ -371,23 +459,19 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
   el('button',{class:'desktop-icon-action optional','aria-label':'Full screen','data-help':'Enter or leave full screen for the simulated desktop.',onclick:()=>{if(document.fullscreenElement)document.exitFullscreen();else shell.requestFullscreen?.().catch(()=>notify('Full screen is unavailable in this browser.'));}},
    el('img',{class:'desktop-control-icon',src:'/shared/assets/fontawesome-free/solid/maximize.svg',alt:'','aria-hidden':'true',width:16,height:16,draggable:false})));
  start.onclick=()=>startMenu(start,{
-  programs:[...desktopPrograms.filter(p=>p.allPrograms!==false&&p!==documents.entry&&p!==changelog.entry).map(p=>p===bonus.entry?{...p,children:bonus.menuItems}:p),
-   notepad.entry,wordpad.entry,calculator.entry,soundRecorder.entry,commandPrompt.entry,offlineBrowser.entry],
-  pinnedPrograms:[...programs.filter(p=>p.startPinned!==false),...desktopPrograms.filter(p=>p.startPinned),documents.entry,bonus.entry],
+  programs:allPrograms(),
+  pinnedPrograms:[...programs.filter(p=>p.startPinned!==false),...desktopPrograms.filter(p=>p.startPinned),documents.entry,bonus.entry,...themeShortcuts()],
   fixedPrograms:fixedStartPrograms.map(p=>({id:p.id,name:desktopFileLabel(p),icon:p.icon})),
-  launch:launchFromExplorer,projectTitle:title,reset:requestReset,
+  launch:launchFromExplorer,reset:requestReset,confirmPower:confirmStartPower,
   closeAll:()=>{session.cancelLaunches?.();for(const w of [...wm.windows.values()])if(w.closable!==false&&!wm.ownerOf(w)?.blockUserClose)wm.requestClose(w.id);},
-  switchProject:()=>{
-   const wasHidden=header.inert;
-   fullscreenToolbar.show();
-   projectSwitcher.open(wasHidden?{positionAnchor:start,placement:'above'}:undefined);
-  },
-  openSource:()=>window.open(sourceCodeUrl,'_blank','noopener,noreferrer')
+  switchProject:projectSwitcher.openChooser,
+  openSource:()=>window.open(SOURCE_CODE_URL,'_blank','noopener,noreferrer')
  });
  taskbar.addEventListener('contextmenu',event=>{event.preventDefault();if(!event.target.closest('.tray-icon'))openDesktopMenu(taskbar,[el('button',{role:'menuitem',text:'Task Manager',onclick:()=>launchFromExplorer(taskManager.entry.id)})],'tray-menu',{point:{x:event.clientX,y:event.clientY}});});
  const taskShortcut=event=>{if(!desktopHostControl(event.target,shell)&&event.ctrlKey&&(event.shiftKey&&event.key==='Escape'||event.altKey&&event.key==='Delete')&&!power.active&&environment.snapshot().monitorOn){event.preventDefault();event.stopImmediatePropagation();taskManager.launch();}};
  document.addEventListener('keydown',taskShortcut,true);
  const resize=()=>{
+  zoomControl.sync();
   const fit=resolution.layout(),desktopScale=resolution.current()?1:Math.min(Number(zoom.value),viewport.clientWidth/640);
   scale=fit*desktopScale;
   stage.style.width=(viewport.clientWidth/desktopScale)+'px';
@@ -399,11 +483,36 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
  const fullscreenToolbar=installFullscreenToolbar({shell,header,actions,pinned:saved(pinKey,'true')!=='false',
   savePinned:value=>save(pinKey,String(value)),onLayout:resize});
  // Rendering is a project capability, independent of desktop zoom and layout.
- const display=()=>{document.documentElement.dataset.renderMode=projectRendering?render.value:'enhanced';};
+ const display=()=>{renderControl.sync();document.documentElement.dataset.renderMode=projectRendering?render.value:'enhanced';};
  render.onchange=()=>{save(projectRenderKey,render.value);display();};zoom.onchange=resize;
- const applyTheme=()=>{document.documentElement.dataset.desktopTheme=theme.value;document.querySelector('.desktop-menu')?.dismiss();resize();};
+ const applyTheme=()=>{
+  themeControl.sync();
+  const desktopRoot=document.documentElement;
+  if(desktopRoot.dataset.desktopTheme!==theme.value){
+   desktopRoot.dataset.desktopTheme=theme.value;
+   // Recreate the native scroll surface with the new palette. Browsers can
+   // retain painted scrollbar parts when merely hiding and showing the control.
+   for(const viewport of stage.querySelectorAll('[data-scrollbar-viewport][data-scrollbar-theme="desktop"]')){
+    if(!viewport.getClientRects().length)continue; // Minimized windows have no painted bar and retain their offset.
+    const replacement=viewport.cloneNode(false),top=viewport.scrollTop,left=viewport.scrollLeft;
+    const focused=viewport.contains(document.activeElement)?document.activeElement:null;
+    viewport.before(replacement);
+    for(const child of [...viewport.childNodes]){
+     if(replacement.moveBefore)replacement.moveBefore(child,null);
+     else replacement.append(child);
+    }
+    viewport.remove();
+    if(focused===viewport)replacement.focus({preventScroll:true});
+    else if(focused&&document.activeElement!==focused)focused.focus({preventScroll:true});
+    replacement.scrollTo(left,top);
+   }
+  }
+  syncDock();
+  document.querySelector('.desktop-menu')?.dismiss();
+  refreshDesktopIcons();resize();
+ };
  theme.onchange=()=>{effects.colors.clear(false);applyTheme();};window.addEventListener('resize',resize);applyTheme();display();
- const capture=options=>({desktop:{render:render.value,zoom:zoom.value,theme:theme.value,effects:effects.snapshot(),resolution:resolution.snapshot(),accountPicture:getAccountPicture(),selected:selection.snapshot(),iconPositions:selection.layoutSnapshot(),iconLayoutVersion:DESKTOP_ICON_LAYOUT_VERSION},startup:startup.snapshot(),
+ const capture=options=>({desktop:{render:render.value,zoom:zoom.value,theme:theme.value,effects:effects.snapshot(),resolution:resolution.snapshot(),accountPicture:getAccountPicture(),selected:selection.snapshot(),iconPositions:selection.layoutSnapshot(),iconLayoutVersion:DESKTOP_ICON_LAYOUT_VERSION,rocketDock:dockOrder},startup:startup.snapshot(),
   project:session.snapshot?.(),browser:offlineBrowser.snapshot(),soundRecorder:soundRecorder.snapshot(),notifications:notifications.snapshot(),windows:captureWindows(wm,options),active:wm.active,documents:documents.snapshot(),fileSystem:fileSystem.snapshot(),servers:servers.snapshot(),serverSequence:servers.model.sequence,ftp:ftp.snapshot(),telnet:telnet.snapshot(),socks:socks.snapshot(),network:ftp.network.snapshot(),bonus:bonus.snapshot(),critical:criticalShutdown.snapshot(),power:power.snapshot(),processes:processes.snapshot?.(),modplug:modplug.snapshot(),audio:desktopAudio.snapshot(),clock:desktopClock.snapshot(),display:environment.snapshot()});
  let captureFailed=false;
  const hostPreferences=()=>({render:render.value,zoom:zoom.value,theme:theme.value});
@@ -412,7 +521,13 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
  const open=async saved=>{
   let projectHandled=false;
   if(saved.id.startsWith('shared-task-manager')&&!environment.snapshot().taskManagerEnabled)return;
-  if(saved.id==='shared-volume-control')volumeControl.restoreWindow(saved);
+  if(saved.id==='start-power-logoff'||saved.id==='start-power-shutdown')return confirmStartPower(saved.id.slice('start-power-'.length));
+  if(saved.recipe?.type==='notepad-about'&&saved.id===saved.parent+'-about')wm.windows.get(saved.parent)?.notepadAbout?.();
+  else if(saved.id==='shared-notepad-save-as'&&saved.parent===notepad.id)wm.windows.get(notepad.id)?.notepadEditor?.saveAs(saved.recipe?.closeAfterSave===true);
+  else if(saved.id==='shared-notepad-replace'&&saved.parent==='shared-notepad-save-as')wm.windows.get(notepad.id)?.notepadEditor?.replace(saved.recipe?.name,saved.recipe?.fileId);
+  else if(saved.id==='shared-notepad-save-changes'&&saved.parent===notepad.id)wm.windows.get(notepad.id)?.notepadEditor?.confirmClose();
+  else if(saved.id==='shared-volume-control')volumeControl.restoreWindow(saved);
+  else if(saved.id==='shared-component-tester'||saved.id==='shared-component-tester-message')return componentTester.restoreWindow(saved);
   else if(saved.id.startsWith('shared-mail-'))notifications.mail.restoreWindow(saved);
   else if(saved.id.startsWith('shared-sound-recorder'))await soundRecorder.restoreWindow(saved);
   else if(saved.id==='shared-offline-browser')offlineBrowser.restoreWindow(saved);
@@ -427,10 +542,11 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
   else if(saved.id.startsWith('shared-bonus-'))bonus.restoreWindow(saved);
   else projectHandled=await session.restoreWindow?.(saved)===true;
   if(!projectHandled&&!wm.windows.has(saved.id)&&saved.recipe?.type==='message'){
-   const r=record(saved.recipe);showMessageBox(wm,{id:saved.id,processId:r.processId==='explorer'?'explorer':false,parent:wm.windows.has(saved.parent)?saved.parent:null,title:text(r.title,200),message:text(r.message,12000),kind:choice(r.kind,['info','error','warning','question','[none]']),buttons:list(r.buttons,3).map(v=>text(v,32)),footer:text(r.footer,2000),icon:localIcon(r.icon),captionIcon:localCaptionIcon(r.captionIcon),contentTheme:r.contentTheme==='classic'?'classic':undefined,modalScope:r.modalScope==='application'?'application':undefined});
+   const r=record(saved.recipe);showMessageBox(wm,{id:saved.id,processId:r.processId==='explorer'?'explorer':false,parent:wm.windows.has(saved.parent)?saved.parent:null,title:text(r.title,200),message:text(r.message,12000),literalText:r.literalText===true,kind:choice(r.kind,['info','error','warning','question','[none]','application']),buttons:list(r.buttons,3).map(v=>text(v,32)),footer:text(r.footer,2000),icon:localIcon(r.icon),captionIcon:localCaptionIcon(r.captionIcon),contentTheme:r.contentTheme==='classic'?'classic':undefined,modalScope:r.modalScope==='application'?'application':undefined});
   }
  };
  const applySnapshot=async input=>{
+   componentTester.suspend();
    const saved=record(input),prefs=record(saved.desktop);
    render.value=choice(prefs.render,['enhanced','original']);zoom.value=choice(prefs.zoom,['1','1.25','1.5','2']);theme.value=choice(prefs.theme,DESKTOP_THEMES,getDesktopSettings().defaultTheme);setAccountPicture(prefs.accountPicture);applyTheme();display();
    resolution.restore(prefs.resolution);
@@ -441,6 +557,9 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
    servers.model.sequence=Math.max(servers.model.sequence,sequence,...editedIds);
    fileSystem.restore(saved.fileSystem);await soundRecorder.restore(saved.soundRecorder);startup.restore(saved.startup);ftp.restore(saved.ftp);telnet.restore(saved.telnet);socks.restore(saved.socks);ftp.network.restore(saved.network);offlineBrowser.restore(saved.browser);session.restore?.(record(saved.project));bonus.restore(record(saved.bonus));criticalShutdown.restore(saved.critical);modplug.restore(saved.modplug);
    if(saved.power?.active===true){notifications.suspend();bonus.suspend();criticalShutdown.suspend();session.suspend?.();soundRecorder.suspend();}
+   // Restored files and generated shortcuts must exist before resolving dock IDs.
+   dockOrder=readDockOrder(prefs.rocketDock)?.filter(id=>id===null||dockEntries.entries.has(id));
+   refreshDockItems();
    await restoreWindows(wm,commandPrompt.restoreOrder(saved.windows),open,saved.active);session.afterRestore?.();processes.restore?.(saved.processes);selection.restore(prefs.selected);selection.restoreLayout(migrateDesktopIconPositions(prefs.iconPositions,desktopPrograms,prefs.iconLayoutVersion));
    if(saved.power?.active===true){about.pauseMusic();modplug.pausePlayback();}power.restore(saved.power);
  };
@@ -449,7 +568,7 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
   const preferences=hostPreferences();
   saving=false;
   session.suspend?.();soundRecorder.suspend();notifications.reset();criticalShutdown.reset();bonus.reset();about.reset();modplug.reset();
-  wm.reset();session.dispose?.();ftp.reset();telnet.reset();socks.reset();servers.reset();processes.reset();effects.reset();
+  wm.reset();session.dispose?.();desktopServices.netcat.reset();ftp.reset();telnet.reset();socks.reset();servers.reset();processes.reset();effects.reset();
   session=createSession({wm,notify,reset,servers,fileSystem,processes,ftp,effects,powerActions,desktopServices});refreshScenarios();
   await applySnapshot({...saved,desktop:{...saved.desktop,...preferences}});
   if(formatPlayback==='playing')await modplug.resumePlayback();else if(formatPlayback==='paused')modplug.pausePlayback();
@@ -457,12 +576,24 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
   syncMachine();resize();saving=true;schedule();
  };
  formatSession=createFormatSession({host:machine,icons,taskbar,wm,fileSystem,processes,programs:()=>[...desktopPrograms,...[...sharedApps.values()].filter(app=>app.entry.desktop===false&&app.entry.shortcutTarget).map(app=>app.entry)],store,capture:()=>{formatPlayback=modplug.state.status;return capture();},
-  suspend:()=>{bonus.suspend();criticalShutdown.suspend();session.suspend?.();soundRecorder.suspend();notifications.suspend();about.pauseMusic();modplug.pausePlayback();},cancelLaunches:()=>session.cancelLaunches?.(),restore:restoreFormat,onChange:()=>{refreshDesktopIcons();schedule();}});
+  suspend:()=>{syncDock();bonus.suspend();criticalShutdown.suspend();session.suspend?.();soundRecorder.suspend();notifications.suspend();about.pauseMusic();modplug.pausePlayback();componentTester.suspend();},cancelLaunches:()=>session.cancelLaunches?.(),restore:restoreFormat,onChange:()=>{syncDock();syncTesterClock();refreshDesktopIcons();schedule();}});
+ let stopWatchingFocus;
  const ready=(async()=>{
   stage.inert=true;
   try{await Promise.all([recordings.ready,documents.ready]);if(savedSession)await applySnapshot(savedSession);
   }catch{notify('Some saved state could not be restored. The desktop is still available.');}
-  finally{stage.inert=false;syncMachine();if(!power.active){notifications.resume();bonus.resume();criticalShutdown.resume();session.resume?.();soundRecorder.resume();bonus.afterRestore();}saving=true;shell.setAttribute('aria-busy','false');if(!savedSession)power.boot();flush();}
+  finally{
+   stage.inert=false;syncMachine();
+   if(!power.active){notifications.resume();bonus.resume();criticalShutdown.resume();session.resume?.();soundRecorder.resume();bonus.afterRestore();}
+   saving=true;syncTesterClock();shell.setAttribute('aria-busy','false');
+   if(!savedSession){
+    if(getDesktopSettings().skipFirstStartup)launchStartupFiles(startup,{fileSystem,servers});
+    else power.boot();
+   }
+   if(!disposed&&!power.active)session.desktopEntered?.();
+   const saved=flush();
+   if(!disposed&&(saved||savedSession))stopWatchingFocus=watchDesktopFocus(focused=>{if(focused&&store.writable)rememberFocusedProject(projectId);});
+  }
  })();
  wm.subscribe(schedule);const unsubscribeStartup=startup.subscribe(schedule);for(const type of ['input','change','click','pointerup','keyup'])shell.addEventListener(type,schedule);
  const checkpoint=setInterval(()=>flush({periodic:true}),1000),foreign=e=>store.changedElsewhere(e);
@@ -476,21 +607,21 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
  watchDesktopPage({
   checkpoint:flush,
   cache(){
-   historyCached=true;
+   historyCached=true;dock?.reset();syncTesterClock();
    session.endCapture?.();if(soundRecorder.recording)void soundRecorder.stop();
    if(!power.active&&!formatSession.active){bonus.suspend();criticalShutdown.suspend();notifications.suspend();}
   },
   restore(){
-   historyCached=false;store.checkCurrent();
+   historyCached=false;store.checkCurrent();syncTesterClock();
    if(!power.active&&!formatSession.active){notifications.resume();criticalShutdown.resume();bonus.resume();}
    resize();
   },
   recoverAudio,
   dispose(){
-   disposed=true;clearInterval(checkpoint);clearTimeout(saveTimer);watermarkObserver.disconnect();unsubscribeSettings();
-   settingsControl.dispose();fullscreenToolbar.dispose();hostHelp.dispose();projectSwitcher.dispose();scenarioMenu?.dismiss();unsubscribeScenarios();
+   disposed=true;dock?.dispose();componentTester.suspend();stopWatchingFocus?.();clearInterval(checkpoint);clearTimeout(saveTimer);iconAreaObserver.disconnect();unsubscribeSettings();
+   renderControl.dispose();zoomControl.dispose();themeControl.dispose();settingsControl.dispose();fullscreenToolbar.dispose();hostHelp.dispose();projectSwitcher.dispose();scenarioMenu?.dismiss();unsubscribeScenarios();
    balloons.dispose();notifications.dispose();formatSession.dispose();volumeControl.dispose();bonus.reset();criticalShutdown.reset();
-   about.reset();modplug.dispose();power.reset();effects.dispose();soundRecorder.dispose();session.dispose?.();
+   about.reset();modplug.dispose();power.reset();effects.dispose();soundRecorder.dispose();session.dispose?.();desktopServices.netcat.dispose();
    unsubscribeRecovery();refreshRecovery=()=>{};unsubscribeProcesses();unsubscribeServers();unsubscribeDesktopFiles();
    unsubscribeStartup();selection.dispose();fileSystem.dispose();document.removeEventListener('keydown',taskShortcut,true);window.removeEventListener('storage',foreign);
   }

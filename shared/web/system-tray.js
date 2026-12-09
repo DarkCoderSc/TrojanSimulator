@@ -1,3 +1,4 @@
+import {shellIconImage} from './windows-xp/shell-icon.js';
 import {el} from './dom.js';
 import {openDesktopMenu} from './desktop-menu.js';
 import {createTaskClock} from './taskbar.js';
@@ -27,7 +28,7 @@ export function createSystemTray() {
   const button=el('button',{class:'tray-icon','data-hint':label,'aria-label':label,'aria-haspopup':actions.length?'menu':null,
    onclick:activate,oncontextmenu:event=>{event.preventDefault();event.stopPropagation();menu();},
    onkeydown:event=>{if(event.key==='ContextMenu'||(event.shiftKey&&event.key==='F10')){event.preventDefault();event.stopPropagation();menu();}}},
-   el('img',{src:icon,alt:'',draggable:false}),el('span',{class:'tray-counter','aria-hidden':'true',hidden:true}));
+   shellIconImage(icon),el('span',{class:'tray-counter','aria-hidden':'true',hidden:true}));
   const menu=()=>{if(actions.length)return openDesktopMenu(button,actions.map(action=>el('button',{role:'menuitem',text:action.label,onclick:action.run})),'tray-menu',{dismissOnAnchor:true});};
   icons.append(button);entries.set(id,button);
   update(id,{badge});

@@ -1,0 +1,27 @@
+/* Keep long fictional paths and reports legible when the console is resized. */
+.bo-console .command-output {
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+[data-window="bo-client-console"] .command-output {
+  max-width: 80ch;
+  word-break: break-all;
+  tab-size: 8;
+}
+
+#app [data-window="bo-client-console"] .command-input {
+  caret-shape: underscore;
+}
+
+.bo-console .bo-command-warning {
+  color: #ffff55;
+}
+
+.bo-command-warning img {
+  width: 14px;
+  height: 14px;
+  margin-right: 1ch;
+  vertical-align: -2px;
+}

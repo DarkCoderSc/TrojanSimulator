@@ -3,6 +3,7 @@
   "version": "2.2",
   "icon": "assets/extracted/53f115d1af276a251b0cea0e61e6f70f47717d79c0c0346d243dfe4fd2e31923.png",
   "description": "First seen in 1999, SubSeven was a Windows backdoor that put infected PCs under remote control. Its features ranged from password theft and surveillance to disruptive desktop pranks.",
+  "simulation_description": "Explore SubSeven 2.2 on a simulated Windows XP desktop. Use Edit Server, connect the SubSeven client and send a message box to the virtual machine in your browser.",
   "platform": "WINDOWS \u00b7 DELPHI",
   "year": 2001,
   "keywords": [

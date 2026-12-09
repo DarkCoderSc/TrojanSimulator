@@ -1,3 +1,4 @@
+import {writePreference} from '../../../../shared/preferences.js';
 import {CGI_URL} from './notification-data.js';
 import {validatedState} from './state-validation.js';
 import {defaultPlugins,normalizePlugins} from './project-package.js';
@@ -5,7 +6,7 @@ export {validatedState};
 export const storageKey='trojan-simulator-subseven22-v1';
 export function freshState(){return {version:1,editor:{fields:{FlatEdit1:'27374',FlatEdit2:'',FlatEdit3:'',FlatEdit4:'2.2.srv',FlatEdit5:'',FlatEdit6:'',FlatEdit7:'srv32.exe',FlatEdit8:'RunDLL32',FlatRadioButton1:true,FlatRadioButton2:false,FlatCheckBox4:true,FlatCheckBox9:true},notifications:[],bound:[],pluginCatalogVersion:1,plugins:defaultPlugins(),restrictions:[],downloads:[],selectedIcon:0,error:{title:'Error',message:'Out of system resources.',kind:'[none]',buttons:'OK'},saved:[]},sin:{port:'2801',listening:false,rows:[],sequence:0},cgiLog:[],exports:[]};}
 export function loadState(read=(key)=>localStorage.getItem(key)){try{const raw=read(storageKey,'-trojan-emulator-subseven22-v1');if(typeof raw!=='string'||raw.length>1_000_000)return freshState();const data=JSON.parse(raw);if(data?.version===1)return validatedState(data,freshState);}catch{}return freshState();}
-export function persist(state){try{localStorage.setItem(storageKey,JSON.stringify({version:1,editor:state.editor,exports:state.exports}));}catch{}}
+export function persist(state){try{writePreference(storageKey,JSON.stringify({version:1,editor:state.editor,exports:state.exports}));}catch{}}
 export function notificationLabel({kind,fields:f}){
  const first=(...names)=>names.map(name=>f[name]).find(value=>value!==undefined&&value!=='')??'';
  let destination;

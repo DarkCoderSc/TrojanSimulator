@@ -13,6 +13,17 @@ and the TrojanSim theme's Start button.
 
 See provenance.json for dimensions, byte count and the original SHA-256.
 
+Site icons and social preview
+
+The site icons use the official horse artwork above. favicon.ico contains
+16, 32 and 48 px transparent renditions. favicon-96.png is the 96 px
+transparent rendition. apple-touch-icon.png uses a centered rendition on
+the simulator's dark background at 180 px.
+
+social-preview.jpg is a 1200 × 630 crop of guide/images/trojan-simulator.jpg
+showing the simulated SubSeven desktop and ModPlug Player. The component
+notices for artwork visible in that screenshot continue to apply.
+
 Start menu GitHub shortcut artwork
 
 The supplied 188 × 188 PNG is used for the Source Code link in the Start
@@ -47,3 +58,11 @@ TrojanSim taskbar, Start menu and window captions.
 
 Runtime file: shared/web/windows-xp/wallpapers/walnut-grain.webp
 Runtime SHA-256: 20fe178e96c026b805dca0c84d16f20129627988b7af031f3f406ca4eb4476aa
+
+Startup chooser terrain
+
+Original violet wireframe landscape generated for the simulator’s launcher.
+The WebP is bundled locally and appears in the project chooser.
+
+Runtime file: web/chooser-terrain.webp
+Runtime SHA-256: 727fcfede11541d52509488a40241708e8caa722ccf2f57efa44f05163e39907

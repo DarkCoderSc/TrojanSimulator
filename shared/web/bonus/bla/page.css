@@ -20,6 +20,6 @@
 .offline-browser-page .bla-page .bla-return {
   all: unset;
   display: inline-block;
-  cursor: pointer;
+  cursor: var(--desktop-cursor-pointer,pointer);
 }
 .bla-page .bla-return:focus-visible { outline: 1px dotted #000; }

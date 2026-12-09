@@ -27,7 +27,7 @@
 .retro-window.retro-window ::-webkit-scrollbar-track,.xp-scrollable.xp-scrollable::-webkit-scrollbar-track{background:var(--xp-scroll-track-v) 0 0/var(--xp-scroll-track-size)}
 .retro-window.retro-window ::-webkit-scrollbar-track:horizontal,.xp-scrollable.xp-scrollable::-webkit-scrollbar-track:horizontal{background-image:var(--xp-scroll-track-h)}
 .retro-window.retro-window ::-webkit-scrollbar-thumb,.xp-scrollable.xp-scrollable::-webkit-scrollbar-thumb{
- border:var(--xp-scroll-border);border-radius:var(--xp-scroll-radius);box-shadow:var(--xp-scroll-shadow);min-width:20px;min-height:20px;
+ border:var(--xp-scroll-border);border-radius:var(--xp-scroll-radius);box-shadow:var(--xp-scroll-shadow);min-width:20px;min-height:var(--xp-scroll-min-thumb-height,20px);
  background:var(--xp-scroll-grip-v) center/7px 10px no-repeat,var(--chrome-scroll-normal);
 }
 .retro-window.retro-window ::-webkit-scrollbar-thumb:hover,.xp-scrollable.xp-scrollable::-webkit-scrollbar-thumb:hover{background-image:var(--xp-scroll-grip-v),var(--chrome-scroll-hot)}
@@ -36,9 +36,9 @@
 .retro-window.retro-window ::-webkit-scrollbar-thumb:horizontal:hover,.xp-scrollable.xp-scrollable::-webkit-scrollbar-thumb:horizontal:hover{background-image:var(--xp-scroll-grip-h),var(--chrome-scroll-horizontal-hot)}
 .retro-window.retro-window ::-webkit-scrollbar-thumb:horizontal:active,.xp-scrollable.xp-scrollable::-webkit-scrollbar-thumb:horizontal:active{background-image:var(--xp-scroll-grip-h),var(--chrome-scroll-horizontal-pressed)}
 .retro-window.retro-window ::-webkit-scrollbar-button,.xp-scrollable.xp-scrollable::-webkit-scrollbar-button{
- display:none;width:17px;height:17px;border:var(--xp-scroll-border);border-radius:var(--xp-scroll-radius);box-shadow:var(--xp-scroll-shadow);
+ display:none;width:17px;height:var(--xp-scroll-button-height,17px);border:var(--xp-scroll-border);border-radius:var(--xp-scroll-radius);box-shadow:var(--xp-scroll-shadow);
  background:var(--xp-arrow-a),var(--xp-arrow-b),var(--chrome-scroll-button-normal);
- background-repeat:no-repeat;background-size:5px 5px,5px 5px,100% 100%;background-position:4px 5px,8px 5px,center;
+ background-repeat:no-repeat;background-size:5px 5px,5px 5px,100% 100%;background-position:4px var(--xp-scroll-arrow-y,5px),8px var(--xp-scroll-arrow-y,5px),center;
 }
 .retro-window.retro-window ::-webkit-scrollbar-button:decrement:start,.xp-scrollable.xp-scrollable::-webkit-scrollbar-button:decrement:start,
 .retro-window.retro-window ::-webkit-scrollbar-button:increment:end,.xp-scrollable.xp-scrollable::-webkit-scrollbar-button:increment:end{display:block}

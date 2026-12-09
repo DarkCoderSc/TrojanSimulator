@@ -1,0 +1,31 @@
+Back Orifice 1.20
+Trojan Simulator alpha
+
+The original Back Orifice was released by Cult of the Dead Cow in 1998.
+Original name and artwork: Copyright (c) 1998 cDc communications and the
+author. All rights reserved.
+
+Try the graphical client
+
+Open BOGUI.EXE on the virtual desktop. Leave the host set to 127.0.0.1
+and the port set to 31337. Select Ping host and click SEND. If BOSERVE.EXE
+is running on this desktop, its reply appears in the packet log. Select
+System info and click SEND again to see the simulated computer's details.
+You can find this computer's virtual LAN address by opening Command Prompt
+and typing ipconfig.
+
+Try the console client
+
+Open BOCLIENT.EXE and type help to see the command groups. Type help host
+for help selecting the simulated computer. The status command shows the
+selected host and port. Type quit to leave the console.
+
+Try a host list
+
+Click Ping... in the graphical client. Find... opens the simulated host
+list in Notepad. Edit the list, close Notepad and confirm your edits.
+Single Address tests each listed address. Sweep subnet checks the subnet
+of each entry. Replies come from the server on this project desktop.
+
+The alpha implements part of the original command set. BOCONFIG.EXE is
+unavailable in this edition.

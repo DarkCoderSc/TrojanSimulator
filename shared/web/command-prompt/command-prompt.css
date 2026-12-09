@@ -42,7 +42,7 @@
 /* Console input uses its own palette, including under Classic SetSysColors. */
 :root[data-desktop-theme] .xp-dialog.command-prompt .command-screen .command-line .command-input{font:inherit;color:inherit;caret-color:currentColor;caret-shape:block;background:transparent;border:0;outline:0;border-radius:0;padding:0;margin:0;flex:1;min-width:150px;height:16px;box-shadow:none}
 :root[data-desktop-theme] .xp-dialog.command-prompt .command-screen .command-line .command-input.password-entry{color:transparent;caret-color:transparent}
-.command-prompt .resize-grip{display:none}
+.command-prompt .resize-grip::after{display:none}
 /* WebKit resolves scrollbar state rules unreliably through themed ancestors.
    Keep these paints on the scrolling element and override all theme states. */
 .command-screen::-webkit-scrollbar{width:16px!important;height:16px!important;background:#d4d0c8!important}

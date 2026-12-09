@@ -57,7 +57,7 @@
  background:var(--frame-bottom);pointer-events:none;z-index:11;
  clip-path:polygon(4px 0,calc(100% - 4px) 0,100% 100%,0 100%);
 }
-[data-desktop-theme]:not([data-desktop-theme=classic]) .xp-dialog>.resize-grip{background:none}
+[data-desktop-theme]:not([data-desktop-theme=classic]) .xp-dialog>.resize-grip::after{display:none}
 [data-desktop-theme] .xp-dialog .window-titlebar{
  inset:0 0 auto;height:29px;padding:2px 4px 0 5px;gap:4px;border:0;border-radius:8px 8px 0 0;
  color:var(--caption-text);background:var(--caption);filter:none;opacity:1;
@@ -65,6 +65,19 @@
  text-shadow:1px 1px var(--chrome-caption-shadow);
 }
 [data-desktop-theme] .xp-dialog:not(.active) .window-titlebar{text-shadow:none}
+@media (prefers-reduced-motion:no-preference){
+ [data-desktop-theme] .xp-dialog.active.modal-attention>.window-titlebar{
+  --attention-caption:var(--chrome-caption-inactive);--attention-text:var(--chrome-caption-text-inactive);
+  animation-name:themed-modal-attention;
+ }
+ [data-desktop-theme=classic] .xp-dialog.active.modal-attention>.window-titlebar{
+  --attention-caption:linear-gradient(90deg,#808080,#d4d0c8);--attention-text:#d4d0c8;
+ }
+ @keyframes themed-modal-attention{
+  0%{background:var(--attention-caption);color:var(--attention-text)}
+  50%,100%{background:var(--caption);color:var(--caption-text)}
+ }
+}
 /* Carry the side rail's dark outer edge around both rounded corners. The
    caption highlight stays inside this stroke, never on the outer silhouette. */
 [data-desktop-theme]:not([data-desktop-theme=classic]) .xp-dialog .window-titlebar:before{

@@ -5,7 +5,7 @@
 .network-tree li:before{content:'';position:absolute;left:-12px;top:0;bottom:0;border-left:1px dotted #808080}
 .network-tree li:last-child:before{height:8px;bottom:auto}
 .network-tree>ul>li:before{display:none}
-.network-tree .network-row{position:relative;display:flex;align-items:center;height:16px;line-height:16px;outline:0;cursor:default}
+.network-tree .network-row{position:relative;display:flex;align-items:center;height:16px;line-height:16px;outline:0;cursor:var(--desktop-cursor-default,default)}
 .network-tree .network-row:before{content:'';position:absolute;left:-12px;top:8px;width:12px;border-top:1px dotted #808080}
 .network-tree>ul>li>.network-row:before{display:none}
 .network-expander{position:absolute;left:-16px;z-index:1;width:9px;height:9px;margin:0;font:10px/7px monospace;color:#bec4ce;text-align:center;background:transparent}

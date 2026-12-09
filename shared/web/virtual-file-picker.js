@@ -1,3 +1,4 @@
+import {shellIconImage} from './windows-xp/shell-icon.js';
 import {el,placeControl} from './dom.js';
 import {normalizePath,parentPath} from './filesystem/model.js';
 import {fileIcon} from './windows-xp/file-icons.js';
@@ -56,7 +57,7 @@ export function virtualFilePicker(wm,{id,parent,modalScope='application',fileSys
   const row=el('button',{class:'xp-file',role:'option','aria-selected':'false','data-path':entry.path,disabled:!valid(entry),
    onclick:()=>{error.textContent='';select(entry.path);},ondblclick:()=>{select(entry.path);submit();},
    onkeydown:event=>{if(event.key==='Enter'){event.preventDefault();select(entry.path);submit();}}},
-   el('img',{src:fileIcon(entry),alt:'',draggable:false}),el('span',{class:'shell-file-label',text:entry.name}));
+   shellIconImage(fileIcon(entry)),el('span',{class:'shell-file-label',text:entry.name}));
   if(directory(entry))row.disabled=false;list.append(row);
  }};
  const navigate=path=>{

@@ -1,6 +1,6 @@
 TROJAN SIMULATOR
 Use, safety and third-party rights notice
-Last updated: 26 November 2026
+Last updated: 9 December 2026
 
 1. A SIMULATED DESKTOP, NOT THE ORIGINAL MALWARE
 
@@ -22,10 +22,8 @@ will be free of bugs or vulnerabilities.
 
 2. EDUCATIONAL AND NON-COMMERCIAL PURPOSE
 
-This project is offered free of charge for learning, preservation and
-personal exploration. It is not intended for sale, paid access, advertising
-revenue or other commercial exploitation. No profit from the reproduction
-of third-party software, brands or media is intended.
+Trojan Simulator is free to use and made for education, historical
+preservation and entertainment. It has no commercial purpose.
 
 Its purpose is to let people explore the look and feel of a past era in a
 simulated environment. It does not promote malware deployment, intrusion,
@@ -55,21 +53,27 @@ amount to advice, authorization or supervision of its real-world use.
 
 4. THIRD-PARTY OWNERSHIP AND ATTRIBUTION
 
-All rights in third-party material remain with its respective creators,
-authors, publishers, trademark owners or other lawful rights holders.
-No ownership of those works or marks is claimed by this project.
+Third-party works and trademarks belong to their respective authors and
+rights holders. This applies to software, artwork, photographs, music,
+sounds, text and marks, whether used in their original form, recreated
+in code or upscaled. The simulator is independent. The appearance of a
+work or mark here does not imply affiliation, sponsorship or endorsement.
 
-This includes, where protected by law, the software being represented or
-simulated; graphical interfaces and their visual or interaction design;
-icons, logos, illustrations, photographs, wallpapers, fonts, animations,
-sounds, music, text, product names, trademarks and other original assets.
-Recreating a visual element in code does not transfer the underlying
-third-party rights to the project's author.
+The Windows and Windows XP names, the Windows logo, and the original XP
+icons and interface artwork belong to Microsoft. Charles O'Rear
+photographed Bliss, the Windows XP wallpaper. WereWolf drew the
+high-resolution message box symbols used in the simulator.
 
-The use of a name, visual identity or interface identifies the historical
-subject. It does not imply affiliation, sponsorship, approval or
-endorsement by its original creators or rights holders. Their products
-and this independent reconstruction must not be confused.
+Olivier Lapicque created the original ModPlug Player. The web version
+draws on his player and uses classic artwork preserved in Volkan Orhan's
+ModPlug Player V2 source tree. MOD and XM playback uses libopenmpt by
+the OpenMPT Project developers and contributors, bundled with chiptune3.
+The tracker music and samples have their own composers and creators.
+
+CrystalXP.net published the Crystal Clear BricoPack. The simulator uses
+assets from that pack, including dlb's visual design and Crystal icons
+by Everaldo Coelho. The component notices list additional contributors
+and the terms for individual assets.
 
 5. SCOPE OF THIS NOTICE AND EXISTING LICENSES
 
@@ -96,12 +100,11 @@ for permission where permission is required.
 
 6. RIGHTS-HOLDER CONCERNS
 
-A rights holder who believes material has been used without the necessary
-permission may contact the maintainer through the contact or issue channel
-provided with the official distribution of Trojan Simulator. Please
-identify the material, its location, your relationship to the rights holder
-and the concern so that it can be reviewed and, where appropriate,
-corrected, replaced or removed.
+If you hold rights to material used here, or are authorized to represent
+the rights holder, please tell me what the material is, where it appears
+and whether you would like a credit corrected or the material removed.
+I will review your request and correct, replace or remove the material as
+appropriate. You can reach me on X at https://x.com/darkcodersc
 
 7. WARRANTY AND LIMITS
 

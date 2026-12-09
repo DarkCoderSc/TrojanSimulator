@@ -1,11 +1,16 @@
 # SubSeven 2.2
 
-SubSeven’s desktop gives you three pieces of its interface. **Edit Server** configures a virtual server file, **SubSeven** is the client, and **S.I.N.** displays simulated server notifications. This walkthrough uses the default settings inside the simulator.
+The chooser lists SubSeven 2.2 under **2001**, the year of this version. The project gives you three tools on one virtual desktop. **Edit Server** creates a simulated server file, **SubSeven** is the client, and **S.I.N.** displays simulated server notifications. This walkthrough uses the defaults.
 
 ## Make your first connection
 
 1. Double-click **EditServer.exe** and choose **run in normal mode**.
+
+   <img src="images/subseven-editor-start.jpg" width="262" alt="SubSeven's mode selector with run in normal mode as the second button">
+
 2. Click **save as…**, keep the suggested name **server.exe**, and choose **Save**.
+
+   <img src="images/subseven-editor.jpg" width="620" alt="EditServer in normal mode with server settings and the save as button at the bottom left">
 3. Double-click the new **server.exe** on the simulated desktop. In the simulated Windows Security Alert, click **Unblock**.
 4. Open **sub7.exe**. Leave the destination at `127.0.0.1` and port at `27374`, then click **connect**. The status bar shows **connected** and the button changes to **disconnect**.
 5. Expand **connection** in the tree and choose **pc info**. The separate window describes the virtual Windows machine.

@@ -25,10 +25,10 @@ export function isLoopback(value){
  const mapped=/^\[::ffff:([0-9a-f]{1,4}):([0-9a-f]{1,4})\]$/.exec(address);
  return !!mapped&&(parseInt(mapped[1],16)>>>8)===127;
 }
-export function localAddress(value){
+export function localAddress(value,identity=NETWORK_IDENTITY){
  if(isLoopback(value))return '127.0.0.1';
  const host=String(value??'').trim().toLowerCase().replace(/\.$/,'');
- return host===NETWORK_IDENTITY.host.toLowerCase()||canonicalAddress(value)===NETWORK_IDENTITY.ip?NETWORK_IDENTITY.ip:null;
+ return host===identity.host.toLowerCase()||canonicalAddress(value)===identity.ip?identity.ip:null;
 }
 export const isLocalHost=value=>localAddress(value)!==null;
 export function formatIpconfig(all=false){

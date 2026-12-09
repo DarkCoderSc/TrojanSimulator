@@ -12,6 +12,7 @@
 @import url('./message-box.css');
 @import url('./input-dialog.css');
 @import url('./calculator/calculator.css');
+@import url('./component-tester.css');
 @import url('./sound-recorder/sound-recorder.css');
 @import url('./bonus/bonus.css');
 @import url('./bonus/bla/page.css');
@@ -34,7 +35,7 @@
 @import url('./internet-explorer/offline-window.css');
 @font-face{font-family:'XP Tahoma';src:local('Tahoma'),url('/shared/windows-xp/fonts/tahoma.ttf') format('truetype');font-weight:400;font-display:swap}
 @font-face{font-family:'XP Tahoma';src:local('Tahoma Bold'),url('/shared/windows-xp/fonts/tahomabd.ttf') format('truetype');font-weight:700;font-display:swap}
-*{box-sizing:border-box}html,body,#app{margin:0;width:100%;min-height:100%;font-family:Arial,sans-serif}body{background:#17191d;color:#eee}button,input,textarea,select{font:inherit}button{cursor:default}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:1px dotted currentColor;outline-offset:-4px}[hidden]{display:none!important}button,a{touch-action:manipulation}.loading{padding:40px}
+*{box-sizing:border-box}html,body,#app{margin:0;width:100%;min-height:100%;font-family:Arial,sans-serif}body{background:#17191d;color:#eee}button,input,textarea,select{font:inherit}button{cursor:var(--desktop-cursor-default,default)}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:1px dotted currentColor;outline-offset:-4px}[hidden]{display:none!important}button,a{touch-action:manipulation}.loading{padding:40px}
 .desktop-shell{display:flex;flex-direction:column;height:100dvh;min-height:350px;overflow:hidden}.desktop-header{height:42px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;background:#1b1e24;color:#b4bbc7;border-bottom:1px solid #464d5b;padding:0 18px;gap:16px;font:13px Arial,sans-serif;position:relative;z-index:100000}.desktop-header a{color:#b5bbf1;text-decoration:none}.desktop-header strong{color:#eee;font-weight:500}.desktop-header .desktop-actions{display:flex;gap:8px;align-items:center}.desktop-actions button{color:#c4cad5;background:#282d37;border:1px solid #434b5b;border-radius:4px;padding:5px 9px;font-size:12px}.simulation-label{color:#9da8ba;font-size:11px;border-left:1px solid #414956;padding-left:12px}.desktop-viewport{position:relative;flex:1;min-height:0;overflow:hidden;background:#3a6ea5}.workspace{position:relative;transform-origin:0 0;width:100%;height:100%;overflow:hidden;background:#3a6ea5 url("/shared/windows-xp/wallpapers/luna.jpg") center/cover no-repeat}.desktop-icons{position:absolute;top:24px;left:16px;display:flex;flex-direction:column;gap:20px}.desktop-icon{width:86px;min-height:74px;padding:4px;background:none;color:#fff;border:1px solid transparent;font:11px 'XP Tahoma',sans-serif;display:flex;flex-direction:column;align-items:center;gap:7px}.desktop-icon img{width:32px;height:32px;image-rendering:pixelated}.desktop-icon span{text-shadow:1px 1px #174273;max-width:84px;padding:2px 3px;white-space:pre-line}.desktop-icon{outline:none}.desktop-watermark{position:absolute;right:38px;top:31px;color:#c6def2;font:12px 'XP Tahoma',sans-serif;text-align:right;pointer-events:none;line-height:1.8;opacity:.65}.desktop-watermark strong{font-weight:400;font-size:30px;color:#e9f5ff;display:block}.taskbar{position:relative;height:32px;flex-shrink:0;background:linear-gradient(#245edc 0,#3c81f5 10%,#2461d6 30%,#245edc 87%,#163d95);display:flex;gap:8px;align-items:center;padding-right:0;font:11px 'XP Tahoma',sans-serif;color:#fff;z-index:100001;border-top:1px solid #4288fe}.start-button{align-self:flex-start;flex:0 0 96px;width:96px;height:32px;margin-top:-1px;padding:0;border:0;background:transparent url('/shared/windows-xp/png/start-button-states.png') 0 0/96px 96px no-repeat}.start-button:hover{background-position:0 -32px}.start-button:active,.start-button[aria-expanded="true"]{background-position:0 -64px}.task-buttons{display:flex;gap:4px;flex:1;min-width:0}.task{display:flex;align-items:center;gap:6px;min-width:85px;max-width:180px;flex:1;border:1px solid #144194;border-radius:3px;background:#397cef;color:#fff;height:25px;padding:2px 8px;box-shadow:inset 1px 1px #87b1fb}.task img{width:16px;height:16px}.task span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.task.active{background:#1a4aa4;box-shadow:inset 1px 1px #123d8d}.task-clock{align-self:stretch;flex:0 0 80px;display:flex;align-items:center;justify-content:center;padding:0 14px;white-space:nowrap;border-left:1px solid #0b59c7;box-shadow:inset 1px 0 #16b9fc;background:linear-gradient(#0c9ceb 0,#13b6f5 8%,#0e9ced 25%,#0b97e7 85%,#087bc9);font:11px/1 'XP Tahoma',Tahoma,sans-serif;color:#fff}.task-clock:focus-visible{outline:1px dotted #fff;outline-offset:-4px}.simulation-toast{position:fixed;bottom:47px;left:50%;transform:translateX(-50%);z-index:100005;max-width:min(570px,85vw);padding:12px 18px;border:1px solid #8795b0;border-radius:5px;background:#1d2637;color:#e7edf8;font:13px/1.5 Arial,sans-serif;white-space:pre-line;box-shadow:0 4px 16px #0003}
 .xp-dialog{background:#ece9d8;color:#000;border:3px solid #0754e8;border-radius:7px 7px 0 0;font:11px 'XP Tahoma',sans-serif;box-shadow:none}.xp-dialog .window-titlebar{border:0;letter-spacing:0;top:0;left:0;right:0;height:25px;background:linear-gradient(#3590ff,#0054e3 20%,#0054e3 80%,#0038a5);font:bold 13px 'XP Tahoma',sans-serif;text-shadow:1px 1px #163c84;border-radius:4px 4px 0 0}.xp-dialog .window-caption-icon{display:none}.xp-dialog .system-button{border:1px solid white;background:linear-gradient(#ec9b78,#d44220);width:20px;height:20px;margin:2px;border-radius:3px}.xp-dialog .system-button:before,.xp-dialog .system-button:after{background:#fff;height:2px}.xp-dialog .window-content{inset:0;font:11px 'XP Tahoma',sans-serif}.xp-dialog input,.xp-dialog select{background:white;color:black;border:1px solid #7f9db9;font:11px 'XP Tahoma',sans-serif;padding:2px}.xp-button{background:linear-gradient(#fff,#ece9d8);border:1px solid #003c74;border-radius:3px;color:#000;font:11px 'XP Tahoma',sans-serif;padding:2px 8px}.xp-button:hover{box-shadow:inset 0 0 0 2px #f8b55b;background:#faf9f5}.xp-files{border:1px solid #7f9db9;background:white;padding:6px;display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:24px;align-content:start;overflow:auto}.xp-file{border:0;background:transparent;color:black;text-align:left;font:11px 'XP Tahoma',sans-serif;display:flex;align-items:center;gap:5px}.xp-file img{width:16px;height:16px}.virtual-file-note{color:#696959;font-size:10px}.error-symbol{font:bold 30px/29px Arial;text-align:center;background:#cc241a;color:white;border:2px solid white;border-radius:50%}.sin-status-icon{width:12px;height:12px;vertical-align:middle;margin-right:3px}
 @media(max-width:760px){.desktop-header{padding:0 8px}.simulation-label,.desktop-header .optional{display:none}.desktop-actions button{font-size:11px;padding:5px}.task{min-width:48px}.task-clock{flex-basis:70px;padding:0 10px}.desktop-watermark{right:20px}}
@@ -49,12 +50,6 @@ input[data-simulated-password="true"]{-webkit-text-security:disc}
 .desktop-shell input::-webkit-credentials-auto-fill-button{display:none!important}
 .desktop-shell input::-webkit-contacts-auto-fill-button{display:none!important}
 .desktop-marquee{position:absolute;z-index:1;pointer-events:none;border:1px dotted #fff;background:#316ac533;mix-blend-mode:normal}
-.window-resizer{position:absolute;z-index:20;touch-action:none}
-.resize-n{top:0}.resize-s{bottom:0}
-.resize-e{right:0}.resize-w{left:0}
-.resize-ne{top:0;right:0;cursor:nesw-resize}.resize-nw{top:0;left:0;cursor:nwse-resize}
-.resize-se{bottom:0;right:0;cursor:nwse-resize}.resize-sw{bottom:0;left:0;cursor:nesw-resize}
-.retro-window.maximized>.window-resizer,.retro-window.blocked>.window-resizer{display:none}
 .start-footer:empty{height:14px;padding:0}
 /* Common window mechanics; application skins may replace their chrome. */
 .retro-window{position:absolute;overflow:hidden;user-select:none;background:#ece9d8;color:#000;font:11px/13px 'XP Tahoma',Tahoma,sans-serif}
@@ -68,15 +63,53 @@ input[data-simulated-password="true"]{-webkit-text-security:disc}
 .system-button.close:after{transform:rotate(-45deg)}
 .system-button.minimize:before{content:'';position:absolute;bottom:4px;left:4px;width:10px;height:2px;background:currentColor}
 .retro-window:focus,.window-titlebar:focus{outline:none}
-.window-resizer{position:absolute;z-index:30;touch-action:none}
-.resize-n,.resize-s{left:8px;right:8px;height:4px;cursor:ns-resize}.resize-n{top:0}.resize-s{bottom:0}
-.resize-e,.resize-w{top:8px;bottom:8px;width:4px;cursor:ew-resize}.resize-e{right:0}.resize-w{left:0}
-.resize-ne,.resize-nw,.resize-se,.resize-sw{width:8px;height:8px}.resize-ne{right:0;top:0;cursor:nesw-resize}.resize-nw{left:0;top:0;cursor:nwse-resize}.resize-se{right:0;bottom:0;cursor:nwse-resize}.resize-sw{left:0;bottom:0;cursor:nesw-resize}
-.retro-window.maximized>.window-resizer{display:none}
+.retro-window.blocked::after{content:'';position:absolute;inset:0;z-index:15;cursor:var(--desktop-cursor-default,default);touch-action:none}
+@media (prefers-reduced-motion:no-preference){
+ .retro-window.active.modal-attention>.window-titlebar{animation:modal-caption-attention 360ms step-end 2}
+ @keyframes modal-caption-attention{0%{filter:brightness(.7)}50%,100%{filter:none}}
+}
+@media (prefers-reduced-motion:reduce){
+ .retro-window.active.modal-attention>.window-titlebar{outline:2px solid currentColor;outline-offset:-3px}
+}
+/* A corner extends along both rails. Its open center leaves caption buttons,
+   scrollbars and other controls close to the frame reachable. */
+.window-resizer{
+ --resize-corner:20px;--resize-edge:6px;--resize-tip:10px;
+ position:absolute;margin:calc(0px - var(--resize-frame-border,0px));z-index:30;touch-action:none;
+}
+.resize-n,.resize-s{left:var(--resize-corner);right:var(--resize-corner);height:var(--resize-edge);cursor:var(--desktop-cursor-ns-resize,ns-resize)}
+.resize-e,.resize-w{top:var(--resize-corner);bottom:var(--resize-corner);width:var(--resize-edge);cursor:var(--desktop-cursor-ew-resize,ew-resize)}
+.resize-n,.resize-ne,.resize-nw{top:0}
+.resize-s,.resize-se,.resize-sw{bottom:0}
+.resize-e,.resize-ne,.resize-se{right:0}
+.resize-w,.resize-nw,.resize-sw{left:0}
+.resize-nw,.resize-ne,.resize-sw,.resize-se{width:var(--resize-corner);height:var(--resize-corner);pointer-events:none}
+.resize-nw,.resize-se{cursor:var(--desktop-cursor-nwse-resize,nwse-resize)}
+.resize-ne,.resize-sw{cursor:var(--desktop-cursor-nesw-resize,nesw-resize)}
+.resize-nw::before,.resize-ne::before,.resize-sw::before,.resize-se::before{
+ content:'';position:absolute;inset:0;pointer-events:auto;
+ clip-path:polygon(0 0,100% 0,100% var(--resize-edge),var(--resize-tip) var(--resize-edge),
+  var(--resize-tip) var(--resize-tip),var(--resize-edge) var(--resize-tip),var(--resize-edge) 100%,0 100%);
+}
+.resize-ne::before{transform:scaleX(-1)}
+.resize-sw::before{transform:scaleY(-1)}
+.resize-se::before{transform:rotate(180deg)}
+.resize-grip::after{content:'';position:absolute;right:0;bottom:0;margin:var(--resize-frame-border,0px);width:8px;height:8px;pointer-events:none}
+@media(pointer:coarse){
+ .window-resizer{--resize-corner:28px;--resize-edge:8px;--resize-tip:14px}
+ /* The small classic Close button sits directly below this corner. */
+ .resize-ne{--resize-tip:10px}
+}
+.retro-window:is(.maximized,.blocked,.rolled-up,[aria-disabled=true])>.window-resizer{display:none}
+.workspace[data-resizing]:not(.mouse-positioned),
+.workspace[data-resizing]:not(.mouse-positioned) *{cursor:var(--window-resize-cursor)!important}
 .desktop-icons{z-index:2}.desktop-shell,.desktop-shell *{-webkit-touch-callout:none}.desktop-icon,.desktop-icon *{-webkit-user-select:none;user-select:none}
 .desktop-header{background:#19191c;border-color:#303034;color:#aaa9b8;padding:0 12px;gap:10px;font-family:Arial,sans-serif}
 .desktop-breadcrumb{display:flex;align-items:center;gap:7px;min-width:0;white-space:nowrap;overflow:hidden;font-size:12px}.desktop-header a{color:#b8b7c7}
-.desktop-home{display:flex;align-items:center;gap:8px;flex-shrink:0}.desktop-brand-icon{display:block;width:28px;height:28px;object-fit:contain}.desktop-breadcrumb-separator{color:#777580}.desktop-breadcrumb>strong{overflow:hidden;text-overflow:ellipsis}.desktop-home:focus-visible{outline:2px solid #8988de;outline-offset:2px;border-radius:3px}
+.desktop-home{display:flex;align-items:center;gap:8px;flex-shrink:0;height:30px;padding:0 3px;border:1px solid transparent;border-radius:5px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.desktop-home:hover{background:#29292f;border-color:#414149;color:#eee}
+.desktop-home:focus-visible{outline:2px solid #8988de;outline-offset:-1px}
+.desktop-brand-icon{display:block;width:28px;height:28px;object-fit:contain}.desktop-breadcrumb-separator{color:#777580}.desktop-breadcrumb>strong{overflow:hidden;text-overflow:ellipsis}
 .desktop-actions{flex-shrink:0}.desktop-actions button{background:#242427;border-color:#3d3d46;color:#d4d3df;border-radius:6px}.desktop-actions button:hover{background:#303036}.desktop-actions button[aria-expanded=true]{background:#353440;border-color:#77789c}
 .desktop-menu{position:fixed;z-index:100020;max-height:calc(100dvh - 42px);overflow:auto;user-select:none}
 .simulator-menu{min-width:240px;padding:6px;gap:2px;background:#232326;border:1px solid #3e3e46;border-radius:9px;box-shadow:0 10px 30px #0006;color:#dfdee8;font:13px/20px Arial,sans-serif;display:flex;flex-direction:column}
@@ -114,9 +147,6 @@ input[data-simulated-password="true"]{-webkit-text-security:disc}
 .desktop-shell,.desktop-shell *{-webkit-touch-callout:none}
 .desktop-icon,.desktop-icon *,.list-row,.list-row *{-webkit-user-select:none;user-select:none}
 .xp-button:active{padding:3px 8px 1px}
-.resize-n,.resize-s{left:8px;right:8px;height:4px;cursor:ns-resize}
-.resize-e,.resize-w{top:8px;bottom:8px;width:4px;cursor:ew-resize}
-.resize-ne,.resize-nw,.resize-se,.resize-sw{width:8px;height:8px}
 .window-caption-icon{margin:0}
 
 /* One selection layer for the icon grid and notices anchored to the watermark.
@@ -129,7 +159,7 @@ input[data-simulated-password="true"]{-webkit-text-security:disc}
 .desktop-watermark>span{display:block}.desktop-watermark .watermark-product{font-size:16px;line-height:1.5}
 .desktop-watermark{opacity:.8;text-shadow:1px 1px 2px #183e71,0 0 5px #183e7180}
 .desktop-icon{touch-action:none}
-.desktop-icon.dragging{cursor:grabbing;opacity:.65}
+.desktop-icon.dragging{cursor:var(--desktop-cursor-move,grabbing);opacity:.65}
 
 /* Supplied high-resolution shell artwork is smoothly downsampled at every UI size. */
 .desktop-shell img[src*="/windows-xp/hires/"],.desktop-shell img[src*="/assets/werewolf/windows-xp-msgbox/"]{image-rendering:auto!important}
@@ -138,6 +168,7 @@ input[data-simulated-password="true"]{-webkit-text-security:disc}
 .shell-shortcut-icon{position:relative;display:inline-block;flex:0 0 32px;width:32px;height:32px;line-height:0;font-style:normal}
 .shell-shortcut-icon>img{display:block;width:100%;height:100%}
 .shell-shortcut-icon>img.shortcut-overlay{position:absolute;inset:0;pointer-events:none}
+img.shell-empty-icon{outline:1px dotted currentColor;outline-offset:-1px}
 
 
 /* XP captions stay in their icon cell; selecting reveals the complete name

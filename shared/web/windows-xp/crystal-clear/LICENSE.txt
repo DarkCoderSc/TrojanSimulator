@@ -1,0 +1,137 @@
+Crystal Clear 1.0 for Windows XP
+Credits, source notices and rights
+
+The CrystalXP.net team published Crystal Clear in 2006. Its official
+release page credits dlb with creating the BricoPack and Everaldo Coelho
+with the Crystal Clear icons. Nelson contributed the Windows icon,
+k-millio the animations and Bricomix the installer. Didas, Skunkie,
+k-millio, Frenetik and Xena translated and corrected the original pack.
+The release page spells k-millio's name "k_millio". The supplied visual
+style credits dlb for the design and k-millio for the penguin artwork.
+Its metadata names neOceane as the company and records an update on
+26 April 2006.
+
+The CrystalXP.net site credits Everaldo for Crystal icons and neOceane.com
+for producing the site. Its footer carries the CrystalXP.net copyright
+for 2004–2006. Individual works have their own credits and notices below.
+
+Trojan Simulator uses native web technologies to recreate and enhance
+selected assets from the original theme. The original theme design and icons retain
+the authorship credited above. The indigo wallpaper was recreated from
+scratch at high resolution for this edition.
+
+Notices in the supplied visual style
+
+Crystal Clear/Crystal Clear.msstyles contains these original strings:
+
+    Visual Style by dlb, Icons by everaldo, Penguin by k-millio, Please visit http://www.crystalxp.net
+    Copyright © everaldo - dlb - neOceane
+    Copyright dlb, everaldo.com, CrystalXP.net
+    Copyright © 2006 - neOceane.com
+
+All four accompanying Shellstyle.dll files carry this notice:
+
+    © Microsoft Corporation. All rights reserved.
+
+Sources of the artwork
+
+Crystal Clear.7z
+SHA-256 be755c9efa031daf14efc947abd2b25c5e8dec955f70c0561bf72c078127fe6c
+Contains the Windows visual style and its four shell-style resources.
+Window chrome and controls follow the Win Flag variant of the visual style.
+The CRCL1 bitmaps supply artwork and color references for the CSS drawing
+of frames, caption buttons and scrollbar thumbs. Tray balloons use the
+same CSS close button as window captions. NORMALCRCL1_INI documents
+the dimensions, sizing margins and state ordering. The source .msstyles file has
+SHA-256 891c06e9df59a8e289b5bb742ffb276c5a4f96ffd562ec4d607ca4fbea04bd79.
+
+Pack Crystal Clear 1.0.7z
+SHA-256 b391f245c25d11fdfe6b43a3b0fe1598081d41ef129157be761b7d0c4f66f900
+Contains the BricoPack's Windows component resource replacements. The
+English About banner comes from ResFiles/52_shell32.dll/BITMAP_131.bmp.
+The About globe comes from ResFiles/52_shell32.dll/ICONGROUP_251.ico.
+Shell and application icons come from their respective resource groups.
+Individual authorship of the banner is unspecified in the supplied files.
+
+The high-resolution edition uses 256 × 256 icon masters. Where matching
+larger artwork exists, the recreation uses the original icon at its highest
+verified resolution. Edge-directed resizing preserves the transparency and
+contours of raster sources. The Outlook Express actions, Network Places,
+the shortcut badge and the History clock use new vector drawings based
+on the Windows resources. The two small executable icons retain the
+original size-specific frames. The original source groups, derived artwork,
+editable drawings and checksums are listed in provenance.json.
+
+Crystal Clear v1.0 BricoPack installer
+Archived filename: CrystalClear_v1.0 .exe
+SHA-256 19829bc5e9e7cc8275ea761c13100bead333fd3965f4ebc1c00157950003fa9c
+The installer's Windows Cursors directory supplies the Crystal Clear arrow,
+I-beam, crosshair, pointing hand, move cursor and four resize animations.
+The PNGs preserve the original 32 × 32 artwork and transparency. The
+corresponding hotspots, frame sequences and timings are in provenance.json.
+The installer credits Everaldo, dlb and Nelson for icons, dlb for the visual
+style and modifications, k-millio for AVI animations, and Bricomix for the
+installation system. It gives no separate credit for the cursor artwork.
+
+The installer credits Punk! Software (now Punk Labs) for the original
+RocketDock launcher. The simulator recreates its Crystal Clear appearance
+and interaction for the web.
+https://punklabs.com/rocketdock
+
+Restored Indigo Abstract Wallpaper.png
+SHA-256 7eb9cb8fa870ad7af8c85b419517fd1b83d813ab6538d3eeb7152499407e05c2
+The simulator wallpaper is a lossless WebP encoding of this recreation
+at its full 1612 × 976 pixel resolution.
+
+Rights
+
+The original BricoPack installer's English and French license limits use to
+private use on a personal computer, prohibits sale and preinstallation on
+computers for sale, and requires permission from the team for distribution
+outside CrystalXP.net. It also prohibits extracting resources for other uses
+than the one intended for the BricoPack. Permission to use the extracted
+artwork in this simulation or redistribute it remains unverified.
+
+Everaldo Coelho's upstream Crystal Clear icon set for KDE was separately
+published under the GNU Lesser General Public License. This edition uses
+ten original 128 × 128 KDE images for Activation, Back, Forward, Favorites,
+Home, Refresh, Search, Stop, Turn Off and the library file icon.
+Copyright (C) 2005 Everaldo Coelho. These ten images and the corresponding
+derived PNGs use LGPL version 2.1 or later and come without warranty.
+The exact source PNGs, license text and reproduction instructions accompany
+the icons in icons/sources/. The project source distribution includes the
+image processing recipe at licenses/crystal-clear/reconstruct_icons.py.
+The BricoPack notice above applies separately to its Windows-specific
+artwork and adaptations. Other names, trademarks and original artwork
+retain their respective owners' rights.
+
+Historical references
+
+CrystalXP.net BricoPacks gallery, archived 3 March 2006. This capture
+predates Crystal Clear and records the site and Crystal icon credits.
+https://web.archive.org/web/20060303111650/http://www.crystalxp.net/bricopack/en.htm
+
+CrystalXP.net Crystal Clear release page, archived 30 May 2006. Its
+"Special thanks" section identifies the contributors to this pack.
+https://web.archive.org/web/20060530025307/http://crystalxp.net/bricopack/en-crystal-clear.htm
+
+Archived installer, with original bilingual license and credits
+https://archive.org/details/crystal-clear-v-1.0
+
+ABCdatos, 29 May 2006. Release date listing, dlb credit and variants.
+https://www.abcdatos.com/programa/cambiar-apariencia-windows.html
+
+MSFN, 28 October 2006. CrystalXP.net team and Everaldo icon credits.
+https://msfn.org/board/topic/85481-release-bricopacks-collection/
+
+LinuxQuestions, February 2007. Contemporary quotation of the site terms.
+https://www.linuxquestions.org/questions/general-10/post-a-link-to-your-screenshot-ii-631292/page12.html?nojs=1
+
+Everaldo Coelho's OpenDesktop artist profile and Crystal Clear entry
+https://www.opendesktop.org/member/696/
+
+Debian, August 2005. Upstream Crystal Clear icon author and LGPL listing.
+https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=322161
+
+Debian source archive and original packaging copyright notice
+https://archive.debian.org/debian/pool/main/k/kde-icons-crystalclear/

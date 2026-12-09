@@ -8,3 +8,7 @@
 .document-file img{width:32px;height:32px;flex-shrink:0;image-rendering:auto}.document-file>span{min-width:0}.document-filename{display:block;overflow-wrap:anywhere;max-height:30px;overflow:hidden}.document-file small{color:#777;font:10px/14px 'XP Tahoma',Tahoma,sans-serif}
 .document-status{flex:0 0 22px;padding:3px 6px;border-top:1px solid #aaa;background:var(--chrome-menu-face,#ece9d8)}
 .document-picture-canvas{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#ededed;padding:10px}.document-picture-canvas img{max-width:100%;max-height:100%;object-fit:contain;image-rendering:auto}.document-picture-caption{text-align:center;padding:7px;background:var(--chrome-menu-face,#ece9d8)}
+.desktop-avi-screen{padding:0;background:#111;color:white}
+.desktop-avi-screen img{width:100%;height:100%;object-fit:contain}
+.desktop-avi-controls{display:flex;align-items:center;gap:8px;padding:5px 8px;background:var(--chrome-menu-face,#ece9d8)}
+.desktop-avi-controls button{min-width:60px}.desktop-avi-time{margin-left:auto;font-variant-numeric:tabular-nums}

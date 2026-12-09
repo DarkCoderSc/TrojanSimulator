@@ -1,9 +1,238 @@
 /* The routing shell gives the isolated project desktop the complete viewport. */
 .emulator-main{width:100%;height:100dvh;min-height:0;overflow:hidden}
 .project-desktop{display:block;border:0;width:100%;height:100%;color-scheme:normal}
-.loading,.shell-error{margin:32px}
-.shell-error{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.loading{margin:32px}
+@media(scripting:none){.loading{display:none}}
+.shell-error{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin:32px}
 .shell-error p{flex:0 0 100%;margin:0}
 .recovery-link{color:var(--accent)!important}
 .shell-error button{padding:7px 12px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text)}
 .shell-error button:hover{background:#292930}
+.project-overview{height:100%;max-width:52rem;overflow:auto;margin:auto;padding:2.5rem clamp(1.25rem,5vw,3rem);line-height:1.6}
+.project-overview h1{margin-top:0;font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.2}
+.project-overview nav ul{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;list-style:none;padding:0}
+.project-overview a{color:var(--accent);text-decoration:underline;text-underline-offset:.18em}
+.project-overview a:hover{color:var(--text)}
+/* The launcher artwork and type live in the host document, outside the desktops. */
+.project-chooser-stage {
+ --chooser-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+ display: grid;
+ grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+ place-items: center;
+ width: 100%;
+ height: 100%;
+ padding: clamp(12px, 3vw, 36px);
+ background:
+  radial-gradient(ellipse at 18% 20%, #5f4b9726, transparent 46%),
+  radial-gradient(ellipse at 85% 85%, #3b517a26, transparent 48%),
+  radial-gradient(circle, #afa0de24 .65px, transparent .95px) center / 8px 8px,
+  #0e0e15;
+}
+.project-chooser {
+ --gutter: clamp(18px, 4vw, 36px);
+ width: 760px;
+ max-width: 100%;
+ max-height: 100%;
+ padding: 0;
+ overflow: auto;
+ overscroll-behavior: contain;
+ border: 1px solid #625c786e;
+ border-radius: 18px;
+ background: #191820;
+ box-shadow: 0 24px 80px #040309a3, 0 0 0 5px #b0a5ed05;
+ color: #f3f1fa;
+ font: 14px/1.5 var(--font);
+ scrollbar-color: #514a63 #191820;
+}
+.project-chooser-brand {
+ position: relative;
+ isolation: isolate;
+ display: grid;
+ justify-items: center;
+ gap: 6px;
+ padding: 27px var(--gutter) 25px;
+ border-bottom: 1px solid #514860;
+ background: #1b1729;
+ text-align: center;
+}
+.project-chooser-brand::before {
+ content: "";
+ position: absolute;
+ z-index: -1;
+ inset: 0;
+ background:
+  radial-gradient(ellipse 32% 80% at 50% 63%, #161221e3, transparent),
+  linear-gradient(0deg, #1a1726b8, transparent 36%),
+  url('/chooser-terrain.webp') center 53% / cover no-repeat;
+}
+.project-chooser-emblem {
+ display: block;
+ width: 84px;
+ height: 84px;
+ object-fit: contain;
+ margin-bottom: 5px;
+}
+.project-chooser-brand h2 {
+ margin: 0;
+ color: #f7f5ff;
+ font-family: var(--font);
+ font-size: clamp(32px, 5vw, 46px);
+ font-weight: 650;
+ line-height: 1.04;
+ letter-spacing: -.05em;
+}
+.project-chooser-brand h2 em {
+ color: #d3bef9;
+ font-family: Georgia, "Times New Roman", serif;
+ font-weight: 400;
+ letter-spacing: -.05em;
+}
+.project-chooser-release {
+ margin-top: 4px;
+ color: #d2ccdf;
+ font: 11px/1.5 var(--chooser-mono);
+ letter-spacing: .035em;
+}
+.project-chooser-library {
+ padding: 24px var(--gutter) 26px;
+ background: linear-gradient(130deg, #22212d, #191820 70%);
+}
+.project-chooser-grid {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+ gap: 12px;
+}
+.project-chooser-card {
+ --ink: #c2b1ff;
+ --plate: #353044;
+ --grid-line: #c4b8ff15;
+ position: relative;
+ isolation: isolate;
+ display: grid;
+ grid-template-rows: 76px 1fr;
+ min-width: 0;
+ padding: 0;
+ overflow: hidden;
+ border: 1px solid #4d485a;
+ border-radius: 10px;
+ background: #25232e;
+ color: #f6f3fd;
+ font: inherit;
+ text-align: left;
+}
+.project-chooser-card:nth-child(3n + 2) { --ink: #a5d6e5; --plate: #263d49; --grid-line: #abdaea16; }
+.project-chooser-card:nth-child(3n) { --ink: #eed0a6; --plate: #423338; --grid-line: #f1ceae16; }
+.project-chooser-ribbon {
+ position: absolute;
+ z-index: 1;
+ top: 11px;
+ right: -27px;
+ width: 94px;
+ transform: rotate(45deg);
+ background: #b12638;
+ color: #fff;
+ box-shadow: 0 1px 3px #16050970;
+ font: 700 12px/20px var(--font);
+ text-align: center;
+ pointer-events: none;
+}
+.project-chooser-art {
+ position: relative;
+ display: grid;
+ place-items: center;
+ overflow: hidden;
+ border-bottom: 1px solid #aea4c51f;
+ background:
+  linear-gradient(var(--grid-line) 1px, transparent 1px) center / 12px 12px,
+  linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) center / 12px 12px,
+  radial-gradient(ellipse at center, var(--plate), #1c1b27 94%);
+}
+.project-chooser-art::after {
+ content: "";
+ position: absolute;
+ inset: 7px;
+ background:
+  linear-gradient(var(--ink),var(--ink)) left top / 6px 1px,
+  linear-gradient(var(--ink),var(--ink)) left top / 1px 6px,
+  linear-gradient(var(--ink),var(--ink)) right bottom / 6px 1px,
+  linear-gradient(var(--ink),var(--ink)) right bottom / 1px 6px;
+ background-repeat: no-repeat;
+ opacity: .5;
+}
+.project-chooser-icon { display: block; width: 41.6px; height: 41.6px; object-fit: contain; image-rendering: pixelated; }
+.project-chooser-caption {
+ display: grid;
+ align-content: center;
+ gap: 3px;
+ min-width: 0;
+ min-height: 70px;
+ padding: 10px 16px 12px;
+}
+.project-chooser-name { font-size: 17px; font-weight: 650; line-height: 1.2; letter-spacing: -.025em; overflow-wrap: anywhere; }
+.project-chooser-detail { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 9px; color: #beb8ca; font: 11px/1.5 var(--chooser-mono); }
+.project-chooser-state { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; color: #a8e0cd; font: 600 11px/1.5 var(--font); }
+/* Draw the pulse locally so it also renders in the standalone package. */
+.project-chooser-state .fa-wave-pulse {
+ width: 16px;
+ height: 14px;
+ background: currentColor;
+ clip-path: polygon(0 53%, 25% 53%, 41% 7%, 60% 76%, 70% 43%, 100% 43%, 100% 54%, 77% 54%, 60% 100%, 41% 34%, 32% 64%, 0 64%);
+}
+.project-chooser-card[data-saved=true] { border-color: #70687f; }
+@media (hover: hover) {
+ .project-chooser-card:hover { border-color: var(--ink); background: #322e3d; box-shadow: 0 5px 16px #0a09154d; }
+}
+.project-chooser-card:focus-visible { outline: 2px solid #d5c1ff; outline-offset: 3px; border-color: var(--ink); }
+.project-chooser-card:active { background: #3a3346; }
+.project-chooser-actions {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 12px;
+ padding: 12px var(--gutter);
+ border-top: 1px solid #443e50;
+ background: #17161e;
+}
+.project-chooser-actions > * {
+ display: inline-flex;
+ justify-content: center;
+ align-items: center;
+ gap: 8px;
+ min-width: 110px;
+ height: 38px;
+ font: 500 13px/1 var(--font);
+}
+.project-chooser-actions button { padding: 0 14px; background: #282430; border-color: #51485e; border-radius: 7px; color: #e2dcea; }
+.project-chooser-actions button:hover { background: #373040; border-color: #7d6d90; }
+.project-chooser-actions button img { width: 15px; height: 15px; }
+.project-chooser-source { border-radius: 5px; color: #c9c3d6; }
+.project-chooser-source img { width: 21px; height: 21px; }
+.project-chooser-source span { background: linear-gradient(currentColor,currentColor) left bottom / 0 1px no-repeat; }
+.project-chooser-source:is(:hover,:focus-visible) { color: #e1ccff; }
+.project-chooser-source:is(:hover,:focus-visible) span { background-size: 100% 1px; }
+@media (prefers-reduced-motion: no-preference) {
+ .project-chooser-card { transition: background-color .16s, border-color .16s, box-shadow .16s; }
+ .project-chooser-source span { transition: background-size .16s ease-out; }
+}
+@media (max-width: 520px) {
+ .project-chooser { border-radius: 13px; }
+ .project-chooser-brand { padding-block: 21px 19px; }
+ .project-chooser-library { padding-block: 18px; }
+ .project-chooser-grid { grid-template-columns: minmax(0,1fr); gap: 8px; }
+ .project-chooser-card { grid-template: auto / 76px minmax(0,1fr); }
+ .project-chooser-art { border: 0; border-right: 1px solid #aea4c51f; }
+ .project-chooser-caption { min-height: 65px; padding-block: 8px; }
+ .project-chooser-card:has(.project-chooser-ribbon) .project-chooser-name { padding-right: 28px; }
+ .project-chooser-actions { padding-block: 10px; }
+}
+@media (max-height: 560px) and (min-width: 521px) {
+ .project-chooser-brand { grid-template-columns: auto auto; justify-content: center; gap: 0 20px; padding-block: 14px; }
+ .project-chooser-emblem { grid-row: span 2; align-self: center; width: 62px; height: 62px; margin-bottom: 0; }
+ .project-chooser-brand h2 { font-size: 32px; }
+ .project-chooser-library { padding-block: 16px; }
+ .project-chooser-card { grid-template-rows: 56px 1fr; }
+}
+@media (max-width: 290px) {
+ .project-chooser-actions { justify-content: center; }
+ .project-chooser-actions > * { min-width: min(100%,110px); }
+}

@@ -9,6 +9,7 @@ import re
 import sys
 import tempfile
 from pathlib import Path, PurePosixPath
+from string import Template
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -18,8 +19,12 @@ DIST = ROOT / 'dist'
 INVENTORY = ROOT / 'runtime-sources.json'
 MANIFEST = ROOT / 'public-manifest.json'
 SHARED_ROOTS = ('web', 'shared/web')
+SITE_ORIGIN = 'https://trojansimulator.com'
 EXCLUDED = {'provenance.json', 'sub7notes-source.webp', '.DS_Store'}
-SOURCE_ONLY = {'projects/subseven/2.2/web/netstat-model.js'}  # Node compatibility entry, not a browser module.
+SOURCE_ONLY = {
+    'projects/subseven/2.2/web/netstat-model.js',  # Node compatibility entry.
+    'projects/back-orifice/1.20/web/BO.txt',  # Original release manual, kept as local evidence.
+}
 # Exact source-package notices that also accompany the hosted simulator. Do not
 # discover files under licenses/: it includes source material and provenance.
 HOSTED_NOTICES = (
@@ -31,7 +36,7 @@ HOSTED_NOTICES = (
     'werewolf/windows-xp-msgbox/LICENSE.txt',
     'wine-fonts/NOTICE.txt', 'wine-fonts/WINE-LICENSE', 'wine-fonts/COPYING.LIB',
 )
-EXTENSIONS = {'.html', '.js', '.css', '.json', '.png', '.jpg', '.jpeg', '.svg',
+EXTENSIONS = {'.html', '.js', '.css', '.json', '.png', '.jpg', '.jpeg', '.svg', '.ico',
               '.gif', '.webp', '.woff', '.woff2', '.ttf', '.mp3', '.wav', '.xm',
               '.mod', '.wasm', '.txt', '.bundled-libopenmpt', '.chiptune',
               '.libopenmpt', '.miniz', '.stb_vorbis'}
@@ -82,8 +87,12 @@ def local_path(name):
 
 def registered_projects():
     registry = json.loads(local_path('projects.json').read_text(encoding='utf-8'))
+    return project_slugs(registry)
+
+
+def project_slugs(registry, *, allow_empty=False):
     if (not isinstance(registry, dict) or registry.get('schema_version') != 1
-            or not isinstance(registry.get('projects'), list) or not registry['projects']):
+            or not isinstance(registry.get('projects'), list) or (not registry['projects'] and not allow_empty)):
         raise ValueError('Invalid project registry')
     slugs = []
     seen = set()
@@ -151,16 +160,20 @@ def output_path(name, roots=None):
     return prefix[:-3] + ('desktop/index.html' if relative == 'index.html' else relative)
 
 
-def secure_html(data):
+def secure_html(data, *, desktop=False):
     markup = data.decode('utf-8')
     # HTTP-only frame-ancestors is supplied by the reader and _headers instead.
     meta = '<meta http-equiv="Content-Security-Policy" content="' + html.escape(META_CSP, quote=True) + '">'
+    if desktop:
+        meta += '<meta name="robots" content="noindex, follow">'
     return re.sub(r'(<head\b[^>]*>)', lambda m: m[1] + meta, markup, count=1, flags=re.I).encode()
 
 
 def hosted_notices():
     sections = [
         b'Trojan Simulator | Component credits and third-party notices',
+        b'Crystal Clear visual style and icon credits, source notices and rights information:\n'
+        b'/shared/windows-xp/crystal-clear/LICENSE.txt',
         b'The original player manual and GPL text accompany its visual resources at\n'
         b'/shared/modplug-player/assets/README-original-player.txt and\n'
         b'/shared/modplug-player/assets/LICENSE-repository-GPL-3.0.txt.\n'
@@ -178,6 +191,13 @@ def hosted_notices():
     return b'\n\n'.join(sections) + b'\n'
 
 
+def project_icon_url(icon, prefix):
+    if not isinstance(icon, str) or not re.fullmatch(r'(?:assets/|art/|/shared/)[a-zA-Z0-9_./-]+', icon):
+        raise ValueError('Invalid project icon path: ' + repr(icon))
+    relative_path(icon.removeprefix('/'))
+    return icon if icon.startswith('/shared/') else prefix + icon
+
+
 def catalog(slugs=None):
     projects = []
     for slug in registered_projects() if slugs is None else slugs:
@@ -191,22 +211,78 @@ def catalog(slugs=None):
         project.update(id=slug, url=prefix, desktop_url=prefix + 'desktop/',
                        browser_permissions=permissions)
         if 'icon' in project:
-            if not isinstance(project['icon'], str) or not re.fullmatch(r'assets/[a-zA-Z0-9_./-]+', project['icon']) or '..' in project['icon'].split('/'):
-                raise ValueError('Invalid project icon path')
-            project['icon'] = prefix + project['icon']
+            project['icon'] = project_icon_url(project['icon'], prefix)
         for program in project['programs']:
-            if (not isinstance(program, dict) or not isinstance(program.get('icon'), str)
-                    or not re.fullmatch(r'assets/[a-zA-Z0-9_./-]+', program['icon'])
-                    or '..' in program['icon'].split('/')):
-                raise ValueError('Invalid program icon path')
-            program['icon'] = prefix + program['icon']
+            if not isinstance(program, dict):
+                raise ValueError('Invalid program metadata: ' + slug)
+            program['icon'] = project_icon_url(program.get('icon'), prefix)
         projects.append(project)
     return json.dumps({'schema_version': 1, 'projects': projects}, indent=2).encode() + b'\n'
+
+
+def shell_page(template, projects, selected=None):
+    """Render a public route from reviewed catalog text and the shared shell."""
+    project_names = {p['url']: p['name'] + ' ' + p['version'] for p in projects}
+    if selected is None:
+        path = '/'
+        heading = 'Trojan Simulator'
+        title = 'Trojan Simulator | Interactive Windows XP malware museum'
+        featured = ' and '.join(list(project_names.values())[:2])
+        description = (f'Explore {featured} on a simulated Windows XP desktop in your browser. '
+                       'Revisit dial-up-era desktop pranks and play tracker music.')
+        overview = ('Double-click a program to see how its windows, files and messages interact on the virtual PC. '
+                    'Open ModPlug Player for a chiptune, or explore the Bonus folder for desktop pranks. '
+                    'Each project remembers its own session in your browser.')
+    else:
+        path = selected['url']
+        label = project_names[path]
+        heading = label + ' simulator'
+        title = heading + ' | Trojan Simulator'
+        description = selected.get('simulation_description') or (
+            'Explore ' + label + ' on a simulated Windows XP desktop in your browser.')
+        overview = selected.get('description') or (
+            'Open a program from the desktop to explore the ' + label + ' simulation.')
+    labels = {'/': 'Trojan Simulator', **project_names}
+    links = []
+    for url, label in labels.items():
+        current = ' aria-current="page"' if url == path else ''
+        links.append(f'<li><a href="{html.escape(url)}"{current}>{html.escape(label)}</a></li>')
+    values = {
+        'title': title,
+        'description': description,
+        'canonical': SITE_ORIGIN + path,
+        'image_url': SITE_ORIGIN + '/social-preview.jpg',
+        'image_alt': 'The SubSeven client and ModPlug Player open on a simulated Windows XP desktop.',
+        'heading': heading,
+        'overview': overview,
+    }
+    site_scope = ' itemscope itemtype="https://schema.org/WebSite"' if selected is None else ''
+    site_identity = ('<meta itemprop="name" content="Trojan Simulator">'
+                     f'<link itemprop="url" href="{SITE_ORIGIN}/">') if selected is None else ''
+    return template.substitute({key: html.escape(value) for key, value in values.items()},
+                               project_links=''.join(links), site_scope=site_scope,
+                               site_identity=site_identity).encode()
+
+
+def sitemap(projects):
+    pages = ['/'] + [project['url'] for project in projects]
+    entries = [f'  <url><loc>{html.escape(SITE_ORIGIN + path)}</loc></url>' for path in pages]
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + '\n'.join(entries) + '\n</urlset>\n').encode()
+
+
+def validate_runtime_content(name, data):
+    if data.startswith(NATIVE_SIGNATURES):
+        raise ValueError('Native executable detected: ' + name)
+    if data.startswith(DOCUMENT_ARCHIVE_SIGNATURES):
+        raise ValueError('Unexpected document, archive, or database in runtime files: ' + name)
 
 
 def expected_files():
     slugs = registered_projects()
     roots = public_roots(slugs)
+    desktop_paths = {f'projects/{slug}/desktop/index.html' for slug in slugs}
     spec = json.loads(INVENTORY.read_text())
     if spec.get('schema_version') != 1 or not isinstance(spec.get('files'), list):
         raise ValueError('Invalid runtime inventory')
@@ -214,30 +290,33 @@ def expected_files():
     for name in spec['files']:
         path = safe_source(name, roots)
         data = path.read_bytes()
-        if data.startswith(NATIVE_SIGNATURES):
-            raise ValueError('Native executable detected: ' + name)
-        if data.startswith(DOCUMENT_ARCHIVE_SIGNATURES):
-            raise ValueError('Unexpected document, archive, or database in runtime files: ' + name)
+        validate_runtime_content(name, data)
         target = output_path(name, roots)
         if target in files:
             raise ValueError('Duplicate export: ' + target)
-        files[target] = secure_html(data) if path.suffix == '.html' else data
-    for name in ('catalog.json', 'third-party-notices.txt'):
+        files[target] = secure_html(data, desktop=target in desktop_paths) if path.suffix == '.html' else data
+    for name in ('catalog.json', 'third-party-notices.txt', 'sitemap.xml', 'robots.txt'):
         if name in files:
             raise ValueError('Duplicate export: ' + name)
     files['catalog.json'] = catalog(slugs)
-    for project in json.loads(files['catalog.json'])['projects']:
+    projects = json.loads(files['catalog.json'])['projects']
+    template = Template(files['index.html'].decode('utf-8'))
+    files['index.html'] = shell_page(template, projects)
+    for project in projects:
         if project.get('icon') and project['icon'].lstrip('/') not in files:
             raise ValueError('Project icon is not in the reviewed runtime inventory: ' + project['icon'])
         for program in project['programs']:
             if program['icon'].lstrip('/') not in files:
                 raise ValueError('Program icon is not in the reviewed runtime inventory: ' + program['icon'])
-        if project['desktop_url'].strip('/') + '/index.html' not in files:
+        desktop = project['desktop_url'].strip('/') + '/index.html'
+        if desktop not in files:
             raise ValueError('Project desktop is not in the reviewed runtime inventory: ' + project['id'])
         route = project['url'].strip('/') + '/index.html'
         if route in files:
             raise ValueError('Duplicate export: ' + route)
-        files[route] = files['index.html']
+        files[route] = shell_page(template, projects, project)
+    files['robots.txt'] = f'User-agent: *\nAllow: /\nSitemap: {SITE_ORIGIN}/sitemap.xml\n'.encode()
+    files['sitemap.xml'] = sitemap(projects)
     files['_headers'] = hosting_headers().encode()
     files['third-party-notices.txt'] = hosted_notices()
     return files
@@ -282,8 +361,9 @@ def build(check=False, refresh=False):
                 path.rmdir()
         if MANIFEST.is_symlink():
             raise ValueError('Refusing symlink manifest')
-        if not MANIFEST.is_file() or MANIFEST.read_bytes() != manifest_bytes:
-            atomic_write(MANIFEST, manifest_bytes)
+        # A completed build also refreshes local-only projects in the reader.
+        # Their sources are intentionally excluded from the public content hashes.
+        atomic_write(MANIFEST, manifest_bytes)
     print(('Verified' if check else 'Built') + f' {len(manifest["files"])} static files ({sum(x["bytes"] for x in manifest["files"].values()):,} bytes).')
 
 

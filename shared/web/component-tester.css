@@ -1,0 +1,100 @@
+.component-tester-layout {
+  display: grid;
+  gap: 10px;
+  padding: 38px 10px 12px;
+  overflow: auto;
+}
+
+.component-tester-layout fieldset {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  margin: 0;
+  padding: 6px 10px 9px;
+  border: 1px solid var(--xp-input-edge, #aca899);
+  border-radius: 3px;
+}
+
+.component-tester-layout legend { padding: 0 4px; }
+.component-tester-field {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+}
+.component-tester-field select { width: 100%; min-width: 0; height: 22px; }
+.component-tester-action {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.component-tester-action .xp-button { min-width: 82px; min-height: 23px; }
+.component-tester-response { margin-inline-end: auto; }
+.component-tester-response output { margin-inline-start: 7px; }
+.component-tester-progress-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 12px;
+}
+.component-tester-progress-fields .component-tester-field {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+}
+.component-tester-progress-fields input {
+  width: 100%;
+  min-width: 0;
+  height: 22px;
+  padding-inline-start: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.component-tester-meter {
+  height: 16px;
+  padding: 2px;
+  border: 1px solid var(--xp-input-edge, #7f9db9);
+  border-radius: 2px;
+  background: #fff;
+  box-shadow: inset 1px 1px 2px #9997;
+}
+.component-tester-meter > span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(#84dd76, #36bb36 36%, #2ca430 76%, #63ce59);
+  mask-image: repeating-linear-gradient(90deg, black 0 6px, transparent 6px 8px);
+}
+.component-tester-value {
+  margin-inline-end: auto;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.component-tester-error { margin: 0; color: #962219; }
+[data-desktop-theme=classic] .component-tester-meter {
+  padding: 3px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: var(--classic-sunken);
+  background: var(--classic-face);
+}
+[data-desktop-theme=classic] .component-tester-meter > span { background: var(--shell-selection, #0a246a); }
+[data-desktop-theme=trojansim] .component-tester-meter > span {
+  background: linear-gradient(#ffdd89, #e0a135 36%, #b8781c 76%, #e6b450);
+}
+/* CrCl1 uses a continuous blue chunk and a white, lavender-edged track. */
+[data-desktop-theme=crystal-clear] .component-tester-meter {
+  padding: 1px;
+  border-color: #b6b4cc;
+  border-radius: 0;
+  box-shadow: none;
+}
+[data-desktop-theme=crystal-clear] .component-tester-meter > span {
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px #6a74ac;
+  background: linear-gradient(#cdd7f5 7%, #7c97e2 43%, #587cd9 50%, #4c75d6 57%, #93c3f5 86%, #b1d6f9);
+  mask-image: none;
+}
+[data-desktop-theme=classic] .component-tester-layout { padding-top: 30px; }
+[data-desktop-theme=classic] .component-tester-layout fieldset {
+  border-radius: 0;
+  box-shadow: 1px 1px #fff;
+}

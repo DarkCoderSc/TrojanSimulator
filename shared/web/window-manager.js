@@ -1,11 +1,13 @@
+import {shellIconImage} from './windows-xp/shell-icon.js';
 import {el} from './dom.js';
 import {resizeBounds} from './window-geometry.js';
-import {playDialogSound} from './dialog-sound.js';
+import {playDialogSound,prepareDialogSound} from './dialog-sound.js';
 import {TaskbarGroups} from './taskbar-groups.js';
 import {desktopHostControl,focusSimulatedControl} from './desktop-menu.js';
 import {upgradeFileIcon} from './windows-xp/file-icons.js';
 
 const editable = target => (target.closest?target:target.parentElement)?.closest('input, textarea, [contenteditable="true"]');
+const MODAL_DING_DELAY_MS=250;
 
 export class WindowManager {
  constructor(stage,tasks,scale=()=>1) {
@@ -47,6 +49,29 @@ export class WindowManager {
   return (modal&&!this.belongsTo(w,modal.id)?modal:null)||this.children(w.id).at(-1)||null;
  }
  refreshBlocked(){for(const w of this.windows.values())this.updateBlocked(w);}
+ redirectBlockedInput(w,attention){
+  if(this.isHidden(w)||w.minimized)return;
+  this.focus(w.id);
+  const modal=this.windows.get(this.active);
+  if(!modal||modal.inputDisabled||modal.minimized||this.isHidden(modal)||this.applicationRoot(w)!==this.applicationRoot(modal)||this.modalBlocker(modal))return;
+  if(!modal.node.contains(document.activeElement)){
+   const controls=[...modal.node.querySelectorAll('input,textarea,select,button,[tabindex="0"]')].filter(n=>!n.disabled&&n.offsetParent!==null&&!n.closest('[inert]'));
+   const target=controls.includes(modal.lastFocusedControl)?modal.lastFocusedControl:controls[0];
+   focusSimulatedControl(target||modal.node,this.stage);
+  }
+  if(!attention)return;
+  if(modal.attentionTimer===undefined){
+   modal.node.classList.add('modal-attention');
+   modal.attentionTimer=setTimeout(()=>{modal.node.classList.remove('modal-attention');delete modal.attentionTimer;},720);
+  }
+  // Unlock audio on the gesture, then wait for a pause in blocked clicks.
+  prepareDialogSound(this,'attention');
+  clearTimeout(modal.dingTimer);
+  modal.dingTimer=setTimeout(()=>{
+   delete modal.dingTimer;
+   if(this.active===modal.id&&!modal.inputDisabled&&!modal.node.hidden&&!this.modalBlocker(modal))playDialogSound(this,'attention');
+  },MODAL_DING_DELAY_MS);
+ }
  rememberButtonFocus(w,target){
   if(w.buttonFocus!=='classic'||!w.content.contains(target))return;
   const button=target.closest?.('.xp-button');
@@ -79,7 +104,7 @@ export class WindowManager {
   const popup=document.querySelector('.popup-menu');
   if(event.key==='Escape'&&popup){popup.dismiss();popup.menuAnchor.focus();event.preventDefault();return;}
   const active=this.windows.get(this.active);
-  if(event.key==='Escape'&&active?.parent){event.preventDefault();this.close(active.id);return;}
+  if(event.key==='Escape'&&active?.parent){event.preventDefault();if(active.onRequestClose)this.requestClose(active.id);else this.close(active.id);return;}
   if(event.key!=='Tab'||!active?.parent)return;
   const nodes=[...active.node.querySelectorAll('button,input,textarea,select,[tabindex="0"]')].filter(n=>!n.disabled&&n.offsetParent!==null&&!n.closest('[inert]'));
   if(!nodes.length)return;
@@ -101,7 +126,7 @@ export class WindowManager {
   // continues to follow the desktop theme. Only known factory options opt in.
   if(options.contentTheme==='classic')content.dataset.contentTheme='classic';
   const chrome=el('header',{class:'window-titlebar',tabIndex:0,'aria-label':'Move '+(title||id)},
-   ...(options.captionIcon===null?[]:[el('img',{src:options.captionIcon||icon||'/shared/windows-xp/png/executable-16.png',class:'window-caption-icon',alt:'',draggable:false})]),el('span',{class:'window-title',text:title}));
+   ...(options.captionIcon===null?[]:[shellIconImage(options.captionIcon||icon||'/shared/windows-xp/png/executable-16.png',{class:'window-caption-icon'})]),el('span',{class:'window-title',text:title}));
   const controls=el('div',{class:'window-controls'});
   if(minimize&&!parent)controls.append(el('button',{class:'system-button minimize','aria-label':'Minimize '+(title||id),onclick:()=>this.minimize(id)}));
   if(options.maximize&&!parent)controls.append(el('button',{class:'system-button maximize','aria-label':'Maximize '+title,disabled:Boolean(options.maximizeDisabled),onclick:()=>this.toggleMaximize(id)}));
@@ -128,11 +153,8 @@ export class WindowManager {
    node.addEventListener(type,event=>{
     if(w.inputDisabled){event.preventDefault();event.stopImmediatePropagation();return;}
     if(this.modalBlocker(w)){
-     event.preventDefault();event.stopImmediatePropagation();this.focus(id);
-     if(type==='focusin'){
-      const modal=this.windows.get(this.active),control=[...(modal?.node.querySelectorAll('input,textarea,select,button,[tabindex="0"]')||[])].find(node=>!node.disabled&&node.offsetParent!==null&&!node.closest('[inert]'));
-      focusSimulatedControl(control||modal?.node,this.stage);
-     }
+     event.preventDefault();event.stopImmediatePropagation();
+     if(type==='pointerdown'||type==='focusin'||(type==='click'&&event.detail===0))this.redirectBlockedInput(w,type!=='focusin');
      return;
     }
     if(type==='pointerdown'){
@@ -140,7 +162,7 @@ export class WindowManager {
      if(event.target.closest('.xp-button'))this.rememberButtonFocus(w,event.target);
      this.focus(id);
     }
-    if(type==='focusin'){this.rememberButtonFocus(w,event.target);this.focus(id);}
+    if(type==='focusin'){w.lastFocusedControl=event.target;this.rememberButtonFocus(w,event.target);this.focus(id);}
    },true);
   }
   this.drag(chrome,w);
@@ -159,13 +181,20 @@ export class WindowManager {
  updateBlocked(w) {
   const blocked=Boolean(this.modalBlocker(w));
   w.node.classList.toggle('blocked',blocked);w.content.inert=blocked||Boolean(w.rolledUp)||Boolean(w.inputDisabled);w.chrome.inert=blocked||Boolean(w.inputDisabled);
+  if(w.content.inert)w.endResize?.();
  }
  isHidden(w){
   const seen=new Set();
   while(w&&!seen.has(w.id)){if(w.remoteHidden)return true;seen.add(w.id);w=this.ownerOf(w);if(w?.minimized)return true;}
   return false;
  }
- refreshVisibility(){for(const w of this.windows.values())w.node.hidden=Boolean(w.minimized||this.isHidden(w));this.taskbarGroups?.sync();}
+ refreshVisibility(){
+  for(const w of this.windows.values()){
+   w.node.hidden=Boolean(w.minimized||this.isHidden(w));
+   if(w.node.hidden)w.endResize?.();
+  }
+  this.taskbarGroups?.sync();
+ }
  setHidden(id,hidden){
   const w=this.windows.get(id);if(!w)return false;
   w.remoteHidden=Boolean(hidden);this.refreshVisibility();
@@ -197,24 +226,50 @@ export class WindowManager {
   for(const direction of ['n','e','s','w','ne','nw','se','sw']){
    const grip=el('div',{class:'window-resizer resize-'+direction+(direction==='se'?' resize-grip':''),
     role:direction==='se'?'slider':null,'aria-label':direction==='se'?'Resize '+(w.title?.trim()||w.form||w.id):null,tabIndex:direction==='se'?0:-1});
+   grip.dataset.resizeDirection=direction;
    w.node.append(grip);
-   grip.addEventListener('pointerdown',event=>{
-    if(event.button!==0||w.maximized||this.modalBlocker(w))return;
-    event.preventDefault();event.stopPropagation();grip.setPointerCapture(event.pointerId);
-    const ox=event.clientX,oy=event.clientY,rect={x:w.x,y:w.y,width:w.width,height:w.height};
-    const move=e=>this.setBounds(w,resizeBounds(rect,direction,(e.clientX-ox)/this.scale(),(e.clientY-oy)/this.scale(),limits()));
-    const end=()=>{
-     grip.removeEventListener('pointermove',move);grip.removeEventListener('pointerup',end);grip.removeEventListener('pointercancel',end);
-     if(grip.hasPointerCapture(event.pointerId))grip.releasePointerCapture(event.pointerId);
-    };
-    grip.addEventListener('pointermove',move);grip.addEventListener('pointerup',end);grip.addEventListener('pointercancel',end);
-   });
    if(direction==='se')grip.addEventListener('keydown',event=>{
     const delta={ArrowRight:[10,0],ArrowLeft:[-10,0],ArrowDown:[0,10],ArrowUp:[0,-10]}[event.key];
-    if(!delta||w.maximized)return;event.preventDefault();event.stopPropagation();
+    if(!delta||w.maximized||w.content.inert)return;event.preventDefault();event.stopPropagation();
     this.setBounds(w,resizeBounds(w,'se',...delta,limits()));
    });
   }
+  w.node.addEventListener('pointerdown',event=>{
+   if(event.button!==0||event.isPrimary===false||this.stage.dataset.resizing||w.maximized||w.content.inert)return;
+   const {pointerId,clientX,clientY}=event;
+   // Touch target adjustment can send a press on a narrow rail to a nearby input.
+   const grip=event.pointerType==='touch'?w.node.ownerDocument.elementFromPoint(clientX,clientY):event.target;
+   const direction=grip?.dataset?.resizeDirection;
+   if(!direction||grip.parentElement!==w.node)return;
+   event.preventDefault();event.stopPropagation();grip.setPointerCapture(pointerId);
+   const rect={x:w.x,y:w.y,width:w.width,height:w.height};
+   const listeners=new AbortController();
+   const view=grip.ownerDocument.defaultView;
+   this.stage.style.setProperty('--window-resize-cursor',view.getComputedStyle(grip).cursor);
+   this.stage.dataset.resizing=direction;
+   const move=e=>{
+    if(e.pointerId===pointerId)this.setBounds(w,resizeBounds(rect,direction,(e.clientX-clientX)/this.scale(),(e.clientY-clientY)/this.scale(),limits()));
+   };
+   const end=e=>{
+    if(e?.pointerId!=null&&e.pointerId!==pointerId)return;
+    listeners.abort();
+    delete w.endResize;
+    delete this.stage.dataset.resizing;
+    this.stage.style.removeProperty('--window-resize-cursor');
+    if(grip.hasPointerCapture(pointerId))grip.releasePointerCapture(pointerId);
+   };
+   w.endResize=end;
+   const {signal}=listeners;
+   // A scrollable control selected by touch adjustment can still begin a pan
+   // after pointer capture. Suppress that gesture only for this frame press.
+   if(event.pointerType==='touch'&&event.target!==grip){
+    w.node.addEventListener('touchstart',touch=>touch.preventDefault(),{capture:true,passive:false,once:true,signal});
+   }
+   grip.addEventListener('pointermove',move,{signal});
+   for(const type of ['pointerup','pointercancel','lostpointercapture'])grip.addEventListener(type,end,{signal});
+   view.addEventListener('blur',end,{signal});
+   view.addEventListener('pagehide',end,{signal});
+  },true);
  }
  setBounds(w,{x,y,width,height}) {
   w.width=width;w.height=height;this.position(w,x,y);
@@ -222,6 +277,7 @@ export class WindowManager {
  }
  toggleMaximize(id) {
   const w=this.windows.get(id);if(!w||!w.maximize||w.maximizeDisabled||this.modalBlocker(w))return;
+  w.endResize?.();
   if(w.rolledUp)this.toggleRollup(id);
   if(w.maximized){w.maximized=false;this.setBounds(w,w.restoreBounds);}
   else {w.restoreBounds={x:w.x,y:w.y,width:w.width,height:w.height};w.maximized=true;this.setBounds(w,{x:0,y:0,width:this.stage.clientWidth,height:this.stage.clientHeight});}
@@ -258,17 +314,28 @@ export class WindowManager {
   this.taskbarGroups?.sync();
  }
  requestClose(id){
-  if(this.windows.get(id)?.blockUserClose){this.restore(id);return;}
+  const w=this.windows.get(id);
+  if(w?.blockUserClose){this.restore(id);return;}
+  if(w?.onRequestClose){w.onRequestClose();return;}
   this.close(id);
  }
  close(id) {
   const w=this.windows.get(id);if(!w)return;
+  if(w.attentionTimer!==undefined)clearTimeout(w.attentionTimer);
+  if(w.dingTimer!==undefined)clearTimeout(w.dingTimer);
+  w.endResize?.();
   for(const child of [...this.windows.values()].filter(child=>(child.parent||child.owner)===id))this.close(child.id);
   this.windows.delete(id);w.disposers?.forEach(dispose=>dispose());w.node.remove();if(!this.taskbarGroups)w.task?.remove();
   if(w.opener&&![...this.windows.values()].some(other=>other.opener===w.opener))w.opener.classList.remove('modal-trigger');
   const owner=this.ownerOf(w);
   this.refreshBlocked();
-  if(owner){this.focus(owner.id);if(w.parent&&!this.modalBlocker(owner))focusSimulatedControl(w.opener,this.stage);}
+  if(owner){
+   this.focus(owner.id);
+   if(w.parent&&!this.modalBlocker(owner)){
+    const target=w.opener&&owner.node.contains(w.opener)&&!w.opener.disabled?w.opener:owner.lastFocusedControl;
+    if(target&&owner.node.contains(target)&&!target.disabled)focusSimulatedControl(target,this.stage);
+   }
+  }
   else if(this.active===id)this.active=null;
   w.onClose?.();
   this.changed();

@@ -1,0 +1,1564 @@
+{
+  "historical_sources": [
+    {
+      "source": "CrystalXP.net BricoPacks gallery, 3 March 2006",
+      "url": "https://web.archive.org/web/20060303111650/http://www.crystalxp.net/bricopack/en.htm",
+      "scope": "Site copyright 2004–2006 CrystalXP.net. The footer credits Everaldo for Crystal icons and neOceane.com for producing CrystalXP.net."
+    },
+    {
+      "source": "CrystalXP.net Crystal Clear release page, 30 May 2006",
+      "url": "https://web.archive.org/web/20060530025307/http://crystalxp.net/bricopack/en-crystal-clear.htm",
+      "scope": "The release page credits the CrystalXP.net team, dlb for creating the pack, Everaldo for Crystal Clear icons, Nelson for the Windows icon, k_millio for animations, and Bricomix for the installer. It credits the translations and corrections to Didas, Skunkie, k_millio, Frenetik and Xena."
+    }
+  ],
+  "visual_style": {
+    "filename": "Crystal Clear.7z",
+    "sha256": "be755c9efa031daf14efc947abd2b25c5e8dec955f70c0561bf72c078127fe6c",
+    "member": "Crystal Clear/Crystal Clear.msstyles",
+    "member_sha256": "891c06e9df59a8e289b5bb742ffb276c5a4f96ffd562ec4d607ca4fbea04bd79",
+    "style": "CrCl1 (Win Flag, normal size)",
+    "artwork": [
+      {
+        "asset": "chrome/all-arrow-hot.png",
+        "bitmap_resource": "CRCL1_STARTPANELMOREPROGARROW_BMP",
+        "sha256": "a12ffa2d78b9d2430d36a9fa69e6f1914f8ea7c7a10ccce424cd9b368be41a16"
+      },
+      {
+        "asset": "chrome/all-arrow.png",
+        "bitmap_resource": "CRCL1_STARTPANELMOREPROGARROWHOT_BMP",
+        "sha256": "0f235be06838864adb2cec2b1eb05aeb07a3c43cc4db96356df7932fe5b36379"
+      },
+      {
+        "asset": "chrome/all-programs.png",
+        "bitmap_resource": "CRCL1_STARTPANELMOREPROGBACKGROUND_BMP",
+        "sha256": "750eea7cfbddc873044b80f32ab2cb9e10909895a4899485c10e06be75b06c6f"
+      },
+      {
+        "asset": "chrome/button-default.png",
+        "bitmap_resource": "CRCL1_BOUTONS_BMP",
+        "sha256": "fdaa222399cb381b4020adbffaf42172b96c86c17291cd3aa5968246daf806c3"
+      },
+      {
+        "asset": "chrome/button-disabled.png",
+        "bitmap_resource": "CRCL1_BOUTONS_BMP",
+        "sha256": "b10f9e00267ae7fcd405637de02c12a26e725dc0941434ed3dc82996b170478b"
+      },
+      {
+        "asset": "chrome/button-hot.png",
+        "bitmap_resource": "CRCL1_BOUTONS_BMP",
+        "sha256": "09d387ac5a83080facf1d1eb8d9f91cb053a36b2d813ba80f7a670c7b7788493"
+      },
+      {
+        "asset": "chrome/button-normal.png",
+        "bitmap_resource": "CRCL1_BOUTONS_BMP",
+        "sha256": "8d4438ffab5577c7929292353de537719a59aa6a62b061e78a987cced03fe57b"
+      },
+      {
+        "asset": "chrome/button-pressed.png",
+        "bitmap_resource": "CRCL1_BOUTONS_BMP",
+        "sha256": "97d69fea38551e507979b83144a60cc891a2f5619dca8d27f9e619b8bf2039d9"
+      },
+      {
+        "asset": "chrome/caption-active.png",
+        "bitmap_resource": "CRCL1_FRAMECAPTION_BMP",
+        "sha256": "7ec2d969af7329ef4537e8615f1087ceedfa8c90fe274397e8eb4b39f21f9e32"
+      },
+      {
+        "asset": "chrome/caption-inactive.png",
+        "bitmap_resource": "CRCL1_FRAMECAPTION_BMP",
+        "sha256": "602b126b092af2dfdd5cbdd58878c461713fe7e2f74fcaefe097e10473cf4b96"
+      },
+      {
+        "asset": "chrome/caption-max-active.png",
+        "bitmap_resource": "CRCL1_FRAMEMAXIMIZED_BMP",
+        "sha256": "9e1b3e0cabba11b4977f9a2926356e87609d65c3b9fc8e71ba73fe85914011e9"
+      },
+      {
+        "asset": "chrome/caption-max-inactive.png",
+        "bitmap_resource": "CRCL1_FRAMEMAXIMIZED_BMP",
+        "sha256": "71dcbbe810ebc2fec4b98fe19141c010a3542cd93447a6b0503e9e0995dbdf4f"
+      },
+      {
+        "asset": "chrome/check.png",
+        "bitmap_resource": "CRCL1_CHECKBOX13_BMP",
+        "sha256": "428ed59e1831d70462e0ca5f4a4c139ecc8134fc8f8ccab9b97630ae30e890dd"
+      },
+      {
+        "asset": "chrome/close.png",
+        "bitmap_resource": "CRCL1_CAPTIONBUTTON_BMP,CRCL1_CLOSEGLYPH_BMP",
+        "sha256": "aebf5668320e8a9fda5bc3be04a8084b3cf8baacd6311f02abd257b6184fefbd"
+      },
+      {
+        "asset": "chrome/frame-bottom-active.png",
+        "bitmap_resource": "CRCL1_FRAMEBOTTOM_BMP",
+        "sha256": "6bcc9a34990d78d619e697c959cb2912c63b72ec25dca11355a85a11c9fe205a"
+      },
+      {
+        "asset": "chrome/frame-bottom-inactive.png",
+        "bitmap_resource": "CRCL1_FRAMEBOTTOM_BMP",
+        "sha256": "6bcc9a34990d78d619e697c959cb2912c63b72ec25dca11355a85a11c9fe205a"
+      },
+      {
+        "asset": "chrome/frame-left-active.png",
+        "bitmap_resource": "CRCL1_FRAMELEFT_BMP",
+        "sha256": "80cd04a05a4288d89705fe5e21d1e99f1acc93a054d58bc527f1167138388efe"
+      },
+      {
+        "asset": "chrome/frame-left-inactive.png",
+        "bitmap_resource": "CRCL1_FRAMELEFT_BMP",
+        "sha256": "6d5866ea7663500e23872e8492ab323f2dd9433822a32f5e45e5ead660635fc2"
+      },
+      {
+        "asset": "chrome/frame-right-active.png",
+        "bitmap_resource": "CRCL1_FRAMERIGHT_BMP",
+        "sha256": "02053dc66a6983b1841734698bb8a95583e94b51983aa080b0787e1ecd0367a6"
+      },
+      {
+        "asset": "chrome/frame-right-inactive.png",
+        "bitmap_resource": "CRCL1_FRAMERIGHT_BMP",
+        "sha256": "d659c7a084c52aa3309cf6bbdf8d21154d63c1b45cc4c6bc8e7bbb25e9336e58"
+      },
+      {
+        "asset": "chrome/grip-h.png",
+        "bitmap_resource": "CRCL1_SCROLLTHUMBGRIPPERHORIZONTAL_BMP",
+        "sha256": "838739085fd37f769febd2ef274575c470502df01be9135168e28c7292fb10d7"
+      },
+      {
+        "asset": "chrome/grip-v.png",
+        "bitmap_resource": "CRCL1_SCROLLTHUMBGRIPPERVERTICAL_BMP",
+        "sha256": "838739085fd37f769febd2ef274575c470502df01be9135168e28c7292fb10d7"
+      },
+      {
+        "asset": "chrome/help.png",
+        "bitmap_resource": "CRCL1_CAPTIONBUTTON_BMP,CRCL1_HELPGLYPH_BMP",
+        "sha256": "b3c0dfe587d7f527b0f26d4a276aa0bec7d15f234bfae2033a6e665610a139d1"
+      },
+      {
+        "asset": "chrome/maximize.png",
+        "bitmap_resource": "CRCL1_CAPTIONBUTTON_BMP,CRCL1_MAXIMIZEGLYPH_BMP",
+        "sha256": "94a925d29bb952ddc32e3b91e08713ef3244dc329b94ad56f0827f126420b5bc"
+      },
+      {
+        "asset": "chrome/menu-footer.png",
+        "bitmap_resource": "CRCL1_STARTPANELLOGOFFBACKGROUND_BMP",
+        "sha256": "6e7a9657bd846a773446723e0f99e78e7a19e17804493dce0b05ce3590468e11"
+      },
+      {
+        "asset": "chrome/menu-header.png",
+        "bitmap_resource": "CRCL1_STARTUSERPANEL_BMP",
+        "sha256": "ef4eeb2666d99333d579befb984b30975a906ca5f60a7c6865bac16acbcede96"
+      },
+      {
+        "asset": "chrome/minimize.png",
+        "bitmap_resource": "CRCL1_CAPTIONBUTTON_BMP,CRCL1_MINIMIZEGLYPH_BMP",
+        "sha256": "5bbe20d0f421a7d40b9c25b3229a3abd1a823069eaf383900c59369a3717f315"
+      },
+      {
+        "asset": "chrome/places.png",
+        "bitmap_resource": "CRCL1_STARTPANELPLACESBACKGROUND2_BMP",
+        "sha256": "5d66107b1e7077e48be7f413c2df99e5c2e0f6b7af9f2183e7ede768068bccaa"
+      },
+      {
+        "asset": "chrome/programs.png",
+        "bitmap_resource": "CRCL1_STARTPANELMFUBACKGROUND_BMP",
+        "sha256": "eb35e26590fdad05a9ea1b4cbfe97b058837fd555159698f3d38a6dd273cc748"
+      },
+      {
+        "asset": "chrome/radio.png",
+        "bitmap_resource": "CRCL1_RADIOM_BMP",
+        "sha256": "4844a621ef186015c42584fe0612d1eedb8e7bde4ba3be7e45a3419b4e94fbcb"
+      },
+      {
+        "asset": "chrome/scroll-arrows.png",
+        "bitmap_resource": "CRCL1_SCROLLARROWS_BMP,CRCL1_SCROLLARROWGLYPHS_BMP",
+        "sha256": "3981bf8a2ed4b48660591d9dddb6e4e03a0eaa6773f92fcf1f15eefc7e2250d2"
+      },
+      {
+        "asset": "chrome/start.png",
+        "bitmap_resource": "CRCL1_STARTBUTTON_BMP",
+        "sha256": "b6eee165bb29bcfc9c30818942c296926f6c3d8f66a7b399e0098e6ad6ee3613"
+      },
+      {
+        "asset": "chrome/tab-disabled.png",
+        "bitmap_resource": "CRCL1_TABITEM_BMP",
+        "sha256": "8f6c0c4f388ba1cfe40e44b572762f4804758d395003c147bb1e59f7dd916d79"
+      },
+      {
+        "asset": "chrome/tab-hot.png",
+        "bitmap_resource": "CRCL1_TABITEM_BMP",
+        "sha256": "8c720919fc88eed0003d0dc0dd176141683b85d1f9a6884633f5834f76f78d35"
+      },
+      {
+        "asset": "chrome/tab-normal.png",
+        "bitmap_resource": "CRCL1_TABITEM_BMP",
+        "sha256": "8f6c0c4f388ba1cfe40e44b572762f4804758d395003c147bb1e59f7dd916d79"
+      },
+      {
+        "asset": "chrome/tab-selected.png",
+        "bitmap_resource": "CRCL1_TABITEM_BMP",
+        "sha256": "1ea958f33d57919a3e37f4f58174bb39b95b5e8f9b978317f8fbfaac5949d0aa"
+      },
+      {
+        "asset": "chrome/task-active-hot.png",
+        "bitmap_resource": "CRCL1_TASKBANDBUTTON_BMP",
+        "sha256": "464992d3ffd1d2441740d1bb8fb8f50cc3e5332f99fb25db4a53beda4d6fe75e"
+      },
+      {
+        "asset": "chrome/task-active.png",
+        "bitmap_resource": "CRCL1_TASKBANDBUTTON_BMP",
+        "sha256": "df27158588d08f6fdbe2483c3da84f682a983a460cebfe2aa757a7d5699189e8"
+      },
+      {
+        "asset": "chrome/task-hot.png",
+        "bitmap_resource": "CRCL1_TASKBANDBUTTON_BMP",
+        "sha256": "9dc958f94942e3186fb8ca19c62062629ec0d37990e14d9f5414d6908d4394c6"
+      },
+      {
+        "asset": "chrome/task-normal.png",
+        "bitmap_resource": "CRCL1_TASKBANDBUTTON_BMP",
+        "sha256": "4ae43927075ea650be3ff53438f5e1882c116888639ab8c8b6bae1dcfb0a6524"
+      },
+      {
+        "asset": "chrome/task-pressed.png",
+        "bitmap_resource": "CRCL1_TASKBANDBUTTON_BMP",
+        "sha256": "57fd27ed4d634a43d76895c9f613ac6c156315d8db12ee6d6911c1e78129e91b"
+      },
+      {
+        "asset": "chrome/taskbar.png",
+        "bitmap_resource": "CRCL1_TASKBARBACKGROUND_BMP",
+        "sha256": "8c88a8b8b5e2e9a30411d507e3cdbd6c1d072229dc154e763d352b41a04ba589"
+      },
+      {
+        "asset": "chrome/thumb-h-hot.png",
+        "bitmap_resource": "CRCL1_SCROLLTHUMBHORIZONTAL_BMP",
+        "sha256": "5f9ca57ff31ecad86c7179b29a8deeb70ba6ef83df72ee5b5518c502171ac23c"
+      },
+      {
+        "asset": "chrome/thumb-h-normal.png",
+        "bitmap_resource": "CRCL1_SCROLLTHUMBHORIZONTAL_BMP",
+        "sha256": "0b5a0a90863b96d281faabd0deffeca376595f31bbfc67481373a093d7490c86"
+      },
+      {
+        "asset": "chrome/thumb-h-pressed.png",
+        "bitmap_resource": "CRCL1_SCROLLTHUMBHORIZONTAL_BMP",
+        "sha256": "1a83dccdd57865f160bcae2ad594868393479b01a14aab3110121e5c2c33bbf9"
+      },
+      {
+        "asset": "chrome/thumb-v-hot.png",
+        "bitmap_resource": "CRCL1_SCROLLTHUMBVERTICAL2_BMP",
+        "sha256": "e774eff4556918b30f2c4dd606a1cbecf8f85c6494a2741e46072d9b17fb1a00"
+      },
+      {
+        "asset": "chrome/thumb-v-normal.png",
+        "bitmap_resource": "CRCL1_SCROLLTHUMBVERTICAL2_BMP",
+        "sha256": "f957fa958564b681c4e6a3d415512133907557b990df05392ec70f78802afca6"
+      },
+      {
+        "asset": "chrome/thumb-v-pressed.png",
+        "bitmap_resource": "CRCL1_SCROLLTHUMBVERTICAL2_BMP",
+        "sha256": "3c6ce637293fb92c1823e578985620e06313cd5a10b04415c422f3bba14afb15"
+      },
+      {
+        "asset": "chrome/track-h.png",
+        "bitmap_resource": "CRCL1_SCROLLSHAFTHORIZONTAL_BMP",
+        "sha256": "870087f4faac0ea847f528d57ab5972fbcadbad644354966a3c1bc77e0eb443b"
+      },
+      {
+        "asset": "chrome/track-v.png",
+        "bitmap_resource": "CRCL1_SCROLLSHAFTVERTICAL_BMP",
+        "sha256": "5845a048a830c7a2da1f2ae77a84c550e85047f157589afa426e124583abe2ca"
+      },
+      {
+        "asset": "chrome/tray.png",
+        "bitmap_resource": "CRCL1_TASKBARTRAY_BMP",
+        "sha256": "fd1aca0733d342e3474e598cfba6fc75027f3297694dfa5bb9cb8588771d0449"
+      }
+    ]
+  },
+  "bricopack": {
+    "filename": "Pack Crystal Clear 1.0.7z",
+    "sha256": "b391f245c25d11fdfe6b43a3b0fe1598081d41ef129157be761b7d0c4f66f900",
+    "artwork": [
+      {
+        "asset": "about-banner.png",
+        "source": "Pack Crystal Clear 1.0/ResFiles/52_shell32.dll/BITMAP_131.bmp",
+        "width": 413,
+        "height": 72,
+        "source_sha256": "1a6696f3a7943412b0c90e4b25f7da029f7959ac9d846ffe3c2806f842e4c883",
+        "sha256": "34bca4f31d2c221d7fe61ab900902d6d42416168dba0d406dac20b9db83901c4"
+      },
+      {
+        "asset": "icons/activation.png",
+        "source": "Pack Crystal Clear 1.0/ResFiles/52_shell32.dll/ICONGROUP_194.ico",
+        "width": 256,
+        "height": 256,
+        "source_sha256": "d868efb8e728d08d86cb1bb3b508507c415946fbd9c46d55e7601b6e7843b933",
+        "sha256": "46d6f2937efbe4af58fd4b89cca0b7ce8bc8328f1ae884515d6e933fd0ec802d",
+        "reconstruction": {
+          "method": "edge-directed",
+          "reference_size": 48,
+          "master": "kde-crystal-clear",
+          "member": "128x128/apps/password.png",
+          "source_copy": "icons/sources/apps-password.png",
+          "master_sha256": "1ee17512efc77f9d59f4e06c629f5216b2b84c308b6c5940da050ddc333dcc2a",
+          "master_size": 128,
+          "registration_matrix": [
+            0.99413679,
+            0,
+            -0.24950884,
+            0,
+            0.99413679,
+            -0.24950884
+          ]
+        }
+      },
+      {
+        "asset": "icons/archive.png",
+        "source": "Pack Crystal Clear 1.0/ResFiles/80_zipfldr.dll/ICONGROUP_101.ico",
+        "width": 256,
+        "height": 256,
+        "source_sha256": "82ca29f35762bd2047e2aa3c30da084c2621b3c76910414d905eaeeacc28b88a",
+        "sha256": "8aab69afc566eec4da4c3ea357420e02277f630947aab19ee410ed13915e8dde",
+        "reconstruction": {
+          "method": "edge-directed",
+          "reference_size": 128,
+          "master_size": 128
+        }
+      },
+      {
+        "asset": "icons/back.png",
+        "source": "Pack Crystal Clear 1.0/ResFiles/52_shell32.dll/BITMAP_205.bmp",
+        "width": 256,
+        "height": 256,
+        "source_sha256": "b661261fcabdae61f1ddc45abf9f321dd4f51c309b32b56c78fe56944de88277",
+        "sha256": "e040722bb590e6d3211f4c9c9f6f51177edbfcec8bfbc9401c2d1d361326574e",
+        "source_cell": 0,
+        "reconstruction": {
+          "method": "edge-directed",
+          "reference_size": 24,
+          "master": "kde-crystal-clear",
+          "member": "128x128/apps/back.png",
+          "source_copy": "icons/sources/apps-back.png",
+          "master_sha256": "d247497d581da254d8aff310ec16b2dd6b015c221f91afa693b35cf6a2124d7e",
+          "master_size": 128,
+          "registration_matrix": [
+            0.97043085,
+            0,
+            2.78485181,
+            0,
+            0.97043085,
+            0.78485181
+          ]
+        }
+      },
+      {
+        "asset": "icons/calculator.png",
+        "source": "Pack Crystal Clear 1.0/ResFiles/9_calc.exe/ICONGROUP_SC.ico",
+        "width": 256,
+        "height": 256,
+        "source_sha256": "431346601db3a3acb8fb824fe12ee2b56885afd8bef2735a8e786da97a3998f2",
+        "sha256": "94016eee0ef1fdbf2005263fdf576f2067861dcab8d19b12c92a9121d22533e5",
+        "reconstruction": {
+          "method": "edge-directed",
+          "reference_size": 128,
+          "master_size": 128
+        }
+      },
+      {
+        "asset": "icons/command-prompt.png",
+        "source": "Pack Crystal Clear 1.0/ResFiles/11_cmd.exe/ICONGROUP_IDI_APPICON.ico",
+        "width": 256,
+        "height": 256,
+        "source_sha256": "d96d5a3d5535903aedd500521f94f6efa2906e12aa72ab7736d7306f67ec0e0d",
+        "sha256": "a7e2a12526ab68a3f8804f6e094ae7ffc1ce39c32c79eb2f8f02f227bffb76f4",
+        "reconstruction": {
+          "method": "edge-directed",
+          "reference_size": 128,
+          "master_size": 128
+        }
+      },
+      {
+        "asset": "icons/compact-disc.png",
+        "source": "Pack Crystal Clear 1.0/ResFiles/52_shell32.dll/ICONGROUP_12.ico",
+        "width": 256,
+        "height": 256,
+        "source_sha256": "9a82418464ce4c4dc646c49679ee0c450f74517909100a353ce87402321e0c0e",
+        "sha256": "681cc1b2faa4839504e01c273df822e65303436745603e24c128c1023435dbae",
+        "reconstruction": {
+          "method": "edge-directed",
+          "reference_size": 48,
+          "master": "bricopack",
+          "member": "Pack Crystal Clear 1.0/ResFiles/42_newdev.dll/ICONGROUP_201.ico",
+          "master_sha256": "88ca0933800ace1a3cdcdfa2abc089387ffdd2563da31c633585c1be88168498",
+          "master_size": 128,
+          "registration_matrix": [
+            0.99047236,
+            0,
+            -0.78046162,
+            0,
+            0.99047236,
+            0.21953838
+          ]
+        }
+      },
+      {
+        "asset": "icons/default.png",
+        "source": "Pack Crystal Clear 1.0/ResFiles/52_shell32.dll/ICONGROUP_1.ico",
+        "width": 256,
+        "height": 256,
+        "source_sha256": "065436e6d9eee7d5d4100f08ceb8f1ab1c2b260a61959920b3ddf5630f08fe5f",
+        "sha256": "4663052e81be10b2efc28a243ec9f32d658d805cd50e942e832af98c632d02da",
+        "reconstruction": {
+          "method": "edge-directed",
+          "reference_size": 128,
+          "master_size": 128
+        }
+      },
+      {
+        "asset": "icons/delete.png",
+        "source": "Pack Crystal Clear 1.0/ResFiles/52_shell32.dll/ICONGROUP_240.ico",
+        "width": 256,
+        "height": 256,
+        "source_sha256": "b1b12e3bb045f2f8813ab8829b1fea7bb513af04f4a0de7f19e8fdacfcb06746",
+        "sha256": "a14a9e9c2684938033c815b709a5d78a158b2b355ffb161c4a9c8d0be4be7be0",
+        "reconstruction": {
+          "method": "edge-directed",
+          "reference_size": 48,
+          "master": "bricopack",
+          "member": "Pack Crystal Clear 1.0/ResFiles/32_msgina.dll/ICONGROUP_22.ico",
+          "master_sha256": "13ef2b72aa1cfc2243fca165264240940ed4c536789ffabd27e6ea0cb7275ae3",
+          "master_size": 128,
+          "registration_matrix": [
+            0.99316005,
+            0,
+            -0.124487,
+            0,
+            0.99316005,
+            0.875513
+          ]
+        }
+      },
+      {
+        "asset": "icons/error.png",
+        "source": "Pack Crystal Clear 1.0/ResFiles/17_explorer.exe/ICONGROUP_111.ico",
+        "width": 256,
+        "height": 256,
+        "source_sha256": "13ef2b72aa1cfc2243fca165264240940ed4c536789ffabd27e6ea0cb7275ae3",
+        "sha256": "592dee993a08f5f5b08e739ecb9aee5a628c540851c91ba60dcbe4fd65a91a4a",
+        "reconstruction": {
+          "method": "edge-directed",
+          "reference_size": 128,
+          "master_size": 128
+        }
+      },
+      {
+        "asset": "icons/executable-16.png",
+        "source": "Pack Crystal Clear 1.0/ResFiles/52_shell32.dll/ICONGROUP_3.ico",
+        "width": 16,
+        "height": 16,
+        "source_sha256": "7face3d8458a742f6d3754d0c452de5f43936ed0e68c32e7e869dbc14f384bed",
+        "sha256": "5a888af514e9171bcba906ff992023a4478dafe3c19a097256b864ff162d7541"
+      },
+      {
+        "asset": "icons/executable-32.png",
+        "source": "Pack Crystal Clear 1.0/ResFiles/52_shell32.dll/ICONGROUP_3.ico",
+        "width": 32,
+        "height": 32,
+        "source_sha256": "7face3d8458a742f6d3754d0c452de5f43936ed0e68c32e7e869dbc14f384bed",
+        "sha256": "ed394e5690151090839eda84e91906d31af610d66cac300fb33e7e0b9eb1d20d"
+      },
+      {
+        "asset": "icons/executable.png",
+        "source": "Pack Crystal Clear 1.0/ResFiles/52_shell32.dll/ICONGROUP_3.ico",
+        "width": 256,
+        "height": 256,
+        "source_sha256": "7face3d8458a742f6d3754d0c452de5f43936ed0e68c32e7e869dbc14f384bed",
+        "sha256": "dcb6c832846a2dc3c38b33f362d5c93c6b9ca170607cec64f1f655752b4071e8",
+        "reconstruction": {
+          "method": "edge-directed",
+          "reference_size": 32,
+          "master": "bricopack",
+          "member": "Pack Crystal Clear 1.0/ResFiles/52_shell32.dll/ICONGROUP_3.ico",
+          "master_sha256": "7face3d8458a742f6d3754d0c452de5f43936ed0e68c32e7e869dbc14f384bed",
+          "master_size": 128
+        }
+      },
+      {
+        "asset": "icons/favorites.png",
+        "source": "Pack Crystal Clear 1.0/ResFiles/52_shell32.dll/BITMAP_205.bmp",
+        "width": 256,
+        "height": 256,
+        "source_sha256": "b661261fcabdae61f1ddc45abf9f321dd4f51c309b32b56c78fe56944de88277",
+        "sha256": "d852856a348f38ec6652997ca82adf7572e769c220915de8544a433fd64ba9dd",
+        "source_cell": 6,
+        "reconstruction": {
+          "method": "edge-directed",
+          "reference_size": 24,
+          "master": "kde-crystal-clear",
+          "member": "128x128/filesystems/services.png",
+          "source_copy": "icons/sources/filesystems-services.png",
+          "master_sha256": "048ae4f7b192ff26dc331da2d88d958671111dcff44dd785b85be65b1994465d",
+          "master_size": 128,
+          "registration_matrix": [
+            0.98944387,
+            0,
+            1.35118435,
+            0,
+            0.98944387,
+            4.62821833
+          ]
+        }
+      },
+      {
+        "asset": "icons/folder.png",
+        "source": "Pack Crystal Clear 1.0/ResFiles/52_shell32.dll/ICONGROUP_4.ico",
+        "width": 256,
+        "height": 256,
+        "source_sha256": "aa0e48146091efd8f8508bdcdf8fa180d31e8cacb5dd70c5da6df06e36ec864a",
+        "sha256": "bb07ca545296c9d28b2ad50db2f162c35383e6895a2dc659c7bd81de843d1f55",
+        "reconstruction": {
+          "method": "edge-directed",
+          "reference_size": 128,
+          "master_size": 128
+        }
+      },
+      {
+        "asset": "icons/forward.png",
+        "source": "Pack Crystal Clear 1.0/ResFiles/52_shell32.dll/BITMAP_205.bmp",
+        "width": 256,
+        "height": 256,
+        "source_sha256": "b661261fcabdae61f1ddc45abf9f321dd4f51c309b32b56c78fe56944de88277",
+        "sha256": "5cafbf08ae78a7580a5d6f8e0b3fca587c88c1d7b792206196577067c8fb01be",
+        "source_cell": 1,
+        "reconstruction": {
+          "method": "edge-directed",
+          "reference_size": 24,
+          "master": "kde-crystal-clear",
+          "member": "128x128/actions/forward.png",
+          "source_copy": "icons/sources/actions-forward.png",
+          "master_sha256": "762d2464106b63a4c49c7ccdd1be7560e7d6fffdd4de74d068c97a23f778aebd",
+          "master_size": 128,
+          "registration_matrix": [
+            0.97869833,
+            0,
+            0.72661349,
+            0,
+            0.97869833,
+            2.72661349
+          ]
+        }
+      },
+      {
+        "asset": "icons/globe.png",
+        "source": "Pack Crystal Clear 1.0/ResFiles/52_shell32.dll/ICONGROUP_251.ico",
+        "width": 256,
+        "height": 256,
+        "source_sha256": "4d19d2aa8d3b740c2d0f82d902e5fbac6d6c554690b09e1b240ce3220df0cf91",
+        "sha256": "4949b0caa518d620a9b3caef1dbb4d534456c434f405fb81fdd5b79104031239",
+        "reconstruction": {
+          "method": "edge-directed",
+          "reference_size": 48,
+          "master": "bricopack",
+          "member": "Pack Crystal Clear 1.0/ResFiles/82_IEXPLORE.EXE/ICONGROUP_32542.ico",
+          "master_sha256": "678450059a78db534c811a0f6ee13e95bc1e39508d4da015c2aaf5ce235d969c",
+          "master_size": 128,
+          "registration_matrix": [
+            0.98615917,
+            0,
+            1.7716263,
+            0,
+            0.98615917,
+            1.66089965
+          ]
+        }
+      },
+      {
+        "asset": "icons/history.png",
+        "source": "Pack Crystal Clear 1.0/ResFiles/51_shdocvw.dll/ICONGROUP_20784.ico",
+        "width": 256,
+        "height": 256,
+        "source_sha256": "3bcc8ff61a170b66c2a5513bd38795ab61d1a5be6ccbd7338215ec2f6a4e5e65",
+        "sha256": "1a2f10c953a6e9e50bebc2063ccda255a4a8401d9ea946c7ec7a8293c9fce98b",
+        "reconstruction": {
+          "method": "composite",
+          "reference_size": 48,
+          "folder_reference": "icons/folder.png",
+          "clock_reference": "Pack Crystal Clear 1.0/ResFiles/51_shdocvw.dll/ICONGROUP_20784.ico",
+          "registration_matrix": [
+            0.98039216,
+            0,
+            -24.83660131,
+            0,
+            0.98039216,
+            2.61437908
+          ],
+          "editable_overlay": "icons/sources/history-clock.svg",
+          "editable_source_sha256": "6fee1491800545140da01de07c2c48207de1d5b08a6dc85292f57728a7366b7b"
+        }
+      },
+      {
+        "asset": "icons/home.png",
+        "source": "Pack Crystal Clear 1.0/ResFiles/52_shell32.dll/BITMAP_205.bmp",
+        "width": 256,
+        "height": 256,
+        "source_sha256": "b661261fcabdae61f1ddc45abf9f321dd4f51c309b32b56c78fe56944de88277",
+        "sha256": "5ccdd5222ae3f790415bbb5d307f0569bce6d9ab1dbf2abee093f9fb1c4e00bf",
+        "source_cell": 4,
+        "reconstruction": {
+          "method": "edge-directed",
+          "reference_size": 24,
+          "master": "kde-crystal-clear",
+          "member": "128x128/actions/gohome.png",
+          "source_copy": "icons/sources/actions-gohome.png",
+          "master_sha256": "98517536f0b217552a235bd2edd20e2f44a79962ee114d5713008eacab20a95a",
+          "master_size": 128,
+          "registration_matrix": [
+            0.96643093,
+            0,
+            4.29684056,
+            0,
+            0.96643093,
+            1.29684056
+          ]
+        }
+      },
+      {
+        "asset": "icons/information.png",
+        "source": "Pack Crystal Clear 1.0/ResFiles/17_explorer.exe/ICONGROUP_109.ico",
+        "width": 256,
+        "height": 256,
+        "source_sha256": "5cf1b00700ec2e8de002a9c8666e6070e4c84b950a878cdadab63731dac1741b",
+        "sha256": "1fd3fd511c48b64290a7edb109fef0b6a594592e3c7511b7ac716f2d3698496b",
+        "reconstruction": {
+          "method": "edge-directed",
+          "reference_size": 128,
+          "master_size": 128
+        }
+      },
+      {
+        "asset": "icons/internet-explorer.png",
+        "source": "Pack Crystal Clear 1.0/ResFiles/82_IEXPLORE.EXE/ICONGROUP_32528.ico",
+        "width": 256,
+        "height": 256,
+        "source_sha256": "a3a48cd134b5fa1e6f011bc188fdaf14a6b33d85fbb747f18a6e15008b6af126",
+        "sha256": "5c4dc533376bc879dbf97ebbb0648d78712a9fce9d3a3eda8c88f467e0c9f7e0",
+        "reconstruction": {
+          "method": "edge-directed",
+          "reference_size": 128,
+          "master_size": 128
+        }
+      },
+      {
+        "asset": "icons/library.png",
+        "source": "Pack Crystal Clear 1.0/ResFiles/52_shell32.dll/ICONGROUP_154.ico",
+        "width": 256,
+        "height": 256,
+        "source_sha256": "31582630d9398575e55f3341fd58945a886c25699c7c5cc41717db5c37ffc679",
+        "sha256": "6ed08a5b209332b7143a250ed6ff05e457eadad255199ab645b5c15a4e563ec9",
+        "reconstruction": {
+          "method": "edge-directed",
+          "reference_size": 48,
+          "master": "kde-crystal-clear",
+          "member": "128x128/mimetypes/make.png",
+          "source_copy": "icons/sources/mimetypes-make.png",
+          "master_sha256": "f19fc066f6ed8edbf58b572b40e84eb39db9243e6a5db848235870602a8ea43c",
+          "master_size": 128,
+          "registration_matrix": [
+            0.98407296,
+            0,
+            2.91124506,
+            0,
+            0.98407296,
+            1.66285596
+          ]
+        }
+      },
+      {
+        "asset": "icons/local-disk.png",
+        "source": "Pack Crystal Clear 1.0/ResFiles/52_shell32.dll/ICONGROUP_9.ico",
+        "width": 256,
+        "height": 256,
+        "source_sha256": "584918882eea9aa292dfd2efd4f6e7d5940e518c7aa76784eb7f0e294535b0a3",
+        "sha256": "75b8116b323d0d9a106121cae2a11782af2f9cc406dba56af30da539e8f6b646",
+        "reconstruction": {
+          "method": "edge-directed",
+          "reference_size": 48,
+          "master": "bricopack-installer",
+          "member": "RocketDock/Icons/Hard Drive.png",
+          "master_sha256": "d3d1e31e5bb9f3a3fb0695b31c09f483f44d579408a9d051eecac001534c673e",
+          "master_size": 128,
+          "registration_matrix": [
+            0.99857752,
+            0,
+            2.18207681,
+            0,
+            0.99857752,
+            2.50782361
+          ]
+        }
+      },
+      {
+        "asset": "icons/log-off.png",
+        "source": "Pack Crystal Clear 1.0/ResFiles/32_msgina.dll/ICONGROUP_115.ico",
+        "width": 256,
+        "height": 256,
+        "source_sha256": "e73ea3e98b03bc2680a2a0dd7286f9dc8266c0aea90038e448f3046624cf4a2c",
+        "sha256": "330df843beff1e94ebb4ab54762f520e41643797d81c0994ede685a915a75a1a",
+        "reconstruction": {
+          "method": "edge-directed",
+          "reference_size": 128,
+          "master_size": 128
+        }
+      },
+      {
+        "asset": "icons/my-computer.png",
+        "source": "Pack Crystal Clear 1.0/ResFiles/52_shell32.dll/ICONGROUP_16.ico",
+        "width": 256,
+        "height": 256,
+        "source_sha256": "456edebc1c7bcce115332b9861699c84fd443cd076178592883da3448436f1f8",
+        "sha256": "576d2eb380f90bf69b0075e2a22d3daebc497c4f332353c3190b12b511ee55dc",
+        "reconstruction": {
+          "method": "edge-directed",
+          "reference_size": 48,
+          "master": "bricopack",
+          "member": "Pack Crystal Clear 1.0/ResFiles/44_ntshrui.dll/ICONGROUP_123.ico",
+          "master_sha256": "d21037d0b81d1d6e8037cc24d221546b350335fa0d13f2fb8ba21b876ee5e67f",
+          "master_size": 128,
+          "registration_matrix": [
+            0.98491815,
+            0,
+            -0.44307523,
+            0,
+            0.98491815,
+            1.93047637
+          ]
+        }
+      },
+      {
+        "asset": "icons/my-documents.png",
+        "source": "Pack Crystal Clear 1.0/ResFiles/36_mydocs.dll/ICONGROUP_100.ico",
+        "width": 256,
+        "height": 256,
+        "source_sha256": "5719db5cfd314f22d3e066b7eed1bcb668d10fcc288a110566e99c8fa7b0c4a7",
+        "sha256": "46015e4c09fa8eace8c18affb988c9e26bb583d4ce64a72dc109f575b348e59d",
+        "reconstruction": {
+          "method": "edge-directed",
+          "reference_size": 128,
+          "master_size": 128
+        }
+      },
+      {
+        "asset": "icons/network-places.png",
+        "source": "Pack Crystal Clear 1.0/ResFiles/52_shell32.dll/ICONGROUP_18.ico",
+        "width": 256,
+        "height": 256,
+        "source_sha256": "43ecdc890231ec0115cc474cd74dcc13bb3b9e0e6c88e2e7735e09aebb8c9df0",
+        "sha256": "944248cb72f75f8da7b59568f54cb54f0644bc2ad83df68d0c16023801d3547a",
+        "reconstruction": {
+          "method": "vector-redraw",
+          "reference_size": 48,
+          "editable_source": "icons/sources/network-places.svg",
+          "editable_source_sha256": "6976a108f41db85e310e3b05a777a64280ad82109b4ed75ba896db20804caa18"
+        }
+      },
+      {
+        "asset": "icons/notepad.png",
+        "source": "Pack Crystal Clear 1.0/ResFiles/43_notepad.exe/ICONGROUP_2.ico",
+        "width": 256,
+        "height": 256,
+        "source_sha256": "664d88592b89101d0a81f50b9fdb43aa1b630f278cb08361fa99a13f6ea1737d",
+        "sha256": "9eeefc48668ec81cdde792eb52989510b8b144675599d8597e397ba38b70f76b",
+        "reconstruction": {
+          "method": "edge-directed",
+          "reference_size": 128,
+          "master_size": 128
+        }
+      },
+      {
+        "asset": "icons/oe-forward.png",
+        "source": "Pack Crystal Clear 1.0/ResFiles/84_MSOERES.DLL/BITMAP_74.bmp",
+        "width": 256,
+        "height": 256,
+        "source_sha256": "3477c71c8a8dc94fbdd5ad9567628cd358146c7a836bfc4945b29fc6bf685985",
+        "sha256": "6a3fb86e5fadbef3381685a8198259b4c14c9caf897ef4be4c2f6d58cf2852f8",
+        "source_cell": 4,
+        "reconstruction": {
+          "method": "vector-redraw",
+          "reference_size": 24,
+          "editable_source": "icons/sources/oe-forward.svg",
+          "editable_source_sha256": "2797dfc9a51c4e520a1f67aa92d325ba5b31e6ebde3e0aec4c8d8819b1a65afb"
+        }
+      },
+      {
+        "asset": "icons/oe-reply-all.png",
+        "source": "Pack Crystal Clear 1.0/ResFiles/84_MSOERES.DLL/BITMAP_74.bmp",
+        "width": 256,
+        "height": 256,
+        "source_sha256": "3477c71c8a8dc94fbdd5ad9567628cd358146c7a836bfc4945b29fc6bf685985",
+        "sha256": "cff3e407d0e1cb9ab1a9e023b0ec5d7b450e92f9cd228cd273ca11381b1ace42",
+        "source_cell": 33,
+        "reconstruction": {
+          "method": "vector-redraw",
+          "reference_size": 24,
+          "editable_source": "icons/sources/oe-reply-all.svg",
+          "editable_source_sha256": "f4e81bb4ed0202f4cd4bf5cd5d2c1d2a23f2c002ce42068bb5486c32a78ac74a"
+        }
+      },
+      {
+        "asset": "icons/oe-reply.png",
+        "source": "Pack Crystal Clear 1.0/ResFiles/84_MSOERES.DLL/BITMAP_74.bmp",
+        "width": 256,
+        "height": 256,
+        "source_sha256": "3477c71c8a8dc94fbdd5ad9567628cd358146c7a836bfc4945b29fc6bf685985",
+        "sha256": "f247b13398849fc0864e51237549365d2fa768f0bacba3ee37255b9359044dcb",
+        "source_cell": 32,
+        "reconstruction": {
+          "method": "vector-redraw",
+          "reference_size": 24,
+          "editable_source": "icons/sources/oe-reply.svg",
+          "editable_source_sha256": "1f5498aa182b3bae3228de9eabe22d7ccf1cdff1ee91fe0b53fd5f5a7c0c0427"
+        }
+      },
+      {
+        "asset": "icons/oe-send.png",
+        "source": "Pack Crystal Clear 1.0/ResFiles/84_MSOERES.DLL/BITMAP_74.bmp",
+        "width": 256,
+        "height": 256,
+        "source_sha256": "3477c71c8a8dc94fbdd5ad9567628cd358146c7a836bfc4945b29fc6bf685985",
+        "sha256": "82bce3679fb78ca9bdfc6fb2277acf39c928543ae8aa70846b4b9490cc1848ee",
+        "source_cell": 54,
+        "reconstruction": {
+          "method": "vector-redraw",
+          "reference_size": 24,
+          "editable_source": "icons/sources/oe-send.svg",
+          "editable_source_sha256": "a2308d4fb89ed546f25ec36faab27c1af3e6c67b6c0370ec29c3f2a45df539eb"
+        }
+      },
+      {
+        "asset": "icons/optical-drive.png",
+        "source": "Pack Crystal Clear 1.0/ResFiles/52_shell32.dll/ICONGROUP_297.ico",
+        "width": 256,
+        "height": 256,
+        "source_sha256": "9346f69249bbe23cdce2d59be19ac0888894d6730e144469c524ac3794fd3f95",
+        "sha256": "6c7afe1cd863f9cb8f05ded5e8332ed185d2e9e7ffe6703bf44b5f4155c22247",
+        "reconstruction": {
+          "method": "edge-directed",
+          "reference_size": 48,
+          "master": "bricopack",
+          "member": "Pack Crystal Clear 1.0/ResFiles/52_shell32.dll/ICONGROUP_304.ico",
+          "master_sha256": "45d9b61ad19d070e5d2c301f45d59e9df9528ba24ec885566319e4b6c1e8f300",
+          "master_size": 128,
+          "registration_matrix": [
+            0.99047236,
+            0,
+            -0.78046162,
+            0,
+            0.99047236,
+            0.21953838
+          ]
+        }
+      },
+      {
+        "asset": "icons/outlook-express.png",
+        "source": "Pack Crystal Clear 1.0/ResFiles/83_MSIMN.EXE/ICONGROUP_2.ico",
+        "width": 256,
+        "height": 256,
+        "source_sha256": "1f9b1d078919c591b228390496b520a5d893150882519ef10c8fdef1eb49a17a",
+        "sha256": "7457e49005b70bbbd19e5c4e0875503991ac1befbb9e814795adf530349b69be",
+        "reconstruction": {
+          "method": "edge-directed",
+          "reference_size": 128,
+          "master_size": 128
+        }
+      },
+      {
+        "asset": "icons/picture-file.png",
+        "source": "Pack Crystal Clear 1.0/ResFiles/52_shell32.dll/ICONGROUP_226.ico",
+        "width": 256,
+        "height": 256,
+        "source_sha256": "e2317a3adefeb7ac81c46592dad1eec3854698fca3eea4518e394202b04c2589",
+        "sha256": "5dc584d9983942716ca8ff120901059a04fca16ae462079399e213f9bb402667",
+        "reconstruction": {
+          "method": "edge-directed",
+          "reference_size": 48,
+          "master": "bricopack",
+          "member": "Pack Crystal Clear 1.0/ResFiles/34_mspaint.exe/ICONGROUP_3.ico",
+          "master_sha256": "4c88bb1f53a0d942619714537c56996f0ca0b4da622b4f359baa6ada668c9e7b",
+          "master_size": 128,
+          "registration_matrix": [
+            0.99409607,
+            0,
+            2.40662616,
+            0,
+            0.99409607,
+            0.01031755
+          ]
+        }
+      },
+      {
+        "asset": "icons/printer.png",
+        "source": "Pack Crystal Clear 1.0/ResFiles/52_shell32.dll/ICONGROUP_17.ico",
+        "width": 256,
+        "height": 256,
+        "source_sha256": "6316036972ceaed75ca063831270866e1f3ef8b3cbcbc3120e01934889b963f8",
+        "sha256": "21314a86a5aed97a978525c681f92204f8fdf36d8e6c7d8abf65cf3ed8cd6c3c",
+        "reconstruction": {
+          "method": "edge-directed",
+          "reference_size": 48,
+          "master": "bricopack",
+          "member": "Pack Crystal Clear 1.0/ResFiles/17_explorer.exe/ICONGROUP_104.ico",
+          "master_sha256": "cfe5d8b1afbe82bf558b0d2e91c1e34a7a7fd4114a3810ea3115c3449b76b559",
+          "master_size": 128,
+          "registration_matrix": [
+            0.99862467,
+            0,
+            -0.82395741,
+            0,
+            0.99862467,
+            -1.82395741
+          ]
+        }
+      },
+      {
+        "asset": "icons/recycle-empty.png",
+        "source": "Pack Crystal Clear 1.0/ResFiles/52_shell32.dll/ICONGROUP_32.ico",
+        "width": 256,
+        "height": 256,
+        "source_sha256": "0afc2cc3f340deaa0d26f4575847a7b93166fd043aaa9e0cf289b4f4c27f4253",
+        "sha256": "f3265bdd64167e6c2952484523a276bd5eb81dee7b5b5e87c5556a3f4815cdbc",
+        "reconstruction": {
+          "method": "edge-directed",
+          "reference_size": 128,
+          "master_size": 128
+        }
+      },
+      {
+        "asset": "icons/recycle-full.png",
+        "source": "Pack Crystal Clear 1.0/ResFiles/52_shell32.dll/ICONGROUP_33.ico",
+        "width": 256,
+        "height": 256,
+        "source_sha256": "c024c3d1530f8ee1a91bb3d0ec6f9557f2a8b827b3d878218f675dcf474a1e6a",
+        "sha256": "baed8d898ba109ba2a70ac513e94f44af35128c2330500c98b6aa96638d1634f",
+        "reconstruction": {
+          "method": "edge-directed",
+          "reference_size": 128,
+          "master_size": 128
+        }
+      },
+      {
+        "asset": "icons/refresh.png",
+        "source": "Pack Crystal Clear 1.0/ResFiles/52_shell32.dll/BITMAP_205.bmp",
+        "width": 256,
+        "height": 256,
+        "source_sha256": "b661261fcabdae61f1ddc45abf9f321dd4f51c309b32b56c78fe56944de88277",
+        "sha256": "489338f48964cc6801793c55c875816e18d086504a2f62a5ed84a4dde5cb3ffe",
+        "source_cell": 3,
+        "reconstruction": {
+          "method": "edge-directed",
+          "reference_size": 24,
+          "master": "kde-crystal-clear",
+          "member": "128x128/actions/reload.png",
+          "source_copy": "icons/sources/actions-reload.png",
+          "master_sha256": "b01b95d4d0dda2f6b713e25def2a4e87393055550da8f59a718322f60aa739b7",
+          "master_size": 128,
+          "registration_matrix": [
+            0.95356189,
+            0,
+            6.94407836,
+            0,
+            0.95356189,
+            9.02974176
+          ]
+        }
+      },
+      {
+        "asset": "icons/search.png",
+        "source": "Pack Crystal Clear 1.0/ResFiles/52_shell32.dll/BITMAP_205.bmp",
+        "width": 256,
+        "height": 256,
+        "source_sha256": "b661261fcabdae61f1ddc45abf9f321dd4f51c309b32b56c78fe56944de88277",
+        "sha256": "327da7d4b2944380a75efe450d821cbbfe24e7f49625aa26a5eb3a039c1ebb58",
+        "source_cell": 5,
+        "reconstruction": {
+          "method": "edge-directed",
+          "reference_size": 24,
+          "master": "kde-crystal-clear",
+          "member": "128x128/actions/viewmag.png",
+          "source_copy": "icons/sources/actions-viewmag.png",
+          "master_sha256": "0096d2ec21c8bda5b0b79fab629fba64b7b1fee3af1cc625a597fb6c98408f5e",
+          "master_size": 128,
+          "registration_matrix": [
+            1.0040568,
+            0,
+            -3.87423935,
+            0,
+            1.0040568,
+            -5.51926978
+          ],
+          "windows_variant": "Omit the independent ground shadow of the KDE magnifier."
+        }
+      },
+      {
+        "asset": "icons/shared-folder.png",
+        "source": "Pack Crystal Clear 1.0/ResFiles/52_shell32.dll/ICONGROUP_267.ico",
+        "width": 256,
+        "height": 256,
+        "source_sha256": "bdc6fe32cf824ec4a887aef029a081dfe2b96e6a1372870a954760dafeb8ce63",
+        "sha256": "c9048244b697161fb4c007c8caa407406543c1d301f7f132029a9c436a92e08a",
+        "reconstruction": {
+          "method": "edge-directed",
+          "reference_size": 128,
+          "master_size": 128
+        }
+      },
+      {
+        "asset": "icons/shortcut-overlay.png",
+        "source": "Pack Crystal Clear 1.0/ResFiles/52_shell32.dll/ICONGROUP_30.ico",
+        "width": 256,
+        "height": 256,
+        "source_sha256": "a83589de0620f2a95917968f45c02fac89bc72189a8e90118cb6f9f57533c954",
+        "sha256": "b7348b07eb8ae53415e504ce1c39e0908459231ffbe517c8019082aa27dd1ee2",
+        "reconstruction": {
+          "method": "vector-redraw",
+          "reference_size": 48,
+          "editable_source": "icons/sources/shortcut-overlay.svg",
+          "editable_source_sha256": "fccea6528d593c94dd487444fdb3727e993a350334949bf77a29f79b0e4600cb"
+        }
+      },
+      {
+        "asset": "icons/sound-recorder.png",
+        "source": "Pack Crystal Clear 1.0/ResFiles/55_sndrec32.exe/ICONGROUP_10.ico",
+        "width": 256,
+        "height": 256,
+        "source_sha256": "79fb11b6cf5e6f3d8bbda8749433f3f32812eee55b5b6fdaa1c35dee7ad90076",
+        "sha256": "31b7947ae187341c0910d7319c3e8d2162c6de257287cfdb361e2edb3e944378",
+        "reconstruction": {
+          "method": "edge-directed",
+          "reference_size": 128,
+          "master_size": 128
+        }
+      },
+      {
+        "asset": "icons/stop.png",
+        "source": "Pack Crystal Clear 1.0/ResFiles/52_shell32.dll/BITMAP_205.bmp",
+        "width": 256,
+        "height": 256,
+        "source_sha256": "b661261fcabdae61f1ddc45abf9f321dd4f51c309b32b56c78fe56944de88277",
+        "sha256": "a010c6793136134d883a56b5d13f998cf5903f6572270e5a26b6c002f4731c56",
+        "source_cell": 2,
+        "reconstruction": {
+          "method": "edge-directed",
+          "reference_size": 24,
+          "master": "kde-crystal-clear",
+          "member": "128x128/actions/stop.png",
+          "source_copy": "icons/sources/actions-stop.png",
+          "master_sha256": "8cc5e483c2ce27e623d493dfc9fb0d9cc56df77846108586fdeaa0f88d6072dd",
+          "master_size": 128,
+          "registration_matrix": [
+            0.98274928,
+            0,
+            2.20809249,
+            0,
+            0.98274928,
+            -0.79190751
+          ]
+        }
+      },
+      {
+        "asset": "icons/text-document.png",
+        "source": "Pack Crystal Clear 1.0/ResFiles/52_shell32.dll/ICONGROUP_2.ico",
+        "width": 256,
+        "height": 256,
+        "source_sha256": "92305c931361a330cc84bff779ceb63f6b401df12c4a2aa230fe47c6c672d058",
+        "sha256": "8dd9f930731787bb19f9e4be5f55db5527f56bbcb9e3b08c9479907657ce7dad",
+        "reconstruction": {
+          "method": "edge-directed",
+          "reference_size": 128,
+          "master_size": 128
+        }
+      },
+      {
+        "asset": "icons/turn-off.png",
+        "source": "Pack Crystal Clear 1.0/ResFiles/52_shell32.dll/ICONGROUP_26.ico",
+        "width": 256,
+        "height": 256,
+        "source_sha256": "1225c5077895add72ee86e7dcbc8feef6d0088bfef453cfd69925593b331b07b",
+        "sha256": "8a774fc1cad43f9b7c533de7355dd7e9c5324ae50ca6ff64bb9774ac2a5e464a",
+        "reconstruction": {
+          "method": "edge-directed",
+          "reference_size": 48,
+          "master": "kde-crystal-clear",
+          "member": "128x128/actions/exit.png",
+          "source_copy": "icons/sources/actions-exit.png",
+          "master_sha256": "551d660f0ac1bc32ad4242cdf45c32d24aebc936be327105e32e7bdbbdd49726",
+          "master_size": 128,
+          "registration_matrix": [
+            0.97900709,
+            0,
+            3.29777778,
+            0,
+            0.97900709,
+            4.29777778
+          ]
+        }
+      },
+      {
+        "asset": "icons/volume.png",
+        "source": "Pack Crystal Clear 1.0/ResFiles/56_sndvol32.exe/ICONGROUP_304.ico",
+        "width": 256,
+        "height": 256,
+        "source_sha256": "6ba465e619db456a217dc59441656e733aa3f3b3fb438205fe4990f1568a7e1a",
+        "sha256": "3d15255217836fb9767f53d081711e713ca6ce9d5b9a8c5764b3c4127b009aae",
+        "reconstruction": {
+          "method": "edge-directed",
+          "reference_size": 128,
+          "master_size": 128
+        }
+      },
+      {
+        "asset": "icons/warning.png",
+        "source": "Pack Crystal Clear 1.0/ResFiles/17_explorer.exe/ICONGROUP_110.ico",
+        "width": 256,
+        "height": 256,
+        "source_sha256": "f117f298d613feb037ef9c687cdd282ca54931c75c6ab83ce4c30b16cae2df35",
+        "sha256": "c09f3712f9074acd3c9ef1b8f8617bc45d0915cca5b68aa16e3831ef10683826",
+        "reconstruction": {
+          "method": "edge-directed",
+          "reference_size": 128,
+          "master_size": 128
+        }
+      }
+    ]
+  },
+  "simulator_recreation": {
+    "artwork": [
+      {
+        "asset": "wallpaper.webp",
+        "source": "Restored Indigo Abstract Wallpaper.png",
+        "width": 1612,
+        "height": 976,
+        "source_sha256": "7eb9cb8fa870ad7af8c85b419517fd1b83d813ab6538d3eeb7152499407e05c2",
+        "sha256": "ac13d587ee23e37ee86263e4a276041628ccce246c10bc6983059b966d1f8d45",
+        "conversion": "Lossless WebP, full canvas, RGB pixels preserved."
+      }
+    ]
+  },
+  "cursor_installer": {
+    "filename": "CrystalClear_v1.0 .exe",
+    "source_url": "https://archive.org/details/crystal-clear-v-1.0",
+    "sha256": "19829bc5e9e7cc8275ea761c13100bead333fd3965f4ebc1c00157950003fa9c",
+    "archive_sha1": "3cd341f07cf6ab900792102e79769c123bb6db19",
+    "scheme": "Crystal Clear",
+    "rights_notice": "The original installer restricts private use, extraction and redistribution. See LICENSE.txt for its terms and credits.",
+    "conversion": "Native 32-bit Windows cursor images and RIFF ACON frames decoded as lossless RGBA PNGs with original dimensions, alpha channel and hotspots.",
+    "animations": [
+      {
+        "source": "Cursors/Crystal Clear size1.ani",
+        "step_frame_indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "step_durations_sixtieths": [
+          15,
+          3,
+          10,
+          3
+        ]
+      },
+      {
+        "source": "Cursors/Crystal Clear size2.ani",
+        "step_frame_indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "step_durations_sixtieths": [
+          15,
+          3,
+          10,
+          3
+        ]
+      },
+      {
+        "source": "Cursors/Crystal Clear size3.ani",
+        "step_frame_indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "step_durations_sixtieths": [
+          15,
+          3,
+          10,
+          3
+        ]
+      },
+      {
+        "source": "Cursors/Crystal Clear size4.ani",
+        "step_frame_indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "step_durations_sixtieths": [
+          15,
+          3,
+          10,
+          3
+        ]
+      }
+    ],
+    "artwork": [
+      {
+        "asset": "cursors/arrow.png",
+        "source": "Cursors/Crystal Clear arrow.cur",
+        "width": 32,
+        "height": 32,
+        "hotspot": [
+          3,
+          3
+        ],
+        "source_sha256": "363a2c4890cb4ca3e54fc6e3c6404c60df3f91443e50b6c3057aa3b8a1310961",
+        "sha256": "28401cfb6543659338abf4c01b4935422c0806d716b9c7136cac6fe8900080aa"
+      },
+      {
+        "asset": "cursors/text.png",
+        "source": "Cursors/Crystal Clear beam.cur",
+        "width": 32,
+        "height": 32,
+        "hotspot": [
+          5,
+          11
+        ],
+        "source_sha256": "6b4b2f1a361b5e5a5aed548af262d727cc48ca494c88584c8d93134707a39e6b",
+        "sha256": "174f6183f042059b562f694acb333e25cbc712fda8bd0231277ce4e55ff1bf5e"
+      },
+      {
+        "asset": "cursors/pointer.png",
+        "source": "Cursors/Crystal Clear hand.cur",
+        "width": 32,
+        "height": 32,
+        "hotspot": [
+          11,
+          7
+        ],
+        "source_sha256": "98da5b329934a9df526f397c2aa573fc1b6d15d6a2d45e0761302a8e68810ebe",
+        "sha256": "366e60c2d7c8984d1d9da92f782456fa87ad39c3ef2baca2602f9b67cdde9cfa"
+      },
+      {
+        "asset": "cursors/crosshair.png",
+        "source": "Cursors/Crystal Clear cross.cur",
+        "width": 32,
+        "height": 32,
+        "hotspot": [
+          11,
+          11
+        ],
+        "source_sha256": "90d0ee7a8250dd9633f95f0cfe333330ece1fa564252b4c65f0f7d3c9f0e74eb",
+        "sha256": "7ff114d780451e8ea79a0d7e74c1fa2db91607cd7f56439df4a0a7f943981472"
+      },
+      {
+        "asset": "cursors/move.png",
+        "source": "Cursors/Crystal Clear move.cur",
+        "width": 32,
+        "height": 32,
+        "hotspot": [
+          13,
+          14
+        ],
+        "source_sha256": "a807951a2052e439b39074b23c4e97df6e82795d05f49e9bf63798eaaff4423c",
+        "sha256": "b612b336f422ee108e9b080cdeb4133a02accffb0b3339e35f3ea1a486eb3103"
+      },
+      {
+        "asset": "cursors/size-nesw-1.png",
+        "source": "Cursors/Crystal Clear size1.ani",
+        "frame_index": 0,
+        "width": 32,
+        "height": 32,
+        "hotspot": [
+          22,
+          10
+        ],
+        "source_sha256": "19b532d72793bb73aa62489764dd00b74a0537bbe6815b820adafe302f974817",
+        "sha256": "d532964226cafa7e9144e6585f8483710abdc6dbeb8db029ef6bd67e4fcde6c6"
+      },
+      {
+        "asset": "cursors/size-nesw-2.png",
+        "source": "Cursors/Crystal Clear size1.ani",
+        "frame_index": 1,
+        "width": 32,
+        "height": 32,
+        "hotspot": [
+          22,
+          10
+        ],
+        "source_sha256": "19b532d72793bb73aa62489764dd00b74a0537bbe6815b820adafe302f974817",
+        "sha256": "c1671b38176d55b980532317aca0a496bae087a91b8204f3dbe2da2c5a30c4e0"
+      },
+      {
+        "asset": "cursors/size-nesw-3.png",
+        "source": "Cursors/Crystal Clear size1.ani",
+        "frame_index": 2,
+        "width": 32,
+        "height": 32,
+        "hotspot": [
+          22,
+          10
+        ],
+        "source_sha256": "19b532d72793bb73aa62489764dd00b74a0537bbe6815b820adafe302f974817",
+        "sha256": "db6cde7446d8576a911aeaa85c80bba51c4ec1952fe081f306d2a3c2750c034e"
+      },
+      {
+        "asset": "cursors/size-nesw-4.png",
+        "source": "Cursors/Crystal Clear size1.ani",
+        "frame_index": 3,
+        "width": 32,
+        "height": 32,
+        "hotspot": [
+          22,
+          10
+        ],
+        "source_sha256": "19b532d72793bb73aa62489764dd00b74a0537bbe6815b820adafe302f974817",
+        "sha256": "c1671b38176d55b980532317aca0a496bae087a91b8204f3dbe2da2c5a30c4e0"
+      },
+      {
+        "asset": "cursors/size-nwse-1.png",
+        "source": "Cursors/Crystal Clear size2.ani",
+        "frame_index": 0,
+        "width": 32,
+        "height": 32,
+        "hotspot": [
+          10,
+          11
+        ],
+        "source_sha256": "2508afc3822b170985d0ec4e4a3aa8ff002eca0deab8bebdadef595df0bd69e3",
+        "sha256": "2d19b358b4f19fb5c939b1a85fa183bd4ed27f8ad3e156e03f825531daaac86b"
+      },
+      {
+        "asset": "cursors/size-nwse-2.png",
+        "source": "Cursors/Crystal Clear size2.ani",
+        "frame_index": 1,
+        "width": 32,
+        "height": 32,
+        "hotspot": [
+          10,
+          11
+        ],
+        "source_sha256": "2508afc3822b170985d0ec4e4a3aa8ff002eca0deab8bebdadef595df0bd69e3",
+        "sha256": "996143674a66400d5dceb5f1687bcea824d3ba657aa4dfda4260ef15a1a4dddc"
+      },
+      {
+        "asset": "cursors/size-nwse-3.png",
+        "source": "Cursors/Crystal Clear size2.ani",
+        "frame_index": 2,
+        "width": 32,
+        "height": 32,
+        "hotspot": [
+          10,
+          11
+        ],
+        "source_sha256": "2508afc3822b170985d0ec4e4a3aa8ff002eca0deab8bebdadef595df0bd69e3",
+        "sha256": "7e5d39a5e03c192ddcc1a2e0a0f600cbbeb4f163c177babb68d3fde394bd015a"
+      },
+      {
+        "asset": "cursors/size-nwse-4.png",
+        "source": "Cursors/Crystal Clear size2.ani",
+        "frame_index": 3,
+        "width": 32,
+        "height": 32,
+        "hotspot": [
+          10,
+          11
+        ],
+        "source_sha256": "2508afc3822b170985d0ec4e4a3aa8ff002eca0deab8bebdadef595df0bd69e3",
+        "sha256": "996143674a66400d5dceb5f1687bcea824d3ba657aa4dfda4260ef15a1a4dddc"
+      },
+      {
+        "asset": "cursors/size-we-1.png",
+        "source": "Cursors/Crystal Clear size3.ani",
+        "frame_index": 0,
+        "width": 32,
+        "height": 32,
+        "hotspot": [
+          12,
+          7
+        ],
+        "source_sha256": "2a94cdd0492b097f18118ccc8dae152b613dbc053af3fbeb1bdb7704815bc6c7",
+        "sha256": "f52d97f160b81793067b962d6fec138af0b7c2dc48b33625af25efd92cd18ae2"
+      },
+      {
+        "asset": "cursors/size-we-2.png",
+        "source": "Cursors/Crystal Clear size3.ani",
+        "frame_index": 1,
+        "width": 32,
+        "height": 32,
+        "hotspot": [
+          12,
+          7
+        ],
+        "source_sha256": "2a94cdd0492b097f18118ccc8dae152b613dbc053af3fbeb1bdb7704815bc6c7",
+        "sha256": "e14fced67b1d8570baefc166e9b6cb7ae627f14b982de7c28afeb4cdd2e4aa77"
+      },
+      {
+        "asset": "cursors/size-we-3.png",
+        "source": "Cursors/Crystal Clear size3.ani",
+        "frame_index": 2,
+        "width": 32,
+        "height": 32,
+        "hotspot": [
+          12,
+          7
+        ],
+        "source_sha256": "2a94cdd0492b097f18118ccc8dae152b613dbc053af3fbeb1bdb7704815bc6c7",
+        "sha256": "606879ff7123dfa3fc6a4ce900231c002c9bd3b046c51767adb2a0b42cfbc24f"
+      },
+      {
+        "asset": "cursors/size-we-4.png",
+        "source": "Cursors/Crystal Clear size3.ani",
+        "frame_index": 3,
+        "width": 32,
+        "height": 32,
+        "hotspot": [
+          12,
+          7
+        ],
+        "source_sha256": "2a94cdd0492b097f18118ccc8dae152b613dbc053af3fbeb1bdb7704815bc6c7",
+        "sha256": "e14fced67b1d8570baefc166e9b6cb7ae627f14b982de7c28afeb4cdd2e4aa77"
+      },
+      {
+        "asset": "cursors/size-ns-1.png",
+        "source": "Cursors/Crystal Clear size4.ani",
+        "frame_index": 0,
+        "width": 32,
+        "height": 32,
+        "hotspot": [
+          7,
+          12
+        ],
+        "source_sha256": "71f8feb3cd7586ef7309fc28b93b550e6e5f0489b54f21a44842059837e425f4",
+        "sha256": "278d020397aa47fbc8ad7b7c14b209d8bc7ddb38840b28f96fb0c17e4b9ed255"
+      },
+      {
+        "asset": "cursors/size-ns-2.png",
+        "source": "Cursors/Crystal Clear size4.ani",
+        "frame_index": 1,
+        "width": 32,
+        "height": 32,
+        "hotspot": [
+          7,
+          12
+        ],
+        "source_sha256": "71f8feb3cd7586ef7309fc28b93b550e6e5f0489b54f21a44842059837e425f4",
+        "sha256": "05e8149c189ae0016246cf791fb895594e37e7f35c8546c419ae8fcf1802ec38"
+      },
+      {
+        "asset": "cursors/size-ns-3.png",
+        "source": "Cursors/Crystal Clear size4.ani",
+        "frame_index": 2,
+        "width": 32,
+        "height": 32,
+        "hotspot": [
+          7,
+          12
+        ],
+        "source_sha256": "71f8feb3cd7586ef7309fc28b93b550e6e5f0489b54f21a44842059837e425f4",
+        "sha256": "ee3fe1db999e68cdbb68e11df04bdb64b91fceca0f2810e238af921d05ba2155"
+      },
+      {
+        "asset": "cursors/size-ns-4.png",
+        "source": "Cursors/Crystal Clear size4.ani",
+        "frame_index": 3,
+        "width": 32,
+        "height": 32,
+        "hotspot": [
+          7,
+          12
+        ],
+        "source_sha256": "71f8feb3cd7586ef7309fc28b93b550e6e5f0489b54f21a44842059837e425f4",
+        "sha256": "05e8149c189ae0016246cf791fb895594e37e7f35c8546c419ae8fcf1802ec38"
+      }
+    ]
+  },
+  "icon_reconstruction": {
+    "canvas": [
+      256,
+      256
+    ],
+    "native_optical_assets": [
+      "icons/executable-16.png",
+      "icons/executable-32.png"
+    ],
+    "methods": {
+      "edge-directed": "Color and alpha are interpolated in premultiplied RGBA. A local structure tensor guides sharpening normal to each contour and smoothing along it. Registration, where present, retains the footprint of the original Windows icon.",
+      "vector-redraw": "Manually reconstructed silhouettes, gradients, highlights and shadows based on the referenced Windows bitmap.",
+      "composite": "Original Crystal Clear folder artwork combined with a clock redrawn from the historical file-view icon."
+    },
+    "kde_upstream": {
+      "archive": "kde-icons-crystalclear_0.0.20050623.dfsg.1.orig.tar.gz",
+      "url": "https://archive.debian.org/debian/pool/main/k/kde-icons-crystalclear/",
+      "archive_sha256": "e7e9363a9256d55559b4605fe00baec691477d3e830aeca7cc9fff3dbec22b6b",
+      "copyright": "Copyright (C) 2005 Everaldo Coelho",
+      "license": "LGPL-2.1-or-later",
+      "license_file": "icons/sources/COPYING.txt",
+      "source_files": [
+        {
+          "path": "icons/sources/actions-exit.png",
+          "archive_member": "128x128/actions/exit.png",
+          "sha256": "551d660f0ac1bc32ad4242cdf45c32d24aebc936be327105e32e7bdbbdd49726"
+        },
+        {
+          "path": "icons/sources/actions-forward.png",
+          "archive_member": "128x128/actions/forward.png",
+          "sha256": "762d2464106b63a4c49c7ccdd1be7560e7d6fffdd4de74d068c97a23f778aebd"
+        },
+        {
+          "path": "icons/sources/actions-gohome.png",
+          "archive_member": "128x128/actions/gohome.png",
+          "sha256": "98517536f0b217552a235bd2edd20e2f44a79962ee114d5713008eacab20a95a"
+        },
+        {
+          "path": "icons/sources/actions-reload.png",
+          "archive_member": "128x128/actions/reload.png",
+          "sha256": "b01b95d4d0dda2f6b713e25def2a4e87393055550da8f59a718322f60aa739b7"
+        },
+        {
+          "path": "icons/sources/actions-stop.png",
+          "archive_member": "128x128/actions/stop.png",
+          "sha256": "8cc5e483c2ce27e623d493dfc9fb0d9cc56df77846108586fdeaa0f88d6072dd"
+        },
+        {
+          "path": "icons/sources/actions-viewmag.png",
+          "archive_member": "128x128/actions/viewmag.png",
+          "sha256": "0096d2ec21c8bda5b0b79fab629fba64b7b1fee3af1cc625a597fb6c98408f5e"
+        },
+        {
+          "path": "icons/sources/apps-back.png",
+          "archive_member": "128x128/apps/back.png",
+          "sha256": "d247497d581da254d8aff310ec16b2dd6b015c221f91afa693b35cf6a2124d7e"
+        },
+        {
+          "path": "icons/sources/apps-password.png",
+          "archive_member": "128x128/apps/password.png",
+          "sha256": "1ee17512efc77f9d59f4e06c629f5216b2b84c308b6c5940da050ddc333dcc2a"
+        },
+        {
+          "path": "icons/sources/filesystems-services.png",
+          "archive_member": "128x128/filesystems/services.png",
+          "sha256": "048ae4f7b192ff26dc331da2d88d958671111dcff44dd785b85be65b1994465d"
+        },
+        {
+          "path": "icons/sources/mimetypes-make.png",
+          "archive_member": "128x128/mimetypes/make.png",
+          "sha256": "f19fc066f6ed8edbf58b572b40e84eb39db9243e6a5db848235870602a8ea43c"
+        }
+      ],
+      "recipe_source": "licenses/crystal-clear/reconstruct_icons.py",
+      "source_recipe_sha256": "a10c284b98ed277a7e7f5b16f337984700377dc8471856f142bae0fd42cd529d"
+    }
+  }
+}

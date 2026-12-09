@@ -24,12 +24,12 @@ export class SimulatedNetwork{
   flow.seq[side]=(flow.seq[side]+bytes.length+(flags.includes('SYN')||flags.includes('FIN')?1:0))>>>0;
   for(const listener of this.listeners)listener(packet);
  }
- open(key,protocol,port,host='127.0.0.1',{clientPort,serverFirst=false}={}){
+ open(key,protocol,port,host='127.0.0.1',{clientPort,clientHost='127.0.0.1',serverFirst=false}={}){
   host=localAddress(host)||host;
   if(this.flows.has(key))return key;
   clientPort??=this.nextPort();
   if(this.flows.size>=64)this.close(this.flows.keys().next().value);
-  const flow={protocol,ends:[{ip:'127.0.0.1',port:clientPort},{ip:host,port:Number(port)}],seq:[0,0]};
+  const flow={protocol,ends:[{ip:clientHost,port:clientPort},{ip:host,port:Number(port)}],seq:[0,0]};
   this.flows.set(key,flow);const first=serverFirst?1:0;
   this.packet(flow,first,'SYN');this.packet(flow,1-first,'SYN, ACK');this.packet(flow,first,'ACK');return key;
  }
@@ -54,11 +54,11 @@ export class SimulatedNetwork{
   if(reset)this.packet(flow,1,'RST, ACK');else{this.packet(flow,side,'FIN, ACK');this.packet(flow,1-side,'ACK');this.packet(flow,1-side,'FIN, ACK');this.packet(flow,side,'ACK');}
  }
  reset(){this.flows.clear();this.port=49151;this.serial=0;}
- snapshot(){return {port:this.port,serial:this.serial,flows:[...this.flows].map(([key,f])=>({key,...f}))};}
+ snapshot(){return {port:this.port,serial:this.serial,flows:[...this.flows].filter(([key])=>!key.startsWith('ephemeral:')).map(([key,f])=>({key,...f}))};}
  restore(saved){
   this.reset();if(integer(saved?.port,49151,65535))this.port=saved.port;if(integer(saved?.serial,0,1e12))this.serial=saved.serial;
   for(const f of (Array.isArray(saved?.flows)?saved.flows:[]).slice(0,64)){
-   if(typeof f?.key!=='string'||f.key.length>100||!['TCP','FTP','FTP-DATA','TELNET','SOCKS4','SOCKS5','SubSeven','HTTP','HTTPS'].includes(f.protocol))continue;
+   if(typeof f?.key!=='string'||f.key.startsWith('ephemeral:')||f.key.length>100||!['TCP','FTP','FTP-DATA','TELNET','SOCKS4','SOCKS5','SubSeven','HTTP','HTTPS'].includes(f.protocol))continue;
    if(!Array.isArray(f.ends)||f.ends.length!==2||!f.ends.every(e=>address(e?.ip)&&integer(e.port,1,65535)))continue;
    if(!Array.isArray(f.seq)||f.seq.length!==2||!f.seq.every(n=>integer(n,0,0xffffffff)))continue;
    this.flows.set(f.key,{protocol:f.protocol,ends:f.ends.map(e=>({ip:e.ip,port:e.port})),seq:[...f.seq]});

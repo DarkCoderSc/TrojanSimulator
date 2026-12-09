@@ -3,13 +3,52 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Trojan Simulator</title>
-  <link rel="icon" href="/shared/assets/trojan-simulator/trojan-horse.png" type="image/png">
+  <title>$title</title>
+  <meta name="description" content="$description">
+  <link rel="canonical" href="$canonical">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Trojan Simulator">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="$title">
+  <meta property="og:description" content="$description">
+  <meta property="og:url" content="$canonical">
+  <meta property="og:image" content="$image_url">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="$image_alt">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="$title">
+  <meta name="twitter:description" content="$description">
+  <meta name="twitter:image" content="$image_url">
+  <meta name="twitter:image:alt" content="$image_alt">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" type="image/x-icon">
+  <link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
   <link rel="stylesheet" href="/shell.css">
   <link rel="stylesheet" href="/styles.css">
   <script type="module" src="/app.js"></script>
 </head>
-<body class="emulator-page">
-  <main id="app" class="emulator-main"><p class="loading">Opening desktop…</p></main>
+<body class="emulator-page"$site_scope>
+  $site_identity
+  <main itemscope itemtype="https://schema.org/WebApplication">
+    <link itemprop="url" href="$canonical">
+    <meta itemprop="applicationCategory" content="EducationalApplication">
+    <meta itemprop="browserRequirements" content="JavaScript">
+    <meta itemprop="name" content="$heading">
+    <meta itemprop="description" content="$description">
+    <div id="app" class="emulator-main" tabindex="-1">
+      <p class="loading">Loading Trojan Simulator…</p>
+      <noscript>
+        <section id="overview" class="project-overview" aria-labelledby="overview-title">
+          <h1 id="overview-title">$heading</h1>
+          <p>$description</p>
+          <p>$overview</p>
+          <p>Enable JavaScript to play the simulation.</p>
+          <nav aria-label="Simulation pages"><ul>$project_links</ul></nav>
+        </section>
+      </noscript>
+    </div>
+  </main>
 </body>
 </html>

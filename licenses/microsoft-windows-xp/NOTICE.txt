@@ -27,3 +27,10 @@ https://www.myinstants.com/en/instant/windows-xp-logoff-80075/
 Exact download URLs, hashes and simulation assignments are recorded in that
 asset folder's session-audio-provenance.json. No redistribution license was
 provided by these uploads; this project does not relicense the audio.
+
+The modal attention sound is the Microsoft Windows XP Ding recording. The
+supplied file "Windows XP Ding.wav" is preserved byte-for-byte at
+shared/web/assets/external/windows-xp/dialogs/modal-attention.wav.
+It contains 8,544 samples of 16-bit mono PCM at 22,050 Hz (17,132 bytes).
+SHA-256: 20fc59d9f846bc32b899880fae0878208856718b75e6158526308b900af8a9bd
+The supplied recording came without a redistribution license.

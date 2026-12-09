@@ -5,8 +5,13 @@ The NetBus desktop starts with three files. **NetBus.exe** opens Carl-Fredrik Ne
 ## Send yourself a message box
 
 1. Double-click **Patch.exe** on the virtual desktop. Choose **Unblock** in the simulated Windows Security Alert.
+
+   <img src="images/netbus-firewall.jpg" width="450" alt="The virtual Windows Security Alert names Patch.exe and offers Keep Blocking, Unblock and Ask Me Later">
+
 2. Open **NetBus.exe**. Keep **localhost** and port **12345**, then click **Connect!**. Look for **Connected to localhost (ver 1.70)** along the bottom.
-3. Open **Msg manager**, choose a message type and a button set, and click **Send msg**. Respond to the box on the desktop. The client’s **Answer** dialog tells you which button you pressed.
+3. Open **Msg manager**, select **Question** and **Yes/No**, and type a short message. Click **Send msg**. Click **Yes** on the dialog that appears. The client's **Answer** window reports your choice.
+
+   <img src="images/netbus-message.jpg" width="360" alt="NetBus Message manager with Question, Yes/No, a short message and the Send msg button">
 4. Open **Active wnds** and refresh the list. Open another desktop application, then refresh again to see what changed.
 
 ![The classic NetBus 1.70 control panel with its connected status, host, port and feature buttons](images/netbus.jpg)

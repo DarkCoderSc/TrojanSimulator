@@ -1,10 +1,11 @@
 import {DESKTOP_THEMES} from './desktop-effects-model.js';
-import {readPreference} from './preferences.js';
+import {currentStorageGeneration,readPreference} from './preferences.js';
 
 // These preferences belong to the simulator host and are shared by all project desktops.
 const storageKey='trojan-simulator-desktop-settings-v1';
 export const DEFAULT_DESKTOP_SETTINGS=Object.freeze({
- name:'Administrator',machineName:'TrojanSim',avatar:'/shared/windows-xp/user-pictures/chess.webp',showWatermark:true,defaultTheme:'luna'
+ name:'Administrator',machineName:'TrojanSim',avatar:'/shared/windows-xp/user-pictures/chess.webp',showWatermark:true,defaultTheme:'luna',
+ skipFirstStartup:false
 });
 
 function accountName(value){
@@ -24,11 +25,13 @@ function accountAvatar(value){
  // User pictures are re-encoded locally as JPEG. Never load a URL from storage.
  return typeof value==='string'&&value.length<=160*1024&&/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(value)?value:null;
 }
+const booleanSetting=value=>typeof value==='boolean'?value:null;
 const fields={
  name:[accountName,'Use a Windows user name of up to 20 characters without control characters or reserved punctuation.'],
  machineName:[computerName,'Use 1–15 letters, digits or hyphens for the machine name. Start and end with a letter or digit. All-numeric names, localhost and LIVINGROOM are reserved.'],
  avatar:[accountAvatar,'Choose a smaller account picture.'],
- showWatermark:[value=>typeof value==='boolean'?value:null,'Choose whether to show the desktop watermark.'],
+ showWatermark:[booleanSetting,'Choose whether to show the desktop watermark.'],
+ skipFirstStartup:[booleanSetting,'Choose whether to skip Windows startup for new projects.'],
  defaultTheme:[value=>DESKTOP_THEMES.includes(value)?value:null,'Choose an available Windows theme.']
 };
 function readStoredSettings(){
@@ -61,6 +64,7 @@ export function subscribeDesktopSettings(listener){
  return ()=>listeners.delete(listener);
 }
 export function saveDesktopSettings(patch){
+ if(!currentStorageGeneration())throw Error('The simulator was reset. Reopen Settings to save changes.');
  const next={...readStoredSettings()};
  for(const [key,[validate,message]] of Object.entries(fields)){
   if(!Object.prototype.hasOwnProperty.call(patch,key))continue;

@@ -4,5 +4,37 @@
 .xp-notepad .window-content{display:flex;flex-direction:column;padding-top:27px;background:#ece9d8}
 .notepad-menubar{height:20px;flex:0 0 20px;display:flex;align-items:center;gap:0;color:#000;background:#ece9d8;border-bottom:1px solid #aca899;padding:0 2px;font:11px 'XP Tahoma',Tahoma,sans-serif}
 .notepad-menubar span{padding:2px 6px}
+.xp-notepad .notepad-menubar button{appearance:none;min-width:0;height:100%;margin:0;padding:2px 6px;border:0;border-radius:0;box-shadow:none;background:transparent;color:inherit;font:inherit}
+.xp-notepad .notepad-menubar button:is(:hover,:focus-visible,[aria-expanded=true]){background:var(--system-highlight,#316ac5);color:var(--system-highlight-text,#fff)}
+.notepad-about-layout{padding-top:29px;overflow:auto;container-type:inline-size;font:11px/16px 'XP Tahoma',Tahoma,sans-serif}
+[data-desktop-theme=classic] .notepad-about-layout{padding-top:21px}
+.notepad-about-banner{position:relative;display:grid;place-items:center;height:80px;color:#fff;background:radial-gradient(ellipse at 70% 41%,#a7c7f5,transparent 58%),linear-gradient(108deg,#6385dc 10%,#799de5 66%,#7091db)}
+.notepad-about-banner::after{content:'';position:absolute;inset:auto 0 0;height:5px;background:linear-gradient(90deg,#767fba,#ec933d 43%,#ed983d 56%,#7b84bc)}
+.notepad-about-banner-copyright,.notepad-about-banner>i{position:absolute;bottom:8px}
+.notepad-about-banner-copyright{left:7px;white-space:pre-line;font:9px/11px 'XP Tahoma',Tahoma,sans-serif}
+.notepad-about-banner>i{right:7px;font:italic bold 11px/12px Arial,sans-serif}
+.notepad-about-brand{display:flex;align-items:center;gap:3px;margin-bottom:6px}
+.notepad-about-brand img{display:block;width:60px;height:53px;object-fit:contain}
+.notepad-about-brand small,.notepad-about-brand b,.notepad-about-brand span{display:block;font-family:Arial,sans-serif}
+.notepad-about-brand small{font-size:10px;line-height:10px}
+.notepad-about-brand b{font-size:27px;line-height:24px;letter-spacing:-1.6px}
+.notepad-about-brand sup{vertical-align:top;color:#f26924;font:18px/16px Arial,sans-serif;letter-spacing:-1px}
+.notepad-about-brand span{padding-left:3px;font-size:16px;line-height:17px}
+.notepad-about-body{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;padding:12px 10px 0 12px}
+.notepad-about-info{min-width:0;overflow-wrap:anywhere}
+.notepad-about-license{margin:35px 0 22px;line-height:14px}
+.notepad-about-account{margin:5px 0 0 15px}
+.notepad-about-info .notepad-about-eula{appearance:none;display:inline;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:none;color:#000080;font:inherit;text-decoration:underline;cursor:var(--desktop-cursor-pointer,pointer)}
+.notepad-about-eula:focus-visible{outline:1px dotted currentColor}
+.notepad-about-memory{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;border-top:2px groove #fff;padding-top:6px}
+.notepad-about-memory span{margin-left:10px;white-space:nowrap}
+.notepad-about-actions{display:flex;justify-content:flex-end;padding:28px 10px 11px}
+.notepad-about-actions .xp-button{width:75px;height:23px}
+@container (max-width:365px){
+ .notepad-about-banner-copyright{font-size:7px;line-height:9px;bottom:6px}
+ .notepad-about-brand{margin-bottom:13px}
+ .notepad-about-license{margin:20px 0 15px}
+ .notepad-about-actions{padding-top:16px}
+}
 .xp-notepad .notepad-text{flex:1;min-height:0;width:100%;margin:0;background:#fff;color:#000;border:1px solid;border-color:#7f9db9 #fff #fff #7f9db9;border-radius:0;padding:2px;resize:none;outline:none;overflow:auto;white-space:pre;font:13px/15px 'Lucida Console','Courier New',monospace;letter-spacing:0;-webkit-text-stroke:0;tab-size:8}
-.xp-notepad .resize-grip{background:repeating-linear-gradient(135deg,transparent 0 2px,#8a867a 2px 3px,transparent 3px 4px)}
+.xp-notepad .resize-grip::after{background:repeating-linear-gradient(135deg,transparent 0 2px,#8a867a 2px 3px,transparent 3px 4px)}

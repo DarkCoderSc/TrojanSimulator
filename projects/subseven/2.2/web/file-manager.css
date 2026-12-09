@@ -1,6 +1,6 @@
 .sub7-file-manager .vcl-listview{background:#004080}
 .client-secondary .client-tool,.client-secondary .client-tool:hover,.client-secondary .client-tool:active{padding:0;border:0;background:transparent;box-shadow:none}
-.sub7-file-manager>.resize-grip{background:none}
+.sub7-file-manager>.resize-grip::after{display:none}
 .sub7-file-manager .list-row{height:17px;line-height:17px}
 .sub7-file-manager .list-head{background:var(--chrome-face,#ece9d8)}
 .sub7-file-manager .list-head>span{background:var(--chrome-face,#ece9d8)}
@@ -12,7 +12,7 @@
 .sub7-file-manager [data-control="Path"]{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .popup-menu.menu-sub7 .menu-radio{position:relative}
 .popup-menu.menu-sub7 .menu-radio[aria-checked=true]:before{content:'';position:absolute;left:10px;top:5px;width:7px;height:7px;background:#808080;clip-path:polygon(25% 0,75% 0,75% 15%,100% 25%,100% 75%,75% 85%,75% 100%,25% 100%,25% 85%,0 75%,0 25%,25% 15%)}
-.vcl-slider{appearance:none;-webkit-appearance:none;background:transparent;margin:0;cursor:default}
+.vcl-slider{appearance:none;-webkit-appearance:none;background:transparent;margin:0;cursor:var(--desktop-cursor-default,default)}
 .vcl-slider::-webkit-slider-runnable-track{height:3px;background:#000;border:1px solid #808080}
 .vcl-slider::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:8px;height:13px;margin-top:-6px;background:#8080ff;border:1px solid #000}
 .vcl-gauge{appearance:none;-webkit-appearance:none;border:1px solid #808080;background:#000}

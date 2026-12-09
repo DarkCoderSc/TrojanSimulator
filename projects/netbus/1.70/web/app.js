@@ -2,7 +2,7 @@ import {createDesktop} from '/shared/desktop.js';
 import {showDesktopLoadError} from '/shared/desktop-lifecycle.js';
 import {Notepad} from '/shared/notepad.js';
 import {showMessageBox} from '/shared/message-box.js';
-import {DESKTOP_PATH} from '/shared/filesystem/model.js';
+import {DESKTOP_PATH,isNotepadTextFile} from '/shared/filesystem/model.js';
 import {NetBusClient,CLIENT_ID,CLIENT_ICON,frameSize,keepClientSize} from './client.js';
 import {NetBusRuntime} from './runtime.js';
 import {NetBusSetup} from './setup.js';
@@ -43,8 +43,8 @@ async function start(){
     suspend(){client.suspend();client.features.suspend();},resume(){client.resume();client.features.resume();},
     dispose(){client.dispose();client.features.dispose();runtime.dispose();},
     openFile(path){const file=fileSystem.stat(path);if(!file)return;const app=apps[file.programId];if(app)return app.launch();
-     if(file.kind==='directory')return desktopServices.myComputer.openFile(file.path);
-     if(typeof file.content==='string')return new Notepad(wm,{id:'netbus-file-'+encodeURIComponent(file.path),title:file.name+' - Notepad',content:file.content,readOnly:file.readOnly===true,icon:file.icon}).launch();
+     if(file.kind==='directory'||isNotepadTextFile(file))return desktopServices.myComputer.openFile(file.path);
+     if(typeof file.content==='string')return new Notepad(wm,{id:'netbus-file-'+encodeURIComponent(file.path),title:file.name+' - Notepad',content:file.content,readOnly:true,icon:file.icon}).launch();
     },scenarios:[]};
   }
  });

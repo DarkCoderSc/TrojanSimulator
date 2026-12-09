@@ -1,0 +1,202 @@
+/* Visual substitutions for shared shell images. Program-specific artwork retains its own identity. */
+/* Keep the hand-tuned 16 px and 32 px shell frames at their native scale. */
+:root[data-desktop-theme="crystal-clear"] {
+  --crystal-executable-compact: url("./icons/executable-16.png");
+  --crystal-executable-file: url("./icons/executable-32.png");
+}
+@media (min-resolution: 1.25dppx) {
+  :root[data-desktop-theme="crystal-clear"] {
+    --crystal-executable-compact: url("./icons/executable.png");
+    --crystal-executable-file: url("./icons/executable.png");
+  }
+}
+:root[data-desktop-theme="crystal-clear"]:has(select[aria-label="Desktop scale"] option:checked:not([value="1"])) {
+  --crystal-executable-compact: url("./icons/executable.png");
+  --crystal-executable-file: url("./icons/executable.png");
+}
+:root[data-desktop-theme="crystal-clear"] :is(.desktop-machine, .desktop-menu) img[src="/shared/windows-xp/png/executable-16.png"] {
+  image-rendering: auto;
+  content: var(--crystal-executable-compact);
+}
+:root[data-desktop-theme="crystal-clear"] :is(.desktop-machine, .desktop-menu) img[src="/shared/windows-xp/png/executable-32.png"] {
+  image-rendering: auto;
+  content: var(--crystal-executable-icon, var(--crystal-executable-file));
+}
+:root[data-desktop-theme="crystal-clear"] :is(.window-caption-icon, .task, .task-group-menu, .taskmgr-table) {
+  --crystal-executable-icon: var(--crystal-executable-compact);
+}
+:root[data-desktop-theme="crystal-clear"] :is(.desktop-machine, .desktop-menu) img:is([src="/shared/windows-xp/hires/default.png"]) {
+  image-rendering: auto;
+  content: url("./icons/default.png");
+}
+:root[data-desktop-theme="crystal-clear"] :is(.desktop-machine, .desktop-menu) img:is([src="/shared/windows-xp/hires/txt.png"]) {
+  image-rendering: auto;
+  content: url("./icons/text-document.png");
+}
+:root[data-desktop-theme="crystal-clear"] :is(.desktop-machine, .desktop-menu) img:is([src="/shared/windows-xp/hires/folder.png"]) {
+  image-rendering: auto;
+  content: url("./icons/folder.png");
+}
+:root[data-desktop-theme="crystal-clear"] :is(.desktop-machine, .desktop-menu) img:is([src="/shared/windows-xp/hires/my-computer.png"]) {
+  image-rendering: auto;
+  content: url("./icons/my-computer.png");
+}
+:root[data-desktop-theme="crystal-clear"] :is(.desktop-machine, .desktop-menu) img:is([src="/shared/windows-xp/hires/network-places.png"]) {
+  image-rendering: auto;
+  content: url("./icons/network-places.png");
+}
+:root[data-desktop-theme="crystal-clear"] :is(.desktop-machine, .desktop-menu) img:is([src="/shared/windows-xp/hires/network-folder.png"]) {
+  image-rendering: auto;
+  content: url("./icons/shared-folder.png");
+}
+:root[data-desktop-theme="crystal-clear"] :is(.desktop-machine, .desktop-menu) img:is([src="/shared/windows-xp/hires/local-disk.png"]) {
+  image-rendering: auto;
+  content: url("./icons/local-disk.png");
+}
+:root[data-desktop-theme="crystal-clear"] :is(.desktop-machine, .desktop-menu) img:is([src="/shared/windows-xp/hires/cd-r.png"]) {
+  image-rendering: auto;
+  content: url("./icons/compact-disc.png");
+}
+:root[data-desktop-theme="crystal-clear"] :is(.desktop-machine, .desktop-menu) img:is([src="/shared/windows-xp/hires/optical-drive.png"]) {
+  image-rendering: auto;
+  content: url("./icons/optical-drive.png");
+}
+:root[data-desktop-theme="crystal-clear"] :is(.desktop-machine, .desktop-menu) img:is([src="/shared/windows-xp/hires/printer.png"]) {
+  image-rendering: auto;
+  content: url("./icons/printer.png");
+}
+:root[data-desktop-theme="crystal-clear"] :is(.desktop-machine, .desktop-menu) img:is([src="/shared/windows-xp/hires/dll.png"]) {
+  image-rendering: auto;
+  content: url("./icons/library.png");
+}
+:root[data-desktop-theme="crystal-clear"] :is(.desktop-machine, .desktop-menu) img:is([src="/shared/windows-xp/hires/gif.png"], [src="/shared/windows-xp/hires/jpg.png"], [src="/shared/documents/assets/picture-file.svg"]) {
+  image-rendering: auto;
+  content: url("./icons/picture-file.png");
+}
+:root[data-desktop-theme="crystal-clear"] :is(.desktop-machine, .desktop-menu) img:is([src="/shared/windows-xp/png/recycle-empty-32.png"]) {
+  image-rendering: auto;
+  content: url("./icons/recycle-empty.png");
+}
+:root[data-desktop-theme="crystal-clear"] :is(.desktop-machine, .desktop-menu) img:is([src="/shared/windows-xp/png/recycle-full-32.png"]) {
+  image-rendering: auto;
+  content: url("./icons/recycle-full.png");
+}
+:root[data-desktop-theme="crystal-clear"] :is(.desktop-machine, .desktop-menu) img:is([src="/shared/windows-xp/hires/power.png"]) {
+  image-rendering: auto;
+  content: url("./icons/turn-off.png");
+}
+:root[data-desktop-theme="crystal-clear"] :is(.desktop-machine, .desktop-menu) img:is([src="/shared/windows-xp/hires/delete.png"]) {
+  image-rendering: auto;
+  content: url("./icons/delete.png");
+}
+:root[data-desktop-theme="crystal-clear"] :is(.desktop-machine, .desktop-menu) img:is([src="/shared/windows-xp/hires/shortcut-overlay.png"]) {
+  image-rendering: auto;
+  content: url("./icons/shortcut-overlay.png");
+}
+:root[data-desktop-theme="crystal-clear"] :is(.desktop-machine, .desktop-menu) img:is([src="/shared/windows-xp/hires/activation.png"]) {
+  image-rendering: auto;
+  content: url("./icons/activation.png");
+}
+:root[data-desktop-theme="crystal-clear"] :is(.desktop-machine, .desktop-menu) img:is([src="/shared/windows-xp/hires/my-documents.png"]) {
+  image-rendering: auto;
+  content: url("./icons/my-documents.png");
+}
+:root[data-desktop-theme="crystal-clear"] :is(.desktop-machine, .desktop-menu) img:is([src="/shared/windows-xp/hires/calculator.png"]) {
+  image-rendering: auto;
+  content: url("./icons/calculator.png");
+}
+:root[data-desktop-theme="crystal-clear"] :is(.desktop-machine, .desktop-menu) img:is([src="/shared/windows-xp/hires/command-prompt.png"]) {
+  image-rendering: auto;
+  content: url("./icons/command-prompt.png");
+}
+:root[data-desktop-theme="crystal-clear"] :is(.desktop-machine, .desktop-menu) img:is([src="/shared/windows-xp/hires/notepad.png"]) {
+  image-rendering: auto;
+  content: url("./icons/notepad.png");
+}
+:root[data-desktop-theme="crystal-clear"] :is(.desktop-machine, .desktop-menu) img:is([src="/shared/windows-xp/png/archive-16.png"]) {
+  image-rendering: auto;
+  content: url("./icons/archive.png");
+}
+:root[data-desktop-theme="crystal-clear"] :is(.desktop-machine, .desktop-menu) img:is([src="/shared/windows-xp/hires/internet-explorer-6.png"]) {
+  image-rendering: auto;
+  content: url("./icons/internet-explorer.png");
+}
+:root[data-desktop-theme="crystal-clear"] :is(.desktop-machine, .desktop-menu) img:is([src="/shared/notifications/assets/outlook-express.png"]) {
+  image-rendering: auto;
+  content: url("./icons/outlook-express.png");
+}
+:root[data-desktop-theme="crystal-clear"] :is(.desktop-machine, .desktop-menu) img:is([src="/shared/windows-xp/png/volume-speaker.png"]) {
+  image-rendering: auto;
+  content: url("./icons/volume.png");
+}
+:root[data-desktop-theme="crystal-clear"] :is(.desktop-machine, .desktop-menu) img:is([src="/shared/internet-explorer/assets/external/history.png"]) {
+  image-rendering: auto;
+  content: url("./icons/history.png");
+}
+:root[data-desktop-theme="crystal-clear"] :is(.desktop-machine, .desktop-menu) img:is([src="/shared/windows-xp/hires/back.png"]) {
+  image-rendering: auto;
+  content: url("./icons/back.png");
+}
+:root[data-desktop-theme="crystal-clear"] :is(.desktop-machine, .desktop-menu) img:is([src="/shared/windows-xp/hires/forward.png"], [src="/shared/windows-xp/hires/go.png"]) {
+  image-rendering: auto;
+  content: url("./icons/forward.png");
+}
+:root[data-desktop-theme="crystal-clear"] :is(.desktop-machine, .desktop-menu) img:is([src="/shared/internet-explorer/assets/external/stop.png"]) {
+  image-rendering: auto;
+  content: url("./icons/stop.png");
+}
+:root[data-desktop-theme="crystal-clear"] :is(.desktop-machine, .desktop-menu) img:is([src="/shared/internet-explorer/assets/external/refresh.png"]) {
+  image-rendering: auto;
+  content: url("./icons/refresh.png");
+}
+:root[data-desktop-theme="crystal-clear"] :is(.desktop-machine, .desktop-menu) img:is([src="/shared/internet-explorer/assets/external/home.png"]) {
+  image-rendering: auto;
+  content: url("./icons/home.png");
+}
+:root[data-desktop-theme="crystal-clear"] :is(.desktop-machine, .desktop-menu) img:is([src="/shared/internet-explorer/assets/external/search.png"]) {
+  image-rendering: auto;
+  content: url("./icons/search.png");
+}
+:root[data-desktop-theme="crystal-clear"] :is(.desktop-machine, .desktop-menu) img:is([src="/shared/internet-explorer/assets/external/favorites.png"]) {
+  image-rendering: auto;
+  content: url("./icons/favorites.png");
+}
+:root[data-desktop-theme="crystal-clear"] :is(.desktop-machine, .desktop-menu) img:is([src="/shared/windows-xp/hires/oe-reply.png"]) {
+  image-rendering: auto;
+  content: url("./icons/oe-reply.png");
+}
+:root[data-desktop-theme="crystal-clear"] :is(.desktop-machine, .desktop-menu) img:is([src="/shared/windows-xp/hires/oe-reply-all.png"]) {
+  image-rendering: auto;
+  content: url("./icons/oe-reply-all.png");
+}
+:root[data-desktop-theme="crystal-clear"] :is(.desktop-machine, .desktop-menu) img:is([src="/shared/windows-xp/hires/oe-forward.png"]) {
+  image-rendering: auto;
+  content: url("./icons/oe-forward.png");
+}
+:root[data-desktop-theme="crystal-clear"] :is(.desktop-machine, .desktop-menu) img:is([src="/shared/windows-xp/hires/oe-send.png"]) {
+  image-rendering: auto;
+  content: url("./icons/oe-send.png");
+}
+
+/* Sound Recorder and Volume Control use the same XP image in the desktop model. */
+:root[data-desktop-theme="crystal-clear"] :is(.desktop-machine, .desktop-menu)
+  :is([data-program="shared-sound-recorder"], [data-window^="shared-sound-recorder"],
+      [data-task-window="shared-sound-recorder"], [data-task-group="process:sndrec32.exe"])
+  img[src="/shared/windows-xp/png/volume-speaker.png"] {
+  image-rendering: auto;
+  content: url("./icons/sound-recorder.png");
+}
+
+:root[data-desktop-theme="crystal-clear"] .notepad-about-banner {
+  background: url("./about-banner.png") center / 100% 100% no-repeat;
+}
+:root[data-desktop-theme="crystal-clear"] .notepad-about-banner > * {
+  visibility: hidden;
+}
+:root[data-desktop-theme="crystal-clear"] .notepad-about-banner::after {
+  display: none;
+}
+
+:root[data-desktop-theme="crystal-clear"] img[src^="/shared/windows-xp/crystal-clear/icons/"] {
+  image-rendering: auto;
+}

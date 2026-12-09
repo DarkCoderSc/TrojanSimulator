@@ -1,3 +1,4 @@
+import {writePreference} from '/shared/preferences.js';
 import {el,button,setHint} from './controls.js';
 import {enhanceFlatCombo,enhanceFlatSpin} from './flat-controls.js';
 import {COLOR_GROUPS,COLOR_SCHEMES,normalizePalette,schemeFor,customSwatches,Sub7Appearance} from './color-schemes.js';
@@ -5,9 +6,8 @@ import {openPreferenceColorPicker} from './preference-color-picker.js';
 import {installThemedLogoFilters} from './themed-logo.js';
 
 export function createClientAppearance(){
- let storage;try{storage=localStorage;}catch{}
  installThemedLogoFilters();
- return new Sub7Appearance({root:document.documentElement,storage});
+ return new Sub7Appearance({root:document.documentElement,storage:{getItem:key=>localStorage.getItem(key),setItem:writePreference}});
 }
 
 export function openColorPreferences(client,appearance){

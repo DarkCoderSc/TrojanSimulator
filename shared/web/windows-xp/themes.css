@@ -7,6 +7,11 @@
 @import url('./start-logo.css');
 @import url('./trojansim.css');
 @import url('./trojansim-windows.css');
+@import url('./crystal-clear/theme.css');
+@import url('./crystal-clear/icons.css');
+@import url('./crystal-clear/cursors.css');
+@import url('./crystal-clear/resize-cursors.css');
+@import url('./crystal-clear/rocket-dock.css');
 /* Opt-in shared checkbox: native browser controls must not leak into XP dialogs. */
 :root[data-desktop-theme] input.xp-checkbox[type=checkbox]{
  --xp-check-edge:#1c5180;--xp-check-shade:#e5e7e8;--xp-check-tick:#229a35;--xp-check-hot:#ffc267;
@@ -52,7 +57,7 @@
 .start-columns{display:grid;grid-template-columns:56% 44%;min-height:280px}.start-programs{background:#fff;padding:7px 5px 3px;display:flex;flex-direction:column}.start-places{padding:8px 4px;border-left:1px solid #a4bedf;background:var(--xp-menu-right)}
 .xp-start-menu button{display:flex;align-items:center;width:100%;gap:7px;padding:7px 5px;color:inherit;background:transparent;border:0;font:inherit;text-align:left;border-radius:0}
 .xp-start-menu button>img{width:32px;height:32px;object-fit:contain;flex-shrink:0}.xp-start-menu button strong{font-weight:700;display:block}.xp-start-menu button small{display:block;color:#858585;font-size:10px;margin-top:2px}.xp-start-menu[data-navigation="pointer"] button:hover,.xp-start-menu[data-navigation="keyboard"] button:focus{background:#316ac5;color:#fff;outline:0}.xp-start-menu[data-navigation="pointer"] button:hover small,.xp-start-menu[data-navigation="keyboard"] button:focus small{color:#fff}.xp-start-menu button:active>*{translate:1px 1px}
-.start-project-name{font-size:10px;color:#7c7c7c;padding:4px 6px 7px}.start-places button{padding:8px 4px}.start-places button>img{width:24px;height:24px}.start-places hr{border:0;height:1px;background:linear-gradient(90deg,transparent,#9db9dd,transparent);margin:8px}
+.start-places button{padding:8px 4px}.start-places button>img{width:24px;height:24px}.start-places hr{border:0;height:1px;background:linear-gradient(90deg,transparent,#9db9dd,transparent);margin:8px}
 .start-all-programs{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:auto;border-top:1px solid #dadada;padding:10px 0 7px;font-weight:bold;color:#252525}.start-arrow{border-top:8px solid transparent;border-bottom:8px solid transparent;border-left:10px solid #388e29;filter:drop-shadow(1px 0 #133d0f)}
 .start-footer{height:43px;background:var(--xp-menu-bottom);border-top:1px solid #3e70ac;display:flex;justify-content:flex-end;padding:4px 8px;color:#fff}.start-footer button{width:auto;font-size:11px}.start-exit-icon{border:1px solid #fff;border-radius:4px;background:linear-gradient(#f6c978,#d38216);font:bold 21px/22px Arial;color:white;width:24px;height:24px;text-align:center;text-shadow:1px 1px #9e5c0a}
 @media(max-width:430px){.xp-start-menu{width:calc(100vw - 8px)}}
