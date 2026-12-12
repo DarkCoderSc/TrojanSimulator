@@ -36,7 +36,7 @@ const projectPrograms=[
  {id:'client',name:'SubSeven',file:'sub7.exe',icon:clientData.icons['32'],desktopCell:{column:1,row:2},desktopPreviousCell:{column:1,row:0}}
 ].map(program=>({...program,shortcutTarget:SUBSEVEN_FOLDER_PATH+'\\'+program.file,immutable:true,readOnly:true}));
 const desktop=createDesktop({root:document.querySelector('#app'),title:'SubSeven 2.2',projectId:'subseven/2.2',projectIcon:clientData.icons['32'],projectRendering:true,WindowManagerClass:WindowManager,
- desktopCells:{'shared-bonus':{column:1,row:1}},
+ desktopCells:{'shared-bonus':{column:1,row:1},winamp:{column:0,row:5}},
  programs:[...projectPrograms,{id:'subseven-package',name:'SubSeven 2.2',file:'SubSeven 2.2',directory:true,
   desktopPath:SUBSEVEN_FOLDER_PATH,icon:'/shared/windows-xp/hires/folder.png',desktopCell:{column:1,row:0},desktopPreviousCell:{column:1,row:3},
   immutable:true,readOnly:true,startPinned:false,allPrograms:false}],projectFiles:packageEntries(projectPrograms),

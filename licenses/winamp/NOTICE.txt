@@ -1,0 +1,93 @@
+Winamp Classic and music playback
+
+Justin Frankel created Winamp at Nullsoft. The original Winamp name,
+lightning bolt, interface designs and artwork belong to their respective
+rights holders. This independent simulation uses artwork from the supplied
+Winamp Base 2.91 and Winamp5 Classified skins. Each skin supplies its
+own title bar (TITLEBAR), main panel (MAIN) and About frame (GEN). The controls,
+SK lettering and simulated spectrum are implemented in web code. No Winamp
+program binary, source code or audio decoder is included.
+
+Unmodified bitmaps from Base 2.91 in winamp/base-2.91/ (SHA-256)
+6e256c9d0722eccd5c4d1ba9818bd864315cbcbde812ee7f6fca8da0424eba0c  BALANCE.BMP
+d1e7f7251f05e01c5c37cc80b8d9610fca14801a31ee1dfd897ef46630ced4f4  CBUTTONS.BMP
+2e98633633d0e8b2376b8193f2961bbe7e9878d4fce5f1867263683d4b17619c  GEN.BMP
+84d9f31d978a2c174adcda397af52dbf23699c41f83249cefacd7071151bf36d  MAIN.BMP
+230b0e2199714ceb70cbecca9523a3769f85eca6617105fd5fa58b6bf5d4ce5e  MONOSTER.BMP
+e77a5216dd9347ab73f840aacd21a5daf02a54f5de9d4584d46b588e0830df91  NUMBERS.BMP
+06129a19560c69b819c5fe927515cdfcceb85e810b4ae54cd4009034118eca20  PLAYPAUS.BMP
+fa6b2cef0495aea1527347a684e8282057da814457c3284f5531df88d94aca1c  PLEDIT.BMP
+151597da80ce30cd15930bd5b6fa9e8b6c11f1a64ce1bef8ca493ccec2fb2156  POSBAR.BMP
+3f9a7affee1d8e9cd8527f13796b207df5ce5ba822183e65e14f4a31e78412bd  SHUFREP.BMP
+8faa57bb3a6b50b7be082511f6271e15b78c06f868af13e1d9e2be62eee2caeb  TEXT.BMP
+35b08c88685e47fe12544409267b6eb8d5435e552ab8ff70461c3e1b8cb83fdb  TITLEBAR.BMP
+4f99e507957670143b244d5fed46d7f05dd71282e0e2275dd8369e2c10f0584b  VOLUME.BMP
+
+Playlist colors follow PLEDIT.TXT. The simulator uses its Windows XP
+interface font for list text. The spectrum palette uses VISCOLOR.TXT.
+
+Source references and unused sheets excluded from the package (SHA-256)
+
+989cd69a7d71d165a11d15c5d8a8c7cf5a0ed4e908d1adcc0c0ee26b27ad88df  EQMAIN.BMP
+17ad9cbbbc59a4965548358750dc8c277475eabb66eea6584f995aa89ab554be  GENEX.BMP
+4db482f2502f2f4faa25a89a0b69e45d114d851e29e8e7ee7a57d803175057af  PLEDIT.TXT
+a5fe39e1db558e26246c1e265cda932d2cefbfdcfa5c3977c32274bf0a82321c  VISCOLOR.TXT
+
+Winamp5 Classified
+
+The supplied Winamp5 Classified package identifies itself as version
+5.51 in skininfo.xml. Its readme credits the following contributors.
+
+Original Design by Sven Kistner.
+Classic Version by Zarko Jovic and GuidoD.
+Edited by Wildrose-Wally.
+
+Copyright © 2004-2007 Sven Kistner, Zarko Jovic,
+GuidoD & Wildrose-Wally. All rights reserved.
+
+The web version uses selected original bitmaps and the supplied playlist
+and spectrum colors. CSS fits the original frames and buttons to the
+window and label sizes. The SK label and simulated controls are adaptations.
+
+Unmodified bitmaps in winamp/classified/ (SHA-256)
+f8e9cffb0ea7a7561a9861130f39c2267820574d81609db2fd746bb4be8c2ee9  balance.bmp
+b260779977ea879f34b94098d77bb7085e2f3bd0fe317ab3154f1427b4ae9375  cbuttons.bmp
+8190f50cbdd6da1a1e581f33cb63e2f26dedb09ce22cadcef1f71dcf01b4238c  gen.bmp
+b7cfb5b54352adb8ccea614b77f42bae05190ea09d0b0a35172884bec86c5d3b  main.bmp
+4ed386eeada9ee535f398d27d3ecbf38f38e1d57cca7642fe21f09c0d12a15be  monoster.bmp
+3aa504c7d3c62dff7a3c6cbcc9bde4ce4030b840df78c16ae8b43adf54b05a5e  nums_ex.bmp
+391605f90bbb8304d14568b542388fa1432f18fd81c34f761e3fa307bdb16f79  playpaus.bmp
+19b639abaeda46e7417cb7516140555d6cf647834e14a112afd654898c2dbe30  pledit.bmp
+390ff1c386d953b203f4af06b8e71751601d3ba136729cab76c722db36ff4d7d  posbar.bmp
+796ca3ed43919c3f8512ee41932a934877dd07f97ede19ba8130a76cf7030a6a  shufrep.bmp
+f69073d96b0e093f91de0a758f86ae5a3e329569171d7076f7c7d3d54bba1339  text.bmp
+1a7c61d9324419dda07d39ac31e080ffc39dceead9140fbc0193018250f27742  titlebar.bmp
+7c6eb6255a5bffc0de9eac8893cc3b4903038afb6a4ba66ef25cfd46ef7fa61c  volume.bmp
+
+Source references and unused sheets excluded from the package (SHA-256)
+52b3be0e493ae4a83848a1cb0c624c3b9b6a305e0d6576b050985a7a5a64a1f2  eqmain.bmp
+3a6036e5ce9f2e688068cb16d2846c4ecc2d177cd6e12ee51233a475b4d15e37  genex.bmp
+117a1a7770ea3cfc1f83072f1664cf91d830640243873886fa6db2f91fc51a4d  pledit.txt
+e5225401f492a987f17f604e048d2c673da280b7f5815c4db7a6a4cada6f264d  readme.txt
+d6fcd05a231209c448a326b5c56a392d98c45f20c66bb4e6dd5be7288303a357  region.txt
+5b7253155a739e5f698ef31c71542608da74e2aeaf64fa39cce400762433df6f  skininfo.xml
+c796f06928e79efeafe617529a9c5e2df75fc3901fa32842b313a1a324c3555d  viscolor.txt
+
+Winamp application icon
+
+The supplied 48 × 48 Winamp application icon is included unchanged as
+winamp/icon.ico. The original artwork belongs to its rights holders.
+SHA-256 b39f418bb96f1892c1c2b7f703fca47f628eb9fc323f7478b7ae64a8a240d723
+
+Background on the original player
+https://bigthink.com/videos/the-making-of-winamp/
+
+The player connects to Spotify using the Spotify Web Playback SDK and
+Web API. The Spotify name and logo belong to Spotify. Music is streamed
+through the listener's account. No playlist recordings are distributed
+with the simulator. The animated spectrum is generated locally and does
+not sample or process the stream.
+
+Spotify logo used in the login overlay
+https://developer-assets.spotifycdn.com/images/guidelines/design/logo.svg
+SHA-256 8f2e5fe8c82827be3f10ea2c5ea482ae8d4b10e611c125c92d9a062b7681aa31

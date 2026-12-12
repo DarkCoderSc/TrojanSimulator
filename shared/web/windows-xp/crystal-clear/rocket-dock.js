@@ -20,6 +20,7 @@ export function createCrystalClearDock({items, getOtherPrograms, onChange, onRes
   const fadingGhosts = new Set();
   let entries = items.slice(), slots = [], visible = 0, capacity = Infinity;
   let selected, lastX, lastTime, settleTimer, pressed, external = false;
+  let hoverFrame = 0, pendingHover, cellShare = 0, expansion = 0;
   let menu, externalMenu, overflowTimer, suppressClick = false;
   const enabled = () => node.isConnected && !node.closest('[inert], [hidden]');
 
@@ -39,6 +40,7 @@ export function createCrystalClearDock({items, getOtherPrograms, onChange, onRes
     shelf.tabIndex = first ? -1 : 0;
     shelf.style.setProperty('--dock-slots', Math.max(1, slots.length));
     shelf.replaceChildren(...slots);
+    cellShare = 1 / (slots.length + 0.65);
     markWideShelf();
   }
 
@@ -82,7 +84,19 @@ export function createCrystalClearDock({items, getOtherPrograms, onChange, onRes
 
   // Reserve room for the expanding lens. Overflow before the remaining icons
   // would need to shrink below a legible 36 logical pixels.
-  const observer = new ResizeObserver(([record]) => {
+  const observer = new ResizeObserver(records => {
+    for (const record of records) {
+      if (record.target === shelf) {
+        // Use the untransformed flex cells, in the same units as the shelf.
+        const width = record.borderBoxSize?.[0]?.inlineSize;
+        if (width && slots.length) {
+          cellShare = record.contentRect.width / slots.length / width;
+          if (expansion) setGlassWidth(expansion);
+        }
+      } else resizeDock(record);
+    }
+  });
+  function resizeDock(record) {
     const width = record.contentRect.width;
     if (!width) return;
     markWideShelf();
@@ -94,29 +108,61 @@ export function createCrystalClearDock({items, getOtherPrograms, onChange, onRes
       reset();
       render();
     }
-  });
+  }
   render();
   observer.observe(node);
+  observer.observe(shelf);
+
+  function setGlassWidth(extraCells) {
+    expansion = extraCells;
+    shelf.style.setProperty('--dock-glass-scale', (1 + extraCells * cellShare).toFixed(5));
+  }
 
   function lens(position, pointed, tilt = 0) {
-    selected?.removeAttribute('data-pointed');
-    if (!pressed?.ghost && !external) pointed?.setAttribute('data-pointed', '');
-    selected = pointed;
+    if (pressed?.ghost || external) pointed = null;
+    if (selected !== pointed) {
+      selected?.removeAttribute('data-pointed');
+      pointed?.setAttribute('data-pointed', '');
+      selected = pointed;
+    }
+    // Keep the flex row at its resting size. Distribute the extra icon widths
+    // about the centre, so transformed hit targets meet edge to edge.
+    const weights = slots.map((_, index) => magnification(index - position));
+    const extra = weights.reduce((sum, weight) => sum + weight, 0);
+    let shift = -extra / 2;
+    if (!expansion) shelf.setAttribute('data-lens', '');
+    setGlassWidth(extra);
     slots.forEach((slot, index) => {
-      const weight = magnification(index - position);
-      slot.style.setProperty('--dock-scale', String(1 + weight));
-      slot.style.setProperty('--dock-angle', (weight * tilt).toFixed(2) + 'deg');
+      const weight = weights[index];
+      slot.style.transform = `translateX(${((shift + weight / 2) * 100).toFixed(2)}%) scale(${(1 + weight).toFixed(4)})`;
+      shift += weight;
+      if (weight) slot.style.setProperty('--dock-inverse', (1 / (1 + weight)).toFixed(5));
+      else slot.style.removeProperty('--dock-inverse');
+      if (weight && tilt) slot.style.setProperty('--dock-angle', (weight * tilt).toFixed(2) + 'deg');
+      else slot.style.removeProperty('--dock-angle');
     });
   }
 
+  function cancelHover() {
+    if (hoverFrame) view.cancelAnimationFrame(hoverFrame);
+    hoverFrame = 0;
+    pendingHover = null;
+  }
+
   function clearLens() {
+    cancelHover();
     view.clearTimeout(settleTimer);
     selected?.removeAttribute('data-pointed');
     selected = null;
     lastX = null;
     pressed?.ghost?.style.removeProperty('--dock-angle');
+    if (!expansion) return;
+    expansion = 0;
+    shelf.removeAttribute('data-lens');
+    shelf.style.removeProperty('--dock-glass-scale');
     for (const slot of slots) {
-      slot.style.removeProperty('--dock-scale');
+      slot.style.removeProperty('transform');
+      slot.style.removeProperty('--dock-inverse');
       slot.style.removeProperty('--dock-angle');
     }
   }
@@ -134,10 +180,9 @@ export function createCrystalClearDock({items, getOtherPrograms, onChange, onRes
     clearLens();
   }
 
-  function inspect(point) {
+  function inspect(point, hit = doc.elementFromPoint(point.clientX, point.clientY)) {
     // Desktop resolution and desktop zoom are both included by these bounds.
     // elementFromPoint also prevents a covered dock from accepting drops.
-    const hit = doc.elementFromPoint(point.clientX, point.clientY);
     let row = hit?.closest('[data-hidden-slot]');
     if (!row && menu?.contains(hit) && menu.menuAnchor?.hasAttribute('data-overflow')) {
       const rows = [...menu.querySelectorAll('[data-hidden-slot]')];
@@ -149,8 +194,8 @@ export function createCrystalClearDock({items, getOtherPrograms, onChange, onRes
     }
     if (!shelf.contains(hit)) return null;
     const slot = hit.closest('[data-slot], [data-overflow]');
-    const first = slots[0]?.getBoundingClientRect(), last = slots.at(-1)?.getBoundingClientRect();
-    const mirrored = first && last && first.left > last.left;
+    const flip = node.closest('.desktop-flip-surface')?.style.transform;
+    const mirrored = Boolean(flip && new DOMMatrixReadOnly(flip).a < 0);
     if (!slot) {
       const rect = shelf.getBoundingClientRect();
       const atEnd = (point.clientX >= rect.left + rect.width / 2) !== Boolean(mirrored);
@@ -180,6 +225,7 @@ export function createCrystalClearDock({items, getOtherPrograms, onChange, onRes
   }
 
   function showMenu(anchor, rows, options = {}) {
+    cancelHover();
     menu = openDesktopMenu(anchor, rows, 'tray-menu crystal-dock-menu', {...options, onDismiss:() => {
       menu = null;
       externalMenu = null;
@@ -314,6 +360,7 @@ export function createCrystalClearDock({items, getOtherPrograms, onChange, onRes
       cancelExternalDrag();
       return false;
     }
+    cancelHover();
     external = true;
     return Boolean(preview(point));
   }
@@ -353,6 +400,7 @@ export function createCrystalClearDock({items, getOtherPrograms, onChange, onRes
   function startPress(event) {
     const source = event.target.closest('[data-slot], [data-hidden-slot]');
     if (!enabled() || !source || event.button !== 0 || !event.isPrimary) return;
+    cancelHover();
     cancelPress();
     suppressClick = false;
     const from = Number(source.dataset.slot ?? source.dataset.hiddenSlot);
@@ -426,12 +474,21 @@ export function createCrystalClearDock({items, getOtherPrograms, onChange, onRes
 
   shelf.addEventListener('contextmenu', context, {signal});
   shelf.addEventListener('pointerdown', e => { suppressClick = false; startPress(e); }, {signal});
-  shelf.addEventListener('pointermove', e => {
-    if (!pressed && !external && !menu && e.isPrimary && e.pointerType !== 'touch') pointLens(inspect(e), e);
-  }, {signal});
-  shelf.addEventListener('pointerover', e => {
-    if (!pressed && !external && !menu && e.isPrimary && e.pointerType !== 'touch') pointLens(inspect(e), e);
-  }, {signal});
+  function queueHover(event) {
+    if (pressed || external || menu || !event.isPrimary || event.pointerType === 'touch') return;
+    pendingHover = event;
+    if (hoverFrame) return;
+    hoverFrame = view.requestAnimationFrame(() => {
+      hoverFrame = 0;
+      const point = pendingHover;
+      pendingHover = null;
+      // An ordinary pointer event already carries the browser's hit test.
+      // Captured drags and final drops still hit-test their actual coordinates.
+      if (enabled()) pointLens(inspect(point, point.target), point);
+    });
+  }
+  shelf.addEventListener('pointermove', queueHover, {signal});
+  shelf.addEventListener('pointerover', queueHover, {signal});
   shelf.addEventListener('pointerleave', () => {
     if (pressed || external) return;
     clearLens();
@@ -449,7 +506,10 @@ export function createCrystalClearDock({items, getOtherPrograms, onChange, onRes
     const button = e.target.closest('button');
     if (!button) return;
     for (const slot of slots) if (slot.matches('button')) slot.tabIndex = slot === button ? 0 : -1;
-    if (button.matches(':focus-visible') && !pressed) lens(slots.indexOf(button), button);
+    if (button.matches(':focus-visible') && !pressed) {
+      cancelHover();
+      lens(slots.indexOf(button), button);
+    }
   }, {signal});
   shelf.addEventListener('focusout', e => {
     if (!pressed && !shelf.contains(e.relatedTarget)) clearLens();

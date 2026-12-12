@@ -9,6 +9,17 @@ META_CSP = "; ".join((
     "form-action 'none'",
 ))
 CSP = META_CSP + "; frame-ancestors 'self'"
+# The Winamp widget is the only document that talks to Spotify.
+# A standalone player embeds its own Settings form. Only the SDK uses a remote frame.
+PLAYER_PATHS = ('/winamp/', '/winamp/index.html')
+PLAYER_META_CSP = "; ".join((
+    "default-src 'none'", "script-src 'self' https://sdk.scdn.co/spotify-player.js",
+    "script-src-attr 'none'", "style-src 'self'", "font-src 'self'", "img-src 'self' https://i.scdn.co",
+    "connect-src https://accounts.spotify.com/api/token https://api.spotify.com/v1/me/player/play "
+    "https://api.spotify.com/v1/me/player/shuffle https://api.spotify.com/v1/me/player/repeat "
+    "https://open.spotify.com/oembed https://api.spotify.com/v1/playlists/",
+    "frame-src 'self' https://sdk.scdn.co", "base-uri 'none'", "form-action 'none'",
+))
 MEDIA_DOCUMENTS = frozenset((
     '/projects/subseven/2.2/', '/projects/subseven/2.2/index.html',
     '/projects/subseven/2.2/desktop/', '/projects/subseven/2.2/desktop/index.html',
@@ -18,8 +29,9 @@ MEDIA_DOCUMENTS = frozenset((
 def response_headers(path):
     path = '/' + path.lstrip('/')
     device = '(self)' if path in MEDIA_DOCUMENTS else '()'
+    player = path in PLAYER_PATHS
     return {
-        'Content-Security-Policy': CSP,
+        'Content-Security-Policy': PLAYER_META_CSP + "; frame-ancestors 'self'" if player else CSP,
         'X-Content-Type-Options': 'nosniff',
         'Referrer-Policy': 'no-referrer',
         'X-Frame-Options': 'SAMEORIGIN',
@@ -39,4 +51,7 @@ def hosting_headers():
     for path in sorted(MEDIA_DOCUMENTS):
         lines += ['', path, '  ! Permissions-Policy',
                   '  Permissions-Policy: ' + response_headers(path)['Permissions-Policy']]
+    for path in PLAYER_PATHS:
+        lines += ['', path, '  ! Content-Security-Policy',
+                  '  Content-Security-Policy: ' + response_headers(path)['Content-Security-Policy']]
     return '\n'.join(lines) + '\n'

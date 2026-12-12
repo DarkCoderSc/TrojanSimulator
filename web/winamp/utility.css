@@ -1,0 +1,51 @@
+.utility { --surface: #181829; }
+.utility header { position: relative; }
+.utility.framed header { background-image: none; }
+.utility-body {
+  --muted: #bbbcd2;
+  --link: #ffeda0;
+  padding: 8px 16px 21px 15px;
+  font-size: 9px;
+  line-height: 12px;
+  color: #efeffb;
+}
+.utility:not(.framed) .utility-body { background: var(--surface); }
+html[data-skin="classified"] .utility { --surface: #ccd0d9; }
+html[data-skin="classified"] .utility-body {
+  --muted: #414b60;
+  --link: #1c3d7d;
+  padding: 13px 16px 19px;
+  color: #11151e;
+}
+
+.winamp-brand {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 6px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid #06081755;
+  box-shadow: 0 1px #ffffff38;
+}
+.winamp-brand img { width: 24px; height: 24px; }
+.winamp-brand h2 { font-size: 11px; line-height: 13px; }
+.winamp-brand a { margin-left: auto; color: var(--link); text-underline-offset: 2px; }
+.winamp-brand a:hover { color: inherit; }
+.winamp-brand a:focus-visible { outline-color: currentColor; outline-offset: 2px; }
+#skin-name, #classified-credits dt, .winamp-rights { color: var(--muted); }
+#classified-credits {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: 10px;
+  margin: 6px 0;
+}
+#classified-credits dd { margin: 0; }
+.winamp-rights { margin-top: 3px; }
+
+#about-frame {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.utility:not(.framed) #about-frame { visibility: hidden; }

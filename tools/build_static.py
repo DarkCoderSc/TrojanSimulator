@@ -13,7 +13,7 @@ from string import Template
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from security_policy import META_CSP, hosting_headers
+from security_policy import META_CSP, PLAYER_META_CSP, PLAYER_PATHS, hosting_headers
 
 DIST = ROOT / 'dist'
 INVENTORY = ROOT / 'runtime-sources.json'
@@ -34,9 +34,10 @@ HOSTED_NOTICES = (
     'netbus/cf/NOTICE.txt',
     'trojan-simulator/NOTICE.txt',
     'werewolf/windows-xp-msgbox/LICENSE.txt',
+    'winamp/NOTICE.txt',
     'wine-fonts/NOTICE.txt', 'wine-fonts/WINE-LICENSE', 'wine-fonts/COPYING.LIB',
 )
-EXTENSIONS = {'.html', '.js', '.css', '.json', '.png', '.jpg', '.jpeg', '.svg', '.ico',
+EXTENSIONS = {'.html', '.js', '.css', '.json', '.png', '.jpg', '.jpeg', '.svg', '.ico', '.bmp',
               '.gif', '.webp', '.woff', '.woff2', '.ttf', '.mp3', '.wav', '.xm',
               '.mod', '.wasm', '.txt', '.bundled-libopenmpt', '.chiptune',
               '.libopenmpt', '.miniz', '.stb_vorbis'}
@@ -160,10 +161,11 @@ def output_path(name, roots=None):
     return prefix[:-3] + ('desktop/index.html' if relative == 'index.html' else relative)
 
 
-def secure_html(data, *, desktop=False):
+def secure_html(data, *, desktop=False, path=None):
     markup = data.decode('utf-8')
     # HTTP-only frame-ancestors is supplied by the reader and _headers instead.
-    meta = '<meta http-equiv="Content-Security-Policy" content="' + html.escape(META_CSP, quote=True) + '">'
+    policy = PLAYER_META_CSP if path in PLAYER_PATHS else META_CSP
+    meta = '<meta http-equiv="Content-Security-Policy" content="' + html.escape(policy, quote=True) + '">'
     if desktop:
         meta += '<meta name="robots" content="noindex, follow">'
     return re.sub(r'(<head\b[^>]*>)', lambda m: m[1] + meta, markup, count=1, flags=re.I).encode()
@@ -294,7 +296,7 @@ def expected_files():
         target = output_path(name, roots)
         if target in files:
             raise ValueError('Duplicate export: ' + target)
-        files[target] = secure_html(data, desktop=target in desktop_paths) if path.suffix == '.html' else data
+        files[target] = secure_html(data, desktop=target in desktop_paths, path='/' + target) if path.suffix == '.html' else data
     for name in ('catalog.json', 'third-party-notices.txt', 'sitemap.xml', 'robots.txt'):
         if name in files:
             raise ValueError('Duplicate export: ' + name)

@@ -1,0 +1,90 @@
+/* All positions are in the skin's original 275-pixel coordinate space. */
+.panel { position: relative; width: 275px; }
+.panel h2 { position: relative; margin: 0; font-size: 0; }
+.panel h2 button { position: absolute; z-index: 1; width: 9px; height: 9px; top: 3px; }
+.panel-shade { right: 12px; }
+.panel-close { right: 2px; }
+.panel h2 button:active { background-image: var(--sheet); }
+
+/* PLEDIT's corners, title, rails and two footer sections form a resizable frame.
+   The one-pixel cyan dividers between sprite cells are excluded. */
+#playlist {
+  --sheet: url("base-2.91/PLEDIT.BMP");
+  height: 150px;
+  background: linear-gradient(to right,
+    #1d1d2d 1px,#6a6a7a 1px 2px,#292940 2px 4px,#1d1d2d 4px 6px,#6a6a7a 6px 7px,
+    #292940 7px 10px,#1d1d2d 10px 11px,#000 11px 256px,#6a6a7a 256px 257px,
+    #292940 257px 260px,#1d1d2d 260px 261px,#292940 261px 267px,#6a6a7a 267px 268px,
+    #292940 268px 271px,#6a6a7a 271px 272px,#292940 272px 274px,#1d1d2d 274px);
+}
+#playlist h2 {
+  --title-y: 0px;
+  --stripes: #1e1f25 4px 5px,#ecce7a 5px 6px,#fff 6px 7px,#45413b 7px 8px,#ae9265 8px 9px,#ecce7a 9px 10px;
+  height: 20px;
+  background: linear-gradient(#2b2a43 1px,#787790 1px 2px,#3e3c60 2px 4px,var(--stripes),
+    #242529 10px 11px,#3e3c60 11px 12px,#2b2a43 12px 14px,#787790 14px 15px,
+    #3e3c60 15px 19px,#2b2a43 19px);
+}
+.inactive #playlist h2 {
+  --title-y: -21px;
+  --stripes: #1f1f22 4px 5px,#86774d 5px 6px,#8e9190 6px 7px,#34302c 7px 8px,#675c42 8px 9px,#86774d 9px 10px;
+}
+#playlist h2::before, #playlist h2::after, #playlist h2 span {
+  content: ''; position: absolute; width: 25px; height: 20px; background: var(--sheet) 0 var(--title-y);
+}
+#playlist h2 span { left: 88px; width: 100px; background-position-x: -26px; }
+#playlist h2::after { right: 0; background-position-x: -153px; }
+#playlist .panel-shade:active { background-position: -62px -42px; }
+#playlist .panel-close:active { background-position: -52px -42px; }
+#tracks {
+  position: absolute; inset: 20px 7px 38px 11px; margin: 0; padding: 0 4px 0 0;
+  overflow: hidden scroll; list-style: none; color: #0f0;
+  font: 9px/11px 'XP Tahoma', Tahoma, Arial, sans-serif;
+}
+#tracks::-webkit-scrollbar { width: 8px; }
+#tracks::-webkit-scrollbar-thumb {
+  min-height: 18px; border: 1px solid; border-color: #ffeda0 #292608 #292608 #ffeda0;
+  background: linear-gradient(to right,#ecce7a 1px,#fff 1px 2px,#725b31 2px 4px,#ecce7a 4px 5px,#a68b4d 5px);
+}
+#tracks::-webkit-scrollbar-thumb:active { border-color: #685127 #f6db8a #f6db8a #685127; }
+@supports not selector(::-webkit-scrollbar) {
+  #tracks { scrollbar-width: thin; scrollbar-color: #ecce7a #292940; }
+}
+#tracks button { display: flex; width: 100%; gap: 4px; padding: 0 3px; }
+#tracks button:hover { background: #17173d; }
+#tracks button[aria-current] { color: #fff; background: #0000c6; }
+.track-name { flex: 1; text-align: left; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
+#tracks:empty::before { content: attr(data-hint); display: block; padding: 6px; color: #adac99; }
+.summary { position: absolute; bottom: 0; width: 275px; height: 38px; }
+.summary > * { position: absolute; }
+#playlist-footer { inset: 0; pointer-events: none; }
+#playlists, #summary, #duration { text-align: center; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+#summary, #duration { color: #0f0; background: #000; }
+#playlists {
+  left: 11px; top: 8px; width: 112px; height: 18px; padding: 0 6px 1px 8px;
+  font-size: 8px; line-height: 17px; font-weight: bold; text-transform: uppercase; color: #2f374d;
+}
+#playlists:hover { color: #080810; }
+#playlists:focus-visible { outline: 1px dotted #1d1d2d; outline-offset: -3px; }
+#playlists:active { text-indent: 2px; padding-block: 1px 0; }
+#summary { left: 130px; top: 8px; width: 92px; font-size: 8px; line-height: 10px; }
+#duration { left: 188px; top: 22px; width: 34px; font: 8px/8px monospace; }
+.mini-transport { display: flex; top: 22px; left: 129px; }
+.mini-transport button { width: 9.5px; height: 9px; }
+.summary button:active:enabled { box-shadow: inset 0 0 0 12px #0005; }
+.list-options { top: 8px; left: 228px; width: 25px; height: 18px; }
+.list-up, .list-down { left: 259px; width: 10px; height: 6px; }
+.list-up { top: 1px; }
+.list-down { top: 7px; }
+
+/* Windowshade uses the 14-pixel PLEDIT rail and its own restore button. */
+#compact-track, #playlist.compact h2 span, #playlist.compact #tracks, #playlist.compact .summary { display: none; }
+#playlist.compact, #playlist.compact h2 { height: 14px; }
+#playlist.compact h2 {
+  --title-y: -42px;
+  background: linear-gradient(#1d1d2d, #6a6a7a 1px 2px, #292940 2px 3px, black 3px 11px, #6a6a7a 11px 12px, #292940 12px 13px, #1d1d2d 13px);
+}
+.inactive #playlist.compact h2 { --title-y: -57px; }
+#playlist.compact h2::before { height: 14px; background-position-x: -72px; }
+#playlist.compact h2::after { height: 14px; width: 26px; background-position-x: -123px; }
+#playlist.compact #compact-track { display: block; position: absolute; left: 7px; top: 4px; width: 233px; height: 6px; }

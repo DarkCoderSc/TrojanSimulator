@@ -72,6 +72,78 @@ const saved=(key,fallback)=>readPreference(key,'-trojan-emulator-'+key.replace('
 const save=(key,value)=>{try{writePreference(key,value);}catch{}};
 const select=(label,options,value)=>{const n=el('select',{'aria-label':label},...options.map(([value,text])=>el('option',{value,text})));n.value=options.some(o=>o[0]===value)?value:options[0][0];return n;};
 
+function createWinamp(wm,openPlayerSettings){
+ const entry={id:'winamp',name:'Winamp',file:'Winamp',icon:'/winamp/icon.ico',shortcutOverlay:true};
+ // The main frame owns the process and taskbar entry, even with a detached playlist.
+ const width=344,height=333;
+ let frame;
+ const send=(type,data)=>frame?.contentWindow?.postMessage({type,...data},location.origin);
+ function launch(){
+  const existing=wm.windows.get(entry.id);
+  if(existing){wm.restore(entry.id);return existing;}
+  const w=wm.open({id:entry.id,title:entry.name,icon:entry.icon,captionIcon:null,
+   className:'xp-dialog winamp-window',width,height,processName:'winamp.exe'});
+  frame=el('iframe',{title:entry.name,src:'/winamp/',allow:'autoplay; encrypted-media',referrerPolicy:'no-referrer'});
+  w.content.append(frame);
+  // A fixed desktop coordinate space keeps captured pointer positions stable.
+  // Clip the frame to the actual panels so the space between them stays usable.
+  let x=w.x,y=w.y;
+  function available(){
+   const width=wm.stage.clientWidth,height=wm.stage.clientHeight;
+   if(!width||!height)return;
+   Object.assign(frame.style,{width:width+'px',height:height+'px'});
+   send('winamp:available',{width,height,x:w.x,y:w.y,active:wm.active===entry.id});
+  }
+  const activation=new MutationObserver(changes=>{
+   if(w.x!==x||w.y!==y)available();
+   if(changes.some(change=>change.attributeName==='class'))send('winamp:active',{active:wm.active===entry.id});
+  });
+  activation.observe(w.node,{attributes:true,attributeFilter:['class','style']});
+  frame.addEventListener('load',available);
+  const observer=new ResizeObserver(available);
+  observer.observe(wm.stage);
+  function layout({rects,shaded}){
+   // Player, playlist, About and the login privacy notice.
+   if(!Array.isArray(rects)||rects.length<1||rects.length>4)return;
+   const path=[];
+   for(const rect of rects){
+    if(!rect||![rect.x,rect.y,rect.width,rect.height].every(Number.isFinite)||
+       rect.width<=0||rect.width>420||rect.height<=0||rect.height>600||
+       rect.x<0||rect.y<0||rect.x+rect.width>wm.stage.clientWidth+1||rect.y+rect.height>wm.stage.clientHeight+1)return;
+    path.push(`M${rect.x} ${rect.y}h${rect.width}v${rect.height}h-${rect.width}Z`);
+   }
+   wm.setBounds(w,rects[0]);
+   x=w.x;y=w.y;
+   w.chrome.setAttribute('aria-expanded',String(!shaded));
+   Object.assign(frame.style,{left:-x+'px',top:-y+'px',clipPath:'path("'+path.join(' ')+'")'});
+  }
+  const receive=event=>{
+   if(event.origin!==location.origin||!frame?.contentWindow||event.source!==frame.contentWindow)return;
+   const type=event.data?.type;
+   if(type==='winamp:layout'){layout(event.data);return;}
+   if(frame.closest('[hidden],[inert]'))return;
+   if(type==='winamp:settings')openPlayerSettings(frame);
+   else if(type==='winamp:close'&&!w.closeDisabled)wm.requestClose(entry.id);
+   else if(type==='winamp:minimize')wm.minimize(entry.id);
+   else if(type==='winamp:focus'){
+    document.querySelector('.desktop-menu')?.dismiss();
+    if(wm.active!==entry.id)wm.focus(entry.id);
+   }
+  };
+  window.addEventListener('message',receive);
+  (w.disposers??=[]).push(()=>{
+   activation.disconnect();
+   observer.disconnect();
+   frame.removeEventListener('load',available);
+   window.removeEventListener('message',receive);
+   send('winamp:dispose');
+   frame=null;
+  });
+  return w;
+ }
+ return {entry,launch,suspend:()=>send('winamp:suspend')};
+}
+
 // App factories and scenarios are injected by each project. No project imports.
 export function createDesktop({root,title,projectId,projectIcon,programs,createSession,projectFiles=[],desktopCells={},projectRendering=false,WindowManagerClass=WindowManager,netcatOptions={}}){
  if(!projectId||!/^[-a-z0-9_/\.]{1,100}$/.test(projectId))throw Error('A stable project ID is required for session storage');
@@ -160,7 +232,7 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
   // Only hibernation preserves live applications. Logoff ends the user session;
   // selecting the account starts enabled startup files in a fresh session.
   if(action==='hibernate'){
-   bonus.suspend();criticalShutdown.suspend();session.suspend?.();soundRecorder?.suspend();
+   winamp.suspend();bonus.suspend();criticalShutdown.suspend();session.suspend?.();soundRecorder?.suspend();
   }else{
    effects.reset();environment.reset();resolution.reset();bonus.reset();criticalShutdown.reset();servers.stopAll();
    soundRecorder?.reset();wm.reset();ftp.reset();telnet.reset();socks.reset();processes.reset();session.dispose?.();desktopServices.netcat.reset();
@@ -220,17 +292,18 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
  desktopServices.launchTelnetClient=()=>{const w=commandPrompt.launch();w.submitCommand('telnet');return w;};
  desktopServices.launchTelnet=(host,port)=>commandPrompt.launchTelnet(host,port);
  const modplug=createModPlugPlayer({wm,tray});
+ const winamp=createWinamp(wm,settingsControl.openPlayer);
  const taskManager=createTaskManager({wm,processes,startup,programs:()=>[...desktopPrograms,...fixedStartPrograms,notepad.entry,wordpad.entry,calculator.entry,soundRecorder.entry,commandPrompt.entry,offlineBrowser.entry],launchProgram:id=>launch(id),
   canOpen:()=>environment.snapshot().taskManagerEnabled,
   onBlocked:()=>showMessageBox(wm,{id:'shared-task-manager-disabled',title:'Task Manager',message:'Task Manager has been disabled on this computer. Enable CtrlAltDel in SubSeven to open it again.',kind:'error',buttons:['OK']})});
- const sharedApps=new Map([documents,myComputer,myComputer.networkPlaces,bonus,taskManager,about,crystalClearAbout,changelog,license,notepad,wordpad,calculator,soundRecorder,commandPrompt,modplug,offlineBrowser].map(app=>[app.entry.id,app]));
- for(const app of sharedApps.values())if(app.entry.desktop===false){
+ const sharedApps=new Map([documents,myComputer,myComputer.networkPlaces,bonus,taskManager,about,crystalClearAbout,changelog,license,notepad,wordpad,calculator,soundRecorder,commandPrompt,modplug,winamp,offlineBrowser].map(app=>[app.entry.id,app]));
+ for(const app of sharedApps.values())if(app.entry.desktop===false||app.entry.shortcutOverlay){
   const file=SHARED_APPLICATION_FILES.find(file=>file.programId===app.entry.id);
   if(file)app.entry.shortcutTarget=file.path;
  }
  // The shell owns the default order; application icons in the next column keep
  // their project-defined cells. Saved custom positions are migrated separately.
- [myComputer,myComputer.networkPlaces,documents,modplug,taskManager,bonus].forEach((app,row)=>{
+ [myComputer,myComputer.networkPlaces,documents,modplug,taskManager,bonus,winamp].forEach((app,row)=>{
   app.entry.desktopPreviousCell={column:0,row};
   app.entry.desktopCell=desktopCells[app.entry.id]||app.entry.desktopPreviousCell;
  });
@@ -249,7 +322,7 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
  };
  const launchFromExplorer=id=>processes.launchFrom('explorer',()=>launch(id));
  const projectDockPrograms=programs.filter(p=>p.startPinned!==false&&!p.directory);
- const dockTemplate=[myComputer.entry.id,documents.entry.id,bonus.entry.id,null,modplug.entry.id,commandPrompt.entry.id,
+ const dockTemplate=[myComputer.entry.id,documents.entry.id,bonus.entry.id,null,modplug.entry.id,winamp.entry.id,commandPrompt.entry.id,
   ...(projectDockPrograms.length?[null,...projectDockPrograms.map(p=>p.id)]:[])];
  let dockOrder,dockEntries,renderedDockItems=[];
  function refreshDockItems(){
@@ -576,7 +649,7 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
   syncMachine();resize();saving=true;schedule();
  };
  formatSession=createFormatSession({host:machine,icons,taskbar,wm,fileSystem,processes,programs:()=>[...desktopPrograms,...[...sharedApps.values()].filter(app=>app.entry.desktop===false&&app.entry.shortcutTarget).map(app=>app.entry)],store,capture:()=>{formatPlayback=modplug.state.status;return capture();},
-  suspend:()=>{syncDock();bonus.suspend();criticalShutdown.suspend();session.suspend?.();soundRecorder.suspend();notifications.suspend();about.pauseMusic();modplug.pausePlayback();componentTester.suspend();},cancelLaunches:()=>session.cancelLaunches?.(),restore:restoreFormat,onChange:()=>{syncDock();syncTesterClock();refreshDesktopIcons();schedule();}});
+  suspend:()=>{syncDock();bonus.suspend();criticalShutdown.suspend();session.suspend?.();soundRecorder.suspend();notifications.suspend();about.pauseMusic();modplug.pausePlayback();winamp.suspend();componentTester.suspend();},cancelLaunches:()=>session.cancelLaunches?.(),restore:restoreFormat,onChange:()=>{syncDock();syncTesterClock();refreshDesktopIcons();schedule();}});
  let stopWatchingFocus;
  const ready=(async()=>{
   stage.inert=true;
@@ -621,7 +694,7 @@ export function createDesktop({root,title,projectId,projectIcon,programs,createS
    disposed=true;dock?.dispose();componentTester.suspend();stopWatchingFocus?.();clearInterval(checkpoint);clearTimeout(saveTimer);iconAreaObserver.disconnect();unsubscribeSettings();
    renderControl.dispose();zoomControl.dispose();themeControl.dispose();settingsControl.dispose();fullscreenToolbar.dispose();hostHelp.dispose();projectSwitcher.dispose();scenarioMenu?.dismiss();unsubscribeScenarios();
    balloons.dispose();notifications.dispose();formatSession.dispose();volumeControl.dispose();bonus.reset();criticalShutdown.reset();
-   about.reset();modplug.dispose();power.reset();effects.dispose();soundRecorder.dispose();session.dispose?.();desktopServices.netcat.dispose();
+   wm.close(winamp.entry.id);about.reset();modplug.dispose();power.reset();effects.dispose();soundRecorder.dispose();session.dispose?.();desktopServices.netcat.dispose();
    unsubscribeRecovery();refreshRecovery=()=>{};unsubscribeProcesses();unsubscribeServers();unsubscribeDesktopFiles();
    unsubscribeStartup();selection.dispose();fileSystem.dispose();document.removeEventListener('keydown',taskShortcut,true);window.removeEventListener('storage',foreign);
   }

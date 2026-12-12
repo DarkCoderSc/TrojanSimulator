@@ -1,0 +1,92 @@
+/* Winamp5 Classified 5.51 uses the classic control grid. Keep the original
+   sprites for the controls and draw the variable-length rails in CSS. */
+html[data-skin="classified"] {
+  --led: #fff;
+  --screen: #1c3d7d;
+  --selection: #6788c9;
+  --current: #bbd2ff;
+  --steel: linear-gradient(#fff, #e7e8ed 32%, #cbd0d9 48%, #bec3ce 86%, #eff0f2);
+  --caption: linear-gradient(#0b1427 1px, #98a1b3 1px 2px, #b3b9c9 2px 3px,
+    #6b768e 3px, #414f6e 6px, #152549 11px, #354566 15px, #314162 16px 17px,
+    #050911 17px 18px, #fff 18px 19px, #ccd0d9 19px);
+
+  #skin {
+    --faceplate: url(classified/main.bmp);
+    --titlebar: url(classified/titlebar.bmp);
+    --switches: url(classified/shufrep.bmp);
+    --transport: url(classified/cbuttons.bmp);
+  }
+  .deck { border-radius: 6px; }
+  header, #about-frame { border-radius: 6px 6px 0 0; }
+  .shaded #player header { border-radius: 6px; }
+  .shaded #mini-spectrum, .shaded #mini-time { background: transparent; color: white; }
+  .shaded #mini-volume {
+    --thumb: linear-gradient(90deg, #6d849e, white 45%, #e0e6f4 70%, #8395b3);
+    background: linear-gradient(#112953, #6689c7) center / 100% 2px no-repeat;
+  }
+  #indicators, #indicators::after { background-image: url(classified/playpaus.bmp); }
+  .channels::before, .channels::after { background-image: url(classified/monoster.bmp); }
+  #volume { --sheet: url(classified/volume.bmp); }
+  #balance { --sheet: url(classified/balance.bmp); }
+  #seek { --sheet: url(classified/posbar.bmp); }
+  #volume, #balance { --thumb-x: 0px; }
+  #volume:active, #balance:active { --thumb-x: -15px; }
+  #skins svg, #skins:active svg {
+    top: 4px; left: 8px; width: 10px; height: 6px; color: #000;
+    background: linear-gradient(#fff, #f2f2f5, #e6e6ec);
+  }
+  #skins[aria-expanded=true] svg { color: #406ac0; }
+  #skins:active svg { left: 9px; top: 5px; }
+
+  /* The 25-pixel PLEDIT corners and centre logo are shared with the base
+     layout. Fill the space between them using Classified's chrome stripes. */
+  #playlist {
+    --sheet: url(classified/pledit.bmp);
+    background: linear-gradient(to right, #000 1px, #989fac 1px, #e5e5eb 2px,
+      #b6bcc8 3px, #ccd0d9 4px 5px, #000 5px 6px, #7f8795 6px 7px,
+      var(--screen) 7px 258px, #7f8795 258px 259px, #ccd0d9 259px 260px,
+      #000 260px 266px, #ccd0d9 266px 267px, #7f8795 267px 269px,
+      #000 269px 270px, #c4c9d3 270px, #b6bcc8 271px, #e5e5eb 272px,
+      #989fac 273px, #000 274px);
+  }
+  #playlist:not(.compact) h2 {
+    --bar: linear-gradient(#000 1px, #f6f6f8 1px 2px, #9ca3b0 2px 3px, #c2c7d2 3px 4px, #000 4px);
+    background: var(--bar) center 6px / 100% 5px no-repeat, var(--caption);
+  }
+  .inactive #playlist:not(.compact) h2 {
+    --bar: linear-gradient(#181f2d 1px, #98a0b0 1px 2px, #626f86 2px 3px, #757f96 3px 4px, #0a1223 4px);
+  }
+  #playlist.compact h2 {
+    background: linear-gradient(#0b1427 1px, #9ba3b5 1px 2px, #1a1f29 2px 3px,
+      #849fd0 3px 4px, #133574 4px, #214382 9px, #3a5993 10px, #6781b2 11px, #000 12px);
+  }
+  #tracks { color: white; }
+  #tracks:empty::before { color: #ccdaf4; }
+  #tracks::-webkit-scrollbar-thumb {
+    border-color: #fff #4a5263 #4a5263 white;
+    background: linear-gradient(to right, #e8eaf0, #9aa2b0 50%, #d7dbe2);
+  }
+  #tracks::-webkit-scrollbar-thumb:active { background: #9aa2b0; }
+  @supports not selector(::-webkit-scrollbar) {
+    #tracks { scrollbar-color: #c5cad4 #152549; }
+  }
+  #tracks button:hover { background: #315696; }
+  #tracks button[aria-current] {
+    background: var(--selection); color: var(--current);
+  }
+  #summary, #duration { color: white; background: transparent; }
+  #playlists {
+    left: 13px; top: 10px; width: 108px; height: 15px; padding-inline: 7px; border-radius: 8px;
+    line-height: 14px; font-weight: normal; text-transform: none; color: #11151e; text-shadow: 0 1px #fff9;
+  }
+  #playlists:hover { color: #214491; }
+
+  #close-privacy {
+    color: #11151e; background: var(--steel); border-color: #0b1427;
+    box-shadow: inset 1px 1px #fff, inset -1px -1px #cfd2db;
+  }
+  #close-privacy:active {
+    background: linear-gradient(#dcdde4, #bac0cc 70%); box-shadow: inset 1px 1px #7f8795;
+  }
+  #login { background: #122549ed; }
+}

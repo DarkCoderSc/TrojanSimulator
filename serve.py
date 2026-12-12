@@ -59,11 +59,13 @@ def safe_relative(path):
 
 
 def request_path(target):
-    """Accept one unambiguous origin-form path; there are no query endpoints."""
+    """Only the browser reads the Spotify callback. Always serve its static page."""
     if not target.startswith("/") or target.startswith("//"):
         raise ValueError("Invalid path")
     if any(ord(char) < 33 or ord(char) > 126 for char in target):
         raise ValueError("Invalid path")
+    if target.startswith('/winamp/?') and '#' not in target and '\\' not in target:
+        target = '/winamp/'
     if any(char in target for char in "\\?#"):
         raise ValueError("Invalid path")
     if re.search(r"%(?![0-9a-fA-F]{2})|%(?:2f|5c)", target, re.I):

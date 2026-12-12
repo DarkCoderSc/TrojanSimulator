@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>Winamp</title>
+  <link rel="icon" href="icon.ico">
+  <link rel="stylesheet" href="player.css">
+  <link rel="stylesheet" href="/shared/host-settings.css">
+  <link rel="stylesheet" href="panels.css">
+  <link rel="stylesheet" href="classified.css">
+  <link rel="stylesheet" href="utility.css">
+  <script type="module" src="player.js"></script>
+</head>
+<body>
+ <template id="caption-controls">
+  <button class="menu" title="Winamp menu" aria-label="Winamp menu" aria-controls="options" aria-haspopup="menu" aria-expanded="false"></button>
+  <div class="caption" aria-label="Winamp"></div>
+  <div class="window-buttons">
+   <button class="minimize" title="Minimize" aria-label="Minimize"></button>
+   <button class="shade" title="Windowshade" aria-label="Windowshade" aria-pressed="false"></button>
+   <button class="close" title="Close Winamp" aria-label="Close Winamp"></button>
+  </div>
+ </template>
+ <div class="widget">
+  <div id="skin">
+   <div id="player">
+    <header>
+     <canvas id="mini-spectrum" width="40" height="7" aria-hidden="true"></canvas><span id="mini-time"></span>
+     <div class="shade-transport">
+      <button id="mini-previous" aria-label="Previous track" title="Previous track"></button>
+      <button id="mini-play" aria-label="Play or pause" title="Play or pause"></button>
+      <button id="mini-pause" aria-label="Pause" title="Pause"></button>
+      <button id="mini-stop" aria-label="Stop" title="Stop"></button>
+      <button id="mini-next" aria-label="Next track" title="Next track"></button>
+      <button id="mini-open" aria-label="Open playlist" title="Open playlist"></button>
+     </div>
+     <input type="range" id="mini-volume" aria-label="Volume" min="0" max="100" value="65">
+    </header>
+    <main aria-label="Winamp">
+     <section class="deck" aria-label="Playback controls">
+      <div class="letters" aria-hidden="true"></div>
+      <span id="indicators" aria-hidden="true"></span>
+      <button id="elapsed" aria-label="Switch to remaining time" title="Elapsed / remaining time"><canvas id="digits" width="64" height="13"></canvas></button>
+      <button id="visual" title="Simulated spectrum · click to change visualization" aria-label="Change visualization">
+       <canvas id="spectrum" width="76" height="16"></canvas>
+      </button>
+      <a id="title" target="_blank" rel="noopener noreferrer"><canvas width="154" height="6" id="ticker"></canvas></a>
+      <div class="quality" title="Simulated display values" aria-label="128 kbps, 48 kHz (simulated)">
+       <canvas id="bitrate" width="15" height="6"></canvas>
+       <canvas id="sample-rate" width="10" height="6"></canvas>
+      </div>
+      <span class="channels" title="Stereo (simulated)" aria-label="Stereo"></span>
+      <input type="range" id="volume" aria-label="Volume" min="0" max="100" value="65">
+      <input type="range" id="balance" aria-label="Visual balance" title="Visualizer balance" min="-100" max="100" value="0">
+      <button id="skins" title="Select skin" aria-label="Select skin" aria-controls="skin-menu" aria-haspopup="menu" aria-expanded="false">
+       <svg viewBox="0 0 9 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M1 0h3v1H1v1h2v1H0V1h1zM3 3h1v1H3v1H0V4h3zM5 0h1v2h1V1h1V0h1v1H8v1H7v1h1v1h1v1H8V4H7V3H6v2H5z"/></svg>
+      </button>
+      <button id="toggle-pl" aria-label="Playlist editor" aria-pressed="true" title="Playlist editor"></button>
+      <input type="range" id="seek" min="0" value="0" aria-label="Track position" disabled>
+      <div class="transport">
+       <button id="previous" title="Previous track (Z)" aria-label="Previous track"></button>
+       <button id="play" title="Play (X)" aria-label="Play"></button>
+       <button id="pause" title="Pause (C)" aria-label="Pause" disabled></button>
+       <button id="stop" title="Stop (V)" aria-label="Stop" disabled></button>
+       <button id="next" title="Next track (B)" aria-label="Next track"></button>
+      </div>
+      <button id="open" title="Open playlist (L)" aria-label="Open playlist"></button>
+      <button id="shuffle" aria-pressed="true" title="Toggle shuffle (S)" aria-label="Shuffle"></button>
+      <button id="repeat" aria-pressed="false" title="Toggle repeat (R)" aria-label="Toggle repeat"></button>
+      <button id="bolt" title="About Winamp" aria-label="About Winamp"></button>
+      <p id="status" role="status"></p>
+     </section>
+    </main>
+    <div id="options" class="popup" role="menu" aria-label="Winamp menu" hidden>
+     <button role="menuitem" id="about">About Winamp…</button>
+     <button role="menuitem" id="menu-pl">Playlist editor <kbd>Alt+E</kbd></button>
+     <button role="menuitem" id="settings">Settings…</button>
+     <button role="menuitem" id="disconnect">Disconnect</button>
+     <button role="menuitem" id="exit">Exit</button>
+    </div>
+    <div id="skin-menu" class="popup" role="menu" aria-label="Select skin" hidden>
+     <button role="menuitemradio" data-skin="base-2.91" aria-checked="true">Winamp Classic</button>
+     <button role="menuitemradio" data-skin="classified" aria-checked="false">Winamp5 Classified 5.51</button>
+    </div>
+    <section id="login" aria-label="Sign in">
+     <div class="provider"><img src="spotify-logo.svg" alt="Spotify"></div>
+     <p id="login-status" role="status">Sign in with Premium to stream this playlist.</p>
+     <button id="connect">Log in with Spotify</button>
+     <div><button id="cancel-login">View player</button><button id="privacy">Privacy</button></div>
+    </section>
+   </div>
+   <section id="playlist" class="panel" aria-label="Playlist">
+    <h2><span>Winamp Playlist</span>
+     <canvas id="compact-track" width="233" height="6"></canvas>
+     <button aria-label="Playlist windowshade" aria-pressed="false" title="Toggle playlist windowshade" class="panel-shade"></button>
+     <button aria-label="Close playlist" class="panel-close"></button>
+    </h2>
+    <ol id="tracks"></ol>
+    <div class="summary">
+     <canvas id="playlist-footer" width="275" height="38" aria-hidden="true"></canvas>
+     <button id="playlists" aria-label="Change playlist"></button>
+     <span id="summary"></span><span id="duration"></span>
+     <div class="mini-transport" aria-label="Playback controls"></div>
+     <button class="list-options" title="Playlist settings" aria-label="Playlist settings"></button>
+     <button class="list-up" title="Scroll up" aria-label="Scroll up"></button>
+     <button class="list-down" title="Scroll down" aria-label="Scroll down"></button>
+    </div>
+   </section>
+   <section id="credits" class="utility" aria-label="About Winamp" hidden>
+    <canvas id="about-frame" width="275" aria-hidden="true"></canvas>
+    <div class="utility-body">
+     <div class="winamp-brand">
+      <img src="icon.ico" alt="" draggable="false">
+      <div><h2>Winamp</h2><span id="skin-name"></span></div>
+      <a href="https://winamp.com/" target="_blank" rel="noopener noreferrer" draggable="false">winamp.com</a>
+     </div>
+     <p>Created by <strong>Justin Frankel</strong> at Nullsoft.</p>
+     <dl id="classified-credits" hidden>
+      <dt>Skin artwork</dt><dd>Winamp5 Classified © 2004–2007</dd>
+      <dt>Original design</dt><dd>Sven Kistner</dd>
+      <dt>Classic version</dt><dd>Zarko Jovic and GuidoD</dd>
+      <dt>Edited by</dt><dd>Wildrose-Wally</dd>
+     </dl>
+     <p class="winamp-rights">All rights reserved by the respective owners.</p>
+    </div>
+   </section>
+  </div>
+ </div>
+ <section id="playlist-settings" aria-label="Playlist settings" hidden>
+  <form id="playlist-form">
+   <div class="playlist-selection">
+    <div class="playlist-sleeve" aria-hidden="true">
+     <svg viewBox="0 0 48 48" fill="none">
+      <defs>
+       <linearGradient id="dusk" x2="0" y2="1">
+        <stop stop-color="#4940ab"/><stop offset=".5" stop-color="#ac88ed"/><stop offset=".78" stop-color="#ffada5"/>
+       </linearGradient>
+      </defs>
+      <rect width="48" height="48" fill="url(#dusk)"/>
+      <path fill="#fff" d="M8 11h1v1H8zM21 6h1v1h-1zM39 9h1v1h-1zM15 17h1v1h-1z"/>
+      <circle cx="29" cy="23" r="9" fill="#ffe5bd"/>
+      <path fill="#7c5ecb" d="M0 26 9 21 24 30 37 22 48 27V48H0Z"/>
+      <path fill="#4a379b" d="M0 31 16 25 36 35 48 28V48H0Z"/>
+      <path fill="#211e57" d="M0 30 15 37 28 32 35 33 48 25V48H0Z"/>
+      <path fill="#14142e" d="M0 43 18 37 32 41 48 34V48H0Z"/>
+     </svg>
+    </div>
+    <div class="playlist-info">
+     <strong id="playlist-name" dir="auto"></strong>
+     <span>Spotify playlist</span>
+    </div>
+    <span id="playlist-default" hidden>
+     <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8 3.2 3.2L13 4.5"/></svg>
+     Default
+    </span>
+    <button type="button" id="default-playlist" hidden>
+     <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3v4h4M2 7a6 6 0 1 1 1.4 5"/></svg>
+     Use default
+    </button>
+   </div>
+   <label for="playlist-input">Playlist link or URI</label>
+   <div class="playlist-entry">
+    <svg viewBox="0 0 20 20" aria-hidden="true">
+     <path d="m8 12 4-4M7.5 6l2-2a4.6 4.6 0 0 1 6.5 6.5l-2 2M12.5 14l-2 2A4.6 4.6 0 0 1 4 9.5l2-2"/>
+    </svg>
+    <input id="playlist-input" type="text" spellcheck="false" autocomplete="off" autocapitalize="off"
+           maxlength="2048" placeholder="Paste a Spotify link, URI or ID" aria-describedby="playlist-message">
+    <button type="submit" id="save-playlist" aria-label="Save playlist" hidden>Save</button>
+   </div>
+   <p role="status" id="playlist-message"></p>
+  </form>
+ </section>
+ <dialog id="privacy-dialog" aria-label="Spotify playback">
+  <h2>Spotify playback</h2>
+  <p>Spotify handles login and lets Winamp read playlists and control playback. This tab keeps your login tokens. This browser remembers your playlist across projects.</p>
+  <p>Choose Disconnect in the Winamp menu to clear them. You can also <a href="https://www.spotify.com/account/apps/" target="_blank" rel="noopener noreferrer">revoke access at Spotify</a>.</p>
+  <button id="close-privacy">OK</button>
+ </dialog>
+</body>
+</html>

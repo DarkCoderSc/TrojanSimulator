@@ -1,6 +1,6 @@
 TROJAN SIMULATOR
 Use, safety and third-party rights notice
-Last updated: 9 December 2026
+Last updated: 12 December 2026
 
 1. A SIMULATED DESKTOP, NOT THE ORIGINAL MALWARE
 
@@ -69,6 +69,18 @@ draws on his player and uses classic artwork preserved in Volkan Orhan's
 ModPlug Player V2 source tree. MOD and XM playback uses libopenmpt by
 the OpenMPT Project developers and contributors, bundled with chiptune3.
 The tracker music and samples have their own composers and creators.
+
+Justin Frankel created Winamp at Nullsoft. The simulator uses the Winamp
+application icon and original Base 2.91 and Winamp5 Classified artwork.
+Sven Kistner designed Classified. Zarko Jovic and GuidoD created the
+classic version, with edits by Wildrose-Wally.
+Copyright © 2004-2007 Sven Kistner, Zarko Jovic, GuidoD and Wildrose-Wally.
+All rights reserved.
+
+The controls and simulated spectrum are implemented in web code.
+The Winamp name, icon and artwork belong to their respective rights holders.
+Spotify provides the streaming service and its logo.
+Recordings remain the property of their respective rights holders.
 
 CrystalXP.net published the Crystal Clear BricoPack. The simulator uses
 assets from that pack, including dlb's visual design and Crystal icons

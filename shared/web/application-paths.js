@@ -9,6 +9,7 @@ const applications=[
  ['shared-wordpad','wordpad.exe',['C:\\Program Files\\Windows NT\\Accessories\\wordpad.exe'],'rtf.png'],
  ['shared-command-prompt','cmd.exe',['C:\\WINDOWS\\system32\\cmd.exe'],'command-prompt.png'],
  ['shared-task-manager','taskmgr.exe',['C:\\WINDOWS\\system32\\taskmgr.exe'],null],
+ ['winamp','winamp.exe',['C:\\Program Files\\Winamp\\winamp.exe'],'/winamp/icon.ico'],
  ['shared-offline-browser','iexplore.exe',['C:\\Program Files\\Internet Explorer\\iexplore.exe'],'internet-explorer-6.png']
 ];
 export const SHARED_APPLICATION_FILES=applications.flatMap(([programId,name,paths,icon])=>paths.map(path=>({

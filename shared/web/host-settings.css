@@ -42,11 +42,25 @@
 .host-settings-dialog *{box-sizing:border-box}
 .host-settings-dialog [hidden]{display:none!important}
 .host-settings-dialog form{margin:0}
+.host-settings-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.host-settings-heading h2{margin:0}
+.host-player-exit{display:flex;align-items:center;justify-content:center;flex:none;gap:5px;margin:-4px -6px -4px 0;padding:6px;min-width:30px;min-height:30px;border:0;border-radius:7px;background:none;color:#c5c4ed;font:12px/1.3 Arial,sans-serif;cursor:pointer}
+.host-player-exit::before{content:'';width:6px;height:6px;border:solid currentColor;border-width:0 0 1.5px 1.5px;transform:rotate(45deg)}
+.host-player-exit:empty{position:relative;color:#b4b3c2}
+.host-player-exit:empty::before,.host-player-exit:empty::after{content:'';position:absolute;width:15px;height:1.5px;border:0;border-radius:1px;background:currentColor}
+.host-player-exit:empty::after{transform:rotate(-45deg)}
+.host-player-exit:hover{color:#fff;background:#36363d}
 .host-settings-tabs{display:flex;border-bottom:1px solid #494851;gap:14px}
 .host-settings-tabs button{margin:0 0 -1px;padding:8px 2px;border:0;border-bottom:2px solid transparent;border-radius:0;color:#b4b3c2;background:none;font:inherit;cursor:pointer}
 .host-settings-tabs button[aria-selected="true"]{color:#eeedff;border-bottom-color:#a6a4ff}
 .host-settings-tabs button:hover{color:#fff}
 .host-settings-panel{display:grid;gap:13px;padding:19px 0 22px}
+/* Reserve space for a second line of validation without shifting the input. */
+#host-settings-player{grid-template-columns:minmax(0,1fr);padding-bottom:0;margin-bottom:-10px}
+#host-settings-player iframe{display:block;width:100%;height:168px;border:0}
+@media(max-width:420px){
+ .host-settings-heading{flex-wrap:wrap}
+}
 .host-settings-field{display:grid;gap:4px}
 .host-settings-field input{width:100%;padding:7px 9px;border:1px solid #565560;border-radius:5px;background:#19191d;color:#f3f2f7;font:inherit}
 .host-settings-field>.desktop-control-group{width:100%;min-width:0}

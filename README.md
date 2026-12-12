@@ -31,6 +31,14 @@ Trojan Simulator recreates the remote-access trojans, utilities and pranks of th
 
 The historical programs, processes, disks and network services run as browser models. Desktop captures use the simulated screen. A microphone, webcam or location feature can request the corresponding browser permission when you choose to use it. Music playback and recordings use the browser’s audio system. Your virtual files, recordings and settings stay in storage belonging to the current browser profile and site. A private window or another port can give you a different desktop.
 
+Double-click **Winamp** on the desktop or open it from **Start → All Programs**. Crystal Clear also puts Winamp beside ModPlug on RocketDock. If you’ve customized your dock, drag the desktop shortcut onto it to add Winamp without changing the rest of your layout. Choose **View player** to explore the classic controls without signing in. Streaming requires Spotify Premium. Reloading the page or reopening Winamp in the same tab keeps you connected. Press **Play** to resume. To clear the connection, open the top-left Winamp menu and choose **Disconnect**.
+
+Winamp starts with [Good Old Days (TS)](https://open.spotify.com/playlist/14FRrufq4zUGi8v5SmQkCD) and shuffle turned on. Choose **Settings** in the top-left Winamp menu, or click the playlist name or **List Opts**. All three open **Simulator settings → Player**. Paste a Spotify playlist link or URI. **Save** appears inside the field when you edit it. Click it or press Enter to verify the playlist and use it across all projects in this browser. Once you’ve chosen a different playlist, **Use default** restores the original. Close settings with **×** or Escape.
+
+Click **SK** and choose **Winamp Classic** or **Winamp5 Classified**. A check mark shows the current skin. The browser remembers your choice across projects. Click **PL** or press **Alt+E** to show or hide the playlist. Click the spectrum display to cycle through visualizations. The lightning bolt opens **About Winamp**.
+
+Drag any empty area of the player to move it. The playlist starts attached. Drag its title bar, an empty area or the bottom-right grip to move it separately. Bring its edge close to the player to snap them back together. Double-click either title bar or click the button next to its **X** to collapse just that panel into a strip. Repeat to expand it.
+
 ## Roadmap
 
 The long-term goal is to recreate the **experience of using the computer around these programs**, from the messenger conversation that started a story to the security alert that ended it.
@@ -45,7 +53,9 @@ The long-term goal is to recreate the **experience of using the computer around 
 
 Trojan Simulator is an independent, noncommercial project made for education, historical preservation and entertainment. Third-party works and trademarks belong to their respective authors and rights holders, whether the simulator uses the originals, recreates them in code or upscales the artwork. Inclusion implies neither endorsement nor permission for further use. Each work remains subject to its own license terms and applicable law.
 
-The Windows and Windows XP names, the Windows logo, and the original XP icons and interface artwork belong to **Microsoft**. **Charles O’Rear** photographed *Bliss*, the Windows XP wallpaper. The web player draws on **Olivier Lapicque’s ModPlug Player** and the classic artwork preserved in **Volkan Orhan’s** V2 source tree. It plays MOD and XM music with the **OpenMPT Project’s libopenmpt** decoder, bundled with **chiptune3**. The Crystal Clear theme uses assets from **CrystalXP.net**’s BricoPack, with visual design by **dlb** and Crystal icons by **Everaldo Coelho**.
+The Windows and Windows XP names, the Windows logo, and the original XP icons and interface artwork belong to **Microsoft**. **Charles O’Rear** photographed *Bliss*, the Windows XP wallpaper. The ModPlug simulation draws on **Olivier Lapicque’s ModPlug Player** and the classic artwork preserved in **Volkan Orhan’s** V2 source tree. It plays MOD and XM music with the **OpenMPT Project’s libopenmpt** decoder, bundled with **chiptune3**. The Crystal Clear theme uses assets from **CrystalXP.net**’s BricoPack, with visual design by **dlb** and Crystal icons by **Everaldo Coelho**.
+
+**Justin Frankel** created **Winamp** at **Nullsoft**. The simulator uses the Winamp application icon and original [Base 2.91 and Winamp5 Classified artwork](licenses/winamp/NOTICE.txt) with controls and a simulated spectrum implemented in web code. **Sven Kistner** designed Classified. **Zarko Jovic** and **GuidoD** created the classic version, with edits by **Wildrose-Wally**. Music streams through **Spotify** using the listener’s account. The project includes no recordings from the playlist.
 
 If you hold rights to something used here, or represent someone who does, please tell me where it appears and whether you would like a credit corrected or the material removed. I’ll review your request and correct, replace or remove the material as appropriate. [Contact DarkCoderSc on X](https://x.com/darkcodersc)
 
